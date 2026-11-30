@@ -1018,6 +1018,27 @@ AS $$
          (date_trunc('month', p_month::timestamptz) + interval '1 month')::timestamptz;
 $$;
 
+-- Safe child name for a monthly partition of parent p_table.
+-- PostgreSQL identifiers are capped at 63 bytes; parent||'_'||YYYY_MM collides across
+-- months when truncated (e.g. …_2026_06 and …_2026_11 both store as …_2026_). Prefer the
+-- classic name when it fits; otherwise p_<parent_oid>_<YYYYMM> (always unique, << 63).
+CREATE OR REPLACE FUNCTION lake.monthly_partition_name(
+    p_table text,
+    p_parent_oid oid,
+    p_month date
+)
+RETURNS text
+LANGUAGE sql
+IMMUTABLE
+AS $$
+  SELECT CASE
+    WHEN length(p_table) + 1 + 7 > 63 THEN
+      'p_' || p_parent_oid::text || '_' || to_char(p_month, 'YYYYMM')
+    ELSE
+      p_table || '_' || to_char(p_month, 'YYYY_MM')
+  END;
+$$;
+
 -- Old bootstrap returned integer; current returns void.
 DROP FUNCTION IF EXISTS lake.ensure_monthly_partitions(text, text, integer);
 CREATE OR REPLACE FUNCTION lake.ensure_monthly_partitions(
@@ -1031,22 +1052,27 @@ AS $$
 DECLARE
     parent_oid oid;
     parent_reg regclass;
+    parent_relname name;
     months integer := GREATEST(1, COALESCE(p_months_ahead, 3));
     anchor date := date_trunc('month', CURRENT_DATE)::date;
     month_cursor date;
     part_name text;
     bounds record;
+    covered boolean;
 BEGIN
     IF p_schema IS NULL OR btrim(p_schema) = '' OR p_table IS NULL OR btrim(p_table) = '' THEN
         RAISE EXCEPTION 'ensure_monthly_partitions: schema and table are required';
     END IF;
+
+    -- NAMEDATALEN-1 = 63: CREATE TABLE truncates long identifiers, so match left(p_table, 63).
+    parent_relname := left(p_table, 63);
 
     SELECT c.oid, format('%I.%I', n.nspname, c.relname)::regclass
       INTO parent_oid, parent_reg
       FROM pg_class c
       JOIN pg_namespace n ON n.oid = c.relnamespace
      WHERE n.nspname = p_schema
-       AND c.relname = p_table
+       AND c.relname = parent_relname
        AND c.relkind = 'p';
 
     IF parent_oid IS NULL THEN
@@ -1057,7 +1083,28 @@ BEGIN
     FOR i IN 0..months LOOP
         month_cursor := (anchor + (i || ' months')::interval)::date;
         SELECT * INTO bounds FROM lake.month_bounds(month_cursor);
-        part_name := p_table || '_' || to_char(month_cursor, 'YYYY_MM');
+        part_name := lake.monthly_partition_name(parent_relname, parent_oid, month_cursor);
+
+        -- Skip CREATE when any existing child already covers this month (legacy truncated names).
+        SELECT EXISTS (
+            SELECT 1
+              FROM pg_inherits i
+              JOIN pg_class c ON c.oid = i.inhrelid
+             WHERE i.inhparent = parent_oid
+               AND c.relispartition
+               AND bounds.month_start >= (
+                     substring(pg_get_expr(c.relpartbound, c.oid)
+                       from 'FROM \(''([^'']+)''\)')::timestamptz
+                   )
+               AND bounds.month_start < (
+                     substring(pg_get_expr(c.relpartbound, c.oid)
+                       from 'TO \(''([^'']+)''\)')::timestamptz
+                   )
+        ) INTO covered;
+
+        IF covered THEN
+            CONTINUE;
+        END IF;
 
         BEGIN
             EXECUTE format(
@@ -1079,6 +1126,30 @@ BEGIN
                 END IF;
         END;
     END LOOP;
+
+    -- Fail loud if current month still has no covering partition after ensure.
+    SELECT * INTO bounds FROM lake.month_bounds(anchor);
+    SELECT EXISTS (
+        SELECT 1
+          FROM pg_inherits i
+          JOIN pg_class c ON c.oid = i.inhrelid
+         WHERE i.inhparent = parent_oid
+           AND c.relispartition
+           AND bounds.month_start >= (
+                 substring(pg_get_expr(c.relpartbound, c.oid)
+                   from 'FROM \(''([^'']+)''\)')::timestamptz
+               )
+           AND bounds.month_start < (
+                 substring(pg_get_expr(c.relpartbound, c.oid)
+                   from 'TO \(''([^'']+)''\)')::timestamptz
+               )
+    ) INTO covered;
+
+    IF NOT covered THEN
+        RAISE EXCEPTION
+            'ensure_monthly_partitions: no partition covering % for %.% (catalog/table may need short child names)',
+            anchor, p_schema, p_table;
+    END IF;
 END;
 $$;
 
