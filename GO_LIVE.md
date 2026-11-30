@@ -1,12 +1,12 @@
 # Go-live checklist (first production / pilot)
 
-Use before the first shared or production install. Pin a release tag (`v1.1.1+`).
+Use before the first shared or production install. Pin a release tag (`v1.2.0+`).
 
 UI (default): http://127.0.0.1:3000 · Kafka: `127.0.0.1:9092`.
 
 ## 0. Ship the bits
 
-- [ ] Tag and push release (`git push origin v1.1.1`) when you cut one
+- [x] Tag and push release (`git push origin v1.2.0`) when you cut one
 - [ ] Customer / host can clone this repo and run `./install.sh initial` (or load prebuilt images if you publish them)
 - [ ] PostgreSQL reachable for **datasync** (catalog) and **DataLake** (sink)
 

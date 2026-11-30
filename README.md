@@ -10,7 +10,7 @@ One C++ daemon, one Kafka bus, one ops UI. Capture from MariaDB, SQL Server, and
 | **Sink** | PostgreSQL data lake + PostgreSQL `cdc_catalog` control plane |
 | **Deploy** | Docker / Podman Compose · `./install.sh` · systemd |
 | **License** | [Apache License 2.0](LICENSE) |
-| **Latest** | [`v1.1.1`](https://github.com/tobbikz/DataSync/releases) (see `VERSION` / tags) |
+| **Latest** | [`v1.2.0`](https://github.com/tobbikz/DataSync/releases) — stable / production (see `VERSION` / tags) |
 
 ---
 
