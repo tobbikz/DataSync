@@ -23,6 +23,8 @@ CREATE SCHEMA cdc_catalog;
 inline std::string_view k010_enums() {
     return R"cdc010(
 -- cdc_catalog enum types (idempotent).
+-- Schema create is non-destructive; 000_reset (DROP+CREATE) only runs with DATASYNC_SCHEMA_RESET=1.
+CREATE SCHEMA IF NOT EXISTS cdc_catalog;
 
 DO $$ BEGIN
   CREATE TYPE cdc_catalog.db_engine AS ENUM ('mariadb', 'mssql', 'mongodb');
@@ -51,11 +53,34 @@ DO $$ BEGIN
 EXCEPTION WHEN duplicate_object THEN NULL;
 END $$;
 
--- Add enum values that may be missing on older bootstrap schemas.
-ALTER TYPE cdc_catalog.replication_status ADD VALUE IF NOT EXISTS 'cdc_in_progress';
+-- Backfill every label: CREATE TYPE is skipped when the enum already exists on
+-- older prod bootstraps, so indexes/views that cast literals (e.g. 'error')
+-- fail unless ADD VALUE runs first for the full current set.
+ALTER TYPE cdc_catalog.db_engine ADD VALUE IF NOT EXISTS 'mariadb';
+ALTER TYPE cdc_catalog.db_engine ADD VALUE IF NOT EXISTS 'mssql';
+ALTER TYPE cdc_catalog.db_engine ADD VALUE IF NOT EXISTS 'mongodb';
+
+ALTER TYPE cdc_catalog.log_level ADD VALUE IF NOT EXISTS 'debug';
+ALTER TYPE cdc_catalog.log_level ADD VALUE IF NOT EXISTS 'info';
+ALTER TYPE cdc_catalog.log_level ADD VALUE IF NOT EXISTS 'warning';
+ALTER TYPE cdc_catalog.log_level ADD VALUE IF NOT EXISTS 'error';
+
+ALTER TYPE cdc_catalog.replication_status ADD VALUE IF NOT EXISTS 'pending';
+ALTER TYPE cdc_catalog.replication_status ADD VALUE IF NOT EXISTS 'success';
+ALTER TYPE cdc_catalog.replication_status ADD VALUE IF NOT EXISTS 'syncing';
+ALTER TYPE cdc_catalog.replication_status ADD VALUE IF NOT EXISTS 'error';
 ALTER TYPE cdc_catalog.replication_status ADD VALUE IF NOT EXISTS 'failed';
+ALTER TYPE cdc_catalog.replication_status ADD VALUE IF NOT EXISTS 'needs_full_load';
+ALTER TYPE cdc_catalog.replication_status ADD VALUE IF NOT EXISTS 'full_load_in_progress';
+ALTER TYPE cdc_catalog.replication_status ADD VALUE IF NOT EXISTS 'cdc_in_progress';
+ALTER TYPE cdc_catalog.replication_status ADD VALUE IF NOT EXISTS 'quarantined';
 ALTER TYPE cdc_catalog.replication_status ADD VALUE IF NOT EXISTS 'skipped';
 ALTER TYPE cdc_catalog.replication_status ADD VALUE IF NOT EXISTS 'disabled';
+
+ALTER TYPE cdc_catalog.cdc_health_status ADD VALUE IF NOT EXISTS 'healthy';
+ALTER TYPE cdc_catalog.cdc_health_status ADD VALUE IF NOT EXISTS 'degraded';
+ALTER TYPE cdc_catalog.cdc_health_status ADD VALUE IF NOT EXISTS 'failed';
+ALTER TYPE cdc_catalog.cdc_health_status ADD VALUE IF NOT EXISTS 'unknown';
 ALTER TYPE cdc_catalog.cdc_health_status ADD VALUE IF NOT EXISTS 'quarantined';
 ALTER TYPE cdc_catalog.cdc_health_status ADD VALUE IF NOT EXISTS 'stale';
 ALTER TYPE cdc_catalog.cdc_health_status ADD VALUE IF NOT EXISTS 'lagging';
@@ -104,11 +129,34 @@ CREATE TABLE IF NOT EXISTS cdc_catalog.catalog (
   engine_meta jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(engine_meta) = 'object'),
   capture_during_full_load boolean NOT NULL DEFAULT false,
   scd2_enabled boolean NOT NULL DEFAULT false,
+  /** F01: initial|never|schema_only|incremental|when_needed (default when_needed ≈ needs_full_load). */
+  snapshot_mode text NOT NULL DEFAULT 'when_needed'
+    CHECK (snapshot_mode = ANY (ARRAY [
+      'initial', 'never', 'schema_only', 'incremental', 'when_needed'
+    ])),
   CONSTRAINT catalog_source_object_uk
     UNIQUE (conn_id, db_engine, source_database, source_schema, source_table),
   CONSTRAINT catalog_pk_columns_when_has_pk
     CHECK ((NOT has_pk) OR (pk_columns IS NOT NULL AND length(trim(both from pk_columns)) > 0))
 ) WITH (fillfactor = 80);
+
+-- C02/C03: cooperative snapshot control plane (pause/resume/stop/blocking/incremental).
+CREATE TABLE IF NOT EXISTS cdc_catalog.snapshot_signal (
+  signal_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  requested_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  conn_id text,
+  catalog_id bigint REFERENCES cdc_catalog.catalog (catalog_id) ON DELETE CASCADE,
+  action text NOT NULL CHECK (action = ANY (ARRAY [
+    'execute_incremental', 'execute_blocking', 'pause', 'resume', 'stop',
+    'reload_config', 'log', 'notify'
+  ])),
+  status text NOT NULL DEFAULT 'pending' CHECK (status = ANY (ARRAY [
+    'pending', 'running', 'paused', 'completed', 'cancelled', 'failed'
+  ])),
+  payload jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(payload) = 'object'),
+  last_error text
+);
 
 CREATE TABLE IF NOT EXISTS cdc_catalog.apply_position (
   catalog_id bigint NOT NULL PRIMARY KEY REFERENCES cdc_catalog.catalog (catalog_id) ON DELETE CASCADE,
@@ -125,6 +173,8 @@ CREATE TABLE IF NOT EXISTS cdc_catalog.apply_position (
   last_error text,
   quarantined_at timestamptz,
   quarantine_reason text,
+  /** When true, next kafka-apply seeks to kafka_offset before consuming (post-unquarantine replay). */
+  kafka_replay_requested boolean NOT NULL DEFAULT false,
   updated_at timestamptz NOT NULL DEFAULT now(),
   CONSTRAINT apply_position_object_uk UNIQUE (conn_id, source_schema, source_table)
 ) WITH (fillfactor = 70);
@@ -278,6 +328,110 @@ ALTER TABLE cdc_catalog.catalog ADD COLUMN IF NOT EXISTS last_error_at timestamp
 ALTER TABLE cdc_catalog.catalog ADD COLUMN IF NOT EXISTS last_error text;
 ALTER TABLE cdc_catalog.catalog ADD COLUMN IF NOT EXISTS capture_during_full_load boolean NOT NULL DEFAULT false;
 ALTER TABLE cdc_catalog.catalog ADD COLUMN IF NOT EXISTS scd2_enabled boolean NOT NULL DEFAULT false;
+ALTER TABLE cdc_catalog.catalog ADD COLUMN IF NOT EXISTS snapshot_mode text NOT NULL DEFAULT 'when_needed';
+DO $$ BEGIN
+  ALTER TABLE cdc_catalog.catalog
+    ADD CONSTRAINT catalog_snapshot_mode_chk
+    CHECK (snapshot_mode = ANY (ARRAY [
+      'initial', 'never', 'schema_only', 'incremental', 'when_needed'
+    ]));
+EXCEPTION WHEN duplicate_object THEN NULL;
+END $$;
+
+CREATE TABLE IF NOT EXISTS cdc_catalog.snapshot_signal (
+  signal_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  requested_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  conn_id text,
+  catalog_id bigint REFERENCES cdc_catalog.catalog (catalog_id) ON DELETE CASCADE,
+  action text NOT NULL CHECK (action = ANY (ARRAY [
+    'execute_incremental', 'execute_blocking', 'pause', 'resume', 'stop',
+    'reload_config', 'log', 'notify'
+  ])),
+  status text NOT NULL DEFAULT 'pending' CHECK (status = ANY (ARRAY [
+    'pending', 'running', 'paused', 'completed', 'cancelled', 'failed'
+  ])),
+  payload jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(payload) = 'object'),
+  last_error text
+);
+CREATE INDEX IF NOT EXISTS snapshot_signal_pending_idx
+  ON cdc_catalog.snapshot_signal (status, requested_at)
+  WHERE status IN ('pending', 'running', 'paused');
+
+-- C01: broaden signal actions (idempotent ADD via CHECK drop/recreate is avoided;
+-- new actions accepted by relaxing CHECK in ALTER below).
+ALTER TABLE cdc_catalog.snapshot_signal DROP CONSTRAINT IF EXISTS snapshot_signal_action_check;
+ALTER TABLE cdc_catalog.snapshot_signal ADD CONSTRAINT snapshot_signal_action_check
+  CHECK (action = ANY (ARRAY [
+    'execute_incremental', 'execute_blocking', 'pause', 'resume', 'stop',
+    'reload_config', 'log', 'notify'
+  ]));
+
+-- C05: notification channel (snapshot/apply progress for UI/Superset).
+CREATE TABLE IF NOT EXISTS cdc_catalog.notifications (
+  notification_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  channel text NOT NULL DEFAULT 'ops' CHECK (channel = ANY (ARRAY ['ops', 'snapshot', 'apply', 'capture'])),
+  severity text NOT NULL DEFAULT 'info' CHECK (severity = ANY (ARRAY ['debug', 'info', 'warning', 'error'])),
+  conn_id text,
+  catalog_id bigint REFERENCES cdc_catalog.catalog (catalog_id) ON DELETE SET NULL,
+  title text NOT NULL,
+  body text NOT NULL DEFAULT '',
+  context jsonb NOT NULL DEFAULT '{}'::jsonb CHECK (jsonb_typeof(context) = 'object'),
+  acked_at timestamptz
+);
+CREATE INDEX IF NOT EXISTS notifications_created_idx
+  ON cdc_catalog.notifications (created_at DESC);
+CREATE INDEX IF NOT EXISTS notifications_unacked_idx
+  ON cdc_catalog.notifications (created_at DESC)
+  WHERE acked_at IS NULL;
+
+-- A07: idempotent apply ledger by event_id (best-effort EOS within house PK upsert).
+CREATE TABLE IF NOT EXISTS cdc_catalog.apply_dedup (
+  catalog_id bigint NOT NULL REFERENCES cdc_catalog.catalog (catalog_id) ON DELETE CASCADE,
+  event_id text NOT NULL,
+  applied_at timestamptz NOT NULL DEFAULT now(),
+  batch_id text,
+  PRIMARY KEY (catalog_id, event_id)
+);
+CREATE INDEX IF NOT EXISTS apply_dedup_applied_idx
+  ON cdc_catalog.apply_dedup (applied_at);
+
+-- A07b: optional audit of applied events (payload summary).
+CREATE TABLE IF NOT EXISTS cdc_catalog.apply_audit (
+  audit_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  logged_at timestamptz NOT NULL DEFAULT now(),
+  catalog_id bigint REFERENCES cdc_catalog.catalog (catalog_id) ON DELETE SET NULL,
+  conn_id text NOT NULL,
+  event_id text,
+  op text,
+  source_schema text,
+  source_table text,
+  kafka_topic text,
+  kafka_partition integer,
+  kafka_offset bigint,
+  batch_id text,
+  context jsonb NOT NULL DEFAULT '{}'::jsonb
+);
+CREATE INDEX IF NOT EXISTS apply_audit_logged_idx
+  ON cdc_catalog.apply_audit (logged_at DESC);
+
+-- R08: lightweight OpenLineage-style run events (house catalog; not a full OL producer).
+CREATE TABLE IF NOT EXISTS cdc_catalog.lineage_events (
+  lineage_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  event_type text NOT NULL,
+  conn_id text,
+  catalog_id bigint REFERENCES cdc_catalog.catalog (catalog_id) ON DELETE SET NULL,
+  job_name text NOT NULL DEFAULT 'datasync',
+  run_id text,
+  inputs jsonb NOT NULL DEFAULT '[]'::jsonb,
+  outputs jsonb NOT NULL DEFAULT '[]'::jsonb,
+  context jsonb NOT NULL DEFAULT '{}'::jsonb
+);
+CREATE INDEX IF NOT EXISTS lineage_events_created_idx
+  ON cdc_catalog.lineage_events (created_at DESC);
+
 DROP INDEX IF EXISTS cdc_catalog.idx_catalog_hot;
 -- The matview below still selects hot on databases upgrading from before it was removed,
 -- and it is recreated further down anyway.
@@ -311,6 +465,8 @@ ALTER TABLE cdc_catalog.apply_batch_stats ADD COLUMN IF NOT EXISTS health_reason
 
 ALTER TABLE cdc_catalog.apply_position ADD COLUMN IF NOT EXISTS last_applied_gtid text;
 ALTER TABLE cdc_catalog.apply_position ADD COLUMN IF NOT EXISTS quarantined_at timestamptz;
+ALTER TABLE cdc_catalog.apply_position
+  ADD COLUMN IF NOT EXISTS kafka_replay_requested boolean NOT NULL DEFAULT false;
 
 ALTER TABLE cdc_catalog.capture_position ADD COLUMN IF NOT EXISTS last_failed_source_schema text;
 ALTER TABLE cdc_catalog.capture_position ADD COLUMN IF NOT EXISTS last_failed_source_table text;
@@ -487,7 +643,10 @@ CREATE INDEX IF NOT EXISTS full_load_checkpoint_updated_idx
 inline std::string_view k040_functions() {
     return R"cdc040(
 -- Retention / purge helpers used by the C++ daemon.
+-- DROP first: CREATE OR REPLACE cannot rename args (prod had p_retention_days)
+-- or change OUT/return types across bootstrap generations.
 
+DROP FUNCTION IF EXISTS cdc_catalog.purge_logs(integer);
 CREATE OR REPLACE FUNCTION cdc_catalog.purge_logs(retention_days integer)
 RETURNS bigint
 LANGUAGE plpgsql
@@ -502,6 +661,7 @@ BEGIN
 END;
 $$;
 
+DROP FUNCTION IF EXISTS cdc_catalog.purge_logs_batched(integer, integer, integer);
 CREATE OR REPLACE FUNCTION cdc_catalog.purge_logs_batched(
   retention_days integer,
   batch_size integer,
@@ -534,6 +694,7 @@ BEGIN
 END;
 $$;
 
+DROP FUNCTION IF EXISTS cdc_catalog.prune_apply_batch_stats_batched(integer, integer, integer);
 CREATE OR REPLACE FUNCTION cdc_catalog.prune_apply_batch_stats_batched(
   retention_days integer,
   batch_size integer,
@@ -568,6 +729,7 @@ $$;
 
 -- Only resolved rows age out. A row still 'parked' is an unattended incident, so it
 -- survives retention rather than disappearing before anyone triages it.
+DROP FUNCTION IF EXISTS cdc_catalog.prune_apply_dlq_batched(integer, integer, integer);
 CREATE OR REPLACE FUNCTION cdc_catalog.prune_apply_dlq_batched(
   retention_days integer,
   batch_size integer,
@@ -601,6 +763,7 @@ BEGIN
 END;
 $$;
 
+DROP FUNCTION IF EXISTS cdc_catalog.prune_apply_batch_stats_idle_batched(integer, integer);
 CREATE OR REPLACE FUNCTION cdc_catalog.prune_apply_batch_stats_idle_batched(
   batch_size integer,
   max_batches integer
@@ -721,13 +884,16 @@ SELECT
   ap.kafka_offset,
   ap.quarantine_reason,
   LEFT(ap.last_error, 120) AS last_error_short,
-  CASE WHEN c.status = 'full_load_in_progress' THEN 1 ELSE 0 END AS is_full_load_in_progress,
+  -- Compare via ::text so MV create does not require every enum label to exist yet
+  -- (older prod enums may lag ADD VALUE until 010 commits / rebuild).
+  CASE WHEN c.status::text = 'full_load_in_progress' THEN 1 ELSE 0 END AS is_full_load_in_progress,
   CASE WHEN c.needs_full_load THEN 1 ELSE 0 END AS is_needs_full_load,
-  CASE WHEN c.status = 'cdc_in_progress' THEN 1 ELSE 0 END AS is_cdc_in_progress,
+  CASE WHEN c.status::text = 'cdc_in_progress' THEN 1 ELSE 0 END AS is_cdc_in_progress,
   CASE WHEN c.active AND c.cdc_enabled AND NOT c.needs_full_load THEN 1 ELSE 0 END AS is_cdc_ready,
-  CASE WHEN c.status = 'quarantined' OR ap.status = 'quarantined' THEN 1 ELSE 0 END AS is_quarantined,
-  CASE WHEN c.status = 'success' THEN 1 ELSE 0 END AS is_success,
-  CASE WHEN c.status = 'pending' THEN 1 ELSE 0 END AS is_pending
+  CASE WHEN c.status::text = 'quarantined'
+         OR ap.status::text = 'quarantined' THEN 1 ELSE 0 END AS is_quarantined,
+  CASE WHEN c.status::text = 'success' THEN 1 ELSE 0 END AS is_success,
+  CASE WHEN c.status::text = 'pending' THEN 1 ELSE 0 END AS is_pending
 FROM cdc_catalog.catalog c
 LEFT JOIN cdc_catalog.apply_position ap ON ap.catalog_id = c.catalog_id;
 
@@ -742,7 +908,7 @@ SELECT
   cp.capture_lag_seconds,
   LEFT(COALESCE(cp.last_error, ''), 120) AS last_error_short,
   cp.updated_at AS event_ts,
-  CASE WHEN cp.status <> 'healthy'::cdc_catalog.cdc_health_status THEN 1 ELSE 0 END AS is_unhealthy
+  CASE WHEN cp.status::text <> 'healthy' THEN 1 ELSE 0 END AS is_unhealthy
 FROM cdc_catalog.capture_position cp;
 
 CREATE UNIQUE INDEX IF NOT EXISTS mv_tab_capture_latest_conn_id_idx
@@ -841,6 +1007,8 @@ CREATE TABLE IF NOT EXISTS lake.full_load_position (
   PRIMARY KEY (catalog_id, worker_id)
 );
 
+-- CREATE OR REPLACE cannot change OUT/return types (prod had start_date/end_date date).
+DROP FUNCTION IF EXISTS lake.month_bounds(date);
 CREATE OR REPLACE FUNCTION lake.month_bounds(p_month date)
 RETURNS TABLE(month_start timestamptz, month_end timestamptz)
 LANGUAGE sql
@@ -871,6 +1039,8 @@ AS $$
   END;
 $$;
 
+-- Old bootstrap returned integer; current returns void.
+DROP FUNCTION IF EXISTS lake.ensure_monthly_partitions(text, text, integer);
 CREATE OR REPLACE FUNCTION lake.ensure_monthly_partitions(
     p_schema text,
     p_table text,
