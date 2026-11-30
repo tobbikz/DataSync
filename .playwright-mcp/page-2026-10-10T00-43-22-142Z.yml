@@ -1,0 +1,506 @@
+- generic [active] [ref=f15e1]:
+  - generic [ref=f15e2]:
+    - banner [ref=f15e3]:
+      - generic [ref=f15e5]:
+        - generic [ref=f15e6]:
+          - button "Open menu" [ref=f15e7] [cursor=pointer]
+          - link "Búho v1.6.1" [ref=f15e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f15e15]:
+              - generic [ref=f15e16]: Búho
+              - generic [ref=f15e17]: v1.6.1
+          - navigation "Product space" [ref=f15e18]:
+            - link "Databases" [ref=f15e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f15e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f15e21]:
+          - button "Admin" [ref=f15e23] [cursor=pointer]
+          - generic [ref=f15e26]:
+            - generic [aria-hidden] [ref=f15e28]: S
+            - button "Sign out" [ref=f15e30] [cursor=pointer]
+      - navigation "Sections" [ref=f15e31]:
+        - link "Add database" [ref=f15e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f15e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f15e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f15e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f15e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f15e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f15e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f15e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f15e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f15e41]:
+      - complementary [ref=f15e43]:
+        - generic [ref=f15e44]: Instances
+        - navigation [ref=f15e45]:
+          - generic [ref=f15e46]:
+            - generic [ref=f15e47]: untagged
+            - link "mssql-lab 0" [ref=f15e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f15e50]: mssql-lab
+              - generic [ref=f15e51]: "0"
+            - link "maria-1 48" [ref=f15e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f15e54]: maria-1
+              - generic [ref=f15e55]: "48"
+            - link "oracle-lab 58" [ref=f15e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f15e58]: oracle-lab
+              - generic [ref=f15e59]: "58"
+          - generic [ref=f15e60]:
+            - generic [ref=f15e61]: prod
+            - link "brain 98" [ref=f15e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f15e64]: brain
+              - generic [ref=f15e65]: "98"
+      - button "Close navigation"
+      - main [ref=f15e66]:
+        - generic [ref=f15e67]:
+          - generic [ref=f15e68]:
+            - link "Fleet" [ref=f15e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f15e71]:
+              - generic [ref=f15e72]: /
+              - generic [ref=f15e73]: Alerts
+          - generic [ref=f15e74]:
+            - button "Pause auto-refresh" [ref=f15e75] [cursor=pointer]
+            - button "Refresh now" [ref=f15e79] [cursor=pointer]
+        - generic [ref=f15e83]:
+          - generic [ref=f15e84]:
+            - generic [ref=f15e85]:
+              - heading "Alerts" [level=1] [ref=f15e86]
+              - paragraph [ref=f15e87]: Live = page for load/locks/cache. Posture = backups/HA/RPO/host/config — harden later. Silence 4h from the row; channels under Admin → Alerts.
+            - generic [ref=f15e88]:
+              - link "Show resolved" [ref=f15e89] [cursor=pointer]:
+                - /url: /alerts?view=resolved
+              - link "Configure" [ref=f15e90] [cursor=pointer]:
+                - /url: /admin/alerts
+          - generic [ref=f15e91]:
+            - generic [ref=f15e92]:
+              - generic [ref=f15e93]: Live open
+              - generic [ref=f15e94]: "3"
+              - generic [ref=f15e95]: load / locks / cache
+            - generic [ref=f15e96]:
+              - generic [ref=f15e97]: Posture open
+              - generic [ref=f15e98]: "19"
+              - generic [ref=f15e99]: backups / HA / RPO / host / config
+            - generic [ref=f15e100]:
+              - generic [ref=f15e101]: Firing (all)
+              - generic [ref=f15e102]: "22"
+              - generic [ref=f15e103]: delivered or queued
+            - generic [ref=f15e104]:
+              - generic [ref=f15e105]: Pending
+              - generic [ref=f15e106]: "0"
+              - generic [ref=f15e107]: waiting for hysteresis
+          - generic [ref=f15e108]:
+            - text: 19 posture alerts hidden —
+            - link "show posture" [ref=f15e109] [cursor=pointer]:
+              - /url: /alerts?lane=posture
+            - text: or
+            - link "show all" [ref=f15e110] [cursor=pointer]:
+              - /url: /alerts?lane=all
+            - text: .
+          - generic [ref=f15e111]:
+            - link "Live (3)" [ref=f15e112] [cursor=pointer]:
+              - /url: /alerts
+            - link "Posture (19)" [ref=f15e113] [cursor=pointer]:
+              - /url: /alerts?lane=posture
+            - link "All (22)" [ref=f15e114] [cursor=pointer]:
+              - /url: /alerts?lane=all
+          - generic [ref=f15e115]:
+            - generic [ref=f15e116]:
+              - generic [ref=f15e117]: Alert × day
+              - generic [ref=f15e118]: fire events · last 14 days
+            - generic [ref=f15e120]:
+              - table [ref=f15e121]:
+                - rowgroup [ref=f15e122]:
+                  - row [ref=f15e123]:
+                    - columnheader "check" [ref=f15e124]
+                    - columnheader "27" [ref=f15e125]
+                    - columnheader "28" [ref=f15e126]
+                    - columnheader "29" [ref=f15e127]
+                    - columnheader "30" [ref=f15e128]
+                    - columnheader "01" [ref=f15e129]
+                    - columnheader "02" [ref=f15e130]
+                    - columnheader "03" [ref=f15e131]
+                    - columnheader "04" [ref=f15e132]
+                    - columnheader "05" [ref=f15e133]
+                    - columnheader "06" [ref=f15e134]
+                    - columnheader "07" [ref=f15e135]
+                    - columnheader "08" [ref=f15e136]
+                    - columnheader "09" [ref=f15e137]
+                    - columnheader "10" [ref=f15e138]
+                - rowgroup [ref=f15e139]:
+                  - row [ref=f15e140]:
+                    - cell "instance_unreachable" [ref=f15e141]
+                    - cell "instance_unreachable · 2026-09-27 · 0 fire(s)" [ref=f15e142]
+                    - cell "instance_unreachable · 2026-09-28 · 0 fire(s)" [ref=f15e144]
+                    - cell "instance_unreachable · 2026-09-29 · 0 fire(s)" [ref=f15e146]
+                    - cell "instance_unreachable · 2026-09-30 · 0 fire(s)" [ref=f15e148]
+                    - cell "instance_unreachable · 2026-10-01 · 0 fire(s)" [ref=f15e150]
+                    - cell "instance_unreachable · 2026-10-02 · 0 fire(s)" [ref=f15e152]
+                    - cell "instance_unreachable · 2026-10-03 · 0 fire(s)" [ref=f15e154]
+                    - cell "instance_unreachable · 2026-10-04 · 1 fire(s)" [ref=f15e156]
+                    - cell "instance_unreachable · 2026-10-05 · 0 fire(s)" [ref=f15e158]
+                    - cell "instance_unreachable · 2026-10-06 · 0 fire(s)" [ref=f15e160]
+                    - cell "instance_unreachable · 2026-10-07 · 0 fire(s)" [ref=f15e162]
+                    - cell "instance_unreachable · 2026-10-08 · 5 fire(s)" [ref=f15e164]
+                    - cell "instance_unreachable · 2026-10-09 · 0 fire(s)" [ref=f15e166]
+                    - cell "instance_unreachable · 2026-10-10 · 0 fire(s)" [ref=f15e168]
+                  - row [ref=f15e170]:
+                    - cell "mariadb_weak_password_hash" [ref=f15e171]
+                    - cell "mariadb_weak_password_hash · 2026-09-27 · 0 fire(s)" [ref=f15e172]
+                    - cell "mariadb_weak_password_hash · 2026-09-28 · 0 fire(s)" [ref=f15e174]
+                    - cell "mariadb_weak_password_hash · 2026-09-29 · 0 fire(s)" [ref=f15e176]
+                    - cell "mariadb_weak_password_hash · 2026-09-30 · 0 fire(s)" [ref=f15e178]
+                    - cell "mariadb_weak_password_hash · 2026-10-01 · 0 fire(s)" [ref=f15e180]
+                    - cell "mariadb_weak_password_hash · 2026-10-02 · 0 fire(s)" [ref=f15e182]
+                    - cell "mariadb_weak_password_hash · 2026-10-03 · 0 fire(s)" [ref=f15e184]
+                    - cell "mariadb_weak_password_hash · 2026-10-04 · 0 fire(s)" [ref=f15e186]
+                    - cell "mariadb_weak_password_hash · 2026-10-05 · 0 fire(s)" [ref=f15e188]
+                    - cell "mariadb_weak_password_hash · 2026-10-06 · 0 fire(s)" [ref=f15e190]
+                    - cell "mariadb_weak_password_hash · 2026-10-07 · 0 fire(s)" [ref=f15e192]
+                    - cell "mariadb_weak_password_hash · 2026-10-08 · 6 fire(s)" [ref=f15e194]
+                    - cell "mariadb_weak_password_hash · 2026-10-09 · 0 fire(s)" [ref=f15e196]
+                    - cell "mariadb_weak_password_hash · 2026-10-10 · 0 fire(s)" [ref=f15e198]
+                  - row [ref=f15e200]:
+                    - cell "redundant_index_prefix" [ref=f15e201]
+                    - cell "redundant_index_prefix · 2026-09-27 · 0 fire(s)" [ref=f15e202]
+                    - cell "redundant_index_prefix · 2026-09-28 · 0 fire(s)" [ref=f15e204]
+                    - cell "redundant_index_prefix · 2026-09-29 · 0 fire(s)" [ref=f15e206]
+                    - cell "redundant_index_prefix · 2026-09-30 · 0 fire(s)" [ref=f15e208]
+                    - cell "redundant_index_prefix · 2026-10-01 · 0 fire(s)" [ref=f15e210]
+                    - cell "redundant_index_prefix · 2026-10-02 · 0 fire(s)" [ref=f15e212]
+                    - cell "redundant_index_prefix · 2026-10-03 · 0 fire(s)" [ref=f15e214]
+                    - cell "redundant_index_prefix · 2026-10-04 · 0 fire(s)" [ref=f15e216]
+                    - cell "redundant_index_prefix · 2026-10-05 · 0 fire(s)" [ref=f15e218]
+                    - cell "redundant_index_prefix · 2026-10-06 · 0 fire(s)" [ref=f15e220]
+                    - cell "redundant_index_prefix · 2026-10-07 · 0 fire(s)" [ref=f15e222]
+                    - cell "redundant_index_prefix · 2026-10-08 · 4 fire(s)" [ref=f15e224]
+                    - cell "redundant_index_prefix · 2026-10-09 · 0 fire(s)" [ref=f15e226]
+                    - cell "redundant_index_prefix · 2026-10-10 · 0 fire(s)" [ref=f15e228]
+                  - row [ref=f15e230]:
+                    - cell "pack.rpo_exposure" [ref=f15e231]
+                    - cell "pack.rpo_exposure · 2026-09-27 · 0 fire(s)" [ref=f15e232]
+                    - cell "pack.rpo_exposure · 2026-09-28 · 0 fire(s)" [ref=f15e234]
+                    - cell "pack.rpo_exposure · 2026-09-29 · 0 fire(s)" [ref=f15e236]
+                    - cell "pack.rpo_exposure · 2026-09-30 · 0 fire(s)" [ref=f15e238]
+                    - cell "pack.rpo_exposure · 2026-10-01 · 0 fire(s)" [ref=f15e240]
+                    - cell "pack.rpo_exposure · 2026-10-02 · 0 fire(s)" [ref=f15e242]
+                    - cell "pack.rpo_exposure · 2026-10-03 · 0 fire(s)" [ref=f15e244]
+                    - cell "pack.rpo_exposure · 2026-10-04 · 0 fire(s)" [ref=f15e246]
+                    - cell "pack.rpo_exposure · 2026-10-05 · 0 fire(s)" [ref=f15e248]
+                    - cell "pack.rpo_exposure · 2026-10-06 · 0 fire(s)" [ref=f15e250]
+                    - cell "pack.rpo_exposure · 2026-10-07 · 0 fire(s)" [ref=f15e252]
+                    - cell "pack.rpo_exposure · 2026-10-08 · 1 fire(s)" [ref=f15e254]
+                    - cell "pack.rpo_exposure · 2026-10-09 · 2 fire(s)" [ref=f15e256]
+                    - cell "pack.rpo_exposure · 2026-10-10 · 0 fire(s)" [ref=f15e258]
+                  - row [ref=f15e260]:
+                    - cell "mssql_server_config" [ref=f15e261]
+                    - cell "mssql_server_config · 2026-09-27 · 0 fire(s)" [ref=f15e262]
+                    - cell "mssql_server_config · 2026-09-28 · 0 fire(s)" [ref=f15e264]
+                    - cell "mssql_server_config · 2026-09-29 · 0 fire(s)" [ref=f15e266]
+                    - cell "mssql_server_config · 2026-09-30 · 0 fire(s)" [ref=f15e268]
+                    - cell "mssql_server_config · 2026-10-01 · 0 fire(s)" [ref=f15e270]
+                    - cell "mssql_server_config · 2026-10-02 · 0 fire(s)" [ref=f15e272]
+                    - cell "mssql_server_config · 2026-10-03 · 0 fire(s)" [ref=f15e274]
+                    - cell "mssql_server_config · 2026-10-04 · 0 fire(s)" [ref=f15e276]
+                    - cell "mssql_server_config · 2026-10-05 · 0 fire(s)" [ref=f15e278]
+                    - cell "mssql_server_config · 2026-10-06 · 0 fire(s)" [ref=f15e280]
+                    - cell "mssql_server_config · 2026-10-07 · 0 fire(s)" [ref=f15e282]
+                    - cell "mssql_server_config · 2026-10-08 · 0 fire(s)" [ref=f15e284]
+                    - cell "mssql_server_config · 2026-10-09 · 3 fire(s)" [ref=f15e286]
+                    - cell "mssql_server_config · 2026-10-10 · 0 fire(s)" [ref=f15e288]
+                  - row [ref=f15e290]:
+                    - cell "oracle_tablespace" [ref=f15e291]
+                    - cell "oracle_tablespace · 2026-09-27 · 0 fire(s)" [ref=f15e292]
+                    - cell "oracle_tablespace · 2026-09-28 · 0 fire(s)" [ref=f15e294]
+                    - cell "oracle_tablespace · 2026-09-29 · 0 fire(s)" [ref=f15e296]
+                    - cell "oracle_tablespace · 2026-09-30 · 0 fire(s)" [ref=f15e298]
+                    - cell "oracle_tablespace · 2026-10-01 · 0 fire(s)" [ref=f15e300]
+                    - cell "oracle_tablespace · 2026-10-02 · 0 fire(s)" [ref=f15e302]
+                    - cell "oracle_tablespace · 2026-10-03 · 0 fire(s)" [ref=f15e304]
+                    - cell "oracle_tablespace · 2026-10-04 · 0 fire(s)" [ref=f15e306]
+                    - cell "oracle_tablespace · 2026-10-05 · 0 fire(s)" [ref=f15e308]
+                    - cell "oracle_tablespace · 2026-10-06 · 0 fire(s)" [ref=f15e310]
+                    - cell "oracle_tablespace · 2026-10-07 · 0 fire(s)" [ref=f15e312]
+                    - cell "oracle_tablespace · 2026-10-08 · 1 fire(s)" [ref=f15e314]
+                    - cell "oracle_tablespace · 2026-10-09 · 1 fire(s)" [ref=f15e316]
+                    - cell "oracle_tablespace · 2026-10-10 · 0 fire(s)" [ref=f15e318]
+                  - row [ref=f15e320]:
+                    - cell "mariadb_missing_timeouts" [ref=f15e321]
+                    - cell "mariadb_missing_timeouts · 2026-09-27 · 0 fire(s)" [ref=f15e322]
+                    - cell "mariadb_missing_timeouts · 2026-09-28 · 0 fire(s)" [ref=f15e324]
+                    - cell "mariadb_missing_timeouts · 2026-09-29 · 0 fire(s)" [ref=f15e326]
+                    - cell "mariadb_missing_timeouts · 2026-09-30 · 0 fire(s)" [ref=f15e328]
+                    - cell "mariadb_missing_timeouts · 2026-10-01 · 0 fire(s)" [ref=f15e330]
+                    - cell "mariadb_missing_timeouts · 2026-10-02 · 0 fire(s)" [ref=f15e332]
+                    - cell "mariadb_missing_timeouts · 2026-10-03 · 0 fire(s)" [ref=f15e334]
+                    - cell "mariadb_missing_timeouts · 2026-10-04 · 0 fire(s)" [ref=f15e336]
+                    - cell "mariadb_missing_timeouts · 2026-10-05 · 0 fire(s)" [ref=f15e338]
+                    - cell "mariadb_missing_timeouts · 2026-10-06 · 0 fire(s)" [ref=f15e340]
+                    - cell "mariadb_missing_timeouts · 2026-10-07 · 0 fire(s)" [ref=f15e342]
+                    - cell "mariadb_missing_timeouts · 2026-10-08 · 1 fire(s)" [ref=f15e344]
+                    - cell "mariadb_missing_timeouts · 2026-10-09 · 0 fire(s)" [ref=f15e346]
+                    - cell "mariadb_missing_timeouts · 2026-10-10 · 0 fire(s)" [ref=f15e348]
+                  - row [ref=f15e350]:
+                    - cell "mariadb_unsafe_durability" [ref=f15e351]
+                    - cell "mariadb_unsafe_durability · 2026-09-27 · 0 fire(s)" [ref=f15e352]
+                    - cell "mariadb_unsafe_durability · 2026-09-28 · 0 fire(s)" [ref=f15e354]
+                    - cell "mariadb_unsafe_durability · 2026-09-29 · 0 fire(s)" [ref=f15e356]
+                    - cell "mariadb_unsafe_durability · 2026-09-30 · 0 fire(s)" [ref=f15e358]
+                    - cell "mariadb_unsafe_durability · 2026-10-01 · 0 fire(s)" [ref=f15e360]
+                    - cell "mariadb_unsafe_durability · 2026-10-02 · 0 fire(s)" [ref=f15e362]
+                    - cell "mariadb_unsafe_durability · 2026-10-03 · 0 fire(s)" [ref=f15e364]
+                    - cell "mariadb_unsafe_durability · 2026-10-04 · 0 fire(s)" [ref=f15e366]
+                    - cell "mariadb_unsafe_durability · 2026-10-05 · 0 fire(s)" [ref=f15e368]
+                    - cell "mariadb_unsafe_durability · 2026-10-06 · 0 fire(s)" [ref=f15e370]
+                    - cell "mariadb_unsafe_durability · 2026-10-07 · 0 fire(s)" [ref=f15e372]
+                    - cell "mariadb_unsafe_durability · 2026-10-08 · 1 fire(s)" [ref=f15e374]
+                    - cell "mariadb_unsafe_durability · 2026-10-09 · 0 fire(s)" [ref=f15e376]
+                    - cell "mariadb_unsafe_durability · 2026-10-10 · 0 fire(s)" [ref=f15e378]
+                  - row [ref=f15e380]:
+                    - cell "mariadb_perf_schema_state" [ref=f15e381]
+                    - cell "mariadb_perf_schema_state · 2026-09-27 · 0 fire(s)" [ref=f15e382]
+                    - cell "mariadb_perf_schema_state · 2026-09-28 · 0 fire(s)" [ref=f15e384]
+                    - cell "mariadb_perf_schema_state · 2026-09-29 · 0 fire(s)" [ref=f15e386]
+                    - cell "mariadb_perf_schema_state · 2026-09-30 · 0 fire(s)" [ref=f15e388]
+                    - cell "mariadb_perf_schema_state · 2026-10-01 · 0 fire(s)" [ref=f15e390]
+                    - cell "mariadb_perf_schema_state · 2026-10-02 · 0 fire(s)" [ref=f15e392]
+                    - cell "mariadb_perf_schema_state · 2026-10-03 · 0 fire(s)" [ref=f15e394]
+                    - cell "mariadb_perf_schema_state · 2026-10-04 · 0 fire(s)" [ref=f15e396]
+                    - cell "mariadb_perf_schema_state · 2026-10-05 · 0 fire(s)" [ref=f15e398]
+                    - cell "mariadb_perf_schema_state · 2026-10-06 · 0 fire(s)" [ref=f15e400]
+                    - cell "mariadb_perf_schema_state · 2026-10-07 · 0 fire(s)" [ref=f15e402]
+                    - cell "mariadb_perf_schema_state · 2026-10-08 · 1 fire(s)" [ref=f15e404]
+                    - cell "mariadb_perf_schema_state · 2026-10-09 · 0 fire(s)" [ref=f15e406]
+                    - cell "mariadb_perf_schema_state · 2026-10-10 · 0 fire(s)" [ref=f15e408]
+                  - row [ref=f15e410]:
+                    - cell "pack.cache_hit" [ref=f15e411]
+                    - cell "pack.cache_hit · 2026-09-27 · 0 fire(s)" [ref=f15e412]
+                    - cell "pack.cache_hit · 2026-09-28 · 0 fire(s)" [ref=f15e414]
+                    - cell "pack.cache_hit · 2026-09-29 · 0 fire(s)" [ref=f15e416]
+                    - cell "pack.cache_hit · 2026-09-30 · 0 fire(s)" [ref=f15e418]
+                    - cell "pack.cache_hit · 2026-10-01 · 0 fire(s)" [ref=f15e420]
+                    - cell "pack.cache_hit · 2026-10-02 · 0 fire(s)" [ref=f15e422]
+                    - cell "pack.cache_hit · 2026-10-03 · 0 fire(s)" [ref=f15e424]
+                    - cell "pack.cache_hit · 2026-10-04 · 0 fire(s)" [ref=f15e426]
+                    - cell "pack.cache_hit · 2026-10-05 · 0 fire(s)" [ref=f15e428]
+                    - cell "pack.cache_hit · 2026-10-06 · 0 fire(s)" [ref=f15e430]
+                    - cell "pack.cache_hit · 2026-10-07 · 0 fire(s)" [ref=f15e432]
+                    - cell "pack.cache_hit · 2026-10-08 · 1 fire(s)" [ref=f15e434]
+                    - cell "pack.cache_hit · 2026-10-09 · 0 fire(s)" [ref=f15e436]
+                    - cell "pack.cache_hit · 2026-10-10 · 0 fire(s)" [ref=f15e438]
+                  - row [ref=f15e440]:
+                    - cell "mssql_log_reuse_pressure" [ref=f15e441]
+                    - cell "mssql_log_reuse_pressure · 2026-09-27 · 0 fire(s)" [ref=f15e442]
+                    - cell "mssql_log_reuse_pressure · 2026-09-28 · 0 fire(s)" [ref=f15e444]
+                    - cell "mssql_log_reuse_pressure · 2026-09-29 · 0 fire(s)" [ref=f15e446]
+                    - cell "mssql_log_reuse_pressure · 2026-09-30 · 0 fire(s)" [ref=f15e448]
+                    - cell "mssql_log_reuse_pressure · 2026-10-01 · 0 fire(s)" [ref=f15e450]
+                    - cell "mssql_log_reuse_pressure · 2026-10-02 · 0 fire(s)" [ref=f15e452]
+                    - cell "mssql_log_reuse_pressure · 2026-10-03 · 0 fire(s)" [ref=f15e454]
+                    - cell "mssql_log_reuse_pressure · 2026-10-04 · 0 fire(s)" [ref=f15e456]
+                    - cell "mssql_log_reuse_pressure · 2026-10-05 · 0 fire(s)" [ref=f15e458]
+                    - cell "mssql_log_reuse_pressure · 2026-10-06 · 0 fire(s)" [ref=f15e460]
+                    - cell "mssql_log_reuse_pressure · 2026-10-07 · 0 fire(s)" [ref=f15e462]
+                    - cell "mssql_log_reuse_pressure · 2026-10-08 · 0 fire(s)" [ref=f15e464]
+                    - cell "mssql_log_reuse_pressure · 2026-10-09 · 1 fire(s)" [ref=f15e466]
+                    - cell "mssql_log_reuse_pressure · 2026-10-10 · 0 fire(s)" [ref=f15e468]
+                  - row [ref=f15e470]:
+                    - cell "oracle_undo_tablespace" [ref=f15e471]
+                    - cell "oracle_undo_tablespace · 2026-09-27 · 0 fire(s)" [ref=f15e472]
+                    - cell "oracle_undo_tablespace · 2026-09-28 · 0 fire(s)" [ref=f15e474]
+                    - cell "oracle_undo_tablespace · 2026-09-29 · 0 fire(s)" [ref=f15e476]
+                    - cell "oracle_undo_tablespace · 2026-09-30 · 0 fire(s)" [ref=f15e478]
+                    - cell "oracle_undo_tablespace · 2026-10-01 · 0 fire(s)" [ref=f15e480]
+                    - cell "oracle_undo_tablespace · 2026-10-02 · 0 fire(s)" [ref=f15e482]
+                    - cell "oracle_undo_tablespace · 2026-10-03 · 0 fire(s)" [ref=f15e484]
+                    - cell "oracle_undo_tablespace · 2026-10-04 · 0 fire(s)" [ref=f15e486]
+                    - cell "oracle_undo_tablespace · 2026-10-05 · 0 fire(s)" [ref=f15e488]
+                    - cell "oracle_undo_tablespace · 2026-10-06 · 0 fire(s)" [ref=f15e490]
+                    - cell "oracle_undo_tablespace · 2026-10-07 · 0 fire(s)" [ref=f15e492]
+                    - cell "oracle_undo_tablespace · 2026-10-08 · 0 fire(s)" [ref=f15e494]
+                    - cell "oracle_undo_tablespace · 2026-10-09 · 1 fire(s)" [ref=f15e496]
+                    - cell "oracle_undo_tablespace · 2026-10-10 · 0 fire(s)" [ref=f15e498]
+                  - row [ref=f15e500]:
+                    - cell "oracle_archivelog_gap" [ref=f15e501]
+                    - cell "oracle_archivelog_gap · 2026-09-27 · 0 fire(s)" [ref=f15e502]
+                    - cell "oracle_archivelog_gap · 2026-09-28 · 0 fire(s)" [ref=f15e504]
+                    - cell "oracle_archivelog_gap · 2026-09-29 · 0 fire(s)" [ref=f15e506]
+                    - cell "oracle_archivelog_gap · 2026-09-30 · 0 fire(s)" [ref=f15e508]
+                    - cell "oracle_archivelog_gap · 2026-10-01 · 0 fire(s)" [ref=f15e510]
+                    - cell "oracle_archivelog_gap · 2026-10-02 · 0 fire(s)" [ref=f15e512]
+                    - cell "oracle_archivelog_gap · 2026-10-03 · 0 fire(s)" [ref=f15e514]
+                    - cell "oracle_archivelog_gap · 2026-10-04 · 0 fire(s)" [ref=f15e516]
+                    - cell "oracle_archivelog_gap · 2026-10-05 · 0 fire(s)" [ref=f15e518]
+                    - cell "oracle_archivelog_gap · 2026-10-06 · 0 fire(s)" [ref=f15e520]
+                    - cell "oracle_archivelog_gap · 2026-10-07 · 0 fire(s)" [ref=f15e522]
+                    - cell "oracle_archivelog_gap · 2026-10-08 · 0 fire(s)" [ref=f15e524]
+                    - cell "oracle_archivelog_gap · 2026-10-09 · 1 fire(s)" [ref=f15e526]
+                    - cell "oracle_archivelog_gap · 2026-10-10 · 0 fire(s)" [ref=f15e528]
+                  - row [ref=f15e530]:
+                    - cell "mssql_backup_week_coverage" [ref=f15e531]
+                    - cell "mssql_backup_week_coverage · 2026-09-27 · 0 fire(s)" [ref=f15e532]
+                    - cell "mssql_backup_week_coverage · 2026-09-28 · 0 fire(s)" [ref=f15e534]
+                    - cell "mssql_backup_week_coverage · 2026-09-29 · 0 fire(s)" [ref=f15e536]
+                    - cell "mssql_backup_week_coverage · 2026-09-30 · 0 fire(s)" [ref=f15e538]
+                    - cell "mssql_backup_week_coverage · 2026-10-01 · 0 fire(s)" [ref=f15e540]
+                    - cell "mssql_backup_week_coverage · 2026-10-02 · 0 fire(s)" [ref=f15e542]
+                    - cell "mssql_backup_week_coverage · 2026-10-03 · 0 fire(s)" [ref=f15e544]
+                    - cell "mssql_backup_week_coverage · 2026-10-04 · 0 fire(s)" [ref=f15e546]
+                    - cell "mssql_backup_week_coverage · 2026-10-05 · 0 fire(s)" [ref=f15e548]
+                    - cell "mssql_backup_week_coverage · 2026-10-06 · 0 fire(s)" [ref=f15e550]
+                    - cell "mssql_backup_week_coverage · 2026-10-07 · 0 fire(s)" [ref=f15e552]
+                    - cell "mssql_backup_week_coverage · 2026-10-08 · 0 fire(s)" [ref=f15e554]
+                    - cell "mssql_backup_week_coverage · 2026-10-09 · 1 fire(s)" [ref=f15e556]
+                    - cell "mssql_backup_week_coverage · 2026-10-10 · 0 fire(s)" [ref=f15e558]
+                  - row [ref=f15e560]:
+                    - cell "oracle_weak_password_policy" [ref=f15e561]
+                    - cell "oracle_weak_password_policy · 2026-09-27 · 0 fire(s)" [ref=f15e562]
+                    - cell "oracle_weak_password_policy · 2026-09-28 · 0 fire(s)" [ref=f15e564]
+                    - cell "oracle_weak_password_policy · 2026-09-29 · 0 fire(s)" [ref=f15e566]
+                    - cell "oracle_weak_password_policy · 2026-09-30 · 0 fire(s)" [ref=f15e568]
+                    - cell "oracle_weak_password_policy · 2026-10-01 · 0 fire(s)" [ref=f15e570]
+                    - cell "oracle_weak_password_policy · 2026-10-02 · 0 fire(s)" [ref=f15e572]
+                    - cell "oracle_weak_password_policy · 2026-10-03 · 0 fire(s)" [ref=f15e574]
+                    - cell "oracle_weak_password_policy · 2026-10-04 · 0 fire(s)" [ref=f15e576]
+                    - cell "oracle_weak_password_policy · 2026-10-05 · 0 fire(s)" [ref=f15e578]
+                    - cell "oracle_weak_password_policy · 2026-10-06 · 0 fire(s)" [ref=f15e580]
+                    - cell "oracle_weak_password_policy · 2026-10-07 · 0 fire(s)" [ref=f15e582]
+                    - cell "oracle_weak_password_policy · 2026-10-08 · 0 fire(s)" [ref=f15e584]
+                    - cell "oracle_weak_password_policy · 2026-10-09 · 1 fire(s)" [ref=f15e586]
+                    - cell "oracle_weak_password_policy · 2026-10-10 · 0 fire(s)" [ref=f15e588]
+                  - row [ref=f15e590]:
+                    - cell "mssql_databases" [ref=f15e591]
+                    - cell "mssql_databases · 2026-09-27 · 0 fire(s)" [ref=f15e592]
+                    - cell "mssql_databases · 2026-09-28 · 0 fire(s)" [ref=f15e594]
+                    - cell "mssql_databases · 2026-09-29 · 0 fire(s)" [ref=f15e596]
+                    - cell "mssql_databases · 2026-09-30 · 0 fire(s)" [ref=f15e598]
+                    - cell "mssql_databases · 2026-10-01 · 0 fire(s)" [ref=f15e600]
+                    - cell "mssql_databases · 2026-10-02 · 0 fire(s)" [ref=f15e602]
+                    - cell "mssql_databases · 2026-10-03 · 0 fire(s)" [ref=f15e604]
+                    - cell "mssql_databases · 2026-10-04 · 0 fire(s)" [ref=f15e606]
+                    - cell "mssql_databases · 2026-10-05 · 0 fire(s)" [ref=f15e608]
+                    - cell "mssql_databases · 2026-10-06 · 0 fire(s)" [ref=f15e610]
+                    - cell "mssql_databases · 2026-10-07 · 0 fire(s)" [ref=f15e612]
+                    - cell "mssql_databases · 2026-10-08 · 0 fire(s)" [ref=f15e614]
+                    - cell "mssql_databases · 2026-10-09 · 1 fire(s)" [ref=f15e616]
+                    - cell "mssql_databases · 2026-10-10 · 0 fire(s)" [ref=f15e618]
+                  - row [ref=f15e620]:
+                    - cell "mssql_memory_config" [ref=f15e621]
+                    - cell "mssql_memory_config · 2026-09-27 · 0 fire(s)" [ref=f15e622]
+                    - cell "mssql_memory_config · 2026-09-28 · 0 fire(s)" [ref=f15e624]
+                    - cell "mssql_memory_config · 2026-09-29 · 0 fire(s)" [ref=f15e626]
+                    - cell "mssql_memory_config · 2026-09-30 · 0 fire(s)" [ref=f15e628]
+                    - cell "mssql_memory_config · 2026-10-01 · 0 fire(s)" [ref=f15e630]
+                    - cell "mssql_memory_config · 2026-10-02 · 0 fire(s)" [ref=f15e632]
+                    - cell "mssql_memory_config · 2026-10-03 · 0 fire(s)" [ref=f15e634]
+                    - cell "mssql_memory_config · 2026-10-04 · 0 fire(s)" [ref=f15e636]
+                    - cell "mssql_memory_config · 2026-10-05 · 0 fire(s)" [ref=f15e638]
+                    - cell "mssql_memory_config · 2026-10-06 · 0 fire(s)" [ref=f15e640]
+                    - cell "mssql_memory_config · 2026-10-07 · 0 fire(s)" [ref=f15e642]
+                    - cell "mssql_memory_config · 2026-10-08 · 0 fire(s)" [ref=f15e644]
+                    - cell "mssql_memory_config · 2026-10-09 · 1 fire(s)" [ref=f15e646]
+                    - cell "mssql_memory_config · 2026-10-10 · 0 fire(s)" [ref=f15e648]
+                  - row [ref=f15e650]:
+                    - cell "mssql_log_backup_chain" [ref=f15e651]
+                    - cell "mssql_log_backup_chain · 2026-09-27 · 0 fire(s)" [ref=f15e652]
+                    - cell "mssql_log_backup_chain · 2026-09-28 · 0 fire(s)" [ref=f15e654]
+                    - cell "mssql_log_backup_chain · 2026-09-29 · 0 fire(s)" [ref=f15e656]
+                    - cell "mssql_log_backup_chain · 2026-09-30 · 0 fire(s)" [ref=f15e658]
+                    - cell "mssql_log_backup_chain · 2026-10-01 · 0 fire(s)" [ref=f15e660]
+                    - cell "mssql_log_backup_chain · 2026-10-02 · 0 fire(s)" [ref=f15e662]
+                    - cell "mssql_log_backup_chain · 2026-10-03 · 0 fire(s)" [ref=f15e664]
+                    - cell "mssql_log_backup_chain · 2026-10-04 · 0 fire(s)" [ref=f15e666]
+                    - cell "mssql_log_backup_chain · 2026-10-05 · 0 fire(s)" [ref=f15e668]
+                    - cell "mssql_log_backup_chain · 2026-10-06 · 0 fire(s)" [ref=f15e670]
+                    - cell "mssql_log_backup_chain · 2026-10-07 · 0 fire(s)" [ref=f15e672]
+                    - cell "mssql_log_backup_chain · 2026-10-08 · 0 fire(s)" [ref=f15e674]
+                    - cell "mssql_log_backup_chain · 2026-10-09 · 1 fire(s)" [ref=f15e676]
+                    - cell "mssql_log_backup_chain · 2026-10-10 · 0 fire(s)" [ref=f15e678]
+              - paragraph [ref=f15e680]: 36 fire event(s) · top 18 checks · day columns = last 14d
+          - generic [ref=f15e681]:
+            - generic [ref=f15e682]:
+              - generic [ref=f15e683]: Open · live
+              - generic [ref=f15e684]: 3 shown
+            - table [ref=f15e686]:
+              - rowgroup [ref=f15e694]:
+                - row [ref=f15e695]:
+                  - columnheader "Severity" [ref=f15e696]
+                  - columnheader "Status" [ref=f15e697]
+                  - columnheader "Instance" [ref=f15e698]
+                  - columnheader "Check" [ref=f15e699]
+                  - columnheader "Detail" [ref=f15e700]
+                  - columnheader "Seen / act" [ref=f15e701]
+              - rowgroup [ref=f15e702]:
+                - row [ref=f15e703]:
+                  - cell "critical" [ref=f15e704]
+                  - cell "firing" [ref=f15e706]
+                  - cell "oracle-lab oracle" [ref=f15e708]:
+                    - link "oracle-lab" [ref=f15e709] [cursor=pointer]:
+                      - /url: /instances/6338
+                    - generic [ref=f15e710]: oracle
+                  - cell "Undo tablespace pressure oracle_undo_tablespace · UNDOTBS1 live Overview Blame" [ref=f15e711]:
+                    - generic [ref=f15e712]: Undo tablespace pressure
+                    - generic [ref=f15e713]: oracle_undo_tablespace · UNDOTBS1
+                    - generic [ref=f15e714]:
+                      - generic [ref=f15e715]: live
+                      - link "Overview" [ref=f15e716] [cursor=pointer]:
+                        - /url: /instances/6338
+                      - link "Blame" [ref=f15e717] [cursor=pointer]:
+                        - /url: /instances/6338/blame
+                  - cell "Undo tablespace UNDOTBS1 at 96.8% used." [ref=f15e718]
+                  - cell "1m ago Silence 4h" [ref=f15e719]:
+                    - generic [ref=f15e720]: 1m ago
+                    - button "Silence 4h" [ref=f15e722] [cursor=pointer]
+                - row [ref=f15e723]:
+                  - cell "critical" [ref=f15e724]
+                  - cell "firing" [ref=f15e726]
+                  - cell "maria-1 mariadb" [ref=f15e728]:
+                    - link "maria-1" [ref=f15e729] [cursor=pointer]:
+                      - /url: /instances/6323
+                    - generic [ref=f15e730]: mariadb
+                  - cell "Buffer cache hit low pack.cache_hit · db_cache_hit_pct live Analysis Blame" [ref=f15e731]:
+                    - generic [ref=f15e732]: Buffer cache hit low
+                    - generic [ref=f15e733]: pack.cache_hit · db_cache_hit_pct
+                    - generic [ref=f15e734]:
+                      - generic [ref=f15e735]: live
+                      - link "Analysis" [ref=f15e736] [cursor=pointer]:
+                        - /url: /instances/6323/analysis
+                      - link "Blame" [ref=f15e737] [cursor=pointer]:
+                        - /url: /instances/6323/blame
+                  - 'cell "Buffer cache hit low: 0.0% (threshold 90.0%)." [ref=f15e738]'
+                  - cell "3m ago Silence 4h" [ref=f15e739]:
+                    - generic [ref=f15e740]: 3m ago
+                    - button "Silence 4h" [ref=f15e742] [cursor=pointer]
+                - row [ref=f15e743]:
+                  - cell "warning" [ref=f15e744]
+                  - cell "firing" [ref=f15e746]
+                  - cell "oracle-lab oracle" [ref=f15e748]:
+                    - link "oracle-lab" [ref=f15e749] [cursor=pointer]:
+                      - /url: /instances/6338
+                    - generic [ref=f15e750]: oracle
+                  - cell "Tablespace free space oracle_tablespace · SYSTEM live Overview Blame" [ref=f15e751]:
+                    - generic [ref=f15e752]: Tablespace free space
+                    - generic [ref=f15e753]: oracle_tablespace · SYSTEM
+                    - generic [ref=f15e754]:
+                      - generic [ref=f15e755]: live
+                      - link "Overview" [ref=f15e756] [cursor=pointer]:
+                        - /url: /instances/6338
+                      - link "Blame" [ref=f15e757] [cursor=pointer]:
+                        - /url: /instances/6338/blame
+                  - cell "Tablespace SYSTEM at 99.6% used." [ref=f15e758]
+                  - cell "1m ago Silence 4h" [ref=f15e759]:
+                    - generic [ref=f15e760]: 1m ago
+                    - button "Silence 4h" [ref=f15e762] [cursor=pointer]
+  - alert [ref=f15e763]

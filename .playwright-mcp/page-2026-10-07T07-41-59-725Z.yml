@@ -1,0 +1,281 @@
+- generic [active] [ref=f30e1]:
+  - generic [ref=f30e2]: Console without authentication · set BUHO_AUTH_SECRET before exposing it
+  - generic [ref=f30e3]:
+    - banner [ref=f30e4]:
+      - generic [ref=f30e6]:
+        - generic [ref=f30e7]:
+          - button "Open menu" [ref=f30e8] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f30e12] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f30e16]:
+              - generic [ref=f30e17]: Búho
+              - generic [ref=f30e18]: v1.6.0
+          - navigation "Product space" [ref=f30e19]:
+            - link "Databases" [ref=f30e20] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f30e21] [cursor=pointer]:
+              - /url: /observability/services
+        - button "Admin" [ref=f30e24] [cursor=pointer]
+      - navigation "Sections" [ref=f30e27]:
+        - link "Services" [ref=f30e28] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f30e29] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f30e30] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f30e31] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f30e32] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f30e33] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=f30e34] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=f30e35] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f30e36]:
+      - complementary [ref=f30e38]:
+        - generic [ref=f30e39]: Observability
+        - navigation "Observability navigation" [ref=f30e40]:
+          - link "Services" [ref=f30e41] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f30e43] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f30e45] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f30e47] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f30e49] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f30e51] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=f30e53] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=f30e55] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f30e57]:
+            - generic [ref=f30e58]: Security
+            - link "Dashboards" [ref=f30e59] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=f30e61] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=f30e63] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=f30e65] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=f30e67] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=f30e69] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=f30e71]: Ops
+          - link "App alerts" [ref=f30e72] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f30e74] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f30e76] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "RPO" [ref=f30e78] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f30e80]: Views
+          - link "Service map" [ref=f30e81] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=f30e83] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f30e85]: Services (probes)
+        - navigation [ref=f30e86]:
+          - link "orders-api 50" [ref=f30e87] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f30e89]: orders-api
+            - generic [ref=f30e90]: "50"
+          - link "buho-console 99" [ref=f30e91] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f30e93]: buho-console
+            - generic [ref=f30e94]: "99"
+      - main [ref=f30e95]:
+        - generic [ref=f30e96]:
+          - generic [ref=f30e97]:
+            - generic [ref=f30e98]:
+              - paragraph [ref=f30e99]: Observability · APM
+              - heading "Traces" [level=1] [ref=f30e100]
+              - paragraph [ref=f30e101]:
+                - text: Trace Discover from OTLP ·
+                - link "Add APM" [ref=f30e102] [cursor=pointer]:
+                  - /url: /observability/apm/setup
+                - text: ·
+                - link "Services" [ref=f30e103] [cursor=pointer]:
+                  - /url: /observability/services
+            - generic [ref=f30e106]:
+              - link "15m" [ref=f30e107] [cursor=pointer]:
+                - /url: /observability/apm/traces?w=15m&service=buho-console
+              - link "1h" [ref=f30e108] [cursor=pointer]:
+                - /url: /observability/apm/traces?w=1h&service=buho-console
+              - link "6h" [ref=f30e109] [cursor=pointer]:
+                - /url: /observability/apm/traces?w=6h&service=buho-console
+              - link "24h" [ref=f30e110] [cursor=pointer]:
+                - /url: /observability/apm/traces?w=24h&service=buho-console
+              - link "all" [ref=f30e111] [cursor=pointer]:
+                - /url: /observability/apm/traces?w=all&service=buho-console
+              - button "Custom" [ref=f30e112] [cursor=pointer]
+          - generic [ref=f30e117]:
+            - generic [ref=f30e118]: Service
+            - combobox "Filter traces by service" [ref=f30e119] [cursor=pointer]:
+              - option "All services"
+              - option "buho-console" [selected]
+              - option "orders-api"
+            - generic [ref=f30e120]:
+              - generic [ref=f30e121]: buho-console
+              - link "Clear service filter buho-console" [ref=f30e122] [cursor=pointer]:
+                - /url: /observability/apm/traces?w=1h
+                - text: ×
+          - generic [ref=f30e123]:
+            - generic [ref=f30e124]:
+              - generic [ref=f30e125]: Show
+              - combobox "Show endpoints or SQL queries" [ref=f30e126] [cursor=pointer]:
+                - option "Endpoints (25)"
+                - option "Queries (32)" [selected]
+                - option "All (57)"
+              - textbox "Filter traces" [ref=f30e128]:
+                - /placeholder: "Filter · try has:  service:  method:  status:  db:"
+              - generic [ref=f30e130]:
+                - strong [ref=f30e131]: "32"
+                - text: / 200 queries
+            - generic [ref=f30e132]:
+              - generic [ref=f30e133]: Trace volume
+              - application [ref=f30e329]:
+                - generic [ref=f30e345]:
+                  - generic [ref=f30e346]: 01:40
+                  - generic [ref=f30e349]:
+                    - generic [ref=f30e350]: "0"
+                    - generic [ref=f30e362]: "16"
+                    - generic [ref=f30e364]: "32"
+            - generic [ref=f30e137]:
+              - generic [ref=f30e138]:
+                - generic [ref=f30e139]: Documents
+                - generic [ref=f30e140]: OTLP traces · click a row for waterfall
+                - generic "Row color legend" [ref=f30e141]:
+                  - generic [ref=f30e142]: OK
+                  - generic [ref=f30e144]: Has SQL
+                  - generic [ref=f30e146]: Errors
+              - generic [ref=f30e148]:
+                - generic [ref=f30e149]:
+                  - link "01:40:54 buho-console SELECT buho.otlp_traces buho.otlp_spans tendencia 12 ms 1 spans" [ref=f30e366] [cursor=pointer]:
+                    - /url: /observability/apm/16ec01b23bf5e9833ae5074c77f2aa11?w=1h&service=buho-console&kind=queries
+                    - generic [ref=f30e369]:
+                      - generic [ref=f30e370]: 01:40:54
+                      - generic [ref=f30e371]: buho-console
+                      - generic [ref=f30e372]: SELECT buho.otlp_traces buho.otlp_spans
+                      - generic "Latency trend (same route)" [ref=f30e373]:
+                        - img "tendencia" [ref=f30e374]
+                      - generic [ref=f30e378]: 12 ms
+                      - generic [ref=f30e379]: 1 spans
+                  - link "01:40:54 buho-console SELECT buho.otlp_traces buho.otlp_spans tendencia 13 ms 1 spans" [ref=f30e381] [cursor=pointer]:
+                    - /url: /observability/apm/db8235b3f6026b42121c489f315ea672?w=1h&service=buho-console&kind=queries
+                    - generic [ref=f30e384]:
+                      - generic [ref=f30e385]: 01:40:54
+                      - generic [ref=f30e386]: buho-console
+                      - generic [ref=f30e387]: SELECT buho.otlp_traces buho.otlp_spans
+                      - generic "Latency trend (same route)" [ref=f30e388]:
+                        - img "tendencia" [ref=f30e389]
+                      - generic [ref=f30e393]: 13 ms
+                      - generic [ref=f30e394]: 1 spans
+                  - link "01:40:54 buho-console SELECT buho.otlp_traces tendencia 1 ms 1 spans" [ref=f30e396] [cursor=pointer]:
+                    - /url: /observability/apm/f641cf5d9b4a214353e9c223dc0aae80?w=1h&service=buho-console&kind=queries
+                    - generic [ref=f30e399]:
+                      - generic [ref=f30e400]: 01:40:54
+                      - generic [ref=f30e401]: buho-console
+                      - generic [ref=f30e402]: SELECT buho.otlp_traces
+                      - generic "Latency trend (same route)" [ref=f30e403]:
+                        - img "tendencia" [ref=f30e404]
+                      - generic [ref=f30e408]: 1 ms
+                      - generic [ref=f30e409]: 1 spans
+                  - link "01:40:54 buho-console SELECT buho.otlp_traces tendencia 2 ms 1 spans" [ref=f30e411] [cursor=pointer]:
+                    - /url: /observability/apm/690e311f10b01e81dc866fb65ede94ad?w=1h&service=buho-console&kind=queries
+                    - generic [ref=f30e414]:
+                      - generic [ref=f30e415]: 01:40:54
+                      - generic [ref=f30e416]: buho-console
+                      - generic [ref=f30e417]: SELECT buho.otlp_traces
+                      - generic "Latency trend (same route)" [ref=f30e418]:
+                        - img "tendencia" [ref=f30e419]
+                      - generic [ref=f30e423]: 2 ms
+                      - generic [ref=f30e424]: 1 spans
+                  - link "01:40:48 buho-console SELECT buho.otlp_traces buho.otlp_spans tendencia 10 ms 1 spans" [ref=f30e426] [cursor=pointer]:
+                    - /url: /observability/apm/5429c6c78d66a66619e2c92e82ca224d?w=1h&service=buho-console&kind=queries
+                    - generic [ref=f30e429]:
+                      - generic [ref=f30e430]: 01:40:48
+                      - generic [ref=f30e431]: buho-console
+                      - generic [ref=f30e432]: SELECT buho.otlp_traces buho.otlp_spans
+                      - generic "Latency trend (same route)" [ref=f30e433]:
+                        - img "tendencia" [ref=f30e434]
+                      - generic [ref=f30e438]: 10 ms
+                      - generic [ref=f30e439]: 1 spans
+                  - link "01:40:48 buho-console SELECT buho.otlp_traces buho.otlp_spans tendencia 13 ms 1 spans" [ref=f30e441] [cursor=pointer]:
+                    - /url: /observability/apm/91e99386fe6468696bbba8170ec1ad1f?w=1h&service=buho-console&kind=queries
+                    - generic [ref=f30e444]:
+                      - generic [ref=f30e445]: 01:40:48
+                      - generic [ref=f30e446]: buho-console
+                      - generic [ref=f30e447]: SELECT buho.otlp_traces buho.otlp_spans
+                      - generic "Latency trend (same route)" [ref=f30e448]:
+                        - img "tendencia" [ref=f30e449]
+                      - generic [ref=f30e453]: 13 ms
+                      - generic [ref=f30e454]: 1 spans
+                  - link "01:40:48 buho-console SELECT buho.otlp_traces tendencia 2 ms 1 spans" [ref=f30e456] [cursor=pointer]:
+                    - /url: /observability/apm/c8a3a785764861df3e009ada64423d58?w=1h&service=buho-console&kind=queries
+                    - generic [ref=f30e459]:
+                      - generic [ref=f30e460]: 01:40:48
+                      - generic [ref=f30e461]: buho-console
+                      - generic [ref=f30e462]: SELECT buho.otlp_traces
+                      - generic "Latency trend (same route)" [ref=f30e463]:
+                        - img "tendencia" [ref=f30e464]
+                      - generic [ref=f30e468]: 2 ms
+                      - generic [ref=f30e469]: 1 spans
+                  - link "01:40:48 buho-console SELECT buho.otlp_traces tendencia 2 ms 1 spans" [ref=f30e471] [cursor=pointer]:
+                    - /url: /observability/apm/b00fa9c732be28dd641a7532e7e9fd06?w=1h&service=buho-console&kind=queries
+                    - generic [ref=f30e474]:
+                      - generic [ref=f30e475]: 01:40:48
+                      - generic [ref=f30e476]: buho-console
+                      - generic [ref=f30e477]: SELECT buho.otlp_traces
+                      - generic "Latency trend (same route)" [ref=f30e478]:
+                        - img "tendencia" [ref=f30e479]
+                      - generic [ref=f30e483]: 2 ms
+                      - generic [ref=f30e484]: 1 spans
+                  - link "01:40:36 buho-console SELECT buho.otlp_traces tendencia 1 ms 1 spans" [ref=f30e486] [cursor=pointer]:
+                    - /url: /observability/apm/cee5872f9856f5ccb28e5b592a1de6c7?w=1h&service=buho-console&kind=queries
+                    - generic [ref=f30e489]:
+                      - generic [ref=f30e490]: 01:40:36
+                      - generic [ref=f30e491]: buho-console
+                      - generic [ref=f30e492]: SELECT buho.otlp_traces
+                      - generic "Latency trend (same route)" [ref=f30e493]:
+                        - img "tendencia" [ref=f30e494]
+                      - generic [ref=f30e498]: 1 ms
+                      - generic [ref=f30e499]: 1 spans
+                  - link "01:40:36 buho-console SELECT buho.otlp_traces tendencia 1 ms 1 spans" [ref=f30e501] [cursor=pointer]:
+                    - /url: /observability/apm/d8a6ac7da30d05cc3fb62d48997d003c?w=1h&service=buho-console&kind=queries
+                    - generic [ref=f30e504]:
+                      - generic [ref=f30e505]: 01:40:36
+                      - generic [ref=f30e506]: buho-console
+                      - generic [ref=f30e507]: SELECT buho.otlp_traces
+                      - generic "Latency trend (same route)" [ref=f30e508]:
+                        - img "tendencia" [ref=f30e509]
+                      - generic [ref=f30e513]: 1 ms
+                      - generic [ref=f30e514]: 1 spans
+                - generic [ref=f30e308]:
+                  - generic [ref=f30e309]:
+                    - text: Showing
+                    - strong [ref=f30e310]: "1"
+                    - text: –
+                    - strong [ref=f30e311]: "10"
+                    - text: of
+                    - strong [ref=f30e312]: "32"
+                    - text: · use Prev/Next to browse
+                  - generic [ref=f30e313]:
+                    - generic [ref=f30e314]:
+                      - text: Per page
+                      - combobox "Per page" [ref=f30e315] [cursor=pointer]:
+                        - option "5"
+                        - option "10" [selected]
+                    - button "Prev" [disabled] [ref=f30e316]
+                    - generic [ref=f30e317]: 1 / 4
+                    - button "Next" [ref=f30e318] [cursor=pointer]
+  - button "Open Next.js Dev Tools" [ref=f30e324] [cursor=pointer]
+  - alert [ref=f30e356]
+  - generic [aria-hidden] [ref=f30e357]: "8"

@@ -1,0 +1,147 @@
+- generic [active] [ref=f14e1]:
+  - generic [ref=f14e2]:
+    - banner [ref=f14e3]:
+      - generic [ref=f14e5]:
+        - generic [ref=f14e6]:
+          - button "Open menu" [ref=f14e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f14e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f14e15]:
+              - generic [ref=f14e16]: Búho
+              - generic [ref=f14e17]: v1.6.0
+          - navigation "Product space" [ref=f14e18]:
+            - link "Databases" [ref=f14e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f14e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f14e21]:
+          - button "Admin" [ref=f14e23] [cursor=pointer]
+          - generic [ref=f14e26]:
+            - generic [aria-hidden] [ref=f14e28]: T
+            - button "Sign out" [ref=f14e30] [cursor=pointer]
+      - navigation "Sections" [ref=f14e31]:
+        - link "Add database" [ref=f14e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f14e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f14e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f14e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f14e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f14e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f14e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f14e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f14e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f14e41]:
+      - complementary [ref=f14e43]:
+        - generic [ref=f14e44]: Instances
+        - navigation [ref=f14e45]:
+          - generic [ref=f14e46]:
+            - generic [ref=f14e47]: untagged
+            - link "mssql-lab 0" [ref=f14e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f14e50]: mssql-lab
+              - generic [ref=f14e51]: "0"
+            - link "maria-1 49" [ref=f14e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f14e54]: maria-1
+              - generic [ref=f14e55]: "49"
+            - link "oracle-lab 71" [ref=f14e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f14e58]: oracle-lab
+              - generic [ref=f14e59]: "71"
+          - generic [ref=f14e60]:
+            - generic [ref=f14e61]: prod
+            - link "brain 99" [ref=f14e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f14e64]: brain
+              - generic [ref=f14e65]: "99"
+      - button "Close navigation"
+      - main [ref=f14e66]:
+        - generic [ref=f14e67]:
+          - generic [ref=f14e68]:
+            - link "Fleet" [ref=f14e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f14e71]:
+              - generic [ref=f14e72]: /
+              - link "oracle-lab" [ref=f14e73] [cursor=pointer]:
+                - /url: /instances/6338
+            - generic [ref=f14e74]:
+              - generic [ref=f14e75]: /
+              - generic [ref=f14e76]: Host
+          - generic [ref=f14e77]:
+            - button "Pause auto-refresh" [ref=f14e78] [cursor=pointer]
+            - button "Refresh now" [ref=f14e82] [cursor=pointer]
+        - generic [ref=f14e86]:
+          - generic [ref=f14e88]:
+            - heading "Host · oracle-lab" [level=1] [ref=f14e89]
+            - paragraph [ref=f14e90]: OS CPU/RAM/disk when hostMetrics is set (docker/ssh/local). Overview still shows Oracle SGA/PGA, waits, and temp/undo without hostMetrics.
+          - navigation "Instance sections" [ref=f14e91]:
+            - group "On-call" [ref=f14e92]:
+              - link "Overview" [ref=f14e94] [cursor=pointer]:
+                - /url: /instances/6338
+              - link "Analysis" [ref=f14e95] [cursor=pointer]:
+                - /url: /instances/6338/analysis
+              - link "Sessions" [ref=f14e96] [cursor=pointer]:
+                - /url: /instances/6338/sessions
+              - link "Locks" [ref=f14e97] [cursor=pointer]:
+                - /url: /instances/6338/locks
+              - link "Replication" [ref=f14e98] [cursor=pointer]:
+                - /url: /instances/6338/replication
+              - link "Log" [ref=f14e99] [cursor=pointer]:
+                - /url: /instances/6338/logs
+            - group "Workload" [ref=f14e100]:
+              - link "Queries" [ref=f14e102] [cursor=pointer]:
+                - /url: /instances/6338/queries
+              - link "Slow queries" [ref=f14e103] [cursor=pointer]:
+                - /url: /instances/6338/slow-queries
+              - link "Indexes" [ref=f14e104] [cursor=pointer]:
+                - /url: /instances/6338/indexes
+            - group "Model" [ref=f14e105]:
+              - link "Flow" [ref=f14e107] [cursor=pointer]:
+                - /url: /instances/6338/flow
+              - link "ORM" [ref=f14e108] [cursor=pointer]:
+                - /url: /instances/6338/orm
+            - group "Storage" [ref=f14e109]:
+              - link "Capacity" [ref=f14e111] [cursor=pointer]:
+                - /url: /instances/6338/capacity
+              - link "Host" [ref=f14e112] [cursor=pointer]:
+                - /url: /instances/6338/host
+              - link "Backups" [ref=f14e113] [cursor=pointer]:
+                - /url: /instances/6338/backups
+              - link "Inventory" [ref=f14e114] [cursor=pointer]:
+                - /url: /instances/6338/inventory
+          - generic [ref=f14e115]:
+            - generic [ref=f14e116]:
+              - generic [ref=f14e117]: Host resources not configured
+              - generic [ref=f14e118]: optional
+            - generic [ref=f14e119]:
+              - paragraph [ref=f14e120]: Oracle does not expose host CPU, memory, or disk through SQL alone for a full OS view. That data lives in /proc (or the container's cgroup), so Búho reads files there. Nothing is installed on the watched server — copy one block below, paste in a terminal, done.
+              - generic [ref=f14e121]:
+                - generic [ref=f14e122]:
+                  - generic [ref=f14e123]: Lab / Docker (recommended for oracle-lab)
+                  - button "Copy" [ref=f14e124] [cursor=pointer]
+                - generic [ref=f14e125]: psql "postgres://buho:buho@127.0.0.1:55432/buho" -c "update buho.monitor_targets set host_metrics = jsonb_build_object( 'source', 'docker', 'container', 'buho-oracle-lab', 'dataDirectory', '/opt/oracle/oradata' ), updated_at = now() where alias = 'oracle-lab';"
+              - generic [ref=f14e126]:
+                - generic [ref=f14e127]:
+                  - generic [ref=f14e128]: Same machine as Búho (local /proc)
+                  - button "Copy" [ref=f14e129] [cursor=pointer]
+                - generic [ref=f14e130]: psql "postgres://buho:buho@127.0.0.1:55432/buho" -c "update buho.monitor_targets set host_metrics = jsonb_build_object( 'source', 'local', 'dataDirectory', '/opt/oracle/oradata' ), updated_at = now() where alias = 'oracle-lab';"
+              - generic [ref=f14e131]:
+                - generic [ref=f14e132]:
+                  - generic [ref=f14e133]: Remote DB host over SSH
+                  - button "Copy" [ref=f14e134] [cursor=pointer]
+                - generic [ref=f14e135]: "# 1) Key on the Búho host (once) sudo mkdir -p /etc/buho sudo ssh-keygen -t ed25519 -f /etc/buho/id_ed25519 -N '' -C buho-host-metrics sudo chmod 600 /etc/buho/id_ed25519 # 2) Authorize on the DB host (replace buho@db-host) ssh-copy-id -i /etc/buho/id_ed25519.pub buho@db-host # 3) Point the target at SSH + data directory psql \"postgres://buho:buho@127.0.0.1:55432/buho\" -c \"update buho.monitor_targets set host_metrics = jsonb_build_object( 'source', 'ssh', 'target', 'buho@db-host', 'identityFile', '/etc/buho/id_ed25519', 'dataDirectory', '/opt/oracle/oradata' ), updated_at = now() where alias = 'oracle-lab';\""
+              - generic [ref=f14e136]:
+                - generic [ref=f14e137]:
+                  - generic [ref=f14e138]: Verify
+                  - button "Copy" [ref=f14e139] [cursor=pointer]
+                - generic [ref=f14e140]: "# Collector picks it up on the next cycle (~30s). Confirm: psql \"postgres://buho:buho@127.0.0.1:55432/buho\" -c \"select alias, host_metrics from buho.monitor_targets where alias = 'oracle-lab';\" # Then open Host again — charts should fill."
+              - paragraph [ref=f14e141]: Docker needs the collector to see the socket (docker.sock). SSH uses BatchMode=yes — a bad key fails the cycle instead of hanging on a password prompt. Until configured, Overview still shows engine-side approximations (waits, DB time, cache hit, temp / undo) — not OS CPU.
+  - alert [ref=f14e142]

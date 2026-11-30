@@ -1,0 +1,251 @@
+- generic [active] [ref=f238e1]:
+  - generic [ref=f238e2]:
+    - banner [ref=f238e3]:
+      - generic [ref=f238e5]:
+        - generic [ref=f238e6]:
+          - button "Open menu" [ref=f238e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f238e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f238e15]:
+              - generic [ref=f238e16]: Búho
+              - generic [ref=f238e17]: v1.6.0
+          - navigation "Product space" [ref=f238e18]:
+            - link "Databases" [ref=f238e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f238e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f238e21]:
+          - button "Admin" [ref=f238e23] [cursor=pointer]
+          - generic [ref=f238e26]:
+            - generic [aria-hidden] [ref=f238e28]: T
+            - button "Sign out" [ref=f238e30] [cursor=pointer]
+      - navigation "Sections" [ref=f238e31]:
+        - link "Add database" [ref=f238e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f238e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f238e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f238e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f238e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f238e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f238e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f238e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f238e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f238e41]:
+      - complementary [ref=f238e43]:
+        - generic [ref=f238e44]: Instances
+        - navigation [ref=f238e45]:
+          - generic [ref=f238e46]:
+            - generic [ref=f238e47]: untagged
+            - link "mssql-lab 0" [ref=f238e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f238e50]: mssql-lab
+              - generic [ref=f238e51]: "0"
+            - link "maria-1 49" [ref=f238e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f238e54]: maria-1
+              - generic [ref=f238e55]: "49"
+            - link "oracle-lab 71" [ref=f238e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f238e58]: oracle-lab
+              - generic [ref=f238e59]: "71"
+          - generic [ref=f238e60]:
+            - generic [ref=f238e61]: prod
+            - link "brain 99" [ref=f238e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f238e64]: brain
+              - generic [ref=f238e65]: "99"
+      - button "Close navigation"
+      - main [ref=f238e66]:
+        - generic [ref=f238e67]:
+          - generic [ref=f238e68]: Fleet
+          - generic [ref=f238e71]:
+            - button "Pause auto-refresh" [ref=f238e72] [cursor=pointer]
+            - button "Refresh now" [ref=f238e76] [cursor=pointer]
+        - generic [ref=f238e80]:
+          - generic [ref=f238e81]:
+            - generic [ref=f238e82]:
+              - heading "Fleet overview" [level=1] [ref=f238e83]
+              - paragraph [ref=f238e84]: 4 monitored instances · store read at 18:41:56
+            - generic [ref=f238e85]:
+              - link "Add database" [ref=f238e86] [cursor=pointer]:
+                - /url: /admin/instances
+              - generic [ref=f238e87]:
+                - text: Group by
+                - combobox "Group by" [ref=f238e88]:
+                  - option "Grupo" [selected]
+                  - option "Lab"
+                  - option "Ps"
+                  - option "Ring"
+                  - option "Environment"
+                  - option "Engine"
+                  - option "Host"
+                  - option "No grouping"
+          - generic [ref=f238e89]:
+            - generic [ref=f238e90]:
+              - generic [ref=f238e91]: Instances
+              - generic [ref=f238e92]: "4"
+              - generic [ref=f238e93]: all reporting
+            - button "With critical 2 click to view" [ref=f238e94] [cursor=pointer]:
+              - generic [ref=f238e95]:
+                - generic [ref=f238e96]: With critical
+                - generic [ref=f238e97]: "2"
+                - generic [ref=f238e98]: click to view
+            - button "Open warnings 16 click to view" [ref=f238e99] [cursor=pointer]:
+              - generic [ref=f238e100]:
+                - generic [ref=f238e101]: Open warnings
+                - generic [ref=f238e102]: "16"
+                - generic [ref=f238e103]: click to view
+            - generic [ref=f238e104]:
+              - generic [ref=f238e105]: Worst score
+              - generic [ref=f238e106]: 0/100
+              - generic [ref=f238e107]: mostly config posture (backups/HA) — click criticals
+            - generic [ref=f238e108]:
+              - generic [ref=f238e109]: Wait time
+              - generic [ref=f238e110]: 0s
+              - generic [ref=f238e111]: no active lock waits
+          - generic [ref=f238e112]: Most of this score is configuration posture (backups, HA, durability, observability) — not a live incident. Fix backups/HA when you intend production protection; a lab without backups will correctly sit near 0.
+          - group "Card density" [ref=f238e114]:
+            - generic [ref=f238e115]: Cards
+            - button "Compact" [ref=f238e116] [cursor=pointer]
+            - button "Medium" [pressed] [ref=f238e117] [cursor=pointer]
+            - button "Comfortable" [ref=f238e118] [cursor=pointer]
+          - generic [ref=f238e119]:
+            - generic [ref=f238e120]:
+              - generic [ref=f238e121]:
+                - link "untagged" [ref=f238e122] [cursor=pointer]:
+                  - /url: /?agrupar=grupo&filtro=grupo%3Auntagged
+                - generic [ref=f238e123]: 3 instances · 7 critical
+              - generic [ref=f238e124]:
+                - article [ref=f238e125]:
+                  - link "mssql-lab 0 /100 LAB · SQL Server 0% CPU 52% MEM 0.6/s TPT 0% CON 0s WAIT 7s ago" [ref=f238e126] [cursor=pointer]:
+                    - /url: /instances/6324
+                    - generic [ref=f238e128]:
+                      - generic [ref=f238e129]:
+                        - generic [ref=f238e131]: mssql-lab
+                        - generic [ref=f238e133]:
+                          - text: "0"
+                          - generic [ref=f238e134]: /100
+                      - generic [ref=f238e135]:
+                        - generic [ref=f238e136]: LAB
+                        - generic [ref=f238e137]: ·
+                        - generic [ref=f238e138]: SQL Server
+                    - generic [ref=f238e139]:
+                      - generic "CPU" [ref=f238e140]: 0%
+                      - generic "Memory" [ref=f238e143]:
+                        - generic [ref=f238e144]: 52%
+                        - generic [ref=f238e145]: MEM
+                      - generic "Commits per second" [ref=f238e146]:
+                        - generic [ref=f238e147]: 0.6/s
+                        - generic [ref=f238e148]: TPT
+                      - generic "Connections" [ref=f238e149]:
+                        - generic [ref=f238e150]: 0%
+                        - generic [ref=f238e151]: CON
+                      - generic "Max lock wait" [ref=f238e152]:
+                        - generic [ref=f238e153]: 0s
+                        - generic [ref=f238e154]: WAIT
+                    - generic [ref=f238e155]: 7s ago
+                  - generic [ref=f238e157]:
+                    - button "6 critical" [ref=f238e158] [cursor=pointer]
+                    - button "2 warn" [ref=f238e159] [cursor=pointer]
+                - article [ref=f238e160]:
+                  - link "maria-1 49 /100 LAB · MariaDB 7% CPU 62% MEM 0/s TPT 1% CON 0s WAIT 5s ago" [ref=f238e161] [cursor=pointer]:
+                    - /url: /instances/6323
+                    - generic [ref=f238e163]:
+                      - generic [ref=f238e164]:
+                        - generic [ref=f238e166]: maria-1
+                        - generic [ref=f238e168]:
+                          - text: "49"
+                          - generic [ref=f238e169]: /100
+                      - generic [ref=f238e170]:
+                        - generic [ref=f238e171]: LAB
+                        - generic [ref=f238e172]: ·
+                        - generic [ref=f238e173]: MariaDB
+                    - generic [ref=f238e174]:
+                      - generic "CPU" [ref=f238e175]: 7%
+                      - generic "Memory" [ref=f238e178]:
+                        - generic [ref=f238e179]: 62%
+                        - generic [ref=f238e180]: MEM
+                      - generic "Commits per second" [ref=f238e181]:
+                        - generic [ref=f238e182]: 0/s
+                        - generic [ref=f238e183]: TPT
+                      - generic "Connections" [ref=f238e184]:
+                        - generic [ref=f238e185]: 1%
+                        - generic [ref=f238e186]: CON
+                      - generic "Max lock wait" [ref=f238e187]:
+                        - generic [ref=f238e188]: 0s
+                        - generic [ref=f238e189]: WAIT
+                    - generic [ref=f238e190]: 5s ago
+                  - generic [ref=f238e192]:
+                    - button "1 critical" [ref=f238e193] [cursor=pointer]
+                    - button "9 warn" [ref=f238e194] [cursor=pointer]
+                - article [ref=f238e195]:
+                  - link "oracle-lab 71 /100 LAB · Oracle — CPU — MEM — TPT 0% CON 0s WAIT 8s ago" [ref=f238e196] [cursor=pointer]:
+                    - /url: /instances/6338
+                    - generic [ref=f238e198]:
+                      - generic [ref=f238e199]:
+                        - generic [ref=f238e201]: oracle-lab
+                        - generic [ref=f238e203]:
+                          - text: "71"
+                          - generic [ref=f238e204]: /100
+                      - generic [ref=f238e205]:
+                        - generic [ref=f238e206]: LAB
+                        - generic [ref=f238e207]: ·
+                        - generic [ref=f238e208]: Oracle
+                    - generic [ref=f238e209]:
+                      - generic "CPU" [ref=f238e210]: —
+                      - generic "Memory" [ref=f238e213]:
+                        - generic [ref=f238e214]: —
+                        - generic [ref=f238e215]: MEM
+                      - generic "Throughput" [ref=f238e216]:
+                        - generic [ref=f238e217]: —
+                        - generic [ref=f238e218]: TPT
+                      - generic "Connections" [ref=f238e219]:
+                        - generic [ref=f238e220]: 0%
+                        - generic [ref=f238e221]: CON
+                      - generic "Max lock wait" [ref=f238e222]:
+                        - generic [ref=f238e223]: 0s
+                        - generic [ref=f238e224]: WAIT
+                    - generic [ref=f238e225]: 8s ago
+                  - button "5 warn" [ref=f238e228] [cursor=pointer]
+            - generic [ref=f238e229]:
+              - generic [ref=f238e230]:
+                - link "prod" [ref=f238e231] [cursor=pointer]:
+                  - /url: /?agrupar=grupo&filtro=grupo%3Aprod
+                - generic [ref=f238e232]: 1 instance
+              - article [ref=f238e234]:
+                - link "brain 99 /100 PROD · PostgreSQL 7% CPU 62% MEM 37.4/s TPT 19% CON 0s WAIT 8s ago" [ref=f238e235] [cursor=pointer]:
+                  - /url: /instances/6311
+                  - generic [ref=f238e237]:
+                    - generic [ref=f238e238]:
+                      - generic [ref=f238e240]: brain
+                      - generic [ref=f238e242]:
+                        - text: "99"
+                        - generic [ref=f238e243]: /100
+                    - generic [ref=f238e244]:
+                      - generic [ref=f238e245]: PROD
+                      - generic [ref=f238e246]: ·
+                      - generic [ref=f238e247]: PostgreSQL
+                  - generic [ref=f238e248]:
+                    - generic "CPU" [ref=f238e249]: 7%
+                    - generic "Memory" [ref=f238e252]:
+                      - generic [ref=f238e253]: 62%
+                      - generic [ref=f238e254]: MEM
+                    - generic "Commits per second" [ref=f238e255]:
+                      - generic [ref=f238e256]: 37.4/s
+                      - generic [ref=f238e257]: TPT
+                    - generic "Connections" [ref=f238e258]:
+                      - generic [ref=f238e259]: 19%
+                      - generic [ref=f238e260]: CON
+                    - generic "Max lock wait" [ref=f238e261]:
+                      - generic [ref=f238e262]: 0s
+                      - generic [ref=f238e263]: WAIT
+                  - generic [ref=f238e264]: 8s ago
+  - alert [ref=f238e266]

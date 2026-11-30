@@ -1,0 +1,234 @@
+- generic [active] [ref=f20e1]:
+  - generic [ref=f20e2]:
+    - banner [ref=f20e3]:
+      - generic [ref=f20e5]:
+        - generic [ref=f20e6]:
+          - button "Open menu" [ref=f20e7] [cursor=pointer]
+          - link "Búho v1.6.1" [ref=f20e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f20e15]:
+              - generic [ref=f20e16]: Búho
+              - generic [ref=f20e17]: v1.6.1
+          - navigation "Product space" [ref=f20e18]:
+            - link "Databases" [ref=f20e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f20e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f20e21]:
+          - button "Targets" [ref=f20e23] [cursor=pointer]
+          - generic [ref=f20e26]:
+            - generic [aria-hidden] [ref=f20e28]: S
+            - button "Sign out" [ref=f20e30] [cursor=pointer]
+      - navigation "Sections" [ref=f20e31]:
+        - link "Add database" [ref=f20e32] [cursor=pointer]:
+          - /url: /admin/targets
+        - link "Overview" [ref=f20e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f20e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f20e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f20e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f20e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f20e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f20e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f20e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f20e41]:
+      - complementary [ref=f20e43]:
+        - generic [ref=f20e44]: Instances
+        - navigation [ref=f20e45]:
+          - generic [ref=f20e46]:
+            - generic [ref=f20e47]: untagged
+            - link "mssql-lab 0" [ref=f20e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f20e50]: mssql-lab
+              - generic [ref=f20e51]: "0"
+            - link "oracle-lab 32" [ref=f20e52] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f20e54]: oracle-lab
+              - generic [ref=f20e55]: "32"
+            - link "maria-1 48" [ref=f20e56] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f20e58]: maria-1
+              - generic [ref=f20e59]: "48"
+          - generic [ref=f20e60]:
+            - generic [ref=f20e61]: prod
+            - link "brain 78" [ref=f20e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f20e64]: brain
+              - generic [ref=f20e65]: "78"
+      - button "Close navigation"
+      - main [ref=f20e66]:
+        - generic [ref=f20e67]:
+          - generic [ref=f20e68]:
+            - link "Fleet" [ref=f20e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f20e71]:
+              - generic [ref=f20e72]: /
+              - generic [ref=f20e73]: Admin
+          - generic [ref=f20e74]:
+            - button "Pause auto-refresh" [ref=f20e75] [cursor=pointer]
+            - button "Refresh now" [ref=f20e79] [cursor=pointer]
+        - generic [ref=f20e83]:
+          - generic [ref=f20e84]:
+            - generic [ref=f20e85]:
+              - heading "Admin" [level=1] [ref=f20e86]
+              - paragraph [ref=f20e87]: Network database discovery, console accounts, data retention, alerting, and databases added from the UI. Everything here is written to the audit log with the user who did it.
+            - generic [ref=f20e88]: smoke · admin
+          - navigation [ref=f20e89]:
+            - link "Targets" [ref=f20e90] [cursor=pointer]:
+              - /url: /admin/targets
+            - link "Alerts" [ref=f20e91] [cursor=pointer]:
+              - /url: /admin/alerts
+            - link "Discovery" [ref=f20e92] [cursor=pointer]:
+              - /url: /admin/discovery
+            - link "Users" [ref=f20e93] [cursor=pointer]:
+              - /url: /admin/users
+            - link "Retention" [ref=f20e94] [cursor=pointer]:
+              - /url: /admin/retention
+            - link "Audit log" [ref=f20e95] [cursor=pointer]:
+              - /url: /admin/audit
+          - generic [ref=f20e96]:
+            - generic [ref=f20e97]:
+              - generic [ref=f20e98]: Add database to monitor
+              - generic [ref=f20e100]:
+                - paragraph [ref=f20e101]: Saves the connection in the store (editable here). File-based config.json still wins only if the same alias exists there — keep DB targets in the store so you can change host/port from the console. Same alias + Save updates the existing target.
+                - generic [ref=f20e102]:
+                  - generic [ref=f20e103]:
+                    - text: Alias
+                    - textbox "Alias" [ref=f20e104]:
+                      - /placeholder: orders-prod
+                  - generic [ref=f20e105]:
+                    - text: Engine
+                    - combobox "Engine" [ref=f20e106] [cursor=pointer]:
+                      - option "PostgreSQL" [selected]
+                      - option "SQL Server"
+                      - option "MariaDB / MySQL"
+                      - option "Oracle"
+                  - generic [ref=f20e107]:
+                    - text: Environment
+                    - textbox "Environment" [ref=f20e108]:
+                      - /placeholder: PROD
+                      - text: PROD
+                  - generic [ref=f20e109]:
+                    - text: Host
+                    - textbox "Host" [ref=f20e110]:
+                      - /placeholder: 10.0.0.10
+                  - generic [ref=f20e111]:
+                    - text: Port
+                    - spinbutton "Port" [ref=f20e112]
+                  - generic [ref=f20e113]:
+                    - text: Database
+                    - textbox "Database" [ref=f20e114]:
+                      - /placeholder: postgres
+                  - generic [ref=f20e115]:
+                    - text: Username
+                    - textbox "Username" [ref=f20e116]:
+                      - /placeholder: buho_monitor
+                  - generic [ref=f20e117]:
+                    - text: Password
+                    - textbox "Password" [ref=f20e118]
+                  - generic [ref=f20e119]:
+                    - text: Tag key (optional)
+                    - textbox "Tag key (optional)" [ref=f20e120]:
+                      - /placeholder: TEAM
+                  - generic [ref=f20e121]:
+                    - text: Tag value
+                    - textbox "Tag value" [ref=f20e122]:
+                      - /placeholder: data
+                  - generic [ref=f20e123]:
+                    - checkbox "Use TLS / SSL" [ref=f20e124]
+                    - text: Use TLS / SSL
+                  - generic [ref=f20e125]:
+                    - checkbox "Monitor every connectable database on this PostgreSQL host (one Búho target per database). Licensing is still one server = host+port. Uncheck to monitor only the database named above." [checked] [ref=f20e126]
+                    - generic [ref=f20e127]:
+                      - text: Monitor
+                      - strong [ref=f20e128]: every connectable database
+                      - text: on this PostgreSQL host (one Búho target per database). Licensing is still one server = host+port. Uncheck to monitor only the database named above.
+                  - generic [ref=f20e129]:
+                    - paragraph [ref=f20e130]: Host metrics (CPU / memory)
+                    - paragraph [ref=f20e131]: The engine does not expose host CPU or RAM. Búho reads /proc locally or over SSH (agentless, read-only).
+                    - generic [ref=f20e132]:
+                      - generic [ref=f20e133]:
+                        - text: Source
+                        - combobox "Source" [ref=f20e134] [cursor=pointer]:
+                          - option "Disabled"
+                          - option "Local (/proc on this host)" [selected]
+                          - option "SSH (remote host)"
+                      - generic [ref=f20e135]:
+                        - text: Data directory
+                        - textbox "Data directory" [ref=f20e136]:
+                          - /placeholder: /var/lib/postgresql/data
+                          - text: /var/lib/postgresql/data
+                  - generic [ref=f20e137]:
+                    - button "Test connections" [ref=f20e138] [cursor=pointer]
+                    - button "Save target" [ref=f20e139] [cursor=pointer]
+            - generic [ref=f20e140]:
+              - generic [ref=f20e141]:
+                - generic [ref=f20e142]: Console targets (4)
+                - link "back to fleet" [ref=f20e143] [cursor=pointer]:
+                  - /url: /
+              - table [ref=f20e145]:
+                - rowgroup [ref=f20e146]:
+                  - row [ref=f20e147]:
+                    - columnheader "Alias" [ref=f20e148]
+                    - columnheader "Engine" [ref=f20e149]
+                    - columnheader "Endpoint" [ref=f20e150]
+                    - columnheader "User" [ref=f20e151]
+                    - columnheader "Status" [ref=f20e152]
+                    - columnheader "Actions" [ref=f20e153]
+                - rowgroup [ref=f20e154]:
+                  - row [ref=f20e155]:
+                    - cell "brain" [ref=f20e156]
+                    - cell "postgres" [ref=f20e157]
+                    - cell "127.0.0.1:5432/brain" [ref=f20e158]
+                    - cell "buho_monitor" [ref=f20e159]
+                    - cell "enabled" [ref=f20e160]
+                    - cell [ref=f20e162]:
+                      - generic [ref=f20e163]:
+                        - link "edit" [ref=f20e164] [cursor=pointer]:
+                          - /url: /admin/targets?edit=brain
+                        - button "disable" [ref=f20e166]
+                        - button "remove" [ref=f20e168]
+                  - row [ref=f20e169]:
+                    - cell "maria-1" [ref=f20e170]
+                    - cell "mariadb" [ref=f20e171]
+                    - cell "127.0.0.1:3307/tienda" [ref=f20e172]
+                    - cell "buho_monitor" [ref=f20e173]
+                    - cell "enabled" [ref=f20e174]
+                    - cell [ref=f20e176]:
+                      - generic [ref=f20e177]:
+                        - link "edit" [ref=f20e178] [cursor=pointer]:
+                          - /url: /admin/targets?edit=maria-1
+                        - button "disable" [ref=f20e180]
+                        - button "remove" [ref=f20e182]
+                  - row [ref=f20e183]:
+                    - cell "mssql-lab" [ref=f20e184]
+                    - cell "mssql" [ref=f20e185]
+                    - cell "127.0.0.1:1433/tienda" [ref=f20e186]
+                    - cell "sa" [ref=f20e187]
+                    - cell "enabled" [ref=f20e188]
+                    - cell [ref=f20e190]:
+                      - generic [ref=f20e191]:
+                        - link "edit" [ref=f20e192] [cursor=pointer]:
+                          - /url: /admin/targets?edit=mssql-lab
+                        - button "disable" [ref=f20e194]
+                        - button "remove" [ref=f20e196]
+                  - row [ref=f20e197]:
+                    - cell "oracle-lab" [ref=f20e198]
+                    - cell "oracle" [ref=f20e199]
+                    - cell "127.0.0.1:1522/FREEPDB1" [ref=f20e200]
+                    - cell "buho" [ref=f20e201]
+                    - cell "enabled" [ref=f20e202]
+                    - cell [ref=f20e204]:
+                      - generic [ref=f20e205]:
+                        - link "edit" [ref=f20e206] [cursor=pointer]:
+                          - /url: /admin/targets?edit=oracle-lab
+                        - button "disable" [ref=f20e208]
+                        - button "remove" [ref=f20e210]
+  - alert [ref=f20e211]

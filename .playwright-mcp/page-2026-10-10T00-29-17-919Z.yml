@@ -1,0 +1,364 @@
+- generic [active] [ref=f12e1]:
+  - generic [ref=f12e2]:
+    - banner [ref=f12e3]:
+      - generic [ref=f12e5]:
+        - generic [ref=f12e6]:
+          - button "Open menu" [ref=f12e7] [cursor=pointer]
+          - link "Búho v1.6.1" [ref=f12e11] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f12e15]:
+              - generic [ref=f12e16]: Búho
+              - generic [ref=f12e17]: v1.6.1
+          - navigation "Product space" [ref=f12e18]:
+            - link "Databases" [ref=f12e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f12e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f12e21]:
+          - button "Admin" [ref=f12e23] [cursor=pointer]
+          - generic [ref=f12e26]:
+            - generic [aria-hidden] [ref=f12e28]: S
+            - button "Sign out" [ref=f12e30] [cursor=pointer]
+      - navigation "Sections" [ref=f12e31]:
+        - link "Services" [ref=f12e32] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f12e33] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f12e34] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f12e35] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f12e36] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f12e37] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=f12e38] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=f12e39] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f12e40]:
+      - complementary [ref=f12e42]:
+        - generic [ref=f12e43]: Observability
+        - navigation "Observability navigation" [ref=f12e44]:
+          - link "Services" [ref=f12e45] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f12e47] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f12e49] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f12e51] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f12e53] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f12e55] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=f12e57] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=f12e59] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f12e61]:
+            - generic [ref=f12e62]: Security
+            - link "Dashboards" [ref=f12e63] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=f12e65] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=f12e67] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=f12e69] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=f12e71] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=f12e73] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=f12e75]: Ops
+          - link "App alerts" [ref=f12e76] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f12e78] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f12e80] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "RPO" [ref=f12e82] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f12e84]: Views
+          - link "Service map" [ref=f12e85] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=f12e87] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f12e89]: Services (probes)
+        - navigation [ref=f12e90]:
+          - link "buho-console 50" [ref=f12e91] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f12e93]: buho-console
+            - generic [ref=f12e94]: "50"
+          - link "httpbin-probe 100" [ref=f12e95] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=f12e97]: httpbin-probe
+            - generic [ref=f12e98]: "100"
+          - link "orders-api 100" [ref=f12e99] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f12e101]: orders-api
+            - generic [ref=f12e102]: "100"
+      - main [ref=f12e103]:
+        - generic [ref=f12e104]:
+          - generic [ref=f12e105]:
+            - generic [ref=f12e106]:
+              - paragraph [ref=f12e107]: Observability · Security
+              - heading "Findings" [level=1] [ref=f12e108]
+              - paragraph [ref=f12e109]: DB config & privilege posture · not CVE scanning
+            - generic [ref=f12e110]:
+              - link "Alerts" [ref=f12e111] [cursor=pointer]:
+                - /url: /observability/security/alerts
+              - link "Dashboards" [ref=f12e112] [cursor=pointer]:
+                - /url: /observability/security/dashboards
+          - generic [ref=f12e113]:
+            - link "Misconfigurations" [ref=f12e114] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Vulnerabilities" [ref=f12e115] [cursor=pointer]:
+              - /url: /observability/security/findings?tab=vulnerabilities
+          - generic [ref=f12e116]:
+            - generic [ref=f12e117]:
+              - generic [ref=f12e118]: Open
+              - generic [ref=f12e119]: "20"
+              - generic [ref=f12e120]: non-OK findings
+            - generic [ref=f12e121]:
+              - generic [ref=f12e122]: Critical
+              - generic [ref=f12e123]: "1"
+            - generic [ref=f12e124]:
+              - generic [ref=f12e125]: High
+              - generic [ref=f12e126]: "6"
+            - generic [ref=f12e127]:
+              - generic [ref=f12e128]: Needs grants
+              - generic [ref=f12e129]: "3"
+              - generic [ref=f12e130]: monitor login lacks privilege — not an outage
+          - generic [ref=f12e131]:
+            - strong [ref=f12e132]: Needs grants
+            - text: means the monitor login could not run that check (e.g.
+            - code [ref=f12e133]: pg_hba_file_rules
+            - text: ","
+            - code [ref=f12e134]: pg_authid
+            - text: ). Expand the finding for the exact GRANT — this is coverage, not a live security breach.
+          - generic [ref=f12e135]:
+            - generic [ref=f12e136]:
+              - generic [ref=f12e137]: Critical
+              - generic [ref=f12e138]: "1"
+            - article [ref=f12e140]:
+              - generic [ref=f12e141]:
+                - link "maria-1" [ref=f12e142] [cursor=pointer]:
+                  - /url: /instances/6323
+                - generic [ref=f12e143]: Privileges
+              - heading "Cuenta con SUPER alcanzable desde cualquier host" [level=3] [ref=f12e144]
+              - paragraph [ref=f12e145]: "'root'@'%' tiene el privilegio SUPER y su host es '%', es decir cualquier origen. Con SUPER se puede apagar el servidor, cambiar cualquier variable y leer todo."
+              - generic [ref=f12e146]:
+                - generic [ref=f12e147]: Remediation
+                - text: "Limitar el host a las redes que lo necesitan: rename user 'root'@'%' to 'root'@'10.0.0.%'; y dejar el acceso administrativo por socket local."
+          - generic [ref=f12e148]:
+            - generic [ref=f12e149]:
+              - generic [ref=f12e150]: High
+              - generic [ref=f12e151]: "6"
+            - generic [ref=f12e152]:
+              - article [ref=f12e153]:
+                - generic [ref=f12e154]:
+                  - link "brain" [ref=f12e155] [cursor=pointer]:
+                    - /url: /instances/6311
+                  - generic [ref=f12e156]: Encryption
+                - heading "TLS disabled" [level=3] [ref=f12e157]
+                - paragraph [ref=f12e158]: "ssl is off: all traffic — including passwords and query data — travels unencrypted. Anyone with network access can read it."
+                - generic [ref=f12e159]:
+                  - generic [ref=f12e160]: Remediation
+                  - text: Generate a certificate, set ssl = on, restart, and require encryption in pg_hba.conf using hostssl instead of host.
+              - article [ref=f12e161]:
+                - generic [ref=f12e162]:
+                  - link "maria-1" [ref=f12e163] [cursor=pointer]:
+                    - /url: /instances/6323
+                  - generic [ref=f12e164]: Authentication
+                - 'heading "Plugin de autenticación débil: mysql_native_password" [level=3] [ref=f12e165]'
+                - paragraph [ref=f12e166]: "7 cuenta(s) usan mysql_native_password, que es SHA1 doble sin sal: dos cuentas con la misma contraseña producen el mismo hash y se atacan con tablas precalculadas. Cuentas: 'root'@'localhost', 'root'@'%', 'buho_monitor'@'%', 'healthcheck'@'127.0.0.1', 'healthcheck'@'::1', 'healthcheck'@'localhost', 'mariadb.sys'@'localhost'."
+                - generic [ref=f12e167]:
+                  - generic [ref=f12e168]: Remediation
+                  - text: "Migrar a ed25519: alter user … identified via ed25519 using password('…');"
+              - article [ref=f12e169]:
+                - generic [ref=f12e170]:
+                  - link "maria-1" [ref=f12e171] [cursor=pointer]:
+                    - /url: /instances/6323
+                  - generic [ref=f12e172]: Encryption
+                - heading "TLS disponible pero no obligatorio" [level=3] [ref=f12e173]
+                - paragraph [ref=f12e174]: "El servidor soporta TLS pero require_secure_transport = 0: un cliente puede conectarse en claro y las credenciales viajan expuestas. Tener el certificado instalado no protege nada por sí solo."
+                - generic [ref=f12e175]:
+                  - generic [ref=f12e176]: Remediation
+                  - text: Poner require_secure_transport = ON, tras verificar que todos los clientes soportan TLS.
+              - article [ref=f12e177]:
+                - generic [ref=f12e178]:
+                  - link "mssql-lab" [ref=f12e179] [cursor=pointer]:
+                    - /url: /instances/6324
+                  - generic [ref=f12e180]: Privileges
+                - heading "Los administradores del sistema son sysadmin" [level=3] [ref=f12e181]
+                - paragraph [ref=f12e182]: "El grupo BUILTIN\\Administrators pertenece al rol sysadmin: cualquier administrador del servidor operativo tiene control total de SQL Server sin que nadie le haya concedido permisos en la base."
+                - generic [ref=f12e183]:
+                  - generic [ref=f12e184]: Remediation
+                  - text: "Quitar el grupo del rol y conceder sysadmin a cuentas nominales: alter server role sysadmin drop member [BUILTIN\\Administrators];"
+              - article [ref=f12e185]:
+                - generic [ref=f12e186]:
+                  - link "mssql-lab" [ref=f12e187] [cursor=pointer]:
+                    - /url: /instances/6324
+                  - generic [ref=f12e188]: Authentication
+                - heading "La cuenta sa está habilitada" [level=3] [ref=f12e189]
+                - paragraph [ref=f12e190]: sa está activa y con su nombre original. Es la primera cuenta que prueba cualquier ataque automatizado, y su nombre no se puede adivinar mal porque es idéntico en todas las instalaciones.
+                - generic [ref=f12e191]:
+                  - generic [ref=f12e192]: Remediation
+                  - text: Deshabilitarla si no se usa (alter login sa disable) o al menos renombrarla (alter login sa with name = …), dejando cuentas nominales para la administración.
+              - article [ref=f12e193]:
+                - generic [ref=f12e194]:
+                  - link "mssql-lab" [ref=f12e195] [cursor=pointer]:
+                    - /url: /instances/6324
+                  - generic [ref=f12e196]: Encryption
+                - heading "Hay conexiones sin cifrar ahora mismo" [level=3] [ref=f12e197]
+                - paragraph [ref=f12e198]: "1 de 3 conexión(es) activas no están cifradas. No es una configuración teórica: son sesiones reales enviando datos y credenciales en claro por la red."
+                - generic [ref=f12e199]:
+                  - generic [ref=f12e200]: Remediation
+                  - text: Activar Force Encryption en la configuración de red del servidor y verificar que los clientes usen Encrypt=true con validación de certificado.
+          - generic [ref=f12e201]:
+            - generic [ref=f12e202]:
+              - generic [ref=f12e203]: Medium
+              - generic [ref=f12e204]: "7"
+            - generic [ref=f12e205]:
+              - article [ref=f12e206]:
+                - generic [ref=f12e207]:
+                  - link "brain" [ref=f12e208] [cursor=pointer]:
+                    - /url: /instances/6311
+                  - generic [ref=f12e209]: Audit and logging
+                - heading "Connections are not logged" [level=3] [ref=f12e210]
+                - paragraph [ref=f12e211]: log_connections is disabled. Without that log there is no way to know after an incident who connected, from where, and when.
+                - generic [ref=f12e212]:
+                  - generic [ref=f12e213]: Remediation
+                  - text: Enable log_connections (in PG18 this accepts a list, e.g. 'authentication,authorization,connect') and log_disconnections = on.
+              - article [ref=f12e214]:
+                - generic [ref=f12e215]:
+                  - link "maria-1" [ref=f12e216] [cursor=pointer]:
+                    - /url: /instances/6323
+                  - generic [ref=f12e217]: Audit and logging
+                - heading "Sin plugin de auditoría" [level=3] [ref=f12e218]
+                - paragraph [ref=f12e219]: "server_audit no está activo: no hay registro de quién se conectó ni qué ejecutó. Después de un incidente no habrá nada que revisar."
+                - generic [ref=f12e220]:
+                  - generic [ref=f12e221]: Remediation
+                  - text: install plugin server_audit soname 'server_audit'; y configurar server_audit_events y la rotación.
+              - article [ref=f12e222]:
+                - generic [ref=f12e223]:
+                  - link "maria-1" [ref=f12e224] [cursor=pointer]:
+                    - /url: /instances/6323
+                  - generic [ref=f12e225]: Attack surface
+                - heading "LOAD DATA LOCAL INFILE habilitado" [level=3] [ref=f12e226]
+                - paragraph [ref=f12e227]: local_infile = 1. Un servidor malicioso (o uno suplantado) puede pedirle al cliente que le envíe cualquier archivo local al que ese cliente tenga acceso.
+                - generic [ref=f12e228]:
+                  - generic [ref=f12e229]: Remediation
+                  - text: Poner local_infile = 0 salvo que algún proceso de carga lo necesite de verdad.
+              - article [ref=f12e230]:
+                - generic [ref=f12e231]:
+                  - link "maria-1" [ref=f12e232] [cursor=pointer]:
+                    - /url: /instances/6323
+                  - generic [ref=f12e233]: Encryption
+                - heading "Ninguna cuenta exige TLS" [level=3] [ref=f12e234]
+                - paragraph [ref=f12e235]: Ninguna cuenta tiene REQUIRE SSL ni REQUIRE X509, así que todas pueden conectarse en claro aunque el servidor soporte TLS.
+                - generic [ref=f12e236]:
+                  - generic [ref=f12e237]: Remediation
+                  - text: alter user … require ssl; para las cuentas que entran por red.
+              - article [ref=f12e238]:
+                - generic [ref=f12e239]:
+                  - link "mssql-lab" [ref=f12e240] [cursor=pointer]:
+                    - /url: /instances/6324
+                  - generic [ref=f12e241]: Audit and logging
+                - heading "Sin auditoría configurada" [level=3] [ref=f12e242]
+                - paragraph [ref=f12e243]: No existe ninguna especificación de SQL Server Audit. No hay registro de accesos ni de cambios de permisos.
+                - generic [ref=f12e244]:
+                  - generic [ref=f12e245]: Remediation
+                  - text: Crear una auditoría de servidor con al menos los grupos de acciones de inicio de sesión fallido y cambios de permisos, y habilitarla.
+              - article [ref=f12e246]:
+                - generic [ref=f12e247]:
+                  - link "mssql-lab" [ref=f12e248] [cursor=pointer]:
+                    - /url: /instances/6324
+                  - generic [ref=f12e249]: Authentication
+                - heading "Contraseñas que nunca caducan" [level=3] [ref=f12e250]
+                - paragraph [ref=f12e251]: "1 login(s) activos tienen CHECK_EXPIRATION desactivado: sa. Una credencial filtrada sirve para siempre."
+                - generic [ref=f12e252]:
+                  - generic [ref=f12e253]: Remediation
+                  - text: alter login … with check_expiration = on; y acordar una rotación.
+              - article [ref=f12e254]:
+                - generic [ref=f12e255]:
+                  - link "mssql-lab" [ref=f12e256] [cursor=pointer]:
+                    - /url: /instances/6324
+                  - generic [ref=f12e257]: Encryption
+                - heading "Bases sin cifrado en reposo" [level=3] [ref=f12e258]
+                - paragraph [ref=f12e259]: "1 de 1 base(s) de usuario no tienen TDE: tienda. Quien obtenga los archivos .mdf o una copia de respaldo puede leerlos íntegros."
+                - generic [ref=f12e260]:
+                  - generic [ref=f12e261]: Remediation
+                  - text: Habilitar Transparent Data Encryption, y guardar la copia de seguridad de la clave maestra en un lugar distinto al de los respaldos.
+          - generic [ref=f12e262]:
+            - generic [ref=f12e263]:
+              - generic [ref=f12e264]: Low
+              - generic [ref=f12e265]: "3"
+            - generic [ref=f12e266]:
+              - article [ref=f12e267]:
+                - generic [ref=f12e268]:
+                  - link "brain" [ref=f12e269] [cursor=pointer]:
+                    - /url: /instances/6311
+                  - generic [ref=f12e270]: Audit and logging
+                - heading "No detailed audit extension" [level=3] [ref=f12e271]
+                - paragraph [ref=f12e272]: pgaudit is not installed. Native logging can record which statements ran, but it does not provide the per-object, per-role audit trail many compliance frameworks expect.
+                - generic [ref=f12e273]:
+                  - generic [ref=f12e274]: Remediation
+                  - text: Install pgaudit and add it to shared_preload_libraries if a compliance requirement calls for it.
+              - article [ref=f12e275]:
+                - generic [ref=f12e276]:
+                  - link "maria-1" [ref=f12e277] [cursor=pointer]:
+                    - /url: /instances/6323
+                  - generic [ref=f12e278]: Authentication
+                - heading "Sin validación de contraseñas" [level=3] [ref=f12e279]
+                - paragraph [ref=f12e280]: "No hay plugin de validación activo: nada impide crear una cuenta con la contraseña \"123456\"."
+                - generic [ref=f12e281]:
+                  - generic [ref=f12e282]: Remediation
+                  - text: install soname 'simple_password_check'; y ajustar su longitud mínima y variedad de caracteres.
+              - article [ref=f12e283]:
+                - generic [ref=f12e284]:
+                  - link "mssql-lab" [ref=f12e285] [cursor=pointer]:
+                    - /url: /instances/6324
+                  - generic [ref=f12e286]: Authentication
+                - heading "Autenticación mixta habilitada" [level=3] [ref=f12e287]
+                - paragraph [ref=f12e288]: El servidor acepta logins de SQL Server además de los de Windows. No es un fallo, pero cada login de SQL es una contraseña que hay que rotar y vigilar por separado, sin las políticas del directorio.
+                - generic [ref=f12e289]:
+                  - generic [ref=f12e290]: Remediation
+                  - text: Si todos los clientes pueden usar autenticación integrada, cambiar el modo a "sólo Windows".
+          - generic [ref=f12e291]:
+            - generic [ref=f12e292]:
+              - generic [ref=f12e293]: Needs grants
+              - generic [ref=f12e294]: "3"
+            - generic [ref=f12e295]:
+              - article [ref=f12e296]:
+                - generic [ref=f12e297]:
+                  - link "brain" [ref=f12e298] [cursor=pointer]:
+                    - /url: /instances/6311
+                  - generic [ref=f12e299]: Authentication
+                - heading "Authentication rules (pg_hba.conf)" [level=3] [ref=f12e300]
+                - paragraph [ref=f12e301]: "Could not verify: permission denied for view pg_hba_file_rules"
+                - generic [ref=f12e302]:
+                  - generic [ref=f12e303]: Remediation
+                  - text: "Requires superuser or membership in a role with access to pg_hba_file_rules: grant pg_read_all_settings, or grant select on the view."
+              - article [ref=f12e304]:
+                - generic [ref=f12e305]:
+                  - link "brain" [ref=f12e306] [cursor=pointer]:
+                    - /url: /instances/6311
+                  - generic [ref=f12e307]: Authentication
+                - heading "Stored password encryption" [level=3] [ref=f12e308]
+                - paragraph [ref=f12e309]: "Could not verify: permission denied for table pg_authid"
+                - generic [ref=f12e310]:
+                  - generic [ref=f12e311]: Remediation
+                  - text: Requires superuser or pg_read_all_stats to read pg_authid. Without this, legacy MD5 passwords cannot be detected even if password_encryption is already scram.
+              - article [ref=f12e312]:
+                - generic [ref=f12e313]:
+                  - link "mssql-lab" [ref=f12e314] [cursor=pointer]:
+                    - /url: /instances/6324
+                  - generic [ref=f12e315]: Encryption
+                - heading "Cifrado obligatorio en el protocolo" [level=3] [ref=f12e316]
+                - paragraph [ref=f12e317]: "No se pudo leer ForceEncryption: sys.dm_server_registry sólo devuelve datos en instalaciones sobre Windows. En Linux esta opción se configura con mssql-conf y no se expone por T-SQL."
+                - generic [ref=f12e318]:
+                  - generic [ref=f12e319]: Remediation
+                  - text: "En Linux, verificar a mano con: mssql-conf get network.forceencryption"
+  - alert [ref=f12e320]

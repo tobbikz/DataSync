@@ -1,0 +1,191 @@
+- generic [active] [ref=f95e1]:
+  - generic [ref=f95e2]:
+    - banner [ref=f95e3]:
+      - generic [ref=f95e5]:
+        - generic [ref=f95e6]:
+          - button "Open menu" [ref=f95e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f95e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f95e15]:
+              - generic [ref=f95e16]: Búho
+              - generic [ref=f95e17]: v1.6.0
+          - navigation "Product space" [ref=f95e18]:
+            - link "Databases" [ref=f95e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f95e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f95e21]:
+          - button "Admin" [ref=f95e23] [cursor=pointer]
+          - generic [ref=f95e26]:
+            - generic [aria-hidden] [ref=f95e28]: T
+            - button "Sign out" [ref=f95e30] [cursor=pointer]
+      - navigation "Sections" [ref=f95e31]:
+        - link "Add database" [ref=f95e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f95e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f95e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f95e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f95e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f95e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f95e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f95e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f95e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f95e41]:
+      - complementary [ref=f95e43]:
+        - generic [ref=f95e44]: Instances
+        - navigation [ref=f95e45]:
+          - generic [ref=f95e46]:
+            - generic [ref=f95e47]: untagged
+            - link "mssql-lab 0" [ref=f95e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f95e50]: mssql-lab
+              - generic [ref=f95e51]: "0"
+            - link "oracle-lab 39" [ref=f95e52] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f95e54]: oracle-lab
+              - generic [ref=f95e55]: "39"
+            - link "maria-1 48" [ref=f95e56] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f95e58]: maria-1
+              - generic [ref=f95e59]: "48"
+          - generic [ref=f95e60]:
+            - generic [ref=f95e61]: prod
+            - link "brain 99" [ref=f95e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f95e64]: brain
+              - generic [ref=f95e65]: "99"
+      - button "Close navigation"
+      - main [ref=f95e66]:
+        - generic [ref=f95e67]:
+          - generic [ref=f95e68]:
+            - link "Fleet" [ref=f95e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f95e71]:
+              - generic [ref=f95e72]: /
+              - link "brain" [ref=f95e73] [cursor=pointer]:
+                - /url: /instances/6311
+            - generic [ref=f95e74]:
+              - generic [ref=f95e75]: /
+              - generic [ref=f95e76]: Blame
+          - generic [ref=f95e77]:
+            - button "Pause auto-refresh" [ref=f95e78] [cursor=pointer]
+            - button "Refresh now" [ref=f95e82] [cursor=pointer]
+        - generic [ref=f95e86]:
+          - generic [ref=f95e87]:
+            - generic [ref=f95e88]:
+              - heading "Blame picture" [level=1] [ref=f95e89]
+              - paragraph [ref=f95e90]:
+                - text: "Two lanes:"
+                - strong [ref=f95e91]: Pain now
+                - text: (locks, host I/O, noisy query, pools) vs
+                - strong [ref=f95e92]: DBA risk
+                - text: (recovery / config). Recovery being red does not mean the live slowness is the DBA's fault — and vice versa.
+            - generic [ref=f95e93]: PostgreSQL
+          - navigation "Instance sections" [ref=f95e94]:
+            - group "On-call" [ref=f95e95]:
+              - link "Overview" [ref=f95e97] [cursor=pointer]:
+                - /url: /instances/6311
+              - link "Analysis" [ref=f95e98] [cursor=pointer]:
+                - /url: /instances/6311/analysis
+              - link "Sessions" [ref=f95e99] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+              - link "Locks" [ref=f95e100] [cursor=pointer]:
+                - /url: /instances/6311/locks
+              - link "Replication" [ref=f95e101] [cursor=pointer]:
+                - /url: /instances/6311/replication
+              - link "Log" [ref=f95e102] [cursor=pointer]:
+                - /url: /instances/6311/logs
+              - link "Blame" [ref=f95e103] [cursor=pointer]:
+                - /url: /instances/6311/blame
+            - group "Workload" [ref=f95e104]:
+              - link "Queries" [ref=f95e106] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - link "Indexes" [ref=f95e107] [cursor=pointer]:
+                - /url: /instances/6311/indexes
+            - group "Model" [ref=f95e108]:
+              - link "Flow" [ref=f95e110] [cursor=pointer]:
+                - /url: /instances/6311/flow
+              - link "ORM" [ref=f95e111] [cursor=pointer]:
+                - /url: /instances/6311/orm
+            - group "Storage" [ref=f95e112]:
+              - link "Vacuum" [ref=f95e114] [cursor=pointer]:
+                - /url: /instances/6311/vacuum
+              - link "Capacity" [ref=f95e115] [cursor=pointer]:
+                - /url: /instances/6311/capacity
+              - link "Host" [ref=f95e116] [cursor=pointer]:
+                - /url: /instances/6311/host
+              - link "Backups" [ref=f95e117] [cursor=pointer]:
+                - /url: /instances/6311/backups
+              - link "Extensions" [ref=f95e118] [cursor=pointer]:
+                - /url: /instances/6311/extensions
+              - link "Inventory" [ref=f95e119] [cursor=pointer]:
+                - /url: /instances/6311/inventory
+          - generic [ref=f95e120]:
+            - generic [ref=f95e121]:
+              - generic [ref=f95e122]: Blame picture
+              - generic [ref=f95e123]: two lanes · pain now ≠ DBA risk
+            - generic [ref=f95e124]:
+              - generic [ref=f95e125]:
+                - generic [ref=f95e126]:
+                  - generic [ref=f95e127]:
+                    - generic [ref=f95e128]: Pain now
+                    - generic [ref=f95e129]: what hurts live traffic
+                  - generic [ref=f95e130]: Pain now · noisy neighbor query
+                  - generic "Who owns this lane" [ref=f95e132]: Page · Application / owners of the blocker query
+                  - paragraph [ref=f95e133]: "Top statement is 98% of DB time (1 calls) as tomy.berrios. This is consuming most sampled DB time — page the app/owner of that role, not “the database” in general. SQL: select pg_sleep($1)."
+                - generic [ref=f95e134]:
+                  - generic [ref=f95e135]:
+                    - generic [ref=f95e136]: DBA risk
+                    - generic [ref=f95e137]: standing recovery / config
+                  - generic [ref=f95e138]: DBA risk · recovery chain broken
+                  - generic "Who owns this lane" [ref=f95e140]: Page · DBA — recovery chain or config/jobs
+                  - paragraph [ref=f95e141]: WAL archive · Archive off. Live traffic may look fine — restore would fail. Not the cause of “slow right now,” but highest DBA risk.
+              - generic [ref=f95e142]:
+                - link "Recovery 0/100" [ref=f95e143] [cursor=pointer]:
+                  - /url: /instances/6311/backups
+                - link "No active locks" [ref=f95e144] [cursor=pointer]:
+                  - /url: /instances/6311/locks
+                - link "Host↔DB calm" [ref=f95e145] [cursor=pointer]:
+                  - /url: /instances/6311/host
+                - link "Noisy 98% DB time" [ref=f95e146] [cursor=pointer]:
+                  - /url: /instances/6311/queries/-8886085649470066503
+              - generic [ref=f95e147]:
+                - generic [ref=f95e148]:
+                  - generic [ref=f95e149]: Lock story
+                  - generic [ref=f95e150]: No active lock episodes in the last sampling window.
+                - generic [ref=f95e151]:
+                  - generic [ref=f95e152]: Host ↔ DB I/O
+                  - generic [ref=f95e153]:
+                    - generic [ref=f95e154]: DB I/O waits 52% while host iowait is only 1% — more likely buffer/cache or query shape than raw disk.
+                    - generic [ref=f95e155]:
+                      - generic [ref=f95e156]: iowait 1%
+                      - generic [ref=f95e157]: DB I/O share 52%
+                    - link "Host detail →" [ref=f95e158] [cursor=pointer]:
+                      - /url: /instances/6311/host
+                - generic [ref=f95e159]:
+                  - generic [ref=f95e160]: Recovery readiness
+                  - generic [ref=f95e161]:
+                    - generic [ref=f95e162]: Recovery 0/100
+                    - generic [ref=f95e164]: WAL archive · Archive off
+                    - link "Backups / RPO →" [ref=f95e165] [cursor=pointer]:
+                      - /url: /instances/6311/backups
+                - generic [ref=f95e166]:
+                  - generic [ref=f95e167]: Change radar
+                  - generic [ref=f95e168]: No pending settings or failed/disabled jobs in inventory.
+              - generic [ref=f95e169]:
+                - generic [ref=f95e170]:
+                  - generic [ref=f95e171]: Query budget · noisy neighbor
+                  - generic [ref=f95e172]: 98% of DB time
+                - generic [ref=f95e173]: Top statement is 98% of DB time (1 calls) as tomy.berrios
+                - generic [ref=f95e174]: select pg_sleep($1)
+                - link "Inspect statement →" [ref=f95e175] [cursor=pointer]:
+                  - /url: /instances/6311/queries/-8886085649470066503
+  - alert [ref=f95e176]

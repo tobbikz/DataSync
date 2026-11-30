@@ -1,0 +1,263 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]: Console without authentication · set BUHO_AUTH_SECRET before exposing it
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e6]:
+        - generic [ref=e7]:
+          - button "Open menu" [ref=e8] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=e12] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=e16]:
+              - generic [ref=e17]: Búho
+              - generic [ref=e18]: v1.6.0
+          - navigation "Product space" [ref=e19]:
+            - link "Databases" [ref=e20] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=e21] [cursor=pointer]:
+              - /url: /observability/services
+        - button "Admin" [ref=e24] [cursor=pointer]
+      - navigation "Sections" [ref=e27]:
+        - link "Services" [ref=e28] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=e29] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=e30] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=e31] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=e32] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=e33] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=e34] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=e35] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=e36]:
+      - complementary [ref=e38]:
+        - generic [ref=e39]: Observability
+        - navigation "Observability navigation" [ref=e40]:
+          - link "Services" [ref=e41] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=e43] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=e45] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=e47] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=e49] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=e51] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=e53] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=e55] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=e57]:
+            - generic [ref=e58]: Security
+            - link "Dashboards" [ref=e59] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=e61] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=e63] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=e65] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=e67] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=e69] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=e71]: Ops
+          - link "App alerts" [ref=e72] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=e74] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=e76] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "RPO" [ref=e78] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=e80]: Views
+          - link "Service map" [ref=e81] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=e83] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=e85]: Services (probes)
+        - navigation [ref=e86]:
+          - link "orders-api 50" [ref=e87] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=e89]: orders-api
+            - generic [ref=e90]: "50"
+          - link "buho-console 100" [ref=e91] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=e93]: buho-console
+            - generic [ref=e94]: "100"
+          - link "httpbin-probe 100" [ref=e95] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=e97]: httpbin-probe
+            - generic [ref=e98]: "100"
+      - main [ref=e99]:
+        - generic [ref=e100]:
+          - generic [ref=e101]:
+            - generic [ref=e102]:
+              - paragraph [ref=e103]: Observability · Probes
+              - heading "Probes" [level=1] [ref=e104]
+              - paragraph [ref=e105]: HTTP black-box checks · not APM
+            - generic [ref=e106]:
+              - link "Add APM" [ref=e107] [cursor=pointer]:
+                - /url: /observability/apm/setup
+              - link "Services · PROBES" [ref=e108] [cursor=pointer]:
+                - /url: /observability/services?lens=probes
+          - generic [ref=e109]:
+            - generic [ref=e110]:
+              - button "Add probe" [ref=e111] [cursor=pointer]
+              - button "Live probes" [ref=e112] [cursor=pointer]
+            - generic [ref=e113]:
+              - textbox "Filter · e.g. status:up path:/api orders-api" [ref=e114]
+              - generic [ref=e115]:
+                - strong [ref=e116]: "31"
+                - text: hits
+            - generic [ref=e117]: Availability (last 60m)
+            - generic [ref=e122]:
+              - complementary [ref=e123]:
+                - generic [ref=e124]: Fields
+                - generic [ref=e126]:
+                  - button "status:up" [ref=e127] [cursor=pointer]
+                  - button "status:down" [ref=e128] [cursor=pointer]
+                  - button "status:slow" [ref=e129] [cursor=pointer]
+                  - button "path:/api" [ref=e130] [cursor=pointer]
+                  - button "path:/admin" [ref=e131] [cursor=pointer]
+                  - button "clear" [ref=e132] [cursor=pointer]
+                  - generic [ref=e133]:
+                    - generic [ref=e134]: Depends on
+                    - generic [ref=e136]:
+                      - button "PostgreSQL datalake-local 127.0.0.1:5435 3" [ref=e137] [cursor=pointer]:
+                        - generic [ref=e142]:
+                          - generic [ref=e143]: PostgreSQL
+                          - generic [ref=e144]: datalake-local
+                          - generic [ref=e145]: 127.0.0.1:5435
+                        - generic [ref=e146]: "3"
+                      - generic [ref=e147]:
+                        - generic [ref=e148]: used by
+                        - generic [ref=e149]:
+                          - button "buho-console" [ref=e150] [cursor=pointer]
+                          - button "httpbin-probe" [ref=e157] [cursor=pointer]
+                          - button "orders-api" [ref=e164] [cursor=pointer]
+              - generic [ref=e171]:
+                - generic [ref=e172]:
+                  - generic [ref=e173]: Documents
+                  - generic [ref=e174]: Live probe samples
+                  - generic "Row color legend" [ref=e175]:
+                    - generic [ref=e176]: Up
+                    - generic [ref=e178]: Slow
+                    - generic [ref=e180]: Down
+                - generic [ref=e182]:
+                  - generic [ref=e183]:
+                    - button "200 buho-console / tendencia 857 ms" [ref=e184] [cursor=pointer]:
+                      - generic [ref=e187]:
+                        - generic [ref=e188]: "200"
+                        - link "buho-console" [ref=e190]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=e191]: /
+                        - generic "Latency trend" [ref=e192]:
+                          - img "tendencia" [ref=e193]
+                        - generic [ref=e197]: 857 ms
+                    - button "200 buho-console /admin/alerts tendencia 688 ms" [ref=e198] [cursor=pointer]:
+                      - generic [ref=e201]:
+                        - generic [ref=e202]: "200"
+                        - link "buho-console" [ref=e204]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=e205]: /admin/alerts
+                        - generic "Latency trend" [ref=e206]:
+                          - img "tendencia" [ref=e207]
+                        - generic [ref=e211]: 688 ms
+                    - button "200 buho-console /admin/audit tendencia 506 ms" [ref=e212] [cursor=pointer]:
+                      - generic [ref=e215]:
+                        - generic [ref=e216]: "200"
+                        - link "buho-console" [ref=e218]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=e219]: /admin/audit
+                        - generic "Latency trend" [ref=e220]:
+                          - img "tendencia" [ref=e221]
+                        - generic [ref=e225]: 506 ms
+                    - button "200 buho-console /admin/discovery tendencia 647 ms" [ref=e226] [cursor=pointer]:
+                      - generic [ref=e229]:
+                        - generic [ref=e230]: "200"
+                        - link "buho-console" [ref=e232]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=e233]: /admin/discovery
+                        - generic "Latency trend" [ref=e234]:
+                          - img "tendencia" [ref=e235]
+                        - generic [ref=e239]: 647 ms
+                    - button "200 buho-console /admin/instances tendencia 537 ms" [ref=e240] [cursor=pointer]:
+                      - generic [ref=e243]:
+                        - generic [ref=e244]: "200"
+                        - link "buho-console" [ref=e246]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=e247]: /admin/instances
+                        - generic "Latency trend" [ref=e248]:
+                          - img "tendencia" [ref=e249]
+                        - generic [ref=e253]: 537 ms
+                    - button "200 buho-console /admin/retention tendencia 723 ms" [ref=e254] [cursor=pointer]:
+                      - generic [ref=e257]:
+                        - generic [ref=e258]: "200"
+                        - link "buho-console" [ref=e260]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=e261]: /admin/retention
+                        - generic "Latency trend" [ref=e262]:
+                          - img "tendencia" [ref=e263]
+                        - generic [ref=e267]: 723 ms
+                    - button "200 buho-console /admin/users tendencia 563 ms" [ref=e268] [cursor=pointer]:
+                      - generic [ref=e271]:
+                        - generic [ref=e272]: "200"
+                        - link "buho-console" [ref=e274]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=e275]: /admin/users
+                        - generic "Latency trend" [ref=e276]:
+                          - img "tendencia" [ref=e277]
+                        - generic [ref=e281]: 563 ms
+                    - button "200 buho-console /alerts tendencia 860 ms" [ref=e282] [cursor=pointer]:
+                      - generic [ref=e285]:
+                        - generic [ref=e286]: "200"
+                        - link "buho-console" [ref=e288]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=e289]: /alerts
+                        - generic "Latency trend" [ref=e290]:
+                          - img "tendencia" [ref=e291]
+                        - generic [ref=e295]: 860 ms
+                    - button "200 buho-console /api/admin/get-started-status tendencia 409 ms" [ref=e296] [cursor=pointer]:
+                      - generic [ref=e299]:
+                        - generic [ref=e300]: "200"
+                        - link "buho-console" [ref=e302]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=e303]: /api/admin/get-started-status
+                        - generic "Latency trend" [ref=e304]:
+                          - img "tendencia" [ref=e305]
+                        - generic [ref=e309]: 409 ms
+                    - button "200 buho-console /api/flow-live tendencia 408 ms" [ref=e310] [cursor=pointer]:
+                      - generic [ref=e313]:
+                        - generic [ref=e314]: "200"
+                        - link "buho-console" [ref=e316]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=e317]: /api/flow-live
+                        - generic "Latency trend" [ref=e318]:
+                          - img "tendencia" [ref=e319]
+                        - generic [ref=e323]: 408 ms
+                  - generic [ref=e324]:
+                    - generic [ref=e325]:
+                      - text: Showing
+                      - strong [ref=e326]: "1"
+                      - text: –
+                      - strong [ref=e327]: "10"
+                      - text: of
+                      - strong [ref=e328]: "31"
+                      - text: · use Prev/Next to browse
+                    - generic [ref=e329]:
+                      - generic [ref=e330]:
+                        - text: Per page
+                        - combobox "Per page" [ref=e331] [cursor=pointer]:
+                          - option "5"
+                          - option "10" [selected]
+                      - button "Prev" [disabled] [ref=e332]
+                      - generic [ref=e333]: 1 / 4
+                      - button "Next" [ref=e334] [cursor=pointer]
+  - button "Open Next.js Dev Tools" [ref=e340] [cursor=pointer]

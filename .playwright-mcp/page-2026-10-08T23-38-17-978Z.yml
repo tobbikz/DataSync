@@ -1,0 +1,146 @@
+- generic [active] [ref=f169e1]:
+  - generic [ref=f169e2]:
+    - banner [ref=f169e3]:
+      - generic [ref=f169e5]:
+        - generic [ref=f169e6]:
+          - button "Open menu" [ref=f169e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f169e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f169e15]:
+              - generic [ref=f169e16]: Búho
+              - generic [ref=f169e17]: v1.6.0
+          - navigation "Product space" [ref=f169e18]:
+            - link "Databases" [ref=f169e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f169e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f169e21]:
+          - button "Admin" [ref=f169e23] [cursor=pointer]
+          - generic [ref=f169e26]:
+            - generic [aria-hidden] [ref=f169e28]: T
+            - button "Sign out" [ref=f169e30] [cursor=pointer]
+      - navigation "Sections" [ref=f169e31]:
+        - link "Add database" [ref=f169e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f169e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f169e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f169e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f169e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f169e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f169e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f169e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f169e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f169e41]:
+      - complementary [ref=f169e43]:
+        - generic [ref=f169e44]: Instances
+        - navigation [ref=f169e45]:
+          - generic [ref=f169e46]:
+            - generic [ref=f169e47]: prod
+            - link "brain 100" [ref=f169e48] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f169e50]: brain
+              - generic [ref=f169e51]: "100"
+      - button "Close navigation"
+      - main [ref=f169e52]:
+        - generic [ref=f169e53]:
+          - generic [ref=f169e54]:
+            - link "Fleet" [ref=f169e56] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f169e57]:
+              - generic [ref=f169e58]: /
+              - link "brain" [ref=f169e59] [cursor=pointer]:
+                - /url: /instances/6311
+            - generic [ref=f169e60]:
+              - generic [ref=f169e61]: /
+              - generic [ref=f169e62]: Queries
+          - generic [ref=f169e63]:
+            - button "Pause auto-refresh" [ref=f169e64] [cursor=pointer]
+            - button "Refresh now" [ref=f169e68] [cursor=pointer]
+        - generic [ref=f169e72]:
+          - generic [ref=f169e73]:
+            - generic [ref=f169e74]:
+              - heading "Queries · brain" [level=1] [ref=f169e75]
+              - paragraph [ref=f169e76]: Live sessions from the latest sample (every ~10s) — what is running right now, not a historical ranking.
+            - generic [ref=f169e77]:
+              - link "Top queries" [ref=f169e78] [cursor=pointer]:
+                - /url: /instances/6311/queries?w=1h&order=time
+              - link "Live" [ref=f169e79] [cursor=pointer]:
+                - /url: /instances/6311/queries?w=1h&order=time&vista=live
+          - navigation "Instance sections" [ref=f169e80]:
+            - group "On-call" [ref=f169e81]:
+              - link "Overview" [ref=f169e83] [cursor=pointer]:
+                - /url: /instances/6311
+              - link "Analysis" [ref=f169e84] [cursor=pointer]:
+                - /url: /instances/6311/analysis
+              - link "Sessions" [ref=f169e85] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+              - link "Locks" [ref=f169e86] [cursor=pointer]:
+                - /url: /instances/6311/locks
+              - link "Replication" [ref=f169e87] [cursor=pointer]:
+                - /url: /instances/6311/replication
+              - link "Log" [ref=f169e88] [cursor=pointer]:
+                - /url: /instances/6311/logs
+            - group "Workload" [ref=f169e89]:
+              - link "Queries" [ref=f169e91] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - link "Indexes" [ref=f169e92] [cursor=pointer]:
+                - /url: /instances/6311/indexes
+            - group "Model" [ref=f169e93]:
+              - link "Flow" [ref=f169e95] [cursor=pointer]:
+                - /url: /instances/6311/flow
+              - link "ORM" [ref=f169e96] [cursor=pointer]:
+                - /url: /instances/6311/orm
+            - group "Storage" [ref=f169e97]:
+              - link "Vacuum" [ref=f169e99] [cursor=pointer]:
+                - /url: /instances/6311/vacuum
+              - link "Capacity" [ref=f169e100] [cursor=pointer]:
+                - /url: /instances/6311/capacity
+              - link "Host" [ref=f169e101] [cursor=pointer]:
+                - /url: /instances/6311/host
+              - link "Backups" [ref=f169e102] [cursor=pointer]:
+                - /url: /instances/6311/backups
+              - link "Extensions" [ref=f169e103] [cursor=pointer]:
+                - /url: /instances/6311/extensions
+              - link "Inventory" [ref=f169e104] [cursor=pointer]:
+                - /url: /instances/6311/inventory
+          - generic [ref=f169e105]:
+            - generic [ref=f169e106]:
+              - generic [ref=f169e107]: Live queries · 10/8/2026, 5:27:36 PM
+              - generic [ref=f169e108]: 1 session(s) · sampling ~10s
+            - generic [ref=f169e109]:
+              - table [ref=f169e111]:
+                - rowgroup [ref=f169e112]:
+                  - row [ref=f169e113]:
+                    - columnheader "PID" [ref=f169e114]
+                    - columnheader "State" [ref=f169e115]
+                    - columnheader "Waiting" [ref=f169e116]
+                    - columnheader "Application" [ref=f169e117]
+                    - columnheader "Role" [ref=f169e118]
+                    - columnheader "Query" [ref=f169e119]
+                    - columnheader "Txn" [ref=f169e120]
+                    - columnheader "SQL" [ref=f169e121]
+                - rowgroup [ref=f169e122]:
+                  - row [ref=f169e123]:
+                    - cell "2620940" [ref=f169e124]
+                    - cell "active" [ref=f169e125]
+                    - cell "IO · WalSync" [ref=f169e126]:
+                      - generic "Waiting on disk. If it dominates, either cache memory is short or storage cannot keep up." [ref=f169e127]: IO · WalSync
+                    - cell "pg_restore" [ref=f169e128]
+                    - cell "tomy.berrios" [ref=f169e129]
+                    - cell "1.0 s" [ref=f169e130]
+                    - cell "1.0 s" [ref=f169e131]
+                    - cell "CREATE SEQUENCE superset.row_level_security_filters_id_seq AS integer START WITH 1 INCREMENT BY 1 NO MINVALUE NO MAXVALUE CACHE 1;" [ref=f169e132]
+              - paragraph [ref=f169e133]:
+                - text: Hover a wait tag for what it means. For wait profiles over time, use
+                - link "Sessions" [ref=f169e134] [cursor=pointer]:
+                  - /url: /instances/6311/sessions
+                - text: .
+  - alert [ref=f169e135]

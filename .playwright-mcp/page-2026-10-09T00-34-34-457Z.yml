@@ -1,0 +1,250 @@
+- generic [active] [ref=f191e1]:
+  - generic [ref=f191e2]:
+    - banner [ref=f191e3]:
+      - generic [ref=f191e5]:
+        - generic [ref=f191e6]:
+          - button "Open menu" [ref=f191e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f191e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f191e15]:
+              - generic [ref=f191e16]: Búho
+              - generic [ref=f191e17]: v1.6.0
+          - navigation "Product space" [ref=f191e18]:
+            - link "Databases" [ref=f191e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f191e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f191e21]:
+          - button "Admin" [ref=f191e23] [cursor=pointer]
+          - generic [ref=f191e26]:
+            - generic [aria-hidden] [ref=f191e28]: T
+            - button "Sign out" [ref=f191e30] [cursor=pointer]
+      - navigation "Sections" [ref=f191e31]:
+        - link "Add database" [ref=f191e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f191e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f191e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f191e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f191e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f191e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f191e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f191e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f191e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f191e41]:
+      - complementary [ref=f191e43]:
+        - generic [ref=f191e44]: Instances
+        - navigation [ref=f191e45]:
+          - generic [ref=f191e46]:
+            - generic [ref=f191e47]: untagged
+            - link "mssql-lab 0" [ref=f191e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f191e50]: mssql-lab
+              - generic [ref=f191e51]: "0"
+            - link "maria-1 49" [ref=f191e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f191e54]: maria-1
+              - generic [ref=f191e55]: "49"
+            - link "oracle-lab 71" [ref=f191e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f191e58]: oracle-lab
+              - generic [ref=f191e59]: "71"
+          - generic [ref=f191e60]:
+            - generic [ref=f191e61]: prod
+            - link "brain 99" [ref=f191e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f191e64]: brain
+              - generic [ref=f191e65]: "99"
+      - button "Close navigation"
+      - main [ref=f191e66]:
+        - generic [ref=f191e67]:
+          - generic [ref=f191e68]:
+            - link "Fleet" [ref=f191e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f191e71]:
+              - generic [ref=f191e72]: /
+              - link "mssql-lab" [ref=f191e73] [cursor=pointer]:
+                - /url: /instances/6324
+            - generic [ref=f191e74]:
+              - generic [ref=f191e75]: /
+              - generic [ref=f191e76]: Host
+          - generic [ref=f191e77]:
+            - button "Pause auto-refresh" [ref=f191e78] [cursor=pointer]
+            - button "Refresh now" [ref=f191e82] [cursor=pointer]
+        - generic [ref=f191e86]:
+          - generic [ref=f191e87]:
+            - generic [ref=f191e88]:
+              - heading "Host · mssql-lab" [level=1] [ref=f191e89]
+              - paragraph [ref=f191e90]: SQL Server process CPU and host RAM from DMVs (dm_os_sys_info / dm_os_sys_memory) — no SSH agent.
+            - generic [ref=f191e91]:
+              - link "15m" [ref=f191e92] [cursor=pointer]:
+                - /url: /instances/6324/host?w=15m
+              - link "1h" [ref=f191e93] [cursor=pointer]:
+                - /url: /instances/6324/host?w=1h
+              - link "6h" [ref=f191e94] [cursor=pointer]:
+                - /url: /instances/6324/host?w=6h
+              - link "24h" [ref=f191e95] [cursor=pointer]:
+                - /url: /instances/6324/host?w=24h
+              - link "7d" [ref=f191e96] [cursor=pointer]:
+                - /url: /instances/6324/host?w=7d
+          - navigation "Instance sections" [ref=f191e97]:
+            - group "On-call" [ref=f191e98]:
+              - link "Overview" [ref=f191e100] [cursor=pointer]:
+                - /url: /instances/6324
+              - link "Analysis" [ref=f191e101] [cursor=pointer]:
+                - /url: /instances/6324/analysis
+              - link "Sessions" [ref=f191e102] [cursor=pointer]:
+                - /url: /instances/6324/sessions
+              - link "Locks" [ref=f191e103] [cursor=pointer]:
+                - /url: /instances/6324/locks
+              - link "Replication" [ref=f191e104] [cursor=pointer]:
+                - /url: /instances/6324/replication
+              - link "Log" [ref=f191e105] [cursor=pointer]:
+                - /url: /instances/6324/logs
+            - group "Workload" [ref=f191e106]:
+              - link "Queries" [ref=f191e108] [cursor=pointer]:
+                - /url: /instances/6324/queries
+              - link "Procedures" [ref=f191e109] [cursor=pointer]:
+                - /url: /instances/6324/procedures
+              - link "Indexes" [ref=f191e110] [cursor=pointer]:
+                - /url: /instances/6324/indexes
+            - group "Model" [ref=f191e111]:
+              - link "Flow" [ref=f191e113] [cursor=pointer]:
+                - /url: /instances/6324/flow
+              - link "ORM" [ref=f191e114] [cursor=pointer]:
+                - /url: /instances/6324/orm
+            - group "Storage" [ref=f191e115]:
+              - link "Maintenance" [ref=f191e117] [cursor=pointer]:
+                - /url: /instances/6324/vacuum
+              - link "Capacity" [ref=f191e118] [cursor=pointer]:
+                - /url: /instances/6324/capacity
+              - link "Host" [ref=f191e119] [cursor=pointer]:
+                - /url: /instances/6324/host
+              - link "Backups" [ref=f191e120] [cursor=pointer]:
+                - /url: /instances/6324/backups
+              - link "Inventory" [ref=f191e121] [cursor=pointer]:
+                - /url: /instances/6324/inventory
+          - generic [ref=f191e122]:
+            - generic [ref=f191e123]:
+              - generic [ref=f191e124]:
+                - generic [ref=f191e125]: SQL Server CPU
+                - generic [ref=f191e126]: window 1h · raw samples · process vs all cores
+              - application [ref=f191e130]:
+                - generic [ref=f191e147]:
+                  - generic [ref=f191e148]:
+                    - generic [ref=f191e149]: 18:02
+                    - generic [ref=f191e151]: 18:07
+                    - generic [ref=f191e153]: 18:13
+                    - generic [ref=f191e155]: 18:18
+                    - generic [ref=f191e157]: 18:22
+                    - generic [ref=f191e159]: 18:26
+                    - generic [ref=f191e161]: 18:30
+                    - generic [ref=f191e163]: 18:34
+                  - generic [ref=f191e165]:
+                    - generic [ref=f191e166]: 0.0%
+                    - generic [ref=f191e168]: 0.0%
+                    - generic [ref=f191e170]: 0.1%
+                    - generic [ref=f191e172]: 0.1%
+                    - generic [ref=f191e174]: 0.1%
+            - generic [ref=f191e176]:
+              - generic [ref=f191e177]:
+                - generic [ref=f191e178]: Memory
+                - generic [ref=f191e179]: window 1h · raw samples · host + process + buffer/target
+              - generic [ref=f191e182]:
+                - list [ref=f191e184]:
+                  - listitem [ref=f191e185]:
+                    - img "Buffer / target % legend icon" [ref=f191e186]
+                    - text: Buffer / target %
+                  - listitem [ref=f191e187]:
+                    - img "Host RAM % legend icon" [ref=f191e188]
+                    - text: Host RAM %
+                  - listitem [ref=f191e189]:
+                    - img "SQL process % legend icon" [ref=f191e190]
+                    - text: SQL process %
+                - application [ref=f191e191]:
+                  - generic [ref=f191e212]:
+                    - generic [ref=f191e213]:
+                      - generic [ref=f191e214]: 18:02
+                      - generic [ref=f191e216]: 18:07
+                      - generic [ref=f191e218]: 18:13
+                      - generic [ref=f191e220]: 18:18
+                      - generic [ref=f191e222]: 18:22
+                      - generic [ref=f191e224]: 18:26
+                      - generic [ref=f191e226]: 18:30
+                      - generic [ref=f191e228]: 18:34
+                    - generic [ref=f191e230]:
+                      - generic [ref=f191e231]: 0.0%
+                      - generic [ref=f191e233]: 15.0%
+                      - generic [ref=f191e235]: 30.0%
+                      - generic [ref=f191e237]: 45.0%
+                      - generic [ref=f191e239]: 60.0%
+          - generic [ref=f191e242]:
+            - generic [ref=f191e243]:
+              - generic [ref=f191e244]: Session state mix
+              - generic [ref=f191e245]: window 1h · raw samples · dm_exec_sessions
+            - generic [ref=f191e248]:
+              - list [ref=f191e250]:
+                - listitem [ref=f191e251]:
+                  - img "Runnable legend icon" [ref=f191e252]
+                  - text: Runnable
+                - listitem [ref=f191e253]:
+                  - img "Running legend icon" [ref=f191e254]
+                  - text: Running
+                - listitem [ref=f191e255]:
+                  - img "Sleeping legend icon" [ref=f191e256]
+                  - text: Sleeping
+              - application [ref=f191e257]:
+                - generic [ref=f191e278]:
+                  - generic [ref=f191e279]:
+                    - generic [ref=f191e280]: 18:02
+                    - generic [ref=f191e282]: 18:07
+                    - generic [ref=f191e284]: 18:13
+                    - generic [ref=f191e286]: 18:18
+                    - generic [ref=f191e288]: 18:22
+                    - generic [ref=f191e290]: 18:26
+                    - generic [ref=f191e292]: 18:30
+                    - generic [ref=f191e294]: 18:34
+                  - generic [ref=f191e296]:
+                    - generic [ref=f191e297]: "0"
+                    - generic [ref=f191e299]: "0.4"
+                    - generic [ref=f191e301]: "0.8"
+                    - generic [ref=f191e303]: "1.2"
+                    - generic [ref=f191e305]: "1.6"
+          - generic [ref=f191e308]:
+            - generic [ref=f191e309]:
+              - generic [ref=f191e310]: Worker pool
+              - generic [ref=f191e311]: window 1h · raw samples
+            - generic [ref=f191e314]:
+              - list [ref=f191e316]:
+                - listitem [ref=f191e317]:
+                  - img "Active workers legend icon" [ref=f191e318]
+                  - text: Active workers
+                - listitem [ref=f191e319]:
+                  - img "Work queue legend icon" [ref=f191e320]
+                  - text: Work queue
+              - application [ref=f191e321]:
+                - generic [ref=f191e338]:
+                  - generic [ref=f191e339]:
+                    - generic [ref=f191e340]: 18:02
+                    - generic [ref=f191e342]: 18:07
+                    - generic [ref=f191e344]: 18:13
+                    - generic [ref=f191e346]: 18:18
+                    - generic [ref=f191e348]: 18:22
+                    - generic [ref=f191e350]: 18:26
+                    - generic [ref=f191e352]: 18:30
+                    - generic [ref=f191e354]: 18:34
+                  - generic [ref=f191e356]:
+                    - generic [ref=f191e357]: "0"
+                    - generic [ref=f191e359]: "25"
+                    - generic [ref=f191e361]: "50"
+                    - generic [ref=f191e363]: "75"
+                    - generic [ref=f191e365]: "100"
+  - alert [ref=f191e367]
+  - generic [aria-hidden] [ref=f191e368]: "25"

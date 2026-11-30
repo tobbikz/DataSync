@@ -1,0 +1,412 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - link "SCHEMALENS" [ref=e3] [cursor=pointer]:
+      - /url: /
+    - navigation "Primary" [ref=e4]:
+      - button "Overview" [ref=e5] [cursor=pointer]
+      - button "Catalog" [ref=e6] [cursor=pointer]
+      - button "Topology" [ref=e7] [cursor=pointer]
+      - button "Changelog" [ref=e8] [cursor=pointer]
+      - button "History" [ref=e9] [cursor=pointer]
+      - button "Diff" [ref=e10] [cursor=pointer]
+    - generic [ref=e11]:
+      - generic [ref=e12]: Target
+      - generic [ref=e13]: DEV
+      - generic "127.0.0.1:55433/schemalens" [ref=e46]
+    - generic [ref=e15]: v0.3.0
+  - generic [ref=e16]:
+    - generic [ref=e17]:
+      - generic [ref=e18]:
+        - heading "Change control" [level=1] [ref=e19]
+        - paragraph [ref=e20]: Promote schema safely · DEV → QA → STG → PROD · every changeSet needs rollback
+      - generic [ref=e21]:
+        - button "New change" [ref=e22] [cursor=pointer]
+        - button "Refresh" [ref=e23] [cursor=pointer]
+        - button "Validate" [ref=e24] [cursor=pointer]
+        - button "Dry-run" [ref=e25] [cursor=pointer]
+        - button "Update" [disabled] [ref=e26]
+        - button "Rollback 1" [ref=e27] [cursor=pointer]
+    - region "Promotion pipeline" [ref=e47]:
+      - generic [ref=e48]:
+        - generic [ref=e49]: Promotion pipeline
+        - generic [ref=e50]: Each dot = environment · green applied · amber pending · red blocked · ring = this console target
+      - list [ref=e51]:
+        - listitem [ref=e52]:
+          - button "DEV applied" [ref=e53] [cursor=pointer]:
+            - generic [ref=e55]: DEV
+            - generic [ref=e56]: applied
+        - listitem [ref=e57]:
+          - button "QA 10 await approval" [ref=e59] [cursor=pointer]:
+            - generic [ref=e61]: QA
+            - generic [ref=e62]: 10 await approval
+        - listitem [ref=e63]:
+          - button "STG 8 await approval" [ref=e65] [cursor=pointer]:
+            - generic [ref=e67]: STG
+            - generic [ref=e68]: 8 await approval
+        - listitem [ref=e69]:
+          - button "PROD 8 await approval" [ref=e71] [cursor=pointer]:
+            - generic [ref=e73]: PROD
+            - generic [ref=e74]: 8 await approval
+    - generic [ref=e28]:
+      - generic [ref=e29]:
+        - generic [ref=e30]: Total
+        - generic [ref=e31]: "13"
+        - generic [ref=e32]: changeSets in file
+      - generic [ref=e33]:
+        - generic [ref=e34]: Applied
+        - generic [ref=e35]: "13"
+        - generic [ref=e36]: on this target
+      - generic [ref=e37]:
+        - generic [ref=e38]: Pending
+        - generic [ref=e39]: "0"
+        - generic [ref=e40]: waiting update
+      - generic [ref=e41]:
+        - generic [ref=e42]: Blocked
+        - generic [ref=e43]: "0"
+        - generic [ref=e44]: gates / drift
+    - generic [ref=e75]:
+      - generic [ref=e76]:
+        - generic [ref=e77]:
+          - text: Environments
+          - generic "Liquibase contexts — which envs a changeSet is allowed to run in" [ref=e78]: "?"
+        - generic [ref=e79]:
+          - button "All" [ref=e80] [cursor=pointer]
+          - button "DEV" [ref=e81] [cursor=pointer]
+          - button "QA" [ref=e82] [cursor=pointer]
+          - button "STG" [ref=e83] [cursor=pointer]
+          - button "PROD" [ref=e84] [cursor=pointer]
+        - paragraph [ref=e85]:
+          - text: Filters which changeSets count as pending here. Console target is
+          - strong [ref=e86]: DEV
+          - text: (set SCHEMALENS_ENV).
+      - generic [ref=e87]:
+        - generic [ref=e88]:
+          - text: Labels
+          - generic "Optional tags on changeSets (e.g. core, demo) — not environments" [ref=e89]: "?"
+        - generic [ref=e90]:
+          - button "Any" [ref=e91] [cursor=pointer]
+          - button "core" [ref=e92] [cursor=pointer]
+          - button "demo" [ref=e93] [cursor=pointer]
+          - button "extra" [ref=e94] [cursor=pointer]
+          - button "target:schemalens.app_meta" [ref=e95] [cursor=pointer]
+          - button "ui-authored" [ref=e96] [cursor=pointer]
+      - generic [ref=e97]:
+        - generic [ref=e98]: Changelog lock
+        - generic [ref=e99]: FREE
+        - generic [ref=e100]: tag release-1
+    - generic [ref=e101]:
+      - generic [ref=e102]:
+        - generic [ref=e103]: Pending queue — what's blocking?
+        - list [ref=e106]:
+          - listitem [ref=e107] [cursor=pointer]:
+            - generic [ref=e108]:
+              - generic [ref=e109]: 001-app-meta
+              - generic [ref=e110]: AWAIT APPROVAL
+            - generic [ref=e111]: sql/001_app_meta.sql
+            - list "Pipeline position" [ref=e112]:
+              - listitem "DEV" [ref=e113]
+              - listitem "QA" [ref=e116]
+              - listitem "STG" [ref=e120]
+              - listitem "PROD" [ref=e124]
+            - generic [ref=e128]:
+              - generic [ref=e129]: Rollback
+              - generic [ref=e130]: Validate
+              - generic [ref=e131]: Approval
+              - generic [ref=e132]: Tag
+              - generic [ref=e133]: dev,qa,stg,prod
+            - list [ref=e134]:
+              - listitem [ref=e135]: Applied on DEV — approve to clear QA → STG → PROD
+              - listitem [ref=e136]: Run Validate before Update
+              - listitem [ref=e137]: Waiting approval for QA
+          - listitem [ref=e138] [cursor=pointer]:
+            - generic [ref=e139]:
+              - generic [ref=e140]: 002-app-meta-seed
+              - generic [ref=e141]: AWAIT APPROVAL
+            - generic [ref=e142]: sql/002_app_meta_seed.sql
+            - list "Pipeline position" [ref=e143]:
+              - listitem "DEV" [ref=e144]
+              - listitem "QA" [ref=e147]
+              - listitem "STG" [ref=e151]
+              - listitem "PROD" [ref=e155]
+            - generic [ref=e159]:
+              - generic [ref=e160]: Rollback
+              - generic [ref=e161]: Validate
+              - generic [ref=e162]: Approval
+              - generic [ref=e163]: Tag
+              - generic [ref=e164]: dev,qa,stg,prod
+            - list [ref=e165]:
+              - listitem [ref=e166]: Applied on DEV — approve to clear QA → STG → PROD
+              - listitem [ref=e167]: Run Validate before Update
+              - listitem [ref=e168]: Waiting approval for QA
+          - listitem [ref=e169] [cursor=pointer]:
+            - generic [ref=e170]:
+              - generic [ref=e171]: V1
+              - generic [ref=e172]: AWAIT APPROVAL
+            - generic [ref=e173]: V1__flyway_sample.sql
+            - list "Pipeline position" [ref=e174]:
+              - listitem "DEV" [ref=e175]
+              - listitem "QA" [ref=e178]
+              - listitem "STG" [ref=e182]
+              - listitem "PROD" [ref=e186]
+            - generic [ref=e190]:
+              - generic [ref=e191]: Rollback
+              - generic [ref=e192]: Validate
+              - generic [ref=e193]: Approval
+              - generic [ref=e194]: Tag
+              - generic [ref=e195]: "*"
+            - list [ref=e196]:
+              - listitem [ref=e197]: Applied on DEV — approve to clear QA → STG → PROD
+              - listitem [ref=e198]: Run Validate before Update
+              - listitem [ref=e199]: Waiting approval for QA
+          - listitem [ref=e200] [cursor=pointer]:
+            - generic [ref=e201]:
+              - generic [ref=e202]: V2
+              - generic [ref=e203]: AWAIT APPROVAL
+            - generic [ref=e204]: V2__after_tag.sql
+            - list "Pipeline position" [ref=e205]:
+              - listitem "DEV" [ref=e206]
+              - listitem "QA" [ref=e209]
+              - listitem "STG" [ref=e213]
+              - listitem "PROD" [ref=e217]
+            - generic [ref=e221]:
+              - generic [ref=e222]: Rollback
+              - generic [ref=e223]: Validate
+              - generic [ref=e224]: Approval
+              - generic [ref=e225]: Tag
+              - generic [ref=e226]: "*"
+            - list [ref=e227]:
+              - listitem [ref=e228]: Applied on DEV — approve to clear QA → STG → PROD
+              - listitem [ref=e229]: Run Validate before Update
+              - listitem [ref=e230]: Waiting approval for QA
+          - listitem [ref=e231] [cursor=pointer]:
+            - generic [ref=e232]:
+              - generic [ref=e233]: 010-extra
+              - generic [ref=e234]: AWAIT APPROVAL
+            - generic [ref=e235]: ../sql/010_extra.sql
+            - list "Pipeline position" [ref=e236]:
+              - listitem "DEV" [ref=e237]
+              - listitem "QA" [ref=e240]
+              - listitem "STG" [ref=e244]
+              - listitem "PROD" [ref=e248]
+            - generic [ref=e252]:
+              - generic [ref=e253]: Rollback
+              - generic [ref=e254]: Validate
+              - generic [ref=e255]: Approval
+              - generic [ref=e256]: Tag
+              - generic [ref=e257]: dev,qa,stg,prod
+            - list [ref=e258]:
+              - listitem [ref=e259]: Applied on DEV — approve to clear QA → STG → PROD
+              - listitem [ref=e260]: Run Validate before Update
+              - listitem [ref=e261]: Waiting approval for QA
+          - listitem [ref=e262] [cursor=pointer]:
+            - generic [ref=e263]:
+              - generic [ref=e264]: 003-drop-demo
+              - generic [ref=e265]: AWAIT APPROVAL
+              - generic [ref=e266]: DEST
+            - generic [ref=e267]: sql/003_drop_demo.sql
+            - list "Pipeline position" [ref=e268]:
+              - listitem "DEV" [ref=e269]
+              - listitem "QA" [ref=e272]
+              - listitem "STG" [ref=e276]
+              - listitem "PROD" [ref=e280]
+            - generic [ref=e284]:
+              - generic [ref=e285]: Rollback
+              - generic [ref=e286]: Validate
+              - generic [ref=e287]: Approval
+              - generic [ref=e288]: Tag
+              - generic [ref=e289]: dev
+            - list [ref=e290]:
+              - listitem [ref=e291]: Applied on DEV — approve to clear QA → STG → PROD
+              - listitem [ref=e292]: Run Validate before Update
+              - listitem [ref=e293]: Destructive DDL — click Approve promote
+              - listitem [ref=e294]: Waiting approval for QA
+          - listitem [ref=e295] [cursor=pointer]:
+            - generic [ref=e296]:
+              - generic [ref=e297]: 004-ui-author-notes
+              - generic [ref=e298]: AWAIT APPROVAL
+            - generic [ref=e299]: sql/004-ui-author-notes.sql
+            - list "Pipeline position" [ref=e300]:
+              - listitem "DEV" [ref=e301]
+              - listitem "QA" [ref=e304]
+              - listitem "STG" [ref=e308]
+              - listitem "PROD" [ref=e312]
+            - generic [ref=e316]:
+              - generic [ref=e317]: Rollback
+              - generic [ref=e318]: Validate
+              - generic [ref=e319]: Approval
+              - generic [ref=e320]: Tag
+              - generic [ref=e321]: dev,qa,stg,prod
+            - list [ref=e322]:
+              - listitem [ref=e323]: Applied on DEV — approve to clear QA → STG → PROD
+              - listitem [ref=e324]: Run Validate before Update
+              - listitem [ref=e325]: Waiting approval for QA
+          - listitem [ref=e326] [cursor=pointer]:
+            - generic [ref=e327]:
+              - generic [ref=e328]: 005-ui-qa-flag
+              - generic [ref=e329]: AWAIT APPROVAL
+            - generic [ref=e330]: sql/005-ui-qa-flag.sql
+            - list "Pipeline position" [ref=e331]:
+              - listitem "DEV" [ref=e332]
+              - listitem "QA" [ref=e335]
+              - listitem "STG" [ref=e339]
+              - listitem "PROD" [ref=e343]
+            - generic [ref=e347]:
+              - generic [ref=e348]: Rollback
+              - generic [ref=e349]: Validate
+              - generic [ref=e350]: Approval
+              - generic [ref=e351]: Tag
+              - generic [ref=e352]: dev,qa,stg,prod
+            - list [ref=e353]:
+              - listitem [ref=e354]: Applied on DEV — approve to clear QA → STG → PROD
+              - listitem [ref=e355]: Run Validate before Update
+              - listitem [ref=e356]: Waiting approval for QA
+          - listitem [ref=e357] [cursor=pointer]:
+            - generic [ref=e358]:
+              - generic [ref=e359]: 011-add-gov-flag
+              - generic [ref=e360]: AWAIT APPROVAL
+            - generic [ref=e361]: sql/011-add-gov-flag.sql
+            - list "Pipeline position" [ref=e362]:
+              - listitem "DEV" [ref=e363]
+              - listitem "QA" [ref=e366]
+              - listitem "STG" [ref=e370]
+              - listitem "PROD" [ref=e374]
+            - generic [ref=e378]:
+              - generic [ref=e379]: Rollback
+              - generic [ref=e380]: Validate
+              - generic [ref=e381]: Approval
+              - generic [ref=e382]: Tag
+              - generic [ref=e383]: dev
+            - list [ref=e384]:
+              - listitem [ref=e385]: Applied on DEV — approve to clear QA → STG → PROD
+              - listitem [ref=e386]: Run Validate before Update
+              - listitem [ref=e387]: Waiting approval for QA
+          - listitem [ref=e388] [cursor=pointer]:
+            - generic [ref=e389]:
+              - generic [ref=e390]: 012-add-gov-flag
+              - generic [ref=e391]: AWAIT APPROVAL
+            - generic [ref=e392]: sql/012-add-gov-flag.sql
+            - list "Pipeline position" [ref=e393]:
+              - listitem "DEV" [ref=e394]
+              - listitem "QA" [ref=e397]
+              - listitem "STG" [ref=e401]
+              - listitem "PROD" [ref=e405]
+            - generic [ref=e409]:
+              - generic [ref=e410]: Rollback
+              - generic [ref=e411]: Validate
+              - generic [ref=e412]: Approval
+              - generic [ref=e413]: Tag
+              - generic [ref=e414]: dev
+            - list [ref=e415]:
+              - listitem [ref=e416]: Applied on DEV — approve to clear QA → STG → PROD
+              - listitem [ref=e417]: Run Validate before Update
+              - listitem [ref=e418]: Waiting approval for QA
+          - listitem [ref=e419] [cursor=pointer]:
+            - generic [ref=e420]:
+              - generic [ref=e421]: 013-pipeline-demo-col
+              - generic [ref=e422]: AWAIT APPROVAL
+            - generic [ref=e423]: sql/013-pipeline-demo-col.sql
+            - list "Pipeline position" [ref=e424]:
+              - listitem "DEV" [ref=e425]
+              - listitem "QA" [ref=e428]
+              - listitem "STG" [ref=e432]
+              - listitem "PROD" [ref=e436]
+            - generic [ref=e440]:
+              - generic [ref=e441]: Rollback
+              - generic [ref=e442]: Validate
+              - generic [ref=e443]: Approval
+              - generic [ref=e444]: Tag
+              - generic [ref=e445]: dev,qa
+            - list [ref=e446]:
+              - listitem [ref=e447]: Applied on DEV — approve to clear QA → STG → PROD
+              - listitem [ref=e448]: Run Validate before Update
+              - listitem [ref=e449]: Waiting approval for QA
+          - listitem [ref=e450] [cursor=pointer]:
+            - generic [ref=e451]:
+              - generic [ref=e452]: 014-change-on-schemalens-app-meta
+              - generic [ref=e453]: AWAIT APPROVAL
+            - generic [ref=e454]: sql/014-change-on-schemalens-app-meta.sql
+            - list "Pipeline position" [ref=e455]:
+              - listitem "DEV" [ref=e456]
+              - listitem "QA" [ref=e459]
+              - listitem "STG" [ref=e463]
+              - listitem "PROD" [ref=e467]
+            - generic [ref=e471]:
+              - generic [ref=e472]: Rollback
+              - generic [ref=e473]: Validate
+              - generic [ref=e474]: Approval
+              - generic [ref=e475]: Tag
+              - generic [ref=e476]: dev,qa,stg,prod
+            - list [ref=e477]:
+              - listitem [ref=e478]: Applied on DEV — approve to clear QA → STG → PROD
+              - listitem [ref=e479]: Run Validate before Update
+              - listitem [ref=e480]: Waiting approval for QA
+          - listitem [ref=e481] [cursor=pointer]:
+            - generic [ref=e482]:
+              - generic [ref=e483]: 015-qa-ladder-demo
+              - generic [ref=e484]: AWAIT APPROVAL
+            - generic [ref=e485]: sql/015-qa-ladder-demo.sql
+            - list "Pipeline position" [ref=e486]:
+              - listitem "DEV" [ref=e487]
+              - listitem "QA" [ref=e490]
+              - listitem "STG" [ref=e494]
+              - listitem "PROD" [ref=e498]
+            - generic [ref=e502]:
+              - generic [ref=e503]: Rollback
+              - generic [ref=e504]: Validate
+              - generic [ref=e505]: Approval
+              - generic [ref=e506]: Tag
+              - generic [ref=e507]: dev,qa
+            - list [ref=e508]:
+              - listitem [ref=e509]: Applied on DEV — approve to clear QA → STG → PROD
+              - listitem [ref=e510]: Run Validate before Update
+              - listitem [ref=e511]: Waiting approval for QA
+      - generic [ref=e512]:
+        - generic [ref=e513]:
+          - generic [ref=e514]: SQL · 015-qa-ladder-demo
+          - button "Approve promote" [ref=e516] [cursor=pointer]
+        - generic [ref=e517]:
+          - generic [ref=e519]:
+            - generic [ref=e520]:
+              - term [ref=e521]: Schema
+              - definition [ref=e522]: schemalens
+            - generic [ref=e523]:
+              - term [ref=e524]: Table
+              - definition [ref=e525]: app_meta
+            - generic [ref=e526]:
+              - term [ref=e527]: Console
+              - definition [ref=e528]:
+                - generic [ref=e529]: DEV
+                - text: live target
+            - generic [ref=e530]:
+              - term [ref=e531]: Now
+              - definition [ref=e532]:
+                - generic [ref=e533]: Applied on DEV
+                - generic [ref=e534]: unlocked → QA (dev → qa)
+            - generic [ref=e535]:
+              - term [ref=e536]: Author
+              - definition [ref=e537]: author.dev
+          - generic [ref=e538]:
+            - generic [ref=e539]: Pipeline history
+            - list [ref=e540]:
+              - listitem [ref=e541]:
+                - strong [ref=e542]: syntax
+                - generic [ref=e543]: author.dev · 10/10/2026, 7:02:18 PM · ok
+              - listitem [ref=e544]:
+                - strong [ref=e545]: test
+                - generic [ref=e546]: author.dev · 10/10/2026, 7:02:18 PM · probe ok
+              - listitem [ref=e547]:
+                - strong [ref=e548]: apply dev
+                - generic [ref=e549]: author.dev · 10/10/2026, 7:02:18 PM · applied
+              - listitem [ref=e550]:
+                - strong [ref=e551]: request qa
+                - generic [ref=e552]: author.dev · 10/10/2026, 7:02:18 PM · Author requested QA approval
+              - listitem [ref=e553]:
+                - strong [ref=e554]: approved qa
+                - generic [ref=e555]: approver.qa · 10/10/2026, 7:02:18 PM · Approved promote to qa
+          - generic [ref=e557]:
+            - generic [ref=e558]: ✓ rollback.sql
+            - generic [ref=e559]: ✓ validated
+            - generic [ref=e560]: ✓ approved
+            - generic [ref=e561]: ✓ tag release-1
+          - code [ref=e563]: ALTER TABLE schemalens.app_meta ADD COLUMN IF NOT EXISTS qa_ladder int DEFAULT 0;
+  - alert [ref=e45]

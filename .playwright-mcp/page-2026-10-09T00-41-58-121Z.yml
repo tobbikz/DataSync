@@ -1,0 +1,431 @@
+- generic [active] [ref=f240e1]:
+  - generic [ref=f240e2]:
+    - banner [ref=f240e3]:
+      - generic [ref=f240e5]:
+        - generic [ref=f240e6]:
+          - button "Open menu" [ref=f240e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f240e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f240e15]:
+              - generic [ref=f240e16]: Búho
+              - generic [ref=f240e17]: v1.6.0
+          - navigation "Product space" [ref=f240e18]:
+            - link "Databases" [ref=f240e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f240e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f240e21]:
+          - button "Admin" [ref=f240e23] [cursor=pointer]
+          - generic [ref=f240e26]:
+            - generic [aria-hidden] [ref=f240e28]: T
+            - button "Sign out" [ref=f240e30] [cursor=pointer]
+      - navigation "Sections" [ref=f240e31]:
+        - link "Add database" [ref=f240e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f240e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f240e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f240e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f240e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f240e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f240e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f240e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f240e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f240e41]:
+      - complementary [ref=f240e43]:
+        - generic [ref=f240e44]: Instances
+        - navigation [ref=f240e45]:
+          - generic [ref=f240e46]:
+            - generic [ref=f240e47]: untagged
+            - link "mssql-lab 0" [ref=f240e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f240e50]: mssql-lab
+              - generic [ref=f240e51]: "0"
+            - link "maria-1 49" [ref=f240e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f240e54]: maria-1
+              - generic [ref=f240e55]: "49"
+            - link "oracle-lab 71" [ref=f240e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f240e58]: oracle-lab
+              - generic [ref=f240e59]: "71"
+          - generic [ref=f240e60]:
+            - generic [ref=f240e61]: prod
+            - link "brain 99" [ref=f240e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f240e64]: brain
+              - generic [ref=f240e65]: "99"
+      - button "Close navigation"
+      - main [ref=f240e66]:
+        - generic [ref=f240e67]:
+          - generic [ref=f240e68]:
+            - link "Fleet" [ref=f240e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f240e71]:
+              - generic [ref=f240e72]: /
+              - generic [ref=f240e73]: oracle-lab
+          - generic [ref=f240e74]:
+            - button "Pause auto-refresh" [ref=f240e75] [cursor=pointer]
+            - button "Refresh now" [ref=f240e79] [cursor=pointer]
+        - generic [ref=f240e83]:
+          - generic [ref=f240e84]:
+            - generic [ref=f240e85]:
+              - heading "oracle-lab" [level=1] [ref=f240e86]
+              - paragraph [ref=f240e87]: 127.0.0.1:1522/FREEPDB1
+              - generic [ref=f240e88]:
+                - generic [ref=f240e89]: LAB
+                - generic [ref=f240e90]: Oracle
+                - generic [ref=f240e91]: seen 10s ago
+            - generic [ref=f240e92]:
+              - link "15m" [ref=f240e93] [cursor=pointer]:
+                - /url: /instances/6338?w=15m
+              - link "1h" [ref=f240e94] [cursor=pointer]:
+                - /url: /instances/6338?w=1h
+              - link "6h" [ref=f240e95] [cursor=pointer]:
+                - /url: /instances/6338?w=6h
+              - link "24h" [ref=f240e96] [cursor=pointer]:
+                - /url: /instances/6338?w=24h
+              - link "7d" [ref=f240e97] [cursor=pointer]:
+                - /url: /instances/6338?w=7d
+          - navigation "Instance sections" [ref=f240e98]:
+            - group "On-call" [ref=f240e99]:
+              - link "Overview" [ref=f240e101] [cursor=pointer]:
+                - /url: /instances/6338
+              - link "Analysis" [ref=f240e102] [cursor=pointer]:
+                - /url: /instances/6338/analysis
+              - link "Sessions" [ref=f240e103] [cursor=pointer]:
+                - /url: /instances/6338/sessions
+              - link "Locks" [ref=f240e104] [cursor=pointer]:
+                - /url: /instances/6338/locks
+              - link "Replication" [ref=f240e105] [cursor=pointer]:
+                - /url: /instances/6338/replication
+              - link "Log" [ref=f240e106] [cursor=pointer]:
+                - /url: /instances/6338/logs
+            - group "Workload" [ref=f240e107]:
+              - link "Queries" [ref=f240e109] [cursor=pointer]:
+                - /url: /instances/6338/queries
+              - link "Slow queries" [ref=f240e110] [cursor=pointer]:
+                - /url: /instances/6338/slow-queries
+              - link "Indexes" [ref=f240e111] [cursor=pointer]:
+                - /url: /instances/6338/indexes
+            - group "Model" [ref=f240e112]:
+              - link "Flow" [ref=f240e114] [cursor=pointer]:
+                - /url: /instances/6338/flow
+              - link "ORM" [ref=f240e115] [cursor=pointer]:
+                - /url: /instances/6338/orm
+            - group "Storage" [ref=f240e116]:
+              - link "Capacity" [ref=f240e118] [cursor=pointer]:
+                - /url: /instances/6338/capacity
+              - link "Host" [ref=f240e119] [cursor=pointer]:
+                - /url: /instances/6338/host
+              - link "Backups" [ref=f240e120] [cursor=pointer]:
+                - /url: /instances/6338/backups
+              - link "Inventory" [ref=f240e121] [cursor=pointer]:
+                - /url: /instances/6338/inventory
+          - generic [ref=f240e122]:
+            - generic [ref=f240e123]:
+              - generic [ref=f240e124]:
+                - generic [ref=f240e125]: Sessions
+                - generic [ref=f240e126]: "1"
+                - generic [ref=f240e127]: 0.3% of max
+              - generic [ref=f240e128]:
+                - generic [ref=f240e129]: Active
+                - generic [ref=f240e130]: "1"
+              - generic [ref=f240e131]:
+                - generic [ref=f240e132]: Blocked
+                - generic [ref=f240e133]: "0"
+              - generic [ref=f240e134]:
+                - generic [ref=f240e135]: Buffer hit
+                - generic [ref=f240e136]: 99.5%
+              - generic [ref=f240e137]:
+                - generic [ref=f240e138]: SGA
+                - generic [ref=f240e139]: 1.5 GB
+                - generic [ref=f240e140]: PGA 5.0 MB
+              - generic [ref=f240e141]:
+                - generic [ref=f240e142]: Lib hit
+                - generic [ref=f240e143]: 95.3%
+              - generic [ref=f240e144]:
+                - generic [ref=f240e145]: Slow SQL
+                - generic [ref=f240e146]: "1"
+            - generic [ref=f240e147]:
+              - generic [ref=f240e148]:
+                - generic [ref=f240e149]: Sessions
+                - generic [ref=f240e150]: window 1h · raw samples
+              - generic [ref=f240e153]:
+                - list [ref=f240e155]:
+                  - listitem [ref=f240e156]:
+                    - img "Active legend icon" [ref=f240e157]
+                    - text: Active
+                  - listitem [ref=f240e158]:
+                    - img "Blocked legend icon" [ref=f240e159]
+                    - text: Blocked
+                  - listitem [ref=f240e160]:
+                    - img "Total legend icon" [ref=f240e161]
+                    - text: Total
+                - application [ref=f240e162]:
+                  - generic [ref=f240e177]:
+                    - generic [ref=f240e178]:
+                      - generic [ref=f240e179]: 18:05
+                      - generic [ref=f240e181]: 18:09
+                      - generic [ref=f240e183]: 18:16
+                      - generic [ref=f240e185]: 18:20
+                      - generic [ref=f240e187]: 18:24
+                      - generic [ref=f240e189]: 18:28
+                      - generic [ref=f240e191]: 18:32
+                      - generic [ref=f240e193]: 18:36
+                      - generic [ref=f240e195]: 18:41
+                    - generic [ref=f240e197]:
+                      - generic [ref=f240e198]: "0"
+                      - generic [ref=f240e200]: "0.3"
+                      - generic [ref=f240e202]: "0.6"
+                      - generic [ref=f240e204]: "0.9"
+                      - generic [ref=f240e206]: "1.2"
+            - generic [ref=f240e208]:
+              - generic [ref=f240e209]:
+                - generic [ref=f240e210]: Activity
+                - generic [ref=f240e211]: window 1h · raw samples
+              - generic [ref=f240e214]:
+                - list [ref=f240e216]:
+                  - listitem [ref=f240e217]:
+                    - img "Commits/s legend icon" [ref=f240e218]
+                    - text: Commits/s
+                  - listitem [ref=f240e219]:
+                    - img "Executes/s legend icon" [ref=f240e220]
+                    - text: Executes/s
+                  - listitem [ref=f240e221]:
+                    - img "Hard parses/s legend icon" [ref=f240e222]
+                    - text: Hard parses/s
+                  - listitem [ref=f240e223]:
+                    - img "Parses/s legend icon" [ref=f240e224]
+                    - text: Parses/s
+                  - listitem [ref=f240e225]:
+                    - img "Phys reads/s legend icon" [ref=f240e226]
+                    - text: Phys reads/s
+                - application [ref=f240e227]:
+                  - generic [ref=f240e254]:
+                    - generic [ref=f240e255]:
+                      - generic [ref=f240e256]: 18:01
+                      - generic [ref=f240e258]: 18:07
+                      - generic [ref=f240e260]: 18:16
+                      - generic [ref=f240e262]: 18:20
+                      - generic [ref=f240e264]: 18:24
+                      - generic [ref=f240e266]: 18:28
+                      - generic [ref=f240e268]: 18:32
+                      - generic [ref=f240e270]: 18:36
+                      - generic [ref=f240e272]: 18:41
+                    - generic [ref=f240e274]:
+                      - generic [ref=f240e275]: "0"
+                      - generic [ref=f240e277]: "60"
+                      - generic [ref=f240e279]: "120"
+                      - generic [ref=f240e281]: "180"
+                      - generic [ref=f240e283]: "240"
+            - generic [ref=f240e285]:
+              - generic [ref=f240e286]:
+                - generic [ref=f240e287]:
+                  - generic [ref=f240e288]: Memory & library cache
+                  - generic [ref=f240e289]: window 1h · raw samples
+                - generic [ref=f240e292]:
+                  - list [ref=f240e294]:
+                    - listitem [ref=f240e295]:
+                      - img "Lib hit % legend icon" [ref=f240e296]
+                      - text: Lib hit %
+                    - listitem [ref=f240e297]:
+                      - img "PGA legend icon" [ref=f240e298]
+                      - text: PGA
+                    - listitem [ref=f240e299]:
+                      - img "SGA legend icon" [ref=f240e300]
+                      - text: SGA
+                  - application [ref=f240e301]:
+                    - generic [ref=f240e316]:
+                      - generic [ref=f240e317]:
+                        - generic [ref=f240e318]: 18:05
+                        - generic [ref=f240e320]: 18:09
+                        - generic [ref=f240e322]: 18:16
+                        - generic [ref=f240e324]: 18:20
+                        - generic [ref=f240e326]: 18:24
+                        - generic [ref=f240e328]: 18:28
+                        - generic [ref=f240e330]: 18:32
+                        - generic [ref=f240e332]: 18:36
+                        - generic [ref=f240e334]: 18:41
+                      - generic [ref=f240e336]:
+                        - generic [ref=f240e337]: "0"
+                        - generic [ref=f240e339]: 450,000,000
+                        - generic [ref=f240e341]: 900,000,000
+                        - generic [ref=f240e343]: 1,350,000,000
+                        - generic [ref=f240e345]: 1,800,000,000
+              - generic [ref=f240e347]:
+                - generic [ref=f240e348]:
+                  - generic [ref=f240e349]: Temp / undo / hard parse %
+                  - generic [ref=f240e350]: window 1h · raw samples
+                - generic [ref=f240e353]:
+                  - list [ref=f240e355]:
+                    - listitem [ref=f240e356]:
+                      - img "Hard parse % legend icon" [ref=f240e357]
+                      - text: Hard parse %
+                    - listitem [ref=f240e358]:
+                      - img "Temp % legend icon" [ref=f240e359]
+                      - text: Temp %
+                    - listitem [ref=f240e360]:
+                      - img "Undo % legend icon" [ref=f240e361]
+                      - text: Undo %
+                  - application [ref=f240e362]:
+                    - generic [ref=f240e377]:
+                      - generic [ref=f240e378]:
+                        - generic [ref=f240e379]: 18:05
+                        - generic [ref=f240e381]: 18:09
+                        - generic [ref=f240e383]: 18:16
+                        - generic [ref=f240e385]: 18:20
+                        - generic [ref=f240e387]: 18:24
+                        - generic [ref=f240e389]: 18:28
+                        - generic [ref=f240e391]: 18:32
+                        - generic [ref=f240e393]: 18:36
+                        - generic [ref=f240e395]: 18:41
+                      - generic [ref=f240e397]:
+                        - generic [ref=f240e398]: "0"
+                        - generic [ref=f240e400]: "0.35"
+                        - generic [ref=f240e402]: "0.7"
+                        - generic [ref=f240e404]: "1.1"
+                        - generic [ref=f240e406]: "1.4"
+            - generic [ref=f240e408]:
+              - generic [ref=f240e409]:
+                - generic [ref=f240e410]: Findings
+                - generic [ref=f240e411]:
+                  - generic [ref=f240e412]: run 18:40:40
+                  - generic [ref=f240e413]:
+                    - button "All 12" [ref=f240e414] [cursor=pointer]
+                    - button "Critical 0" [ref=f240e415] [cursor=pointer]
+                    - button "Warnings 5" [ref=f240e416] [cursor=pointer]
+                    - button "Info 7" [ref=f240e417] [cursor=pointer]
+              - generic [ref=f240e418]:
+                - article [ref=f240e419]:
+                  - generic [ref=f240e420]: Warning
+                  - generic [ref=f240e422]:
+                    - generic [ref=f240e423]:
+                      - generic [ref=f240e424]: Archive log gap
+                      - generic [ref=f240e425]: oracle_archivelog_gap
+                    - paragraph [ref=f240e426]: "LOG_MODE=NOARCHIVELOG: no archivelog chain (PITR / standby risk)."
+                    - paragraph [ref=f240e427]: Enable ARCHIVELOG and configure FRA or LOG_ARCHIVE_DEST for backups and DG.
+                - article [ref=f240e428]:
+                  - generic [ref=f240e429]: Warning
+                  - generic [ref=f240e431]:
+                    - generic [ref=f240e432]:
+                      - generic [ref=f240e433]: Tablespace free space
+                      - generic [ref=f240e434]: SYSTEM
+                      - generic [ref=f240e435]: oracle_tablespace
+                    - paragraph [ref=f240e436]: Tablespace SYSTEM at 96.9% used.
+                    - paragraph [ref=f240e437]: Add a datafile or enable autoextend; purge obsolete segments.
+                - article [ref=f240e438]:
+                  - generic [ref=f240e439]: Warning
+                  - generic [ref=f240e441]:
+                    - generic [ref=f240e442]:
+                      - generic [ref=f240e443]: Tablespace free space
+                      - generic [ref=f240e444]: UNDOTBS1
+                      - generic [ref=f240e445]: oracle_tablespace
+                    - paragraph [ref=f240e446]: Tablespace UNDOTBS1 at 93.2% used.
+                    - paragraph [ref=f240e447]: Add a datafile or enable autoextend; purge obsolete segments.
+                - article [ref=f240e448]:
+                  - generic [ref=f240e449]: Warning
+                  - generic [ref=f240e451]:
+                    - generic [ref=f240e452]:
+                      - generic [ref=f240e453]: Undo tablespace pressure
+                      - generic [ref=f240e454]: UNDOTBS1
+                      - generic [ref=f240e455]: oracle_undo_tablespace
+                    - paragraph [ref=f240e456]: Undo tablespace UNDOTBS1 at 93.2% used.
+                    - paragraph [ref=f240e457]: Add datafile to undo tablespace; shorten long queries holding undo.
+                - article [ref=f240e458]:
+                  - generic [ref=f240e459]: Warning
+                  - generic [ref=f240e461]:
+                    - generic [ref=f240e462]:
+                      - generic [ref=f240e463]: Weak password profiles
+                      - generic [ref=f240e464]: DEFAULT
+                      - generic [ref=f240e465]: oracle_weak_password_policy
+                    - paragraph [ref=f240e466]: 2 password-related resources unset or unlimited.
+                    - paragraph [ref=f240e467]: Use a VERIFY_FUNCTION and finite PASSWORD_LIFE_TIME; avoid shared DEFAULT profile for apps.
+                - article [ref=f240e468]:
+                  - generic [ref=f240e469]: Info
+                  - generic [ref=f240e471]:
+                    - generic [ref=f240e472]:
+                      - generic [ref=f240e473]: Incoherent memory configuration
+                      - generic [ref=f240e474]: SGA+PGA
+                      - generic [ref=f240e475]: oracle_memory_config
+                    - paragraph [ref=f240e476]: Memory targets only 512 MB on 30.5 GB host.
+                    - paragraph [ref=f240e477]: Raise SGA/PGA on dedicated DB hosts if cache hit and temp spill are poor.
+                - article [ref=f240e478]:
+                  - generic [ref=f240e479]: Info
+                  - generic [ref=f240e481]:
+                    - generic [ref=f240e482]:
+                      - generic [ref=f240e483]: No idle / call timeouts
+                      - generic [ref=f240e484]: DEFAULT.CONNECT_TIME
+                      - generic [ref=f240e485]: oracle_missing_timeouts
+                    - paragraph [ref=f240e486]: limit=UNLIMITED.
+                    - paragraph [ref=f240e487]: Set finite IDLE_TIME on application profiles to shed leaked sessions.
+                - article [ref=f240e488]:
+                  - generic [ref=f240e489]: Info
+                  - generic [ref=f240e491]:
+                    - generic [ref=f240e492]:
+                      - generic [ref=f240e493]: No idle / call timeouts
+                      - generic [ref=f240e494]: DEFAULT.IDLE_TIME
+                      - generic [ref=f240e495]: oracle_missing_timeouts
+                    - paragraph [ref=f240e496]: limit=UNLIMITED.
+                    - paragraph [ref=f240e497]: Set finite IDLE_TIME on application profiles to shed leaked sessions.
+                - article [ref=f240e498]:
+                  - generic [ref=f240e499]: Info
+                  - generic [ref=f240e501]:
+                    - generic [ref=f240e502]:
+                      - generic [ref=f240e503]: No idle / call timeouts
+                      - generic [ref=f240e504]: ORA_CIS_PROFILE.CONNECT_TIME
+                      - generic [ref=f240e505]: oracle_missing_timeouts
+                    - paragraph [ref=f240e506]: limit=DEFAULT.
+                    - paragraph [ref=f240e507]: Set finite IDLE_TIME on application profiles to shed leaked sessions.
+                - article [ref=f240e508]:
+                  - generic [ref=f240e509]: Info
+                  - generic [ref=f240e511]:
+                    - generic [ref=f240e512]:
+                      - generic [ref=f240e513]: No idle / call timeouts
+                      - generic [ref=f240e514]: ORA_CIS_PROFILE.IDLE_TIME
+                      - generic [ref=f240e515]: oracle_missing_timeouts
+                    - paragraph [ref=f240e516]: limit=DEFAULT.
+                    - paragraph [ref=f240e517]: Set finite IDLE_TIME on application profiles to shed leaked sessions.
+              - generic [ref=f240e518]:
+                - generic [ref=f240e519]: 1–10 of 12
+                - generic [ref=f240e520]:
+                  - button "Prev" [disabled] [ref=f240e521]
+                  - generic [ref=f240e522]: 1/2
+                  - button "Next" [ref=f240e523] [cursor=pointer]
+            - generic [ref=f240e525]:
+              - heading "Current waits" [level=3] [ref=f240e526]
+              - paragraph [ref=f240e527]: window 1h · raw samples
+              - list [ref=f240e528]:
+                - listitem [ref=f240e529]:
+                  - generic [ref=f240e530]: Allocate CGA memory from OS
+                  - generic [ref=f240e531]: "1"
+                - listitem [ref=f240e532]:
+                  - generic [ref=f240e533]: SQL*Net message from client
+                  - generic [ref=f240e534]: "1"
+                - listitem [ref=f240e535]:
+                  - generic [ref=f240e536]: control file sequential read
+                  - generic [ref=f240e537]: "1"
+            - generic [ref=f240e538]:
+              - heading "Tablespaces" [level=3] [ref=f240e539]
+              - list [ref=f240e540]:
+                - listitem [ref=f240e541]:
+                  - generic [ref=f240e542]: SYSTEM
+                  - generic [ref=f240e543]: 289 MB
+                - listitem [ref=f240e544]:
+                  - generic [ref=f240e545]: SYSAUX
+                  - generic [ref=f240e546]: 286 MB
+                - listitem [ref=f240e547]:
+                  - generic [ref=f240e548]: UNDOTBS1
+                  - generic [ref=f240e549]: 10.3 MB
+                - listitem [ref=f240e550]:
+                  - generic [ref=f240e551]: USERS
+                  - generic [ref=f240e552]: 320 kB
+  - alert [ref=f240e553]
+  - generic [aria-hidden] [ref=f240e554]: "0.35"

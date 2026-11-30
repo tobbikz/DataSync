@@ -1,0 +1,464 @@
+- generic [active] [ref=f2e1]:
+  - generic [ref=f2e2]: Console without authentication · set BUHO_AUTH_SECRET before exposing it
+  - generic [ref=f2e3]:
+    - banner [ref=f2e4]:
+      - generic [ref=f2e6]:
+        - generic [ref=f2e7]:
+          - button "Open menu" [ref=f2e8] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f2e12] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f2e16]:
+              - generic [ref=f2e17]: Búho
+              - generic [ref=f2e18]: v1.6.0
+          - navigation "Product space" [ref=f2e19]:
+            - link "Databases" [ref=f2e20] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f2e21] [cursor=pointer]:
+              - /url: /observability/services
+        - button "Admin" [ref=f2e24] [cursor=pointer]
+      - navigation "Sections" [ref=f2e27]:
+        - link "Add database" [ref=f2e28] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f2e29] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f2e30] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f2e31] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f2e32] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f2e33] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f2e34] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f2e35] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f2e36] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f2e37]:
+      - complementary [ref=f2e39]:
+        - generic [ref=f2e40]: Instances
+        - navigation [ref=f2e41]:
+          - generic [ref=f2e42]:
+            - generic [ref=f2e43]: untagged
+            - link "maria-2 0" [ref=f2e44] [cursor=pointer]:
+              - /url: /instances/3143
+              - generic [ref=f2e46]: maria-2
+              - generic [ref=f2e47]: "0"
+            - link "maria-3 1" [ref=f2e48] [cursor=pointer]:
+              - /url: /instances/3144
+              - generic [ref=f2e50]: maria-3
+              - generic [ref=f2e51]: "1"
+            - link "oracle-lab 19" [ref=f2e52] [cursor=pointer]:
+              - /url: /instances/3274
+              - generic [ref=f2e54]: oracle-lab
+              - generic [ref=f2e55]: "19"
+            - link "maria-1 40" [ref=f2e56] [cursor=pointer]:
+              - /url: /instances/3142
+              - generic [ref=f2e58]: maria-1
+              - generic [ref=f2e59]: "40"
+            - link "redis-lab 54" [ref=f2e60] [cursor=pointer]:
+              - /url: /instances/3270
+              - generic [ref=f2e62]: redis-lab
+              - generic [ref=f2e63]: "54"
+            - link "elasticsearch-lab 68" [ref=f2e64] [cursor=pointer]:
+              - /url: /instances/3305
+              - generic [ref=f2e66]: elasticsearch-lab
+              - generic [ref=f2e67]: "68"
+            - link "maria-4 80" [ref=f2e68] [cursor=pointer]:
+              - /url: /instances/3145
+              - generic [ref=f2e70]: maria-4
+              - generic [ref=f2e71]: "80"
+            - link "cassandra-lab 100" [ref=f2e72] [cursor=pointer]:
+              - /url: /instances/3306
+              - generic [ref=f2e74]: cassandra-lab
+              - generic [ref=f2e75]: "100"
+            - link "mongo-lab 100" [ref=f2e76] [cursor=pointer]:
+              - /url: /instances/3250
+              - generic [ref=f2e78]: mongo-lab
+              - generic [ref=f2e79]: "100"
+          - generic [ref=f2e80]:
+            - generic [ref=f2e81]: lab
+            - link "datalake-local 55" [ref=f2e82] [cursor=pointer]:
+              - /url: /instances/3369
+              - generic [ref=f2e84]: datalake-local
+              - generic [ref=f2e85]: "55"
+            - link "standby-prueba 93" [ref=f2e86] [cursor=pointer]:
+              - /url: /instances/3370
+              - generic [ref=f2e88]: standby-prueba
+              - generic [ref=f2e89]: "93"
+      - button "Close navigation"
+      - main [ref=f2e90]:
+        - generic [ref=f2e91]:
+          - generic [ref=f2e92]:
+            - link "Fleet" [ref=f2e94] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f2e95]:
+              - generic [ref=f2e96]: /
+              - generic [ref=f2e97]: Alerts
+          - generic [ref=f2e98]:
+            - button "Pause auto-refresh" [ref=f2e99] [cursor=pointer]
+            - button "Refresh now" [ref=f2e103] [cursor=pointer]
+        - generic [ref=f2e107]:
+          - generic [ref=f2e108]:
+            - generic [ref=f2e109]:
+              - heading "Alerts" [level=1] [ref=f2e110]
+              - paragraph [ref=f2e111]: Findings from checks become alerts with hysteresis, silences, and webhook delivery. Configure channels under Admin → Alerts.
+            - generic [ref=f2e112]:
+              - link "Show resolved" [ref=f2e113] [cursor=pointer]:
+                - /url: /alerts?view=resolved
+              - link "Configure" [ref=f2e114] [cursor=pointer]:
+                - /url: /admin/alerts
+          - generic [ref=f2e115]:
+            - generic [ref=f2e116]:
+              - generic [ref=f2e117]: Firing
+              - generic [ref=f2e118]: "13"
+              - generic [ref=f2e119]: delivered or queued
+            - generic [ref=f2e120]:
+              - generic [ref=f2e121]: Pending
+              - generic [ref=f2e122]: "0"
+              - generic [ref=f2e123]: waiting for hysteresis
+            - generic [ref=f2e124]:
+              - generic [ref=f2e125]: Critical open
+              - generic [ref=f2e126]: "11"
+              - generic [ref=f2e127]: pending + firing
+          - generic [ref=f2e128]:
+            - generic [ref=f2e129]:
+              - generic [ref=f2e130]: Alert × day
+              - generic [ref=f2e131]: fire events · last 14 days
+            - generic [ref=f2e133]:
+              - table [ref=f2e134]:
+                - rowgroup [ref=f2e135]:
+                  - row [ref=f2e136]:
+                    - columnheader "check" [ref=f2e137]
+                    - columnheader "25" [ref=f2e138]
+                    - columnheader "26" [ref=f2e139]
+                    - columnheader "27" [ref=f2e140]
+                    - columnheader "28" [ref=f2e141]
+                    - columnheader "29" [ref=f2e142]
+                    - columnheader "30" [ref=f2e143]
+                    - columnheader "01" [ref=f2e144]
+                    - columnheader "02" [ref=f2e145]
+                    - columnheader "03" [ref=f2e146]
+                    - columnheader "04" [ref=f2e147]
+                    - columnheader "05" [ref=f2e148]
+                    - columnheader "06" [ref=f2e149]
+                    - columnheader "07" [ref=f2e150]
+                    - columnheader "08" [ref=f2e151]
+                - rowgroup [ref=f2e152]:
+                  - row [ref=f2e153]:
+                    - cell "instance_unreachable" [ref=f2e154]
+                    - cell "instance_unreachable · 2026-09-25 · 0 fire(s)" [ref=f2e155]
+                    - cell "instance_unreachable · 2026-09-26 · 0 fire(s)" [ref=f2e157]
+                    - cell "instance_unreachable · 2026-09-27 · 0 fire(s)" [ref=f2e159]
+                    - cell "instance_unreachable · 2026-09-28 · 0 fire(s)" [ref=f2e161]
+                    - cell "instance_unreachable · 2026-09-29 · 0 fire(s)" [ref=f2e163]
+                    - cell "instance_unreachable · 2026-09-30 · 0 fire(s)" [ref=f2e165]
+                    - cell "instance_unreachable · 2026-10-01 · 0 fire(s)" [ref=f2e167]
+                    - cell "instance_unreachable · 2026-10-02 · 0 fire(s)" [ref=f2e169]
+                    - cell "instance_unreachable · 2026-10-03 · 0 fire(s)" [ref=f2e171]
+                    - cell "instance_unreachable · 2026-10-04 · 1 fire(s)" [ref=f2e173]
+                    - cell "instance_unreachable · 2026-10-05 · 0 fire(s)" [ref=f2e175]
+                    - cell "instance_unreachable · 2026-10-06 · 0 fire(s)" [ref=f2e177]
+                    - cell "instance_unreachable · 2026-10-07 · 0 fire(s)" [ref=f2e179]
+                    - cell "instance_unreachable · 2026-10-08 · 1 fire(s)" [ref=f2e181]
+                  - row [ref=f2e183]:
+                    - cell "frequent_checkpoints" [ref=f2e184]
+                    - cell "frequent_checkpoints · 2026-09-25 · 1 fire(s)" [ref=f2e185]
+                    - cell "frequent_checkpoints · 2026-09-26 · 0 fire(s)" [ref=f2e187]
+                    - cell "frequent_checkpoints · 2026-09-27 · 0 fire(s)" [ref=f2e189]
+                    - cell "frequent_checkpoints · 2026-09-28 · 0 fire(s)" [ref=f2e191]
+                    - cell "frequent_checkpoints · 2026-09-29 · 0 fire(s)" [ref=f2e193]
+                    - cell "frequent_checkpoints · 2026-09-30 · 0 fire(s)" [ref=f2e195]
+                    - cell "frequent_checkpoints · 2026-10-01 · 0 fire(s)" [ref=f2e197]
+                    - cell "frequent_checkpoints · 2026-10-02 · 0 fire(s)" [ref=f2e199]
+                    - cell "frequent_checkpoints · 2026-10-03 · 0 fire(s)" [ref=f2e201]
+                    - cell "frequent_checkpoints · 2026-10-04 · 0 fire(s)" [ref=f2e203]
+                    - cell "frequent_checkpoints · 2026-10-05 · 0 fire(s)" [ref=f2e205]
+                    - cell "frequent_checkpoints · 2026-10-06 · 0 fire(s)" [ref=f2e207]
+                    - cell "frequent_checkpoints · 2026-10-07 · 0 fire(s)" [ref=f2e209]
+                    - cell "frequent_checkpoints · 2026-10-08 · 0 fire(s)" [ref=f2e211]
+                  - row [ref=f2e213]:
+                    - cell "stale_statistics" [ref=f2e214]
+                    - cell "stale_statistics · 2026-09-25 · 1 fire(s)" [ref=f2e215]
+                    - cell "stale_statistics · 2026-09-26 · 0 fire(s)" [ref=f2e217]
+                    - cell "stale_statistics · 2026-09-27 · 0 fire(s)" [ref=f2e219]
+                    - cell "stale_statistics · 2026-09-28 · 0 fire(s)" [ref=f2e221]
+                    - cell "stale_statistics · 2026-09-29 · 0 fire(s)" [ref=f2e223]
+                    - cell "stale_statistics · 2026-09-30 · 0 fire(s)" [ref=f2e225]
+                    - cell "stale_statistics · 2026-10-01 · 0 fire(s)" [ref=f2e227]
+                    - cell "stale_statistics · 2026-10-02 · 0 fire(s)" [ref=f2e229]
+                    - cell "stale_statistics · 2026-10-03 · 0 fire(s)" [ref=f2e231]
+                    - cell "stale_statistics · 2026-10-04 · 0 fire(s)" [ref=f2e233]
+                    - cell "stale_statistics · 2026-10-05 · 0 fire(s)" [ref=f2e235]
+                    - cell "stale_statistics · 2026-10-06 · 0 fire(s)" [ref=f2e237]
+                    - cell "stale_statistics · 2026-10-07 · 0 fire(s)" [ref=f2e239]
+                    - cell "stale_statistics · 2026-10-08 · 0 fire(s)" [ref=f2e241]
+                  - row [ref=f2e243]:
+                    - cell "inactive_replication_slot" [ref=f2e244]
+                    - cell "inactive_replication_slot · 2026-09-25 · 1 fire(s)" [ref=f2e245]
+                    - cell "inactive_replication_slot · 2026-09-26 · 0 fire(s)" [ref=f2e247]
+                    - cell "inactive_replication_slot · 2026-09-27 · 0 fire(s)" [ref=f2e249]
+                    - cell "inactive_replication_slot · 2026-09-28 · 0 fire(s)" [ref=f2e251]
+                    - cell "inactive_replication_slot · 2026-09-29 · 0 fire(s)" [ref=f2e253]
+                    - cell "inactive_replication_slot · 2026-09-30 · 0 fire(s)" [ref=f2e255]
+                    - cell "inactive_replication_slot · 2026-10-01 · 0 fire(s)" [ref=f2e257]
+                    - cell "inactive_replication_slot · 2026-10-02 · 0 fire(s)" [ref=f2e259]
+                    - cell "inactive_replication_slot · 2026-10-03 · 0 fire(s)" [ref=f2e261]
+                    - cell "inactive_replication_slot · 2026-10-04 · 0 fire(s)" [ref=f2e263]
+                    - cell "inactive_replication_slot · 2026-10-05 · 0 fire(s)" [ref=f2e265]
+                    - cell "inactive_replication_slot · 2026-10-06 · 0 fire(s)" [ref=f2e267]
+                    - cell "inactive_replication_slot · 2026-10-07 · 0 fire(s)" [ref=f2e269]
+                    - cell "inactive_replication_slot · 2026-10-08 · 0 fire(s)" [ref=f2e271]
+                  - row [ref=f2e273]:
+                    - cell "redundant_index_prefix" [ref=f2e274]
+                    - cell "redundant_index_prefix · 2026-09-25 · 1 fire(s)" [ref=f2e275]
+                    - cell "redundant_index_prefix · 2026-09-26 · 0 fire(s)" [ref=f2e277]
+                    - cell "redundant_index_prefix · 2026-09-27 · 0 fire(s)" [ref=f2e279]
+                    - cell "redundant_index_prefix · 2026-09-28 · 0 fire(s)" [ref=f2e281]
+                    - cell "redundant_index_prefix · 2026-09-29 · 0 fire(s)" [ref=f2e283]
+                    - cell "redundant_index_prefix · 2026-09-30 · 0 fire(s)" [ref=f2e285]
+                    - cell "redundant_index_prefix · 2026-10-01 · 0 fire(s)" [ref=f2e287]
+                    - cell "redundant_index_prefix · 2026-10-02 · 0 fire(s)" [ref=f2e289]
+                    - cell "redundant_index_prefix · 2026-10-03 · 0 fire(s)" [ref=f2e291]
+                    - cell "redundant_index_prefix · 2026-10-04 · 0 fire(s)" [ref=f2e293]
+                    - cell "redundant_index_prefix · 2026-10-05 · 0 fire(s)" [ref=f2e295]
+                    - cell "redundant_index_prefix · 2026-10-06 · 0 fire(s)" [ref=f2e297]
+                    - cell "redundant_index_prefix · 2026-10-07 · 0 fire(s)" [ref=f2e299]
+                    - cell "redundant_index_prefix · 2026-10-08 · 0 fire(s)" [ref=f2e301]
+                  - row [ref=f2e303]:
+                    - cell "es_disk" [ref=f2e304]
+                    - cell "es_disk · 2026-09-25 · 0 fire(s)" [ref=f2e305]
+                    - cell "es_disk · 2026-09-26 · 0 fire(s)" [ref=f2e307]
+                    - cell "es_disk · 2026-09-27 · 0 fire(s)" [ref=f2e309]
+                    - cell "es_disk · 2026-09-28 · 0 fire(s)" [ref=f2e311]
+                    - cell "es_disk · 2026-09-29 · 0 fire(s)" [ref=f2e313]
+                    - cell "es_disk · 2026-09-30 · 0 fire(s)" [ref=f2e315]
+                    - cell "es_disk · 2026-10-01 · 0 fire(s)" [ref=f2e317]
+                    - cell "es_disk · 2026-10-02 · 0 fire(s)" [ref=f2e319]
+                    - cell "es_disk · 2026-10-03 · 0 fire(s)" [ref=f2e321]
+                    - cell "es_disk · 2026-10-04 · 1 fire(s)" [ref=f2e323]
+                    - cell "es_disk · 2026-10-05 · 0 fire(s)" [ref=f2e325]
+                    - cell "es_disk · 2026-10-06 · 0 fire(s)" [ref=f2e327]
+                    - cell "es_disk · 2026-10-07 · 0 fire(s)" [ref=f2e329]
+                    - cell "es_disk · 2026-10-08 · 0 fire(s)" [ref=f2e331]
+                  - row [ref=f2e333]:
+                    - cell "pack.host_memory" [ref=f2e334]
+                    - cell "pack.host_memory · 2026-09-25 · 0 fire(s)" [ref=f2e335]
+                    - cell "pack.host_memory · 2026-09-26 · 0 fire(s)" [ref=f2e337]
+                    - cell "pack.host_memory · 2026-09-27 · 0 fire(s)" [ref=f2e339]
+                    - cell "pack.host_memory · 2026-09-28 · 0 fire(s)" [ref=f2e341]
+                    - cell "pack.host_memory · 2026-09-29 · 0 fire(s)" [ref=f2e343]
+                    - cell "pack.host_memory · 2026-09-30 · 0 fire(s)" [ref=f2e345]
+                    - cell "pack.host_memory · 2026-10-01 · 0 fire(s)" [ref=f2e347]
+                    - cell "pack.host_memory · 2026-10-02 · 0 fire(s)" [ref=f2e349]
+                    - cell "pack.host_memory · 2026-10-03 · 0 fire(s)" [ref=f2e351]
+                    - cell "pack.host_memory · 2026-10-04 · 1 fire(s)" [ref=f2e353]
+                    - cell "pack.host_memory · 2026-10-05 · 0 fire(s)" [ref=f2e355]
+                    - cell "pack.host_memory · 2026-10-06 · 0 fire(s)" [ref=f2e357]
+                    - cell "pack.host_memory · 2026-10-07 · 0 fire(s)" [ref=f2e359]
+                    - cell "pack.host_memory · 2026-10-08 · 0 fire(s)" [ref=f2e361]
+                  - row [ref=f2e363]:
+                    - cell "pack.host_disk" [ref=f2e364]
+                    - cell "pack.host_disk · 2026-09-25 · 0 fire(s)" [ref=f2e365]
+                    - cell "pack.host_disk · 2026-09-26 · 0 fire(s)" [ref=f2e367]
+                    - cell "pack.host_disk · 2026-09-27 · 0 fire(s)" [ref=f2e369]
+                    - cell "pack.host_disk · 2026-09-28 · 0 fire(s)" [ref=f2e371]
+                    - cell "pack.host_disk · 2026-09-29 · 0 fire(s)" [ref=f2e373]
+                    - cell "pack.host_disk · 2026-09-30 · 0 fire(s)" [ref=f2e375]
+                    - cell "pack.host_disk · 2026-10-01 · 0 fire(s)" [ref=f2e377]
+                    - cell "pack.host_disk · 2026-10-02 · 0 fire(s)" [ref=f2e379]
+                    - cell "pack.host_disk · 2026-10-03 · 0 fire(s)" [ref=f2e381]
+                    - cell "pack.host_disk · 2026-10-04 · 0 fire(s)" [ref=f2e383]
+                    - cell "pack.host_disk · 2026-10-05 · 0 fire(s)" [ref=f2e385]
+                    - cell "pack.host_disk · 2026-10-06 · 1 fire(s)" [ref=f2e387]
+                    - cell "pack.host_disk · 2026-10-07 · 0 fire(s)" [ref=f2e389]
+                    - cell "pack.host_disk · 2026-10-08 · 0 fire(s)" [ref=f2e391]
+                  - row [ref=f2e393]:
+                    - cell "pack.host_swap" [ref=f2e394]
+                    - cell "pack.host_swap · 2026-09-25 · 0 fire(s)" [ref=f2e395]
+                    - cell "pack.host_swap · 2026-09-26 · 0 fire(s)" [ref=f2e397]
+                    - cell "pack.host_swap · 2026-09-27 · 0 fire(s)" [ref=f2e399]
+                    - cell "pack.host_swap · 2026-09-28 · 0 fire(s)" [ref=f2e401]
+                    - cell "pack.host_swap · 2026-09-29 · 0 fire(s)" [ref=f2e403]
+                    - cell "pack.host_swap · 2026-09-30 · 0 fire(s)" [ref=f2e405]
+                    - cell "pack.host_swap · 2026-10-01 · 0 fire(s)" [ref=f2e407]
+                    - cell "pack.host_swap · 2026-10-02 · 0 fire(s)" [ref=f2e409]
+                    - cell "pack.host_swap · 2026-10-03 · 0 fire(s)" [ref=f2e411]
+                    - cell "pack.host_swap · 2026-10-04 · 0 fire(s)" [ref=f2e413]
+                    - cell "pack.host_swap · 2026-10-05 · 0 fire(s)" [ref=f2e415]
+                    - cell "pack.host_swap · 2026-10-06 · 0 fire(s)" [ref=f2e417]
+                    - cell "pack.host_swap · 2026-10-07 · 0 fire(s)" [ref=f2e419]
+                    - cell "pack.host_swap · 2026-10-08 · 1 fire(s)" [ref=f2e421]
+              - paragraph [ref=f2e423]: 10 fire event(s) · top 9 checks · day columns = last 14d
+          - generic [ref=f2e424]:
+            - generic [ref=f2e425]:
+              - generic [ref=f2e426]: Open alerts
+              - generic [ref=f2e427]: 13 shown
+            - table [ref=f2e429]:
+              - rowgroup [ref=f2e437]:
+                - row [ref=f2e438]:
+                  - columnheader "Severity" [ref=f2e439]
+                  - columnheader "Status" [ref=f2e440]
+                  - columnheader "Instance" [ref=f2e441]
+                  - columnheader "Check" [ref=f2e442]
+                  - columnheader "Detail" [ref=f2e443]
+                  - columnheader "Seen" [ref=f2e444]
+              - rowgroup [ref=f2e445]:
+                - row [ref=f2e446]:
+                  - cell "critical" [ref=f2e447]
+                  - cell "firing" [ref=f2e449]
+                  - cell "standby-prueba postgres" [ref=f2e451]:
+                    - link "standby-prueba" [ref=f2e452] [cursor=pointer]:
+                      - /url: /instances/3370
+                    - generic [ref=f2e453]: postgres
+                  - cell "Instance unreachable instance_unreachable · standby-prueba" [ref=f2e454]:
+                    - generic [ref=f2e455]: Instance unreachable
+                    - generic [ref=f2e456]: instance_unreachable · standby-prueba
+                  - cell "No telemetry from standby-prueba for more than 5 minutes (last_seen stale or missing). Collector cannot reach the instance or is stuck." [ref=f2e457]
+                  - cell "48s ago" [ref=f2e458]
+                - row [ref=f2e459]:
+                  - cell "critical" [ref=f2e460]
+                  - cell "firing" [ref=f2e462]
+                  - cell "oracle-lab oracle" [ref=f2e464]:
+                    - link "oracle-lab" [ref=f2e465] [cursor=pointer]:
+                      - /url: /instances/3274
+                    - generic [ref=f2e466]: oracle
+                  - cell "Instance unreachable instance_unreachable · oracle-lab" [ref=f2e467]:
+                    - generic [ref=f2e468]: Instance unreachable
+                    - generic [ref=f2e469]: instance_unreachable · oracle-lab
+                  - cell "No telemetry from oracle-lab for more than 5 minutes (last_seen stale or missing). Collector cannot reach the instance or is stuck." [ref=f2e470]
+                  - cell "48s ago" [ref=f2e471]
+                - row [ref=f2e472]:
+                  - cell "critical" [ref=f2e473]
+                  - cell "firing" [ref=f2e475]
+                  - cell "redis-lab redis" [ref=f2e477]:
+                    - link "redis-lab" [ref=f2e478] [cursor=pointer]:
+                      - /url: /instances/3270
+                    - generic [ref=f2e479]: redis
+                  - cell "Instance unreachable instance_unreachable · redis-lab" [ref=f2e480]:
+                    - generic [ref=f2e481]: Instance unreachable
+                    - generic [ref=f2e482]: instance_unreachable · redis-lab
+                  - cell "No telemetry from redis-lab for more than 5 minutes (last_seen stale or missing). Collector cannot reach the instance or is stuck." [ref=f2e483]
+                  - cell "48s ago" [ref=f2e484]
+                - row [ref=f2e485]:
+                  - cell "critical" [ref=f2e486]
+                  - cell "firing" [ref=f2e488]
+                  - cell "maria-4 mariadb" [ref=f2e490]:
+                    - link "maria-4" [ref=f2e491] [cursor=pointer]:
+                      - /url: /instances/3145
+                    - generic [ref=f2e492]: mariadb
+                  - cell "Instance unreachable instance_unreachable · maria-4" [ref=f2e493]:
+                    - generic [ref=f2e494]: Instance unreachable
+                    - generic [ref=f2e495]: instance_unreachable · maria-4
+                  - cell "No telemetry from maria-4 for more than 5 minutes (last_seen stale or missing). Collector cannot reach the instance or is stuck." [ref=f2e496]
+                  - cell "48s ago" [ref=f2e497]
+                - row [ref=f2e498]:
+                  - cell "critical" [ref=f2e499]
+                  - cell "firing" [ref=f2e501]
+                  - cell "maria-3 mariadb" [ref=f2e503]:
+                    - link "maria-3" [ref=f2e504] [cursor=pointer]:
+                      - /url: /instances/3144
+                    - generic [ref=f2e505]: mariadb
+                  - cell "Instance unreachable instance_unreachable · maria-3" [ref=f2e506]:
+                    - generic [ref=f2e507]: Instance unreachable
+                    - generic [ref=f2e508]: instance_unreachable · maria-3
+                  - cell "No telemetry from maria-3 for more than 5 minutes (last_seen stale or missing). Collector cannot reach the instance or is stuck." [ref=f2e509]
+                  - cell "48s ago" [ref=f2e510]
+                - row [ref=f2e511]:
+                  - cell "critical" [ref=f2e512]
+                  - cell "firing" [ref=f2e514]
+                  - cell "maria-2 mariadb" [ref=f2e516]:
+                    - link "maria-2" [ref=f2e517] [cursor=pointer]:
+                      - /url: /instances/3143
+                    - generic [ref=f2e518]: mariadb
+                  - cell "Instance unreachable instance_unreachable · maria-2" [ref=f2e519]:
+                    - generic [ref=f2e520]: Instance unreachable
+                    - generic [ref=f2e521]: instance_unreachable · maria-2
+                  - cell "No telemetry from maria-2 for more than 5 minutes (last_seen stale or missing). Collector cannot reach the instance or is stuck." [ref=f2e522]
+                  - cell "48s ago" [ref=f2e523]
+                - row [ref=f2e524]:
+                  - cell "critical" [ref=f2e525]
+                  - cell "firing" [ref=f2e527]
+                  - cell "maria-1 mariadb" [ref=f2e529]:
+                    - link "maria-1" [ref=f2e530] [cursor=pointer]:
+                      - /url: /instances/3142
+                    - generic [ref=f2e531]: mariadb
+                  - cell "Instance unreachable instance_unreachable · maria-1" [ref=f2e532]:
+                    - generic [ref=f2e533]: Instance unreachable
+                    - generic [ref=f2e534]: instance_unreachable · maria-1
+                  - cell "No telemetry from maria-1 for more than 5 minutes (last_seen stale or missing). Collector cannot reach the instance or is stuck." [ref=f2e535]
+                  - cell "48s ago" [ref=f2e536]
+                - row [ref=f2e537]:
+                  - cell "critical" [ref=f2e538]
+                  - cell "firing" [ref=f2e540]
+                  - cell "cassandra-lab cassandra" [ref=f2e542]:
+                    - link "cassandra-lab" [ref=f2e543] [cursor=pointer]:
+                      - /url: /instances/3306
+                    - generic [ref=f2e544]: cassandra
+                  - cell "Instance unreachable instance_unreachable · cassandra-lab" [ref=f2e545]:
+                    - generic [ref=f2e546]: Instance unreachable
+                    - generic [ref=f2e547]: instance_unreachable · cassandra-lab
+                  - cell "No telemetry from cassandra-lab for more than 5 minutes (last_seen stale or missing). Collector cannot reach the instance or is stuck." [ref=f2e548]
+                  - cell "48s ago" [ref=f2e549]
+                - row [ref=f2e550]:
+                  - cell "critical" [ref=f2e551]
+                  - cell "firing" [ref=f2e553]
+                  - cell "mongo-lab mongodb" [ref=f2e555]:
+                    - link "mongo-lab" [ref=f2e556] [cursor=pointer]:
+                      - /url: /instances/3250
+                    - generic [ref=f2e557]: mongodb
+                  - cell "Instance unreachable instance_unreachable · mongo-lab" [ref=f2e558]:
+                    - generic [ref=f2e559]: Instance unreachable
+                    - generic [ref=f2e560]: instance_unreachable · mongo-lab
+                  - cell "No telemetry from mongo-lab for more than 5 minutes (last_seen stale or missing). Collector cannot reach the instance or is stuck." [ref=f2e561]
+                  - cell "48s ago" [ref=f2e562]
+                - row [ref=f2e563]:
+                  - cell "critical" [ref=f2e564]
+                  - cell "firing" [ref=f2e566]
+                  - cell "datalake-local postgres" [ref=f2e568]:
+                    - link "datalake-local" [ref=f2e569] [cursor=pointer]:
+                      - /url: /instances/3369
+                    - generic [ref=f2e570]: postgres
+                  - cell "Instance unreachable instance_unreachable · datalake-local" [ref=f2e571]:
+                    - generic [ref=f2e572]: Instance unreachable
+                    - generic [ref=f2e573]: instance_unreachable · datalake-local
+                  - cell "No telemetry from datalake-local for more than 5 minutes (last_seen stale or missing). Collector cannot reach the instance or is stuck." [ref=f2e574]
+                  - cell "48s ago" [ref=f2e575]
+                - row [ref=f2e576]:
+                  - cell "critical" [ref=f2e577]
+                  - cell "firing" [ref=f2e579]
+                  - cell "elasticsearch-lab elasticsearch" [ref=f2e581]:
+                    - link "elasticsearch-lab" [ref=f2e582] [cursor=pointer]:
+                      - /url: /instances/3305
+                    - generic [ref=f2e583]: elasticsearch
+                  - cell "Host swap in use pack.host_swap · host_swap_used_pct" [ref=f2e584]:
+                    - generic [ref=f2e585]: Host swap in use
+                    - generic [ref=f2e586]: pack.host_swap · host_swap_used_pct
+                  - 'cell "Host swap in use: 41.3% (threshold 40.0%)." [ref=f2e587]'
+                  - cell "2m ago" [ref=f2e588]
+                - row [ref=f2e589]:
+                  - cell "warning" [ref=f2e590]
+                  - cell "firing" [ref=f2e592]
+                  - cell "elasticsearch-lab elasticsearch" [ref=f2e594]:
+                    - link "elasticsearch-lab" [ref=f2e595] [cursor=pointer]:
+                      - /url: /instances/3305
+                    - generic [ref=f2e596]: elasticsearch
+                  - cell "Host disk almost full pack.host_disk · host_disk_used_pct" [ref=f2e597]:
+                    - generic [ref=f2e598]: Host disk almost full
+                    - generic [ref=f2e599]: pack.host_disk · host_disk_used_pct
+                  - 'cell "Host disk almost full: 91.5% (threshold 85.0%)." [ref=f2e600]'
+                  - cell "2m ago" [ref=f2e601]
+                - row [ref=f2e602]:
+                  - cell "warning" [ref=f2e603]
+                  - cell "firing" [ref=f2e605]
+                  - cell "elasticsearch-lab elasticsearch" [ref=f2e607]:
+                    - link "elasticsearch-lab" [ref=f2e608] [cursor=pointer]:
+                      - /url: /instances/3305
+                    - generic [ref=f2e609]: elasticsearch
+                  - cell "Node disk watermarks es_disk · 3b6e0a6072cf" [ref=f2e610]:
+                    - generic [ref=f2e611]: Node disk watermarks
+                    - generic [ref=f2e612]: es_disk · 3b6e0a6072cf
+                  - cell "Disk at 92% on 3b6e0a6072cf." [ref=f2e613]
+                  - cell "2m ago" [ref=f2e614]
+  - button "Open Next.js Dev Tools" [ref=f2e620] [cursor=pointer]

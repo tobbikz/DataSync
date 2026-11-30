@@ -1,0 +1,576 @@
+- generic [active] [ref=f166e1]:
+  - generic [ref=f166e2]:
+    - banner [ref=f166e3]:
+      - generic [ref=f166e5]:
+        - generic [ref=f166e6]:
+          - button "Open menu" [ref=f166e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f166e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f166e15]:
+              - generic [ref=f166e16]: Búho
+              - generic [ref=f166e17]: v1.6.0
+          - navigation "Product space" [ref=f166e18]:
+            - link "Databases" [ref=f166e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f166e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f166e21]:
+          - button "Admin" [ref=f166e23] [cursor=pointer]
+          - generic [ref=f166e26]:
+            - generic [aria-hidden] [ref=f166e28]: T
+            - button "Sign out" [ref=f166e30] [cursor=pointer]
+      - navigation "Sections" [ref=f166e31]:
+        - link "Add database" [ref=f166e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f166e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f166e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f166e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f166e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f166e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f166e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f166e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f166e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f166e41]:
+      - complementary [ref=f166e43]:
+        - generic [ref=f166e44]: Instances
+        - navigation [ref=f166e45]:
+          - generic [ref=f166e46]:
+            - generic [ref=f166e47]: prod
+            - link "brain 98" [ref=f166e48] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f166e50]: brain
+              - generic [ref=f166e51]: "98"
+      - button "Close navigation"
+      - main [ref=f166e52]:
+        - generic [ref=f166e53]:
+          - generic [ref=f166e54]:
+            - link "Fleet" [ref=f166e56] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f166e57]:
+              - generic [ref=f166e58]: /
+              - link "brain" [ref=f166e59] [cursor=pointer]:
+                - /url: /instances/6311
+            - generic [ref=f166e60]:
+              - generic [ref=f166e61]: /
+              - generic [ref=f166e62]: Flow
+          - generic [ref=f166e63]:
+            - button "Pause auto-refresh" [ref=f166e64] [cursor=pointer]
+            - button "Refresh now" [ref=f166e68] [cursor=pointer]
+        - generic [ref=f166e72]:
+          - generic [ref=f166e74]:
+            - heading "Flow · brain" [level=1] [ref=f166e75]
+            - paragraph [ref=f166e76]:
+              - text: "Which tables are taking the heat in this window — by rows, time, or calls. Attribution is approximate (from query text); PostgreSQL table counters below are the ground truth when they disagree. Full catalog map:"
+              - link "ORM" [ref=f166e77] [cursor=pointer]:
+                - /url: /instances/6311/orm
+              - text: .
+          - navigation "Instance sections" [ref=f166e78]:
+            - group "On-call" [ref=f166e79]:
+              - link "Overview" [ref=f166e81] [cursor=pointer]:
+                - /url: /instances/6311
+              - link "Analysis" [ref=f166e82] [cursor=pointer]:
+                - /url: /instances/6311/analysis
+              - link "Sessions" [ref=f166e83] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+              - link "Locks" [ref=f166e84] [cursor=pointer]:
+                - /url: /instances/6311/locks
+              - link "Replication" [ref=f166e85] [cursor=pointer]:
+                - /url: /instances/6311/replication
+              - link "Log" [ref=f166e86] [cursor=pointer]:
+                - /url: /instances/6311/logs
+            - group "Workload" [ref=f166e87]:
+              - link "Queries" [ref=f166e89] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - link "Indexes" [ref=f166e90] [cursor=pointer]:
+                - /url: /instances/6311/indexes
+            - group "Model" [ref=f166e91]:
+              - link "Flow" [ref=f166e93] [cursor=pointer]:
+                - /url: /instances/6311/flow
+              - link "ORM" [ref=f166e94] [cursor=pointer]:
+                - /url: /instances/6311/orm
+              - link "Topology" [ref=f166e95] [cursor=pointer]:
+                - /url: /instances/6311/topology
+            - group "Storage" [ref=f166e96]:
+              - link "Vacuum" [ref=f166e98] [cursor=pointer]:
+                - /url: /instances/6311/vacuum
+              - link "Capacity" [ref=f166e99] [cursor=pointer]:
+                - /url: /instances/6311/capacity
+              - link "Host" [ref=f166e100] [cursor=pointer]:
+                - /url: /instances/6311/host
+              - link "Backups" [ref=f166e101] [cursor=pointer]:
+                - /url: /instances/6311/backups
+              - link "Extensions" [ref=f166e102] [cursor=pointer]:
+                - /url: /instances/6311/extensions
+              - link "Inventory" [ref=f166e103] [cursor=pointer]:
+                - /url: /instances/6311/inventory
+          - generic [ref=f166e104]:
+            - generic [ref=f166e105]:
+              - generic [ref=f166e106]: Write heat
+              - generic [ref=f166e107]: 26 k
+              - generic [ref=f166e108]: attributed · 24 h
+            - generic [ref=f166e109]:
+              - generic [ref=f166e110]: Read heat
+              - generic [ref=f166e111]: 2 599
+              - generic [ref=f166e112]: attributed · 24 h
+            - generic [ref=f166e113]:
+              - generic [ref=f166e114]: Hot tables
+              - generic [ref=f166e115]: "14"
+              - generic [ref=f166e116]: with attributed traffic
+            - generic [ref=f166e117]:
+              - generic [ref=f166e118]: Attribution coverage
+              - generic [ref=f166e119]: 80%
+              - generic [ref=f166e120]: 34 / 116 queries
+          - generic [ref=f166e121]:
+            - generic [ref=f166e122]:
+              - generic [ref=f166e123]: Where traffic lands · writes & reads
+              - generic [ref=f166e124]:
+                - link "Rows" [ref=f166e125] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=avg
+                - link "Time" [ref=f166e126] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=time&v=24h&calor=batch&cv=30d&agg=avg
+                - link "Calls" [ref=f166e127] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=calls&v=24h&calor=batch&cv=30d&agg=avg
+                - generic [ref=f166e128]: ·
+                - link "1 h" [ref=f166e129] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=1h&calor=batch&cv=30d&agg=avg
+                - link "6 h" [ref=f166e130] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=6h&calor=batch&cv=30d&agg=avg
+                - link "24 h" [ref=f166e131] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=avg
+                - link "7 d" [ref=f166e132] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=7d&calor=batch&cv=30d&agg=avg
+            - generic [ref=f166e133]:
+              - generic [ref=f166e134]:
+                - generic [ref=f166e135]:
+                  - generic [ref=f166e136]:
+                    - generic [ref=f166e137]:
+                      - button "By table" [ref=f166e138]
+                      - button "By schema" [ref=f166e139]
+                    - generic [ref=f166e140]: ·
+                    - generic [ref=f166e141]:
+                      - button "Switch to static map" [ref=f166e142]: Live
+                      - button "Enable zoom" [ref=f166e143]: Zoom
+                      - button "Enter fullscreen" [ref=f166e144]: Fullscreen
+                  - generic [ref=f166e145]:
+                    - generic [ref=f166e146] [cursor=pointer]
+                    - generic:
+                      - generic: Live · 5 min window · updated 0s ago
+                      - generic: 0/s
+                    - generic: No attributed traffic in this window.
+                - paragraph [ref=f166e147]:
+                  - strong [ref=f166e148]: WRITE
+                  - text: (green) Application → table;
+                  - strong [ref=f166e149]: READ
+                  - text: (blue) table →
+                  - strong [ref=f166e150]: WRITE
+                  - text: (green) and
+                  - strong [ref=f166e151]: READ
+                  - text: (blue) rates on APP and table chips. Hottest stay named; browse the long tail with
+                  - strong [ref=f166e152]: ← Hotter / Quieter →
+                  - text: or click
+                  - strong [ref=f166e153]: +N more →
+                  - text: ". Crowns: W↑ most written, R↑ most read, HOT most attacked (W+R). Group by schema to roll up tables."
+              - paragraph [ref=f166e154]: Green = writes, blue = reads. Live motion on by default (slower for 60 Hz); use Static / Zoom in the map toolbar. Coverage 80% — the rest could not be pinned to a table from the statement text.
+          - generic [ref=f166e155]:
+            - generic [ref=f166e156]:
+              - generic [ref=f166e157]:
+                - generic [ref=f166e158]: Hottest tables
+                - generic [ref=f166e159]: by rows · 24 h
+              - table [ref=f166e162]:
+                - rowgroup [ref=f166e163]:
+                  - row [ref=f166e164]:
+                    - columnheader "#" [ref=f166e165]
+                    - columnheader "Table" [ref=f166e166]
+                    - columnheader "Write" [ref=f166e167]
+                    - columnheader "Read" [ref=f166e168]
+                    - columnheader "Share" [ref=f166e169]
+                - rowgroup [ref=f166e170]:
+                  - row [ref=f166e171]:
+                    - cell "1" [ref=f166e172]
+                    - cell "trading.portfolio_snapshots" [ref=f166e173]
+                    - cell "25 k" [ref=f166e174]
+                    - cell "0" [ref=f166e175]
+                    - cell "88.7%" [ref=f166e176]
+                  - row [ref=f166e177]:
+                    - cell "2" [ref=f166e178]
+                    - cell "public.connection_test_request" [ref=f166e179]
+                    - cell "0" [ref=f166e180]
+                    - cell "790" [ref=f166e181]
+                    - cell "2.8%" [ref=f166e182]
+                  - row [ref=f166e183]:
+                    - cell "3" [ref=f166e184]
+                    - cell "stocks.portfolio_snapshots" [ref=f166e185]
+                    - cell "468" [ref=f166e186]
+                    - cell "19" [ref=f166e187]
+                    - cell "1.7%" [ref=f166e188]
+                  - row [ref=f166e189]:
+                    - cell "4" [ref=f166e190]
+                    - cell "public.job" [ref=f166e191]
+                    - cell "210" [ref=f166e192]
+                    - cell "210" [ref=f166e193]
+                    - cell "1.5%" [ref=f166e194]
+                  - row [ref=f166e195]:
+                    - cell "5" [ref=f166e196]
+                    - cell "public.slot_pool" [ref=f166e197]
+                    - cell "0" [ref=f166e198]
+                    - cell "395" [ref=f166e199]
+                    - cell "1.4%" [ref=f166e200]
+                  - row [ref=f166e201]:
+                    - cell "6" [ref=f166e202]
+                    - cell "public.trigger" [ref=f166e203]
+                    - cell "0" [ref=f166e204]
+                    - cell "369" [ref=f166e205]
+                    - cell "1.3%" [ref=f166e206]
+                  - row [ref=f166e207]:
+                    - cell "7" [ref=f166e208]
+                    - cell "public.dag" [ref=f166e209]
+                    - cell "60" [ref=f166e210]
+                    - cell "92" [ref=f166e211]
+                    - cell "0.5%" [ref=f166e212]
+                  - row [ref=f166e213]:
+                    - cell "8" [ref=f166e214]
+                    - cell "public.dag_tag" [ref=f166e215]
+                    - cell "0" [ref=f166e216]
+                    - cell "92" [ref=f166e217]
+                    - cell "0.3%" [ref=f166e218]
+                  - row [ref=f166e219]:
+                    - cell "9" [ref=f166e220]
+                    - cell "public.dag_owner_attributes" [ref=f166e221]
+                    - cell "0" [ref=f166e222]
+                    - cell "92" [ref=f166e223]
+                    - cell "0.3%" [ref=f166e224]
+                  - row [ref=f166e225]:
+                    - cell "10" [ref=f166e226]
+                    - cell "public.dag_schedule_asset_reference" [ref=f166e227]
+                    - cell "0" [ref=f166e228]
+                    - cell "92" [ref=f166e229]
+                    - cell "0.3%" [ref=f166e230]
+                  - row [ref=f166e231]:
+                    - cell "11" [ref=f166e232]
+                    - cell "public.dag_schedule_asset_alias_reference" [ref=f166e233]
+                    - cell "0" [ref=f166e234]
+                    - cell "92" [ref=f166e235]
+                    - cell "0.3%" [ref=f166e236]
+                  - row [ref=f166e237]:
+                    - cell "12" [ref=f166e238]
+                    - cell "public.task_outlet_asset_reference" [ref=f166e239]
+                    - cell "0" [ref=f166e240]
+                    - cell "92" [ref=f166e241]
+                    - cell "0.3%" [ref=f166e242]
+                  - row [ref=f166e243]:
+                    - cell "13" [ref=f166e244]
+                    - cell "public.dag_bundle" [ref=f166e245]
+                    - cell "0" [ref=f166e246]
+                    - cell "72" [ref=f166e247]
+                    - cell "0.3%" [ref=f166e248]
+                  - row [ref=f166e249]:
+                    - cell "14" [ref=f166e250]
+                    - cell "public.dag_code" [ref=f166e251]
+                    - cell "0" [ref=f166e252]
+                    - cell "60" [ref=f166e253]
+                    - cell "0.2%" [ref=f166e254]
+            - generic [ref=f166e255]:
+              - generic [ref=f166e256]: Traffic mix
+              - generic [ref=f166e259]:
+                - generic [ref=f166e260]:
+                  - generic [ref=f166e261]:
+                    - generic [ref=f166e262]: trading.portfolio_snapshots
+                    - generic [ref=f166e263]: 25 k
+                  - 'generic "insert: 25 k" [ref=f166e265]'
+                - generic [ref=f166e266]:
+                  - generic [ref=f166e267]:
+                    - generic [ref=f166e268]: public.connection_test_request
+                    - generic [ref=f166e269]: "790"
+                  - 'generic "select: 790" [ref=f166e271]'
+                - generic [ref=f166e272]:
+                  - generic [ref=f166e273]:
+                    - generic [ref=f166e274]: stocks.portfolio_snapshots
+                    - generic [ref=f166e275]: "487"
+                  - generic [ref=f166e276]:
+                    - 'generic "insert: 468" [ref=f166e277]'
+                    - 'generic "select: 19" [ref=f166e278]'
+                - generic [ref=f166e279]:
+                  - generic [ref=f166e280]:
+                    - generic [ref=f166e281]: public.job
+                    - generic [ref=f166e282]: "420"
+                  - generic [ref=f166e283]:
+                    - 'generic "update: 210" [ref=f166e284]'
+                    - 'generic "select: 210" [ref=f166e285]'
+                - generic [ref=f166e286]:
+                  - generic [ref=f166e287]:
+                    - generic [ref=f166e288]: public.slot_pool
+                    - generic [ref=f166e289]: "395"
+                  - 'generic "select: 395" [ref=f166e291]'
+                - generic [ref=f166e292]:
+                  - generic [ref=f166e293]:
+                    - generic [ref=f166e294]: public.trigger
+                    - generic [ref=f166e295]: "369"
+                  - 'generic "select: 369" [ref=f166e297]'
+                - generic [ref=f166e298]:
+                  - generic [ref=f166e299]:
+                    - generic [ref=f166e300]: public.dag
+                    - generic [ref=f166e301]: "152"
+                  - generic [ref=f166e302]:
+                    - 'generic "update: 60" [ref=f166e303]'
+                    - 'generic "select: 92" [ref=f166e304]'
+                - generic [ref=f166e305]:
+                  - generic [ref=f166e306]:
+                    - generic [ref=f166e307]: public.dag_tag
+                    - generic [ref=f166e308]: "92"
+                  - 'generic "select: 92" [ref=f166e310]'
+                - generic [ref=f166e311]:
+                  - generic [ref=f166e312]:
+                    - generic [ref=f166e313]: public.dag_owner_attributes
+                    - generic [ref=f166e314]: "92"
+                  - 'generic "select: 92" [ref=f166e316]'
+                - generic [ref=f166e317]:
+                  - generic [ref=f166e318]:
+                    - generic [ref=f166e319]: public.dag_schedule_asset_reference
+                    - generic [ref=f166e320]: "92"
+                  - 'generic "select: 92" [ref=f166e322]'
+                - generic [ref=f166e323]:
+                  - generic [ref=f166e324]:
+                    - generic [ref=f166e325]: public.dag_schedule_asset_alias_reference
+                    - generic [ref=f166e326]: "92"
+                  - 'generic "select: 92" [ref=f166e328]'
+                - generic [ref=f166e329]:
+                  - generic [ref=f166e330]:
+                    - generic [ref=f166e331]: public.task_outlet_asset_reference
+                    - generic [ref=f166e332]: "92"
+                  - 'generic "select: 92" [ref=f166e334]'
+                - generic [ref=f166e335]:
+                  - generic [ref=f166e336]:
+                    - generic [ref=f166e337]: public.dag_bundle
+                    - generic [ref=f166e338]: "72"
+                  - 'generic "select: 72" [ref=f166e340]'
+                - generic [ref=f166e341]:
+                  - generic [ref=f166e342]:
+                    - generic [ref=f166e343]: public.dag_code
+                    - generic [ref=f166e344]: "60"
+                  - 'generic "select: 60" [ref=f166e346]'
+                - generic [ref=f166e347]:
+                  - generic [ref=f166e348]: insert
+                  - generic [ref=f166e350]: copy
+                  - generic [ref=f166e352]: update
+                  - generic [ref=f166e354]: delete
+                  - generic [ref=f166e356]: truncate
+                  - generic [ref=f166e358]: select
+          - generic [ref=f166e360]:
+            - generic [ref=f166e361]:
+              - generic [ref=f166e362]: Engine counters (ground truth)
+              - generic [ref=f166e363]: window 24 h
+            - generic [ref=f166e364]:
+              - table [ref=f166e366]:
+                - rowgroup [ref=f166e367]:
+                  - row [ref=f166e368]:
+                    - columnheader "Table" [ref=f166e369]
+                    - columnheader "Inserted" [ref=f166e370]
+                    - columnheader "Updated" [ref=f166e371]
+                    - columnheader "HOT" [ref=f166e372]
+                    - columnheader "Deleted" [ref=f166e373]
+                    - columnheader "Seq scan" [ref=f166e374]
+                    - columnheader "Idx scan" [ref=f166e375]
+                - rowgroup [ref=f166e376]:
+                  - row [ref=f166e377]:
+                    - cell "trading.portfolio_snapshots" [ref=f166e378]
+                    - cell "1,464" [ref=f166e379]
+                    - cell "27,368" [ref=f166e380]
+                    - cell "27%" [ref=f166e381]
+                    - cell "0" [ref=f166e383]
+                    - cell "0" [ref=f166e384]
+                    - cell "28,840" [ref=f166e385]
+                  - row [ref=f166e386]:
+                    - cell "stocks.portfolio_snapshots" [ref=f166e387]
+                    - cell "14" [ref=f166e388]
+                    - cell "494" [ref=f166e389]
+                    - cell "100%" [ref=f166e390]
+                    - cell "0" [ref=f166e392]
+                    - cell "0" [ref=f166e393]
+                    - cell "521" [ref=f166e394]
+                  - row [ref=f166e395]:
+                    - cell "airflow.job" [ref=f166e396]
+                    - cell "0" [ref=f166e397]
+                    - cell "233" [ref=f166e398]
+                    - cell "0%" [ref=f166e399]
+                    - cell "0" [ref=f166e401]
+                    - cell "468" [ref=f166e402]
+                    - cell "0" [ref=f166e403]
+                  - row [ref=f166e404]:
+                    - cell "airflow.dag" [ref=f166e405]
+                    - cell "0" [ref=f166e406]
+                    - cell "68" [ref=f166e407]
+                    - cell "100%" [ref=f166e408]
+                    - cell "0" [ref=f166e410]
+                    - cell "1,629" [ref=f166e411]
+                    - cell "435" [ref=f166e412]
+                  - row [ref=f166e413]:
+                    - cell "trading.portfolio_status" [ref=f166e414]
+                    - cell "0" [ref=f166e415]
+                    - cell "32" [ref=f166e416]
+                    - cell "100%" [ref=f166e417]
+                    - cell "0" [ref=f166e419]
+                    - cell "0" [ref=f166e420]
+                    - cell "32" [ref=f166e421]
+                  - row [ref=f166e422]:
+                    - cell "stocks.portfolio_status" [ref=f166e423]
+                    - cell "0" [ref=f166e424]
+                    - cell "26" [ref=f166e425]
+                    - cell "100%" [ref=f166e426]
+                    - cell "0" [ref=f166e428]
+                    - cell "13" [ref=f166e429]
+                    - cell "26" [ref=f166e430]
+                  - row [ref=f166e431]:
+                    - cell "stocks.bot_status" [ref=f166e432]
+                    - cell "0" [ref=f166e433]
+                    - cell "13" [ref=f166e434]
+                    - cell "100%" [ref=f166e435]
+                    - cell "0" [ref=f166e437]
+                    - cell "0" [ref=f166e438]
+                    - cell "13" [ref=f166e439]
+                  - row [ref=f166e440]:
+                    - cell "stocks.session" [ref=f166e441]
+                    - cell "0" [ref=f166e442]
+                    - cell "13" [ref=f166e443]
+                    - cell "100%" [ref=f166e444]
+                    - cell "0" [ref=f166e446]
+                    - cell "0" [ref=f166e447]
+                    - cell "13" [ref=f166e448]
+                  - row [ref=f166e449]:
+                    - cell "trading.bot_status" [ref=f166e450]
+                    - cell "0" [ref=f166e451]
+                    - cell "8" [ref=f166e452]
+                    - cell "100%" [ref=f166e453]
+                    - cell "0" [ref=f166e455]
+                    - cell "0" [ref=f166e456]
+                    - cell "8" [ref=f166e457]
+                  - row [ref=f166e458]:
+                    - cell "trading.session" [ref=f166e459]
+                    - cell "0" [ref=f166e460]
+                    - cell "8" [ref=f166e461]
+                    - cell "100%" [ref=f166e462]
+                    - cell "0" [ref=f166e464]
+                    - cell "0" [ref=f166e465]
+                    - cell "8" [ref=f166e466]
+                  - row [ref=f166e467]:
+                    - cell "brain.runs" [ref=f166e468]
+                    - cell "3" [ref=f166e469]
+                    - cell "0" [ref=f166e470]
+                    - cell "·" [ref=f166e471]
+                    - cell "0" [ref=f166e472]
+                    - cell "0" [ref=f166e473]
+                    - cell "0" [ref=f166e474]
+                  - row [ref=f166e475]:
+                    - cell "brain.sessions" [ref=f166e476]
+                    - cell "1" [ref=f166e477]
+                    - cell "1" [ref=f166e478]
+                    - cell "100%" [ref=f166e479]
+                    - cell "0" [ref=f166e481]
+                    - cell "5" [ref=f166e482]
+                    - cell "1" [ref=f166e483]
+                  - row [ref=f166e484]:
+                    - cell "brain.queries" [ref=f166e485]
+                    - cell "1" [ref=f166e486]
+                    - cell "0" [ref=f166e487]
+                    - cell "·" [ref=f166e488]
+                    - cell "0" [ref=f166e489]
+                    - cell "0" [ref=f166e490]
+                    - cell "0" [ref=f166e491]
+                  - row [ref=f166e492]:
+                    - cell "brain.session_notes" [ref=f166e493]
+                    - cell "1" [ref=f166e494]
+                    - cell "0" [ref=f166e495]
+                    - cell "·" [ref=f166e496]
+                    - cell "0" [ref=f166e497]
+                    - cell "0" [ref=f166e498]
+                    - cell "0" [ref=f166e499]
+                  - row [ref=f166e500]:
+                    - cell "airflow.ab_permission_view_role" [ref=f166e501]
+                    - cell "0" [ref=f166e502]
+                    - cell "0" [ref=f166e503]
+                    - cell "·" [ref=f166e504]
+                    - cell "0" [ref=f166e505]
+                    - cell "0" [ref=f166e506]
+                    - cell "0" [ref=f166e507]
+                  - row [ref=f166e508]:
+                    - cell "airflow.dag_run" [ref=f166e509]
+                    - cell "0" [ref=f166e510]
+                    - cell "0" [ref=f166e511]
+                    - cell "·" [ref=f166e512]
+                    - cell "0" [ref=f166e513]
+                    - cell "2,413" [ref=f166e514]
+                    - cell "870" [ref=f166e515]
+                  - row [ref=f166e516]:
+                    - cell "airflow.log" [ref=f166e517]
+                    - cell "0" [ref=f166e518]
+                    - cell "0" [ref=f166e519]
+                    - cell "·" [ref=f166e520]
+                    - cell "0" [ref=f166e521]
+                    - cell "0" [ref=f166e522]
+                    - cell "0" [ref=f166e523]
+                  - row [ref=f166e524]:
+                    - cell "brain.agent_playbooks" [ref=f166e525]
+                    - cell "0" [ref=f166e526]
+                    - cell "0" [ref=f166e527]
+                    - cell "·" [ref=f166e528]
+                    - cell "0" [ref=f166e529]
+                    - cell "0" [ref=f166e530]
+                    - cell "0" [ref=f166e531]
+                  - row [ref=f166e532]:
+                    - cell "brain.agent_roles" [ref=f166e533]
+                    - cell "0" [ref=f166e534]
+                    - cell "0" [ref=f166e535]
+                    - cell "·" [ref=f166e536]
+                    - cell "0" [ref=f166e537]
+                    - cell "1" [ref=f166e538]
+                    - cell "1" [ref=f166e539]
+                  - row [ref=f166e540]:
+                    - cell "brain.chunks" [ref=f166e541]
+                    - cell "0" [ref=f166e542]
+                    - cell "0" [ref=f166e543]
+                    - cell "·" [ref=f166e544]
+                    - cell "0" [ref=f166e545]
+                    - cell "0" [ref=f166e546]
+                    - cell "8" [ref=f166e547]
+              - paragraph [ref=f166e548]: These do not depend on parsing SQL. If they disagree with the map above, trust them — attribution is lost with triggers, FK cascades, and statements that left pg_stat_statements. HOT below 50% usually means updates are rewriting indexes.
+          - generic [ref=f166e549]:
+            - generic [ref=f166e550]:
+              - generic [ref=f166e551]: When it is used · Batch requests
+              - generic [ref=f166e552]:
+                - link "Batch requests" [ref=f166e553] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=avg
+                - link "Writes" [ref=f166e554] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=escrituras&cv=30d&agg=avg
+                - link "Transactions" [ref=f166e555] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=transactions&cv=30d&agg=avg
+                - link "Connections" [ref=f166e556] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=connections&cv=30d&agg=avg
+                - link "CPU" [ref=f166e557] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=cpu&cv=30d&agg=avg
+                - link "Disk reads" [ref=f166e558] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=lecturas&cv=30d&agg=avg
+                - link "Blocked sessions" [ref=f166e559] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=bloqueos&cv=30d&agg=avg
+                - generic [ref=f166e560]: ·
+                - link "typical" [ref=f166e561] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=avg
+                - link "worst case" [ref=f166e562] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=max
+                - generic [ref=f166e563]: ·
+                - link "7 days" [ref=f166e564] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=7d&agg=avg
+                - link "30 days" [ref=f166e565] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=avg
+                - link "90 days" [ref=f166e566] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=90d&agg=avg
+                - link "1 year" [ref=f166e567] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=365d&agg=avg
+            - generic [ref=f166e568]: No hourly rollups yet for batch requests. The first appears in the hour you start the collector.
+  - button "Open Next.js Dev Tools" [ref=f166e575] [cursor=pointer]

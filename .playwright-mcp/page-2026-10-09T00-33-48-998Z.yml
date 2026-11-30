@@ -1,0 +1,261 @@
+- generic [active] [ref=f165e1]:
+  - generic [ref=f165e2]:
+    - banner [ref=f165e3]:
+      - generic [ref=f165e5]:
+        - generic [ref=f165e6]:
+          - button "Open menu" [ref=f165e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f165e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f165e15]:
+              - generic [ref=f165e16]: Búho
+              - generic [ref=f165e17]: v1.6.0
+          - navigation "Product space" [ref=f165e18]:
+            - link "Databases" [ref=f165e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f165e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f165e21]:
+          - button "Admin" [ref=f165e23] [cursor=pointer]
+          - generic [ref=f165e26]:
+            - generic [aria-hidden] [ref=f165e28]: T
+            - button "Sign out" [ref=f165e30] [cursor=pointer]
+      - navigation "Sections" [ref=f165e31]:
+        - link "Add database" [ref=f165e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f165e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f165e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f165e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f165e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f165e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f165e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f165e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f165e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f165e41]:
+      - complementary [ref=f165e43]:
+        - generic [ref=f165e44]: Instances
+        - navigation [ref=f165e45]:
+          - generic [ref=f165e46]:
+            - generic [ref=f165e47]: untagged
+            - link "mssql-lab 0" [ref=f165e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f165e50]: mssql-lab
+              - generic [ref=f165e51]: "0"
+            - link "maria-1 49" [ref=f165e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f165e54]: maria-1
+              - generic [ref=f165e55]: "49"
+            - link "oracle-lab 71" [ref=f165e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f165e58]: oracle-lab
+              - generic [ref=f165e59]: "71"
+          - generic [ref=f165e60]:
+            - generic [ref=f165e61]: prod
+            - link "brain 99" [ref=f165e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f165e64]: brain
+              - generic [ref=f165e65]: "99"
+      - button "Close navigation"
+      - main [ref=f165e66]:
+        - generic [ref=f165e67]:
+          - generic [ref=f165e68]:
+            - link "Fleet" [ref=f165e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f165e71]:
+              - generic [ref=f165e72]: /
+              - link "brain" [ref=f165e73] [cursor=pointer]:
+                - /url: /instances/6311
+            - generic [ref=f165e74]:
+              - generic [ref=f165e75]: /
+              - generic [ref=f165e76]: Sessions
+          - generic [ref=f165e77]:
+            - button "Pause auto-refresh" [ref=f165e78] [cursor=pointer]
+            - button "Refresh now" [ref=f165e82] [cursor=pointer]
+        - generic [ref=f165e86]:
+          - generic [ref=f165e88]:
+            - heading "Sessions and waits · brain" [level=1] [ref=f165e89]
+            - paragraph [ref=f165e90]:
+              - text: Where server time goes — CPU, disk, locks, network — and what was running at a point in time. Snapshots every ten seconds (pg_stat_activity), so it is
+              - strong [ref=f165e91]: sampling
+              - text: ": it catches what lasts and can miss the instantaneous."
+          - navigation "Instance sections" [ref=f165e92]:
+            - group "On-call" [ref=f165e93]:
+              - link "Overview" [ref=f165e95] [cursor=pointer]:
+                - /url: /instances/6311
+              - link "Analysis" [ref=f165e96] [cursor=pointer]:
+                - /url: /instances/6311/analysis
+              - link "Sessions" [ref=f165e97] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+              - link "Locks" [ref=f165e98] [cursor=pointer]:
+                - /url: /instances/6311/locks
+              - link "Replication" [ref=f165e99] [cursor=pointer]:
+                - /url: /instances/6311/replication
+              - link "Log" [ref=f165e100] [cursor=pointer]:
+                - /url: /instances/6311/logs
+            - group "Workload" [ref=f165e101]:
+              - link "Queries" [ref=f165e103] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - link "Indexes" [ref=f165e104] [cursor=pointer]:
+                - /url: /instances/6311/indexes
+            - group "Model" [ref=f165e105]:
+              - link "Flow" [ref=f165e107] [cursor=pointer]:
+                - /url: /instances/6311/flow
+              - link "ORM" [ref=f165e108] [cursor=pointer]:
+                - /url: /instances/6311/orm
+            - group "Storage" [ref=f165e109]:
+              - link "Vacuum" [ref=f165e111] [cursor=pointer]:
+                - /url: /instances/6311/vacuum
+              - link "Capacity" [ref=f165e112] [cursor=pointer]:
+                - /url: /instances/6311/capacity
+              - link "Host" [ref=f165e113] [cursor=pointer]:
+                - /url: /instances/6311/host
+              - link "Backups" [ref=f165e114] [cursor=pointer]:
+                - /url: /instances/6311/backups
+              - link "Extensions" [ref=f165e115] [cursor=pointer]:
+                - /url: /instances/6311/extensions
+              - link "Inventory" [ref=f165e116] [cursor=pointer]:
+                - /url: /instances/6311/inventory
+          - generic [ref=f165e117]:
+            - generic [ref=f165e118]:
+              - generic [ref=f165e119]: Something worth a closer look.
+              - generic [ref=f165e120]: at 10/8/2026, 5:25:06 PM
+            - generic [ref=f165e121]: "In the last 6 h there were 25 session samples, averaging 1.1 busy session(s) at a time. The heaviest wait was IO (WalSync): 70 % of session time. Waiting on disk. If it dominates, either cache memory is short or storage cannot keep up. Disk took 70 %: check cache and storage before adding vCPU. At the worst moment (10/8/2026, 5:25:06 PM) the longest query had been running for 7.3 s from DataGrip 2026.2.6 as tomy.berrios: «select name, is_dst from pg_catalog.pg_timezone_names union distinct select abbrev as name, is_dst from pg_catalog.pg_ti…»."
+          - generic [ref=f165e122]:
+            - generic [ref=f165e123]:
+              - generic [ref=f165e124]: Busy sessions
+              - generic [ref=f165e125]: "1.1"
+              - generic [ref=f165e126]: average concurrent in the window
+            - generic [ref=f165e127]:
+              - generic [ref=f165e128]: Trabajando (CPU)
+              - generic [ref=f165e129]: 19%
+              - generic [ref=f165e130]: of session time, not waiting
+            - generic [ref=f165e131]:
+              - generic [ref=f165e132]: Waiting on locks
+              - generic [ref=f165e133]: 0%
+              - generic [ref=f165e134]: hardware will not fix this
+            - generic [ref=f165e135]:
+              - generic [ref=f165e136]: Waiting on disk
+              - generic [ref=f165e137]: 70%
+              - generic [ref=f165e138]: cache is short or storage cannot keep up
+          - generic [ref=f165e139]:
+            - generic [ref=f165e140]:
+              - generic [ref=f165e141]: Wait profile over time
+              - generic [ref=f165e142]:
+                - link "1 h" [ref=f165e143] [cursor=pointer]:
+                  - /url: /instances/6311/sessions?v=1h
+                - link "6 h" [ref=f165e144] [cursor=pointer]:
+                  - /url: /instances/6311/sessions?v=6h
+                - link "24 h" [ref=f165e145] [cursor=pointer]:
+                  - /url: /instances/6311/sessions?v=24h
+                - link "7 d" [ref=f165e146] [cursor=pointer]:
+                  - /url: /instances/6311/sessions?v=7d
+            - generic [ref=f165e147]:
+              - generic [ref=f165e148]:
+                - img [ref=f165e149]:
+                  - 'generic "10/8/2026, 5:10:00 PM IO: 1.00 session(s) Waiting on disk. If it dominates, either cache memory is short or storage cannot keep up." [ref=f165e151]'
+                  - 'generic "10/8/2026, 5:15:00 PM CPU: 1.00 session(s) Not waiting: actively computing. If it dominates, the bottleneck is CPU or a missing index." [ref=f165e153]'
+                  - generic [ref=f165e154]:
+                    - 'generic "10/8/2026, 5:25:00 PM CPU: 1.00 session(s) Not waiting: actively computing. If it dominates, the bottleneck is CPU or a missing index." [ref=f165e155]'
+                    - 'generic "10/8/2026, 5:25:00 PM IO: 1.00 session(s) Waiting on disk. If it dominates, either cache memory is short or storage cannot keep up." [ref=f165e156]'
+                    - 'generic "10/8/2026, 5:25:00 PM LWLock: 1.00 session(s) Internal server contention, usually buffers or WAL under high concurrency." [ref=f165e157]'
+                  - 'generic "10/8/2026, 6:00:00 PM CPU: 1.00 session(s) Not waiting: actively computing. If it dominates, the bottleneck is CPU or a missing index." [ref=f165e159]'
+                  - generic [ref=f165e160]:
+                    - 'generic "10/8/2026, 6:05:00 PM CPU: 1.00 session(s) Not waiting: actively computing. If it dominates, the bottleneck is CPU or a missing index." [ref=f165e161]'
+                    - 'generic "10/8/2026, 6:05:00 PM IO: 1.00 session(s) Waiting on disk. If it dominates, either cache memory is short or storage cannot keep up." [ref=f165e162]'
+                  - 'generic "10/8/2026, 6:20:00 PM IO: 1.00 session(s) Waiting on disk. If it dominates, either cache memory is short or storage cannot keep up." [ref=f165e164]'
+                  - generic [ref=f165e165]:
+                    - 'generic "10/8/2026, 6:25:00 PM CPU: 1.00 session(s) Not waiting: actively computing. If it dominates, the bottleneck is CPU or a missing index." [ref=f165e166]'
+                    - 'generic "10/8/2026, 6:25:00 PM IO: 1.00 session(s) Waiting on disk. If it dominates, either cache memory is short or storage cannot keep up." [ref=f165e167]'
+                  - 'generic "10/8/2026, 6:30:00 PM IO: 1.00 session(s) Waiting on disk. If it dominates, either cache memory is short or storage cannot keep up." [ref=f165e169]'
+                - generic [ref=f165e170]:
+                  - 'generic "Not waiting: actively computing. If it dominates, the bottleneck is CPU or a missing index." [ref=f165e171]': CPU
+                  - generic "Waiting on disk. If it dominates, either cache memory is short or storage cannot keep up." [ref=f165e174]: IO
+                  - generic "Internal server contention, usually buffers or WAL under high concurrency." [ref=f165e177]: LWLock
+                  - generic [ref=f165e180]: peak 3.0 session(s) at once · hover a color for meaning
+              - paragraph [ref=f165e181]:
+                - text: Height is
+                - strong [ref=f165e182]: sessions at once
+                - text: ", not summed waits: so you can compare against número de cores del servidor. Si la barra verde supera los cores, el cuello es CPU; si crece la roja, son transactions que se pisan y no hay hardware que lo arregle."
+          - generic [ref=f165e183]:
+            - generic [ref=f165e184]:
+              - generic [ref=f165e185]:
+                - generic [ref=f165e186]: Where waits go
+                - generic [ref=f165e187]: 25 samples
+              - table [ref=f165e188]:
+                - rowgroup [ref=f165e193]:
+                  - row [ref=f165e194]:
+                    - cell "IO · WalSync Waiting on disk. If it dominates, either cache memory is short or storage cannot keep up." [ref=f165e195]:
+                      - generic "IO · WalSync" [ref=f165e196]
+                      - generic [ref=f165e197]: Waiting on disk. If it dominates, either cache memory is short or storage cannot keep up.
+                    - cell [ref=f165e198]
+                    - cell "70.4% · 0.76 ses." [ref=f165e201]
+                  - row [ref=f165e202]:
+                    - 'cell "CPU Not waiting: actively computing. If it dominates, the bottleneck is CPU or a missing index." [ref=f165e203]':
+                      - generic "CPU" [ref=f165e204]
+                      - generic [ref=f165e205]: "Not waiting: actively computing. If it dominates, the bottleneck is CPU or a missing index."
+                    - cell [ref=f165e206]
+                    - cell "18.5% · 0.20 ses." [ref=f165e209]
+                  - row [ref=f165e210]:
+                    - cell "LWLock · WALWrite Internal server contention, usually buffers or WAL under high concurrency." [ref=f165e211]:
+                      - generic "LWLock · WALWrite" [ref=f165e212]
+                      - generic [ref=f165e213]: Internal server contention, usually buffers or WAL under high concurrency.
+                    - cell [ref=f165e214]
+                    - cell "11.1% · 0.12 ses." [ref=f165e217]
+            - generic [ref=f165e218]:
+              - generic [ref=f165e219]: Moments worth looking at
+              - table [ref=f165e222]:
+                - rowgroup [ref=f165e223]:
+                  - row [ref=f165e224]:
+                    - columnheader "Momento" [ref=f165e225]
+                    - columnheader "Sessions" [ref=f165e226]
+                    - columnheader "Bloqueadas" [ref=f165e227]
+                    - columnheader "Longest" [ref=f165e228]
+                - rowgroup [ref=f165e229]:
+                  - row [ref=f165e230]:
+                    - cell [ref=f165e231]:
+                      - link "10/8/2026, 5:25:06 PM" [ref=f165e232] [cursor=pointer]:
+                        - /url: /instances/6311/sessions?v=6h&t=2026-10-08T23%3A25%3A06.239Z
+                    - cell "1" [ref=f165e233]
+                    - cell "·" [ref=f165e234]
+                    - cell "7.3 s" [ref=f165e235]
+                  - row [ref=f165e236]:
+                    - cell [ref=f165e237]:
+                      - link "10/8/2026, 5:27:36 PM" [ref=f165e238] [cursor=pointer]:
+                        - /url: /instances/6311/sessions?v=6h&t=2026-10-08T23%3A27%3A36.613Z
+                    - cell "1" [ref=f165e239]
+                    - cell "·" [ref=f165e240]
+                    - cell "1.0 s" [ref=f165e241]
+          - generic [ref=f165e242]:
+            - generic [ref=f165e243]: What was running · 10/8/2026, 5:27:36 PM
+            - generic [ref=f165e245]:
+              - table [ref=f165e247]:
+                - rowgroup [ref=f165e248]:
+                  - row [ref=f165e249]:
+                    - columnheader "PID" [ref=f165e250]
+                    - columnheader "State" [ref=f165e251]
+                    - columnheader "Waiting" [ref=f165e252]
+                    - columnheader "Application" [ref=f165e253]
+                    - columnheader "Role" [ref=f165e254]
+                    - columnheader "Query" [ref=f165e255]
+                    - columnheader "Transaction" [ref=f165e256]
+                    - columnheader "Query" [ref=f165e257]
+                - rowgroup [ref=f165e258]:
+                  - row [ref=f165e259]:
+                    - cell "2620940" [ref=f165e260]
+                    - cell "active" [ref=f165e261]
+                    - cell "IO · WalSync" [ref=f165e262]:
+                      - generic "Waiting on disk. If it dominates, either cache memory is short or storage cannot keep up." [ref=f165e263]: IO · WalSync
+                    - cell "pg_restore" [ref=f165e264]
+                    - cell "tomy.berrios" [ref=f165e265]
+                    - cell "1.0 s" [ref=f165e266]
+                    - cell "1.0 s" [ref=f165e267]
+                    - cell "CREATE SEQUENCE superset.row_level_security_filters_id_seq AS integer START WITH 1 INCREMENT BY 1 NO MINVALUE NO MAXVALUE CACHE 1;" [ref=f165e268]
+              - paragraph [ref=f165e269]: "El texto de cada consulta está cortado a 900 caracteres: guardar consultas enteras cada diez segundos llenaría el store, y para reconocer qué corría alcanza con el principio. La columna «por» dice qué PID tenía el bloqueo, que es por dónde empieza cualquier investigación de contención."
+  - alert [ref=f165e270]

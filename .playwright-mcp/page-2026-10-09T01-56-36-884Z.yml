@@ -1,0 +1,553 @@
+- generic [active] [ref=f101e1]:
+  - generic [ref=f101e2]:
+    - banner [ref=f101e3]:
+      - generic [ref=f101e5]:
+        - generic [ref=f101e6]:
+          - button "Open menu" [ref=f101e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f101e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f101e15]:
+              - generic [ref=f101e16]: Búho
+              - generic [ref=f101e17]: v1.6.0
+          - navigation "Product space" [ref=f101e18]:
+            - link "Databases" [ref=f101e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f101e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f101e21]:
+          - button "Admin" [ref=f101e23] [cursor=pointer]
+          - generic [ref=f101e26]:
+            - generic [aria-hidden] [ref=f101e28]: T
+            - button "Sign out" [ref=f101e30] [cursor=pointer]
+      - navigation "Sections" [ref=f101e31]:
+        - link "Add database" [ref=f101e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f101e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f101e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f101e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f101e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f101e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f101e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f101e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f101e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f101e41]:
+      - complementary [ref=f101e43]:
+        - generic [ref=f101e44]: Instances
+        - navigation [ref=f101e45]:
+          - generic [ref=f101e46]:
+            - generic [ref=f101e47]: untagged
+            - link "mssql-lab 0" [ref=f101e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f101e50]: mssql-lab
+              - generic [ref=f101e51]: "0"
+            - link "oracle-lab 37" [ref=f101e52] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f101e54]: oracle-lab
+              - generic [ref=f101e55]: "37"
+            - link "maria-1 48" [ref=f101e56] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f101e58]: maria-1
+              - generic [ref=f101e59]: "48"
+          - generic [ref=f101e60]:
+            - generic [ref=f101e61]: prod
+            - link "brain 79" [ref=f101e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f101e64]: brain
+              - generic [ref=f101e65]: "79"
+      - button "Close navigation"
+      - main [ref=f101e66]:
+        - generic [ref=f101e67]:
+          - generic [ref=f101e68]:
+            - link "Fleet" [ref=f101e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f101e71]:
+              - generic [ref=f101e72]: /
+              - generic [ref=f101e73]: Estate
+          - generic [ref=f101e74]:
+            - button "Pause auto-refresh" [ref=f101e75] [cursor=pointer]
+            - button "Refresh now" [ref=f101e79] [cursor=pointer]
+        - generic [ref=f101e83]:
+          - generic [ref=f101e84]:
+            - generic [ref=f101e85]:
+              - heading "Estate" [level=1] [ref=f101e86]
+              - paragraph [ref=f101e87]:
+                - text: "Fleet inventory: backups, disk, jobs, replication, configuration, licenses, and versions. Refreshed once an hour — these change month to month. HA lag and data growth also live under"
+                - link "Cluster" [ref=f101e88] [cursor=pointer]:
+                  - /url: /cluster
+                - text: .
+            - generic [ref=f101e89]:
+              - generic [ref=f101e90]: Endpoint · 3
+              - generic [ref=f101e91]: MariaDB · 1
+              - generic [ref=f101e92]: PostgreSQL · 1
+              - generic [ref=f101e93]: Oracle · 1
+              - generic [ref=f101e94]: SQL Server · 1
+          - navigation [ref=f101e95]:
+            - link "Backups" [ref=f101e96] [cursor=pointer]:
+              - /url: /estate
+            - link "RPO" [ref=f101e97] [cursor=pointer]:
+              - /url: /estate/rpo
+            - link "Disk" [ref=f101e98] [cursor=pointer]:
+              - /url: /estate/disk
+            - link "Jobs" [ref=f101e99] [cursor=pointer]:
+              - /url: /estate/jobs
+            - link "Replication" [ref=f101e100] [cursor=pointer]:
+              - /url: /estate/replication
+            - link "Configuration" [ref=f101e101] [cursor=pointer]:
+              - /url: /estate/configuration
+            - link "Licensing" [ref=f101e102] [cursor=pointer]:
+              - /url: /estate/licensing
+            - link "Versions" [ref=f101e103] [cursor=pointer]:
+              - /url: /estate/versions
+          - generic [ref=f101e104]:
+            - generic [ref=f101e105]:
+              - generic [ref=f101e106]:
+                - generic [ref=f101e107]: Recovery SLO · fleet
+                - generic [ref=f101e108]:
+                  - text: RPO posture · 3 broken · 0 at risk · 0 ok ·
+                  - link "open RPO tab →" [ref=f101e109] [cursor=pointer]:
+                    - /url: /estate/rpo
+              - table [ref=f101e112]:
+                - rowgroup [ref=f101e113]:
+                  - row [ref=f101e114]:
+                    - columnheader "Instance" [ref=f101e115]
+                    - columnheader "Engine" [ref=f101e116]
+                    - columnheader "Score" [ref=f101e117]
+                    - columnheader "RPO age" [ref=f101e118]
+                    - columnheader "Detail" [ref=f101e119]
+                - rowgroup [ref=f101e120]:
+                  - row [ref=f101e121]:
+                    - cell [ref=f101e122]:
+                      - link "mssql-lab" [ref=f101e123] [cursor=pointer]:
+                        - /url: /instances/6324
+                    - cell "SQL Server" [ref=f101e124]
+                    - cell "0/100" [ref=f101e125]
+                    - cell "·" [ref=f101e127]
+                    - cell "Full · No backup" [ref=f101e128]
+                  - row [ref=f101e129]:
+                    - cell [ref=f101e130]:
+                      - link "oracle-lab" [ref=f101e131] [cursor=pointer]:
+                        - /url: /instances/6338
+                    - cell "Oracle" [ref=f101e132]
+                    - cell "0/100" [ref=f101e133]
+                    - cell "·" [ref=f101e135]
+                    - cell "WAL archive · Archive off" [ref=f101e136]
+                  - row [ref=f101e137]:
+                    - cell [ref=f101e138]:
+                      - link "brain" [ref=f101e139] [cursor=pointer]:
+                        - /url: /instances/6311
+                    - cell "PostgreSQL" [ref=f101e140]
+                    - cell "0/100" [ref=f101e141]
+                    - cell "·" [ref=f101e143]
+                    - cell "WAL archive · Archive off" [ref=f101e144]
+                  - row [ref=f101e145]:
+                    - cell [ref=f101e146]:
+                      - link "buho-console" [ref=f101e147] [cursor=pointer]:
+                        - /url: /instances/6204
+                    - cell "Endpoint" [ref=f101e148]
+                    - cell "40/100" [ref=f101e149]
+                    - cell "·" [ref=f101e151]
+                    - cell "No backup inventory yet — cannot prove RPO." [ref=f101e152]
+                  - row [ref=f101e153]:
+                    - cell [ref=f101e154]:
+                      - link "orders-api" [ref=f101e155] [cursor=pointer]:
+                        - /url: /instances/6184
+                    - cell "Endpoint" [ref=f101e156]
+                    - cell "40/100" [ref=f101e157]
+                    - cell "·" [ref=f101e159]
+                    - cell "No backup inventory yet — cannot prove RPO." [ref=f101e160]
+                  - row [ref=f101e161]:
+                    - cell [ref=f101e162]:
+                      - link "httpbin-probe" [ref=f101e163] [cursor=pointer]:
+                        - /url: /instances/6243
+                    - cell "Endpoint" [ref=f101e164]
+                    - cell "40/100" [ref=f101e165]
+                    - cell "·" [ref=f101e167]
+                    - cell "No backup inventory yet — cannot prove RPO." [ref=f101e168]
+                  - row [ref=f101e169]:
+                    - cell [ref=f101e170]:
+                      - link "maria-1" [ref=f101e171] [cursor=pointer]:
+                        - /url: /instances/6323
+                    - cell "MariaDB" [ref=f101e172]
+                    - cell "75/100" [ref=f101e173]
+                    - cell "·" [ref=f101e175]
+                    - cell "Binlog · Binlog on" [ref=f101e176]
+            - generic [ref=f101e177]:
+              - generic [ref=f101e178]:
+                - generic [ref=f101e179]: Fleet Blame
+                - generic [ref=f101e180]: pain now ≠ DBA risk · 4 hot · 4 SQL
+              - generic [ref=f101e182]:
+                - link "brain PostgreSQL pain · 1 critical risk · error" [ref=f101e183] [cursor=pointer]:
+                  - /url: /instances/6311/blame
+                  - generic [ref=f101e184]:
+                    - generic [ref=f101e185]: brain
+                    - generic [ref=f101e186]: PostgreSQL
+                  - generic [ref=f101e187]:
+                    - generic "Pain now" [ref=f101e188]: pain · 1 critical
+                    - generic "DBA risk" [ref=f101e189]: risk · error
+                - link "mssql-lab SQL Server pain · 7 critical risk · error" [ref=f101e190] [cursor=pointer]:
+                  - /url: /instances/6324/blame
+                  - generic [ref=f101e191]:
+                    - generic [ref=f101e192]: mssql-lab
+                    - generic [ref=f101e193]: SQL Server
+                  - generic [ref=f101e194]:
+                    - generic "Pain now" [ref=f101e195]: pain · 7 critical
+                    - generic "DBA risk" [ref=f101e196]: risk · error
+                - link "oracle-lab Oracle pain · 2 critical risk · error" [ref=f101e197] [cursor=pointer]:
+                  - /url: /instances/6338/blame
+                  - generic [ref=f101e198]:
+                    - generic [ref=f101e199]: oracle-lab
+                    - generic [ref=f101e200]: Oracle
+                  - generic [ref=f101e201]:
+                    - generic "Pain now" [ref=f101e202]: pain · 2 critical
+                    - generic "DBA risk" [ref=f101e203]: risk · error
+                - link "maria-1 MariaDB pain · 1 critical risk · neutral" [ref=f101e204] [cursor=pointer]:
+                  - /url: /instances/6323/blame
+                  - generic [ref=f101e205]:
+                    - generic [ref=f101e206]: maria-1
+                    - generic [ref=f101e207]: MariaDB
+                  - generic [ref=f101e208]:
+                    - generic "Pain now" [ref=f101e209]: pain · 1 critical
+                    - generic "DBA risk" [ref=f101e210]: risk · neutral
+            - generic [ref=f101e211]:
+              - generic [ref=f101e212]:
+                - generic [ref=f101e213]: Backup at risk
+                - generic [ref=f101e214]: "8"
+                - generic [ref=f101e215]: no backup, broken PITR chain, or far overdue
+              - generic [ref=f101e216]:
+                - generic [ref=f101e217]: Archive off
+                - generic [ref=f101e218]: "2"
+                - generic [ref=f101e219]: archive_mode off — PITR unavailable; separate from replication
+              - generic [ref=f101e220]:
+                - generic [ref=f101e221]: Overdue backup
+                - generic [ref=f101e222]: "0"
+                - generic [ref=f101e223]: older than its tolerance window
+              - generic [ref=f101e224]:
+                - generic [ref=f101e225]: Covered databases
+                - generic [ref=f101e226]: 1 of 7
+                - generic [ref=f101e227]: with at least one backup inside the window
+              - generic [ref=f101e228]:
+                - generic [ref=f101e229]: Not verifiable
+                - generic [ref=f101e230]: "4"
+                - generic [ref=f101e231]: the engine has no backup catalog
+            - generic [ref=f101e232]:
+              - generic [ref=f101e233]:
+                - generic [ref=f101e234]: Findings
+                - generic [ref=f101e235]: "3"
+              - generic [ref=f101e236]:
+                - generic [ref=f101e237]:
+                  - generic [ref=f101e238]: brain
+                  - generic [ref=f101e239]: "archive_mode is off: WAL is not archived, so point-in-time recovery is impossible. After a crash, everything since the last full backup is lost."
+                - generic [ref=f101e240]:
+                  - generic [ref=f101e241]: mssql-lab
+                  - generic [ref=f101e242]: "No full backup recorded for: master, model, msdb, tienda. If the server is lost, those databases are gone with it."
+                - generic [ref=f101e243]:
+                  - generic [ref=f101e244]: mssql-lab
+                  - generic [ref=f101e245]: "FULL recovery model but no log backup for: model, tienda. The transaction log cannot truncate and will grow until the disk fills."
+            - generic [ref=f101e246]:
+              - generic [ref=f101e247]: What can and cannot be known
+              - generic [ref=f101e249]:
+                - generic [ref=f101e250]:
+                  - generic [ref=f101e251]: brain · PostgreSQL
+                  - generic [ref=f101e252]: "PostgreSQL does not expose a backup catalog: the server cannot report when pg_dump or pg_basebackup last ran. Búho reports what is verifiable from inside the instance — WAL archiving — and real backup tools (pgBackRest, Barman, client scripts) must be integrated separately. Operational dump/pgBackRest jobs stay outside Búho (as in prod Airflow BACKUPS); Búho alerts on archive health and check findings."
+                - generic [ref=f101e253]:
+                  - generic [ref=f101e254]: maria-1 · MariaDB
+                  - generic [ref=f101e255]: "MariaDB has no in-server backup catalog: mariabackup and mysqldump leave no record inside the engine. What is verifiable from inside is the binlog, which enables point-in-time recovery when it is on and retained."
+            - generic [ref=f101e256]:
+              - generic [ref=f101e257]:
+                - generic [ref=f101e258]: Backup age timeline
+                - generic [ref=f101e259]: full / differential / log · how old is the last run
+              - generic [ref=f101e261]:
+                - generic [ref=f101e262]:
+                  - generic [ref=f101e263]: ≤ 6 h
+                  - generic [ref=f101e264]: "0"
+                - generic [ref=f101e265]:
+                  - generic [ref=f101e266]: ≤ 24 h
+                  - generic [ref=f101e267]: "0"
+                - generic [ref=f101e268]:
+                  - generic [ref=f101e269]: ≤ 3 d
+                  - generic [ref=f101e270]: "0"
+                - generic [ref=f101e271]:
+                  - generic [ref=f101e272]: ≤ 7 d
+                  - generic [ref=f101e273]: "0"
+                - generic [ref=f101e274]:
+                  - generic [ref=f101e275]: "> 7 d"
+                  - generic [ref=f101e276]: "0"
+                - generic [ref=f101e277]:
+                  - generic [ref=f101e278]: Never
+                  - generic [ref=f101e279]: "12"
+            - generic [ref=f101e280]:
+              - generic [ref=f101e281]:
+                - generic [ref=f101e282]: Backup heat · instance × kind
+                - generic [ref=f101e283]: OK · overdue · at risk · unknown
+              - table [ref=f101e285]:
+                - rowgroup [ref=f101e286]:
+                  - row [ref=f101e287]:
+                    - columnheader "Instance" [ref=f101e288]
+                    - columnheader "Full" [ref=f101e289]
+                    - columnheader "Diff" [ref=f101e290]
+                    - columnheader "Log" [ref=f101e291]
+                - rowgroup [ref=f101e292]:
+                  - row [ref=f101e293]:
+                    - cell [ref=f101e294]:
+                      - link "mssql-lab" [ref=f101e295] [cursor=pointer]:
+                        - /url: /instances/6324
+                    - cell "No backup" [ref=f101e296]
+                    - cell "N/A (SIMPLE)" [ref=f101e298]
+                    - cell "No backup" [ref=f101e300]
+                  - row [ref=f101e302]:
+                    - cell [ref=f101e303]:
+                      - link "oracle-lab" [ref=f101e304] [cursor=pointer]:
+                        - /url: /instances/6338
+                    - cell "Unknown" [ref=f101e305]
+                    - cell "—" [ref=f101e307]
+                    - cell "Unknown" [ref=f101e309]
+            - generic [ref=f101e311]:
+              - generic [ref=f101e312]:
+                - generic [ref=f101e313]: Backup state by database
+                - generic [ref=f101e314]: completo ≤ 7 d · diferencial ≤ 24 h · log ≤ 4 h
+              - table [ref=f101e316]:
+                - rowgroup [ref=f101e317]:
+                  - row [ref=f101e318]:
+                    - columnheader "Instance" [ref=f101e319]
+                    - columnheader "Engine" [ref=f101e320]
+                    - columnheader "Database" [ref=f101e321]
+                    - columnheader "Kind" [ref=f101e322]
+                    - columnheader "Status" [ref=f101e323]
+                    - columnheader "Last" [ref=f101e324]
+                    - columnheader "Age" [ref=f101e325]
+                    - columnheader "Size" [ref=f101e326]
+                    - columnheader "Source" [ref=f101e327]
+                    - columnheader "Model" [ref=f101e328]
+                - rowgroup [ref=f101e329]:
+                  - row [ref=f101e330]:
+                    - cell [ref=f101e331]:
+                      - link "brain" [ref=f101e332] [cursor=pointer]:
+                        - /url: /instances/6311
+                    - cell "PostgreSQL" [ref=f101e333]
+                    - cell "(servidor)" [ref=f101e334]
+                    - cell "WAL archive" [ref=f101e335]
+                    - cell "Archive off" [ref=f101e336]:
+                      - generic "archive_mode is off — point-in-time recovery unavailable. Separate from streaming replication." [ref=f101e337]: Archive off
+                    - cell "·" [ref=f101e338]
+                    - cell "·" [ref=f101e339]
+                    - cell "·" [ref=f101e340]
+                    - cell "pg_stat_archiver" [ref=f101e341]
+                    - cell "·" [ref=f101e342]
+                  - row [ref=f101e343]:
+                    - cell [ref=f101e344]:
+                      - link "maria-1" [ref=f101e345] [cursor=pointer]:
+                        - /url: /instances/6323
+                    - cell "MariaDB" [ref=f101e346]
+                    - cell "(server)" [ref=f101e347]
+                    - cell "Binlog" [ref=f101e348]
+                    - cell "Binlog on" [ref=f101e349]:
+                      - generic "Binary log is on (PITR/replication possible). MariaDB has no in-server full-backup catalog." [ref=f101e350]: Binlog on
+                    - cell "·" [ref=f101e351]
+                    - cell "·" [ref=f101e352]
+                    - cell "·" [ref=f101e353]
+                    - cell "binlog" [ref=f101e354]
+                    - cell "·" [ref=f101e355]
+                  - row [ref=f101e356]:
+                    - cell [ref=f101e357]:
+                      - link "mssql-lab" [ref=f101e358] [cursor=pointer]:
+                        - /url: /instances/6324
+                    - cell "SQL Server" [ref=f101e359]
+                    - cell "master" [ref=f101e360]
+                    - cell "Diff" [ref=f101e361]
+                    - cell "N/A (SIMPLE)" [ref=f101e362]
+                    - cell "·" [ref=f101e364]
+                    - cell "·" [ref=f101e365]
+                    - cell "·" [ref=f101e366]
+                    - cell "msdb" [ref=f101e367]
+                    - cell "SIMPLE" [ref=f101e368]
+                  - row [ref=f101e369]:
+                    - cell [ref=f101e370]:
+                      - link "mssql-lab" [ref=f101e371] [cursor=pointer]:
+                        - /url: /instances/6324
+                    - cell "SQL Server" [ref=f101e372]
+                    - cell "master" [ref=f101e373]
+                    - cell "Full" [ref=f101e374]
+                    - cell "No backup" [ref=f101e375]
+                    - cell "·" [ref=f101e377]
+                    - cell "·" [ref=f101e378]
+                    - cell "·" [ref=f101e379]
+                    - cell "msdb" [ref=f101e380]
+                    - cell "SIMPLE" [ref=f101e381]
+                  - row [ref=f101e382]:
+                    - cell [ref=f101e383]:
+                      - link "mssql-lab" [ref=f101e384] [cursor=pointer]:
+                        - /url: /instances/6324
+                    - cell "SQL Server" [ref=f101e385]
+                    - cell "model" [ref=f101e386]
+                    - cell "Diff" [ref=f101e387]
+                    - cell "No backup" [ref=f101e388]
+                    - cell "·" [ref=f101e390]
+                    - cell "·" [ref=f101e391]
+                    - cell "·" [ref=f101e392]
+                    - cell "msdb" [ref=f101e393]
+                    - cell "FULL" [ref=f101e394]
+                  - row [ref=f101e395]:
+                    - cell [ref=f101e396]:
+                      - link "mssql-lab" [ref=f101e397] [cursor=pointer]:
+                        - /url: /instances/6324
+                    - cell "SQL Server" [ref=f101e398]
+                    - cell "model" [ref=f101e399]
+                    - cell "Full" [ref=f101e400]
+                    - cell "No backup" [ref=f101e401]
+                    - cell "·" [ref=f101e403]
+                    - cell "·" [ref=f101e404]
+                    - cell "·" [ref=f101e405]
+                    - cell "msdb" [ref=f101e406]
+                    - cell "FULL" [ref=f101e407]
+                  - row [ref=f101e408]:
+                    - cell [ref=f101e409]:
+                      - link "mssql-lab" [ref=f101e410] [cursor=pointer]:
+                        - /url: /instances/6324
+                    - cell "SQL Server" [ref=f101e411]
+                    - cell "model" [ref=f101e412]
+                    - cell "Log" [ref=f101e413]
+                    - cell "No backup" [ref=f101e414]
+                    - cell "·" [ref=f101e416]
+                    - cell "·" [ref=f101e417]
+                    - cell "·" [ref=f101e418]
+                    - cell "msdb" [ref=f101e419]
+                    - cell "FULL" [ref=f101e420]
+                  - row [ref=f101e421]:
+                    - cell [ref=f101e422]:
+                      - link "mssql-lab" [ref=f101e423] [cursor=pointer]:
+                        - /url: /instances/6324
+                    - cell "SQL Server" [ref=f101e424]
+                    - cell "msdb" [ref=f101e425]
+                    - cell "Diff" [ref=f101e426]
+                    - cell "N/A (SIMPLE)" [ref=f101e427]
+                    - cell "·" [ref=f101e429]
+                    - cell "·" [ref=f101e430]
+                    - cell "·" [ref=f101e431]
+                    - cell "msdb" [ref=f101e432]
+                    - cell "SIMPLE" [ref=f101e433]
+                  - row [ref=f101e434]:
+                    - cell [ref=f101e435]:
+                      - link "mssql-lab" [ref=f101e436] [cursor=pointer]:
+                        - /url: /instances/6324
+                    - cell "SQL Server" [ref=f101e437]
+                    - cell "msdb" [ref=f101e438]
+                    - cell "Full" [ref=f101e439]
+                    - cell "No backup" [ref=f101e440]
+                    - cell "·" [ref=f101e442]
+                    - cell "·" [ref=f101e443]
+                    - cell "·" [ref=f101e444]
+                    - cell "msdb" [ref=f101e445]
+                    - cell "SIMPLE" [ref=f101e446]
+                  - row [ref=f101e447]:
+                    - cell [ref=f101e448]:
+                      - link "mssql-lab" [ref=f101e449] [cursor=pointer]:
+                        - /url: /instances/6324
+                    - cell "SQL Server" [ref=f101e450]
+                    - cell "tienda" [ref=f101e451]
+                    - cell "Diff" [ref=f101e452]
+                    - cell "No backup" [ref=f101e453]
+                    - cell "·" [ref=f101e455]
+                    - cell "·" [ref=f101e456]
+                    - cell "·" [ref=f101e457]
+                    - cell "msdb" [ref=f101e458]
+                    - cell "FULL" [ref=f101e459]
+                  - row [ref=f101e460]:
+                    - cell [ref=f101e461]:
+                      - link "mssql-lab" [ref=f101e462] [cursor=pointer]:
+                        - /url: /instances/6324
+                    - cell "SQL Server" [ref=f101e463]
+                    - cell "tienda" [ref=f101e464]
+                    - cell "Full" [ref=f101e465]
+                    - cell "No backup" [ref=f101e466]
+                    - cell "·" [ref=f101e468]
+                    - cell "·" [ref=f101e469]
+                    - cell "·" [ref=f101e470]
+                    - cell "msdb" [ref=f101e471]
+                    - cell "FULL" [ref=f101e472]
+                  - row [ref=f101e473]:
+                    - cell [ref=f101e474]:
+                      - link "mssql-lab" [ref=f101e475] [cursor=pointer]:
+                        - /url: /instances/6324
+                    - cell "SQL Server" [ref=f101e476]
+                    - cell "tienda" [ref=f101e477]
+                    - cell "Log" [ref=f101e478]
+                    - cell "No backup" [ref=f101e479]
+                    - cell "·" [ref=f101e481]
+                    - cell "·" [ref=f101e482]
+                    - cell "·" [ref=f101e483]
+                    - cell "msdb" [ref=f101e484]
+                    - cell "FULL" [ref=f101e485]
+                  - row [ref=f101e486]:
+                    - cell [ref=f101e487]:
+                      - link "oracle-lab" [ref=f101e488] [cursor=pointer]:
+                        - /url: /instances/6338
+                    - cell "Oracle" [ref=f101e489]
+                    - cell "FREE" [ref=f101e490]
+                    - cell "Full" [ref=f101e491]
+                    - cell "Unknown" [ref=f101e492]
+                    - cell "·" [ref=f101e494]
+                    - cell "·" [ref=f101e495]
+                    - cell "·" [ref=f101e496]
+                    - cell "v$backup_set" [ref=f101e497]
+                    - cell "·" [ref=f101e498]
+                  - row [ref=f101e499]:
+                    - cell [ref=f101e500]:
+                      - link "oracle-lab" [ref=f101e501] [cursor=pointer]:
+                        - /url: /instances/6338
+                    - cell "Oracle" [ref=f101e502]
+                    - cell "FREE" [ref=f101e503]
+                    - cell "Log" [ref=f101e504]
+                    - cell "Unknown" [ref=f101e505]
+                    - cell "·" [ref=f101e507]
+                    - cell "·" [ref=f101e508]
+                    - cell "·" [ref=f101e509]
+                    - cell "v$backup_set" [ref=f101e510]
+                    - cell "·" [ref=f101e511]
+                  - row [ref=f101e512]:
+                    - cell [ref=f101e513]:
+                      - link "oracle-lab" [ref=f101e514] [cursor=pointer]:
+                        - /url: /instances/6338
+                    - cell "Oracle" [ref=f101e515]
+                    - cell "FREE" [ref=f101e516]
+                    - cell "WAL archive" [ref=f101e517]
+                    - cell "Archive off" [ref=f101e518]:
+                      - generic "archive_mode is off — point-in-time recovery unavailable. Separate from streaming replication." [ref=f101e519]: Archive off
+                    - cell "·" [ref=f101e520]
+                    - cell "·" [ref=f101e521]
+                    - cell "·" [ref=f101e522]
+                    - cell "v$archived_log" [ref=f101e523]
+                    - cell "·" [ref=f101e524]
+            - generic [ref=f101e525]:
+              - generic [ref=f101e526]:
+                - generic [ref=f101e527]: Prove restore
+                - generic [ref=f101e528]: checklist · ops board
+              - generic [ref=f101e529]:
+                - paragraph [ref=f101e530]: Inventory proves backup age; this board tracks whether someone has actually restored. Check off in your runbook — Buho does not run restores for you.
+                - list [ref=f101e531]:
+                  - listitem [ref=f101e532]:
+                    - link "Review Estate RPO for breached / broken instances" [ref=f101e534] [cursor=pointer]:
+                      - /url: /estate/rpo
+                    - generic [ref=f101e535]: Confirm every SQL engine has a provable continuous recovery signal.
+                    - generic [ref=f101e536]: "Done when: no unexplained broken rows"
+                  - listitem [ref=f101e537]:
+                    - generic [ref=f101e538]: Quarterly restore drill (full or PITR sample)
+                    - generic [ref=f101e539]: Restore to a throwaway host; record wall-clock and data loss vs RPO target.
+                    - generic [ref=f101e540]: "Done when: dated note in runbook + RPO met in drill"
+                  - listitem [ref=f101e541]:
+                    - generic [ref=f101e542]: Verify archive / log backup destination is readable
+                    - generic [ref=f101e543]: WAL/binlog/RMAN dest must be mountable by the restore host.
+                    - generic [ref=f101e544]: "Done when: restore host listed the files"
+                  - listitem [ref=f101e545]:
+                    - link "Set rpo_seconds (or rpo_hours) tags on critical instances" [ref=f101e547] [cursor=pointer]:
+                      - /url: /admin/instances
+                    - generic [ref=f101e548]: Default target is 15m; override per instance so pack.rpo_exposure matches reality.
+                    - generic [ref=f101e549]: "Done when: tag present on prod instances"
+  - alert [ref=f101e550]

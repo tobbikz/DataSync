@@ -1,0 +1,282 @@
+- generic [active] [ref=f149e1]:
+  - generic [ref=f149e2]:
+    - banner [ref=f149e3]:
+      - generic [ref=f149e5]:
+        - generic [ref=f149e6]:
+          - button "Open menu" [ref=f149e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f149e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f149e15]:
+              - generic [ref=f149e16]: Búho
+              - generic [ref=f149e17]: v1.6.0
+          - navigation "Product space" [ref=f149e18]:
+            - link "Databases" [ref=f149e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f149e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f149e21]:
+          - button "Admin" [ref=f149e23] [cursor=pointer]
+          - generic [ref=f149e26]:
+            - generic [aria-hidden] [ref=f149e28]: T
+            - button "Sign out" [ref=f149e30] [cursor=pointer]
+      - navigation "Sections" [ref=f149e31]:
+        - link "Add database" [ref=f149e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f149e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f149e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f149e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f149e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f149e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f149e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f149e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f149e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f149e41]:
+      - complementary [ref=f149e43]:
+        - generic [ref=f149e44]: Instances
+        - navigation [ref=f149e45]:
+          - generic [ref=f149e46]:
+            - generic [ref=f149e47]: untagged
+            - link "mssql-lab 0" [ref=f149e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f149e50]: mssql-lab
+              - generic [ref=f149e51]: "0"
+            - link "maria-1 49" [ref=f149e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f149e54]: maria-1
+              - generic [ref=f149e55]: "49"
+            - link "oracle-lab 71" [ref=f149e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f149e58]: oracle-lab
+              - generic [ref=f149e59]: "71"
+          - generic [ref=f149e60]:
+            - generic [ref=f149e61]: prod
+            - link "brain 99" [ref=f149e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f149e64]: brain
+              - generic [ref=f149e65]: "99"
+      - button "Close navigation"
+      - main [ref=f149e66]:
+        - generic [ref=f149e67]:
+          - generic [ref=f149e68]:
+            - link "Fleet" [ref=f149e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f149e71]:
+              - generic [ref=f149e72]: /
+              - link "brain" [ref=f149e73] [cursor=pointer]:
+                - /url: /instances/6311
+            - generic [ref=f149e74]:
+              - generic [ref=f149e75]: /
+              - generic [ref=f149e76]: Log
+          - generic [ref=f149e77]:
+            - button "Pause auto-refresh" [ref=f149e78] [cursor=pointer]
+            - button "Refresh now" [ref=f149e82] [cursor=pointer]
+        - generic [ref=f149e86]:
+          - generic [ref=f149e88]:
+            - heading "Log · brain" [level=1] [ref=f149e89]
+            - paragraph [ref=f149e90]: "What no statistics view shows: the full report of each deadlock with the two queries that crossed, and the errors the application saw. Grouped by message, because a hundred errors from the same insert are one problem, not a hundred."
+          - navigation "Instance sections" [ref=f149e91]:
+            - group "On-call" [ref=f149e92]:
+              - link "Overview" [ref=f149e94] [cursor=pointer]:
+                - /url: /instances/6311
+              - link "Analysis" [ref=f149e95] [cursor=pointer]:
+                - /url: /instances/6311/analysis
+              - link "Sessions" [ref=f149e96] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+              - link "Locks" [ref=f149e97] [cursor=pointer]:
+                - /url: /instances/6311/locks
+              - link "Replication" [ref=f149e98] [cursor=pointer]:
+                - /url: /instances/6311/replication
+              - link "Log" [ref=f149e99] [cursor=pointer]:
+                - /url: /instances/6311/logs
+            - group "Workload" [ref=f149e100]:
+              - link "Queries" [ref=f149e102] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - link "Indexes" [ref=f149e103] [cursor=pointer]:
+                - /url: /instances/6311/indexes
+            - group "Model" [ref=f149e104]:
+              - link "Flow" [ref=f149e106] [cursor=pointer]:
+                - /url: /instances/6311/flow
+              - link "ORM" [ref=f149e107] [cursor=pointer]:
+                - /url: /instances/6311/orm
+            - group "Storage" [ref=f149e108]:
+              - link "Vacuum" [ref=f149e110] [cursor=pointer]:
+                - /url: /instances/6311/vacuum
+              - link "Capacity" [ref=f149e111] [cursor=pointer]:
+                - /url: /instances/6311/capacity
+              - link "Host" [ref=f149e112] [cursor=pointer]:
+                - /url: /instances/6311/host
+              - link "Backups" [ref=f149e113] [cursor=pointer]:
+                - /url: /instances/6311/backups
+              - link "Extensions" [ref=f149e114] [cursor=pointer]:
+                - /url: /instances/6311/extensions
+              - link "Inventory" [ref=f149e115] [cursor=pointer]:
+                - /url: /instances/6311/inventory
+          - generic [ref=f149e116]:
+            - strong [ref=f149e117]: What is not being seen.
+            - text: A screen with no errors can mean there were none or that they could not be read; this says which of the two.
+            - list [ref=f149e118]:
+              - listitem [ref=f149e119]: "log_destination es \"stderr\": los campos se deducen del texto. Con jsonlog (PG 15+) o csvlog vienen separados, incluido el SQLSTATE y el usuario de cada error."
+          - generic [ref=f149e120]:
+            - generic [ref=f149e121]:
+              - generic [ref=f149e122]: Fatales
+              - generic [ref=f149e123]: "90"
+              - generic [ref=f149e124]: session terminated by the server
+            - generic [ref=f149e125]:
+              - generic [ref=f149e126]: Errors
+              - generic [ref=f149e127]: "253"
+              - generic [ref=f149e128]: failures the application saw
+            - generic [ref=f149e129]:
+              - generic [ref=f149e130]: Deadlocks
+              - generic [ref=f149e131]: "0"
+              - generic [ref=f149e132]: none in the window
+            - generic [ref=f149e133]:
+              - generic [ref=f149e134]: Canceladas
+              - generic [ref=f149e135]: "0"
+              - generic [ref=f149e136]: by timeout or intervention
+            - generic [ref=f149e137]:
+              - generic [ref=f149e138]: Lock waits
+              - generic [ref=f149e139]: "0"
+              - generic [ref=f149e140]: requires log_lock_waits
+            - generic [ref=f149e141]:
+              - generic [ref=f149e142]: Entries read
+              - generic [ref=f149e143]: "926"
+              - generic [ref=f149e144]: journalctl -u postgresql.service
+          - generic [ref=f149e145]:
+            - generic [ref=f149e146]: Window
+            - link "6 h" [ref=f149e147] [cursor=pointer]:
+              - /url: /instances/6311/logs?window=6&tipo=fallas
+            - link "24 h" [ref=f149e148] [cursor=pointer]:
+              - /url: /instances/6311/logs?window=24&tipo=fallas
+            - link "3 d" [ref=f149e149] [cursor=pointer]:
+              - /url: /instances/6311/logs?window=72&tipo=fallas
+            - link "7 d" [ref=f149e150] [cursor=pointer]:
+              - /url: /instances/6311/logs?window=168&tipo=fallas
+            - generic [ref=f149e151]: Tipo
+            - link "Fallas" [ref=f149e152] [cursor=pointer]:
+              - /url: /instances/6311/logs?window=24&tipo=fallas
+            - link "Deadlocks and locks" [ref=f149e153] [cursor=pointer]:
+              - /url: /instances/6311/logs?window=24&tipo=deadlocks
+            - link "Connections" [ref=f149e154] [cursor=pointer]:
+              - /url: /instances/6311/logs?window=24&tipo=connections
+            - link "Mantenimiento" [ref=f149e155] [cursor=pointer]:
+              - /url: /instances/6311/logs?window=24&tipo=mantenimiento
+            - link "Todo" [ref=f149e156] [cursor=pointer]:
+              - /url: /instances/6311/logs?window=24&tipo=todo
+          - generic [ref=f149e157]:
+            - generic [ref=f149e158]:
+              - generic [ref=f149e159]: Failures over time
+              - generic [ref=f149e160]: window 24 h
+            - generic [ref=f149e163]:
+              - list [ref=f149e165]:
+                - listitem [ref=f149e166]:
+                  - img "Canceladas legend icon" [ref=f149e167]
+                  - text: Canceladas
+                - listitem [ref=f149e168]:
+                  - img "Deadlocks legend icon" [ref=f149e169]
+                  - text: Deadlocks
+                - listitem [ref=f149e170]:
+                  - img "Errors legend icon" [ref=f149e171]
+                  - text: Errors
+                - listitem [ref=f149e172]:
+                  - img "Fatales legend icon" [ref=f149e173]
+                  - text: Fatales
+              - application [ref=f149e174]:
+                - generic [ref=f149e192]:
+                  - generic [ref=f149e193]:
+                    - generic [ref=f149e194]: 19:45
+                    - generic [ref=f149e196]: 22:15
+                    - generic [ref=f149e198]: 00:45
+                    - generic [ref=f149e200]: 03:15
+                    - generic [ref=f149e202]: 05:45
+                    - generic [ref=f149e204]: 08:15
+                    - generic [ref=f149e206]: 10:45
+                    - generic [ref=f149e208]: 13:15
+                    - generic [ref=f149e210]: 15:45
+                    - generic [ref=f149e212]: 18:30
+                  - generic [ref=f149e214]:
+                    - generic [ref=f149e215]: "0"
+                    - generic [ref=f149e217]: "30"
+                    - generic [ref=f149e219]: "60"
+                    - generic [ref=f149e221]: "90"
+                    - generic [ref=f149e223]: "120"
+          - generic [ref=f149e225]:
+            - generic [ref=f149e226]:
+              - generic [ref=f149e227]: Fallas agrupadas · 24
+              - generic [ref=f149e228]: most repeated first
+            - generic [ref=f149e229]:
+              - group [ref=f149e230]:
+                - generic "Error 75× relation \"trading.trades\" does not exist 1m ago" [ref=f149e231] [cursor=pointer]:
+                  - generic [ref=f149e232]: Error
+                  - generic [ref=f149e233]: 75×
+                  - generic [ref=f149e234]: relation "trading.trades" does not exist
+                  - generic [ref=f149e235]: 1m ago
+              - group [ref=f149e236]:
+                - generic "Fatal 65× database \"datalake\" does not exist 1h ago" [ref=f149e237] [cursor=pointer]:
+                  - generic [ref=f149e238]: Fatal
+                  - generic [ref=f149e239]: 65×
+                  - generic [ref=f149e240]: database "datalake" does not exist
+                  - generic [ref=f149e241]: 1h ago
+              - group [ref=f149e242]:
+                - generic "Error 45× relation \"password_reset_tokens_active_idx\" already exists 1h ago" [ref=f149e243] [cursor=pointer]:
+                  - generic [ref=f149e244]: Error
+                  - generic [ref=f149e245]: 45×
+                  - generic [ref=f149e246]: relation "password_reset_tokens_active_idx" already exists
+                  - generic [ref=f149e247]: 1h ago
+              - group [ref=f149e248]:
+                - generic "Error 26× relation \"personal.v_statement_monthly\" does not exist at character 89 46m ago" [ref=f149e249] [cursor=pointer]:
+                  - generic [ref=f149e250]: Error
+                  - generic [ref=f149e251]: 26×
+                  - generic [ref=f149e252]: relation "personal.v_statement_monthly" does not exist at character 89
+                  - generic [ref=f149e253]: 46m ago
+              - group [ref=f149e254]:
+                - generic "Error 21× permission denied for function pg_show_all_file_settings 4m ago" [ref=f149e255] [cursor=pointer]:
+                  - generic [ref=f149e256]: Error
+                  - generic [ref=f149e257]: 21×
+                  - generic [ref=f149e258]: permission denied for function pg_show_all_file_settings
+                  - generic [ref=f149e259]: 4m ago
+              - group [ref=f149e260]:
+                - generic "Error 16× permission denied for table pg_authid 15m ago" [ref=f149e261] [cursor=pointer]:
+                  - generic [ref=f149e262]: Error
+                  - generic [ref=f149e263]: 16×
+                  - generic [ref=f149e264]: permission denied for table pg_authid
+                  - generic [ref=f149e265]: 15m ago
+              - group [ref=f149e266]:
+                - generic "Error 16× permission denied for view pg_hba_file_rules 15m ago" [ref=f149e267] [cursor=pointer]:
+                  - generic [ref=f149e268]: Error
+                  - generic [ref=f149e269]: 16×
+                  - generic [ref=f149e270]: permission denied for view pg_hba_file_rules
+                  - generic [ref=f149e271]: 15m ago
+              - group [ref=f149e272]:
+                - generic "Fatal 15× terminating connection due to administrator command 1h ago" [ref=f149e273] [cursor=pointer]:
+                  - generic [ref=f149e274]: Fatal
+                  - generic [ref=f149e275]: 15×
+                  - generic [ref=f149e276]: terminating connection due to administrator command
+                  - generic [ref=f149e277]: 1h ago
+              - group [ref=f149e278]:
+                - generic "Error 11× duplicate key value violates unique constraint \"users_pkey\" 1h ago" [ref=f149e279] [cursor=pointer]:
+                  - generic [ref=f149e280]: Error
+                  - generic [ref=f149e281]: 11×
+                  - generic [ref=f149e282]: duplicate key value violates unique constraint "users_pkey"
+                  - generic [ref=f149e283]: 1h ago
+              - group [ref=f149e284]:
+                - 'generic "Fatal 9× could not write init file: No space left on device 39m ago" [ref=f149e285] [cursor=pointer]':
+                  - generic [ref=f149e286]: Fatal
+                  - generic [ref=f149e287]: 9×
+                  - generic [ref=f149e288]: "could not write init file: No space left on device"
+                  - generic [ref=f149e289]: 39m ago
+            - generic [ref=f149e290]:
+              - generic [ref=f149e291]: 1–10 of 24
+              - generic [ref=f149e292]:
+                - button "Prev" [disabled] [ref=f149e293]
+                - generic [ref=f149e294]: 1/3
+                - button "Next" [ref=f149e295] [cursor=pointer]
+  - alert [ref=f149e296]
+  - generic [aria-hidden] [ref=f149e297]: "0"

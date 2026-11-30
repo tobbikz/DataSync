@@ -1,0 +1,159 @@
+- generic [active] [ref=f30e1]:
+  - generic [ref=f30e2]:
+    - banner [ref=f30e3]:
+      - generic [ref=f30e5]:
+        - generic [ref=f30e6]:
+          - button "Open menu" [ref=f30e7] [cursor=pointer]
+          - link "Búho v1.6.1" [ref=f30e11] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f30e15]:
+              - generic [ref=f30e16]: Búho
+              - generic [ref=f30e17]: v1.6.1
+          - navigation "Product space" [ref=f30e18]:
+            - link "Databases" [ref=f30e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f30e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f30e21]:
+          - button "Admin" [ref=f30e23] [cursor=pointer]
+          - generic [ref=f30e26]:
+            - generic [aria-hidden] [ref=f30e28]: S
+            - button "Sign out" [ref=f30e30] [cursor=pointer]
+      - navigation "Sections" [ref=f30e31]:
+        - link "Services" [ref=f30e32] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f30e33] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f30e34] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f30e35] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f30e36] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f30e37] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=f30e38] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=f30e39] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f30e40]:
+      - complementary [ref=f30e42]:
+        - generic [ref=f30e43]: Observability
+        - navigation "Observability navigation" [ref=f30e44]:
+          - link "Services" [ref=f30e45] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f30e47] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f30e49] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f30e51] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f30e53] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f30e55] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=f30e57] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=f30e59] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f30e61]:
+            - generic [ref=f30e62]: Security
+            - link "Dashboards" [ref=f30e63] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=f30e65] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=f30e67] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=f30e69] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=f30e71] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=f30e73] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=f30e75]: Ops
+          - link "App alerts" [ref=f30e76] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f30e78] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f30e80] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "Probe RPO" [ref=f30e82] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f30e84]: Views
+          - link "Service map" [ref=f30e85] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=f30e87] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f30e89]: Services (probes)
+        - navigation [ref=f30e90]:
+          - link "buho-console 100" [ref=f30e91] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f30e93]: buho-console
+            - generic [ref=f30e94]: "100"
+          - link "httpbin-probe 100" [ref=f30e95] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=f30e97]: httpbin-probe
+            - generic [ref=f30e98]: "100"
+          - link "orders-api 100" [ref=f30e99] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f30e101]: orders-api
+            - generic [ref=f30e102]: "100"
+      - main [ref=f30e103]:
+        - generic [ref=f30e104]:
+          - generic [ref=f30e105]:
+            - generic [ref=f30e106]:
+              - paragraph [ref=f30e107]: Observability · App alerts
+              - heading "App alerts" [level=1] [ref=f30e108]
+              - paragraph [ref=f30e109]:
+                - text: Probes + APM signals · not Security findings ·
+                - link "Security alerts" [ref=f30e110] [cursor=pointer]:
+                  - /url: /observability/security/alerts
+                - text: ·
+                - link "Databases alerts" [ref=f30e111] [cursor=pointer]:
+                  - /url: /alerts
+            - generic [ref=f30e112]:
+              - link "SLOs" [ref=f30e113] [cursor=pointer]:
+                - /url: /observability/slos
+              - link "App cases" [ref=f30e114] [cursor=pointer]:
+                - /url: /observability/cases
+          - generic [ref=f30e115]:
+            - generic [ref=f30e116]:
+              - generic [ref=f30e117]: Critical
+              - generic [ref=f30e118]: "0"
+              - generic [ref=f30e119]: monitor down / 5xx / errors
+            - generic [ref=f30e120]:
+              - generic [ref=f30e121]: Warning
+              - generic [ref=f30e122]: "1"
+              - generic [ref=f30e123]: latency / 4xx / elevated errors
+            - generic [ref=f30e124]:
+              - generic [ref=f30e125]: Probes
+              - generic [ref=f30e126]: "0"
+              - generic [ref=f30e127]: HTTP probe signals
+            - generic [ref=f30e128]:
+              - generic [ref=f30e129]: APM
+              - generic [ref=f30e130]: "1"
+              - generic [ref=f30e131]: service error & latency
+          - generic [ref=f30e132]:
+            - generic [ref=f30e133]:
+              - generic [ref=f30e134]: Active app alerts
+              - generic [ref=f30e135]: 1 shown
+            - table [ref=f30e137]:
+              - rowgroup [ref=f30e138]:
+                - row [ref=f30e139]:
+                  - columnheader "Severity" [ref=f30e140]
+                  - columnheader "Source" [ref=f30e141]
+                  - columnheader "Entity" [ref=f30e142]
+                  - columnheader "Alert" [ref=f30e143]
+                  - columnheader "Seen" [ref=f30e144]
+              - rowgroup [ref=f30e145]:
+                - row [ref=f30e146]:
+                  - cell "warning" [ref=f30e147]
+                  - cell "APM" [ref=f30e149]
+                  - cell [ref=f30e151]:
+                    - link "buho-console" [ref=f30e152] [cursor=pointer]:
+                      - /url: /observability/apm?w=all&service=buho-console
+                  - cell "p95 latency high · buho-console 529 ms (SLO 500 ms)" [ref=f30e153]:
+                    - generic [ref=f30e154]: p95 latency high · buho-console
+                    - generic [ref=f30e155]: 529 ms (SLO 500 ms)
+                  - cell "5m ago" [ref=f30e156]
+  - alert [ref=f30e157]

@@ -1,0 +1,166 @@
+- generic [active] [ref=f4e1]:
+  - generic [ref=f4e2]: Console without authentication · set BUHO_AUTH_SECRET before exposing it
+  - generic [ref=f4e3]:
+    - banner [ref=f4e4]:
+      - generic [ref=f4e6]:
+        - generic [ref=f4e7]:
+          - button "Open menu" [ref=f4e8] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f4e12] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f4e16]:
+              - generic [ref=f4e17]: Búho
+              - generic [ref=f4e18]: v1.6.0
+          - navigation "Product space" [ref=f4e19]:
+            - link "Databases" [ref=f4e20] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f4e21] [cursor=pointer]:
+              - /url: /observability/services
+        - button "Admin" [ref=f4e24] [cursor=pointer]
+      - navigation "Sections" [ref=f4e27]:
+        - link "Services" [ref=f4e28] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f4e29] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f4e30] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f4e31] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f4e32] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f4e33] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=f4e34] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=f4e35] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f4e36]:
+      - complementary [ref=f4e38]:
+        - generic [ref=f4e39]: Observability
+        - navigation "Observability navigation" [ref=f4e40]:
+          - link "Services" [ref=f4e41] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f4e43] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f4e45] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f4e47] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f4e49] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f4e51] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=f4e53] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=f4e55] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f4e57]:
+            - generic [ref=f4e58]: Security
+            - link "Dashboards" [ref=f4e59] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=f4e61] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=f4e63] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=f4e65] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=f4e67] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=f4e69] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=f4e71]: Ops
+          - link "App alerts" [ref=f4e72] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f4e74] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f4e76] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "RPO" [ref=f4e78] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f4e80]: Views
+          - link "Service map" [ref=f4e81] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=f4e83] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f4e85]: Services (probes)
+        - navigation [ref=f4e86]:
+          - link "orders-api 50" [ref=f4e87] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f4e89]: orders-api
+            - generic [ref=f4e90]: "50"
+          - link "buho-console 100" [ref=f4e91] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f4e93]: buho-console
+            - generic [ref=f4e94]: "100"
+          - link "httpbin-probe 100" [ref=f4e95] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=f4e97]: httpbin-probe
+            - generic [ref=f4e98]: "100"
+      - main [ref=f4e99]:
+        - generic [ref=f4e100]:
+          - generic [ref=f4e102]:
+            - paragraph [ref=f4e103]: Observability · Services
+            - heading "httpbin-probe" [level=1] [ref=f4e104]
+            - paragraph [ref=f4e105]:
+              - text: httpbin.org:443 ·
+              - link "All services" [ref=f4e106] [cursor=pointer]:
+                - /url: /observability/services
+          - generic [ref=f4e107]:
+            - link "Overview" [ref=f4e108] [cursor=pointer]:
+              - /url: /observability/services/httpbin-probe
+            - link "Probes" [ref=f4e109] [cursor=pointer]:
+              - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic "No OTLP traces for this service" [ref=f4e110]: Traces
+            - link "Depends on" [ref=f4e111] [cursor=pointer]:
+              - /url: /observability/services/httpbin-probe?tab=depends
+          - generic [ref=f4e112]:
+            - generic [ref=f4e113]:
+              - generic [ref=f4e114]:
+                - generic [ref=f4e115]: Depends on
+                - generic [ref=f4e116]:
+                  - text: declared dependency ·
+                  - link "open DB for locks / queries" [ref=f4e117] [cursor=pointer]:
+                    - /url: /instances/3369
+              - generic [ref=f4e119]:
+                - generic [ref=f4e126]:
+                  - generic [ref=f4e127]: HTTP
+                  - generic [ref=f4e128]: httpbin-probe
+                - generic [ref=f4e131]: depends on
+                - link "PostgreSQL datalake-local 127.0.0.1:5435" [ref=f4e133] [cursor=pointer]:
+                  - /url: /instances/3369
+                  - generic [ref=f4e138]:
+                    - generic [ref=f4e139]: PostgreSQL
+                    - generic [ref=f4e140]: datalake-local
+                    - generic [ref=f4e141]: 127.0.0.1:5435
+            - generic [ref=f4e142]:
+              - generic [ref=f4e143]:
+                - generic [ref=f4e144]: Availability
+                - generic [ref=f4e145]: Up
+              - generic [ref=f4e146]:
+                - generic [ref=f4e147]: HTTP latency
+                - generic [ref=f4e148]: 271 ms
+              - generic [ref=f4e149]:
+                - generic [ref=f4e150]: HTTP status
+                - generic [ref=f4e151]: "200"
+              - generic [ref=f4e152]:
+                - generic [ref=f4e153]: Paths
+                - generic [ref=f4e154]: —
+            - generic [ref=f4e155]:
+              - generic [ref=f4e156]:
+                - generic [ref=f4e157]: Probed paths
+                - generic [ref=f4e158]: 0 paths · HTTP probes (not APM traces)
+                - generic [ref=f4e159]: No OTLP for httpbin-probe yet
+              - generic [ref=f4e160]: No per-path samples yet. Wait for the next collector probe (~30s), or re-save paths from Analyze.
+            - generic [ref=f4e163]:
+              - generic [ref=f4e164]: HTTP latency
+              - generic [ref=f4e165]: 1h
+            - generic [ref=f4e169]:
+              - generic [ref=f4e170]: Availability
+              - generic [ref=f4e171]: 1h
+            - paragraph [ref=f4e174]:
+              - text: Probes = external HTTP checks. Traces = in-app OTLP waterfalls. Same service, different signals.
+              - link "Service overview" [ref=f4e175] [cursor=pointer]:
+                - /url: /observability/services/httpbin-probe
+              - text: ·
+              - link "All services" [ref=f4e176] [cursor=pointer]:
+                - /url: /observability/services
+  - button "Open Next.js Dev Tools" [ref=f4e182] [cursor=pointer]

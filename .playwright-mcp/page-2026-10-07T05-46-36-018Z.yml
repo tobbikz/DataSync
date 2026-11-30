@@ -1,0 +1,166 @@
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e2]: Console without authentication · set BUHO_AUTH_SECRET before exposing it
+  - generic [ref=f3e3]:
+    - banner [ref=f3e4]:
+      - generic [ref=f3e6]:
+        - generic [ref=f3e7]:
+          - button "Open menu" [ref=f3e8] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f3e12] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f3e16]:
+              - generic [ref=f3e17]: Búho
+              - generic [ref=f3e18]: v1.6.0
+          - navigation "Product space" [ref=f3e19]:
+            - link "Databases" [ref=f3e20] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f3e21] [cursor=pointer]:
+              - /url: /observability/services
+        - button "Admin" [ref=f3e24] [cursor=pointer]
+      - navigation "Sections" [ref=f3e27]:
+        - link "Services" [ref=f3e28] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f3e29] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f3e30] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f3e31] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f3e32] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f3e33] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=f3e34] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=f3e35] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f3e36]:
+      - complementary [ref=f3e38]:
+        - generic [ref=f3e39]: Observability
+        - navigation "Observability navigation" [ref=f3e40]:
+          - link "Services" [ref=f3e41] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f3e43] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f3e45] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f3e47] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f3e49] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f3e51] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=f3e53] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=f3e55] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f3e57]:
+            - generic [ref=f3e58]: Security
+            - link "Dashboards" [ref=f3e59] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=f3e61] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=f3e63] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=f3e65] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=f3e67] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=f3e69] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=f3e71]: Ops
+          - link "App alerts" [ref=f3e72] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f3e74] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f3e76] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "RPO" [ref=f3e78] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f3e80]: Views
+          - link "Service map" [ref=f3e81] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=f3e83] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f3e85]: Services (probes)
+        - navigation [ref=f3e86]:
+          - link "orders-api 50" [ref=f3e87] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f3e89]: orders-api
+            - generic [ref=f3e90]: "50"
+          - link "Buho 99" [ref=f3e91] [cursor=pointer]:
+            - /url: /observability/services/Buho?tab=uptime
+            - generic [ref=f3e93]: Buho
+            - generic [ref=f3e94]: "99"
+          - link "buho-console 100" [ref=f3e95] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f3e97]: buho-console
+            - generic [ref=f3e98]: "100"
+          - link "httpbin-probe 100" [ref=f3e99] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=f3e101]: httpbin-probe
+            - generic [ref=f3e102]: "100"
+      - main [ref=f3e103]:
+        - generic [ref=f3e104]:
+          - generic [ref=f3e106]:
+            - paragraph [ref=f3e107]: Observability · Services
+            - heading "orders-api" [level=1] [ref=f3e108]
+            - paragraph [ref=f3e109]:
+              - text: 141 traces · last 1h · orders.lab:18083 ·
+              - link "All services" [ref=f3e110] [cursor=pointer]:
+                - /url: /observability/services
+          - generic [ref=f3e111]:
+            - link "Overview" [ref=f3e112] [cursor=pointer]:
+              - /url: /observability/services/orders-api
+            - link "Probes" [ref=f3e113] [cursor=pointer]:
+              - /url: /observability/services/orders-api?tab=uptime
+            - link "Traces" [ref=f3e114] [cursor=pointer]:
+              - /url: /observability/services/orders-api?tab=traces
+            - link "Depends on" [ref=f3e115] [cursor=pointer]:
+              - /url: /observability/services/orders-api?tab=depends
+          - generic [ref=f3e116]:
+            - generic [ref=f3e117]:
+              - generic [ref=f3e118]:
+                - generic [ref=f3e119]: Signals
+                - generic [ref=f3e120]: APM + probe
+                - generic [ref=f3e121]: OTLP traces
+              - generic [ref=f3e122]:
+                - generic [ref=f3e123]: Typical
+                - generic [ref=f3e124]: 0.0ms
+                - generic [ref=f3e125]: p50 · lower is better
+              - generic [ref=f3e126]:
+                - generic [ref=f3e127]: Worst
+                - generic [ref=f3e128]: 1.0ms
+                - generic [ref=f3e129]: p99 · higher = slower
+              - generic [ref=f3e130]:
+                - generic [ref=f3e131]: Best
+                - generic [ref=f3e132]: 0.0ms
+                - generic [ref=f3e133]: min in window
+            - generic [ref=f3e134]:
+              - generic [ref=f3e135]:
+                - generic [ref=f3e136]: Error rate
+                - generic [ref=f3e137]: 100.0%
+              - generic [ref=f3e138]:
+                - generic [ref=f3e139]: Volume
+                - generic [ref=f3e140]: "141"
+                - generic [ref=f3e141]: traces · 1h
+              - generic [ref=f3e142]:
+                - generic [ref=f3e143]: Score
+                - generic [ref=f3e144]: "50"
+              - generic [ref=f3e145]:
+                - generic [ref=f3e146]: Tags
+                - generic [ref=f3e147]: —
+                - generic [ref=f3e148]: add from Services table
+            - generic [ref=f3e149]:
+              - generic [ref=f3e150]:
+                - generic [ref=f3e151]: Latency trend
+                - generic [ref=f3e152]: avg ms / 5m · last 1h
+              - img "orders-api latency" [ref=f3e154]
+            - paragraph [ref=f3e158]:
+              - link "Probes" [ref=f3e159] [cursor=pointer]:
+                - /url: /observability/services/orders-api?tab=uptime
+              - text: · probed paths & availability ·
+              - link "Traces" [ref=f3e160] [cursor=pointer]:
+                - /url: /observability/services/orders-api?tab=traces
+              - text: · OTLP waterfall
+  - button "Open Next.js Dev Tools" [ref=f3e166] [cursor=pointer]
+  - alert [ref=f3e170]

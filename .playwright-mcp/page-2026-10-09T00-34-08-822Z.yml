@@ -1,0 +1,648 @@
+- generic [active] [ref=f176e1]:
+  - generic [ref=f176e2]:
+    - banner [ref=f176e3]:
+      - generic [ref=f176e5]:
+        - generic [ref=f176e6]:
+          - button "Open menu" [ref=f176e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f176e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f176e15]:
+              - generic [ref=f176e16]: Búho
+              - generic [ref=f176e17]: v1.6.0
+          - navigation "Product space" [ref=f176e18]:
+            - link "Databases" [ref=f176e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f176e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f176e21]:
+          - button "Admin" [ref=f176e23] [cursor=pointer]
+          - generic [ref=f176e26]:
+            - generic [aria-hidden] [ref=f176e28]: T
+            - button "Sign out" [ref=f176e30] [cursor=pointer]
+      - navigation "Sections" [ref=f176e31]:
+        - link "Add database" [ref=f176e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f176e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f176e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f176e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f176e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f176e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f176e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f176e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f176e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f176e41]:
+      - complementary [ref=f176e43]:
+        - generic [ref=f176e44]: Instances
+        - navigation [ref=f176e45]:
+          - generic [ref=f176e46]:
+            - generic [ref=f176e47]: untagged
+            - link "mssql-lab 0" [ref=f176e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f176e50]: mssql-lab
+              - generic [ref=f176e51]: "0"
+            - link "maria-1 49" [ref=f176e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f176e54]: maria-1
+              - generic [ref=f176e55]: "49"
+            - link "oracle-lab 71" [ref=f176e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f176e58]: oracle-lab
+              - generic [ref=f176e59]: "71"
+          - generic [ref=f176e60]:
+            - generic [ref=f176e61]: prod
+            - link "brain 99" [ref=f176e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f176e64]: brain
+              - generic [ref=f176e65]: "99"
+      - button "Close navigation"
+      - main [ref=f176e66]:
+        - generic [ref=f176e67]:
+          - generic [ref=f176e68]:
+            - link "Fleet" [ref=f176e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f176e71]:
+              - generic [ref=f176e72]: /
+              - link "brain" [ref=f176e73] [cursor=pointer]:
+                - /url: /instances/6311
+            - generic [ref=f176e74]:
+              - generic [ref=f176e75]: /
+              - generic [ref=f176e76]: Queries
+          - generic [ref=f176e77]:
+            - button "Pause auto-refresh" [ref=f176e78] [cursor=pointer]
+            - button "Refresh now" [ref=f176e82] [cursor=pointer]
+        - generic [ref=f176e86]:
+          - generic [ref=f176e87]:
+            - generic [ref=f176e88]:
+              - heading "Queries · brain" [level=1] [ref=f176e89]
+              - paragraph [ref=f176e90]: "Activity by normalized query, summed over intervals — not the cumulative counter since the last server reset: only what happened in the selected window."
+              - paragraph [ref=f176e91]:
+                - text: "Trail:"
+                - link "Indexes" [ref=f176e92] [cursor=pointer]:
+                  - /url: /instances/6311/indexes
+                - text: →
+                - link "Vacuum" [ref=f176e93] [cursor=pointer]:
+                  - /url: /instances/6311/vacuum
+                - text: · hot queries often need index coverage, then dead-tuple cleanup.
+            - generic [ref=f176e94]:
+              - link "Top queries" [ref=f176e95] [cursor=pointer]:
+                - /url: /instances/6311/queries?w=1h&order=time
+              - link "Live" [ref=f176e96] [cursor=pointer]:
+                - /url: /instances/6311/queries?w=1h&order=time&vista=live
+              - link "15m" [ref=f176e97] [cursor=pointer]:
+                - /url: /instances/6311/queries?w=15m&order=time
+              - link "1h" [ref=f176e98] [cursor=pointer]:
+                - /url: /instances/6311/queries?w=1h&order=time
+              - link "6h" [ref=f176e99] [cursor=pointer]:
+                - /url: /instances/6311/queries?w=6h&order=time
+              - link "24h" [ref=f176e100] [cursor=pointer]:
+                - /url: /instances/6311/queries?w=24h&order=time
+              - link "7d" [ref=f176e101] [cursor=pointer]:
+                - /url: /instances/6311/queries?w=7d&order=time
+          - navigation "Instance sections" [ref=f176e102]:
+            - group "On-call" [ref=f176e103]:
+              - link "Overview" [ref=f176e105] [cursor=pointer]:
+                - /url: /instances/6311
+              - link "Analysis" [ref=f176e106] [cursor=pointer]:
+                - /url: /instances/6311/analysis
+              - link "Sessions" [ref=f176e107] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+              - link "Locks" [ref=f176e108] [cursor=pointer]:
+                - /url: /instances/6311/locks
+              - link "Replication" [ref=f176e109] [cursor=pointer]:
+                - /url: /instances/6311/replication
+              - link "Log" [ref=f176e110] [cursor=pointer]:
+                - /url: /instances/6311/logs
+            - group "Workload" [ref=f176e111]:
+              - link "Queries" [ref=f176e113] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - link "Indexes" [ref=f176e114] [cursor=pointer]:
+                - /url: /instances/6311/indexes
+            - group "Model" [ref=f176e115]:
+              - link "Flow" [ref=f176e117] [cursor=pointer]:
+                - /url: /instances/6311/flow
+              - link "ORM" [ref=f176e118] [cursor=pointer]:
+                - /url: /instances/6311/orm
+            - group "Storage" [ref=f176e119]:
+              - link "Vacuum" [ref=f176e121] [cursor=pointer]:
+                - /url: /instances/6311/vacuum
+              - link "Capacity" [ref=f176e122] [cursor=pointer]:
+                - /url: /instances/6311/capacity
+              - link "Host" [ref=f176e123] [cursor=pointer]:
+                - /url: /instances/6311/host
+              - link "Backups" [ref=f176e124] [cursor=pointer]:
+                - /url: /instances/6311/backups
+              - link "Extensions" [ref=f176e125] [cursor=pointer]:
+                - /url: /instances/6311/extensions
+              - link "Inventory" [ref=f176e126] [cursor=pointer]:
+                - /url: /instances/6311/inventory
+          - generic [ref=f176e127]:
+            - generic [ref=f176e128]:
+              - generic [ref=f176e129]: Distinct queries
+              - generic [ref=f176e130]: "25"
+              - generic [ref=f176e131]: window 1h
+            - generic [ref=f176e132]:
+              - generic [ref=f176e133]: Execution time
+              - generic [ref=f176e134]: 419 ms
+              - generic [ref=f176e135]: sum of top 25
+            - generic [ref=f176e136]:
+              - generic [ref=f176e137]: Calls
+              - generic [ref=f176e138]: 1,601
+              - generic [ref=f176e139]: sum of top 25
+            - generic [ref=f176e140]:
+              - generic [ref=f176e141]: Peak DB time
+              - generic [ref=f176e142]: <0.01 sessions
+              - generic [ref=f176e143]: 1.00 = one fully busy session
+          - generic [ref=f176e144]:
+            - generic [ref=f176e145]:
+              - generic [ref=f176e146]:
+                - generic [ref=f176e147]: DB time (equivalent sessions)
+                - generic [ref=f176e148]: "load approximation: PostgreSQL does not expose host CPU"
+              - application [ref=f176e152]:
+                - generic [ref=f176e167]:
+                  - generic [ref=f176e168]:
+                    - generic [ref=f176e169]: 18:07
+                    - generic [ref=f176e171]: 18:09
+                    - generic [ref=f176e173]: 18:17
+                    - generic [ref=f176e175]: 18:20
+                    - generic [ref=f176e177]: 18:24
+                    - generic [ref=f176e179]: 18:26
+                    - generic [ref=f176e181]: 18:29
+                    - generic [ref=f176e183]: 18:31
+                    - generic [ref=f176e185]: 18:33
+                  - generic [ref=f176e187]:
+                    - generic [ref=f176e188]: "0"
+                    - generic [ref=f176e190]: "0.001"
+                    - generic [ref=f176e192]: "0.002"
+                    - generic [ref=f176e194]: "0.003"
+                    - generic [ref=f176e196]: "0.004"
+            - generic [ref=f176e198]:
+              - generic [ref=f176e199]:
+                - generic [ref=f176e200]: Calls per second
+                - generic [ref=f176e201]: window 1h
+              - application [ref=f176e205]:
+                - generic [ref=f176e220]:
+                  - generic [ref=f176e221]:
+                    - generic [ref=f176e222]: 18:07
+                    - generic [ref=f176e224]: 18:09
+                    - generic [ref=f176e226]: 18:17
+                    - generic [ref=f176e228]: 18:20
+                    - generic [ref=f176e230]: 18:24
+                    - generic [ref=f176e232]: 18:26
+                    - generic [ref=f176e234]: 18:29
+                    - generic [ref=f176e236]: 18:31
+                    - generic [ref=f176e238]: 18:33
+                  - generic [ref=f176e240]:
+                    - generic [ref=f176e241]: 0.00/s
+                    - generic [ref=f176e243]: 7.00/s
+                    - generic [ref=f176e245]: 14/s
+                    - generic [ref=f176e247]: 21/s
+                    - generic [ref=f176e249]: 28/s
+          - generic [ref=f176e251]:
+            - generic [ref=f176e252]:
+              - generic [ref=f176e253]: Top queries
+              - generic [ref=f176e254]:
+                - generic [ref=f176e255]: sort by
+                - generic [ref=f176e256]:
+                  - link "Total time" [ref=f176e257] [cursor=pointer]:
+                    - /url: /instances/6311/queries?w=1h&order=time
+                  - link "Calls" [ref=f176e258] [cursor=pointer]:
+                    - /url: /instances/6311/queries?w=1h&order=calls
+                  - link "Mean" [ref=f176e259] [cursor=pointer]:
+                    - /url: /instances/6311/queries?w=1h&order=mean
+                  - link "Rows" [ref=f176e260] [cursor=pointer]:
+                    - /url: /instances/6311/queries?w=1h&order=rows
+                - link "without monitor queries" [ref=f176e261] [cursor=pointer]:
+                  - /url: /instances/6311/queries?w=1h&order=time&monitor=on
+            - table [ref=f176e263]:
+              - rowgroup [ref=f176e264]:
+                - row [ref=f176e265]:
+                  - columnheader "Query" [ref=f176e266]
+                  - columnheader "Tendencia" [ref=f176e267]
+                  - columnheader "% of time" [ref=f176e268]
+                  - columnheader "Tiempo total" [ref=f176e269]
+                  - columnheader "Calls" [ref=f176e270]
+                  - columnheader "Mean" [ref=f176e271]
+                  - columnheader "Rows" [ref=f176e272]
+                  - columnheader "Cache hit" [ref=f176e273]
+                  - columnheader "Temp" [ref=f176e274]
+                  - columnheader "WAL" [ref=f176e275]
+                  - columnheader [ref=f176e276]
+              - rowgroup [ref=f176e277]:
+                - row [ref=f176e278] [cursor=pointer]:
+                  - cell "UPDATE brain.links l SET to_document_id = d.document_id FROM brain.documents d WHERE l.to_document_id IS NULL AND ( lower(d.wiki_title) = lower(l.target_title) … 7556936100933039616 · tomy.berrios" [ref=f176e279]:
+                    - generic [ref=f176e280]: UPDATE brain.links l SET to_document_id = d.document_id FROM brain.documents d WHERE l.to_document_id IS NULL AND ( lower(d.wiki_title) = lower(l.target_title) …
+                    - generic [ref=f176e281]: 7556936100933039616 · tomy.berrios
+                  - cell "·" [ref=f176e282]
+                  - cell "42%" [ref=f176e283]
+                  - cell "177.3 ms" [ref=f176e287]
+                  - cell "1" [ref=f176e288]
+                  - cell "177.3 ms" [ref=f176e289]
+                  - cell "21" [ref=f176e290]
+                  - cell "100.0%" [ref=f176e291]
+                  - cell "·" [ref=f176e292]
+                  - cell "21.9 kB" [ref=f176e293]
+                  - cell [ref=f176e294]:
+                    - link "plan →" [ref=f176e295]:
+                      - /url: /instances/6311/queries/7556936100933039616
+                - row [ref=f176e296] [cursor=pointer]:
+                  - cell "with ajustes as ( select (select setting::numeric from pg_settings where name = $1) as base, (select setting::numeric from pg_settings where name = $2) as facto… 603161688960296249 · buho_monitor" [ref=f176e297]:
+                    - generic [ref=f176e298]: with ajustes as ( select (select setting::numeric from pg_settings where name = $1) as base, (select setting::numeric from pg_settings where name = $2) as facto…
+                    - generic [ref=f176e299]: 603161688960296249 · buho_monitor
+                  - cell [ref=f176e300]:
+                    - img "execution time per interval · 12 points" [ref=f176e301]
+                  - cell "23%" [ref=f176e305]
+                  - cell "95.9 ms" [ref=f176e309]
+                  - cell "12" [ref=f176e310]
+                  - cell "8.0 ms" [ref=f176e311]
+                  - cell "348" [ref=f176e312]
+                  - cell "100.0%" [ref=f176e313]
+                  - cell "·" [ref=f176e314]
+                  - cell "408 B" [ref=f176e315]
+                  - cell [ref=f176e316]:
+                    - link "plan →" [ref=f176e317]:
+                      - /url: /instances/6311/queries/603161688960296249
+                - row [ref=f176e318] [cursor=pointer]:
+                  - cell "SELECT chunk_id, title, path, project, kind, ordinal, rank, excerpt, source FROM brain.hybrid_search($1, $2, $3, $4, $5::vector) -798129949770347771 · tomy.berrios" [ref=f176e319]:
+                    - generic [ref=f176e320]: SELECT chunk_id, title, path, project, kind, ordinal, rank, excerpt, source FROM brain.hybrid_search($1, $2, $3, $4, $5::vector)
+                    - generic [ref=f176e321]: "-798129949770347771 · tomy.berrios"
+                  - cell [ref=f176e322]:
+                    - img "execution time per interval · 3 points" [ref=f176e323]
+                  - cell "22%" [ref=f176e327]
+                  - cell "90.4 ms" [ref=f176e331]
+                  - cell "4" [ref=f176e332]
+                  - cell "22.6 ms" [ref=f176e333]
+                  - cell "80" [ref=f176e334]
+                  - cell "100.0%" [ref=f176e335]
+                  - cell "·" [ref=f176e336]
+                  - cell "·" [ref=f176e337]
+                  - cell [ref=f176e338]:
+                    - link "plan →" [ref=f176e339]:
+                      - /url: /instances/6311/queries/-798129949770347771
+                - row [ref=f176e340] [cursor=pointer]:
+                  - cell "UPDATE brain.documents SET space_slug = $1, tags = $2, frontmatter = $3::jsonb, wiki_title = $4, is_ssot = $8, kind = $5, project = coalesce($6, project), archi… 1581281425666770361 · tomy.berrios" [ref=f176e341]:
+                    - generic [ref=f176e342]: UPDATE brain.documents SET space_slug = $1, tags = $2, frontmatter = $3::jsonb, wiki_title = $4, is_ssot = $8, kind = $5, project = coalesce($6, project), archi…
+                    - generic [ref=f176e343]: 1581281425666770361 · tomy.berrios
+                  - cell "·" [ref=f176e344]
+                  - cell "6%" [ref=f176e345]
+                  - cell "24.8 ms" [ref=f176e349]
+                  - cell "498" [ref=f176e350]
+                  - cell "50 µs" [ref=f176e351]
+                  - cell "498" [ref=f176e352]
+                  - cell "100.0%" [ref=f176e353]
+                  - cell "·" [ref=f176e354]
+                  - cell "2.0 MB" [ref=f176e355]
+                  - cell [ref=f176e356]:
+                    - link "plan →" [ref=f176e357]:
+                      - /url: /instances/6311/queries/1581281425666770361
+                - row [ref=f176e358] [cursor=pointer]:
+                  - cell "SELECT slug, kind, title, project, summary, greatest(similarity(title, $1), similarity(slug, $2)) AS sim FROM brain.entities WHERE title % $3 OR slug % $4 OR su… -4671230999858403300 · tomy.berrios" [ref=f176e359]:
+                    - generic [ref=f176e360]: SELECT slug, kind, title, project, summary, greatest(similarity(title, $1), similarity(slug, $2)) AS sim FROM brain.entities WHERE title % $3 OR slug % $4 OR su…
+                    - generic [ref=f176e361]: "-4671230999858403300 · tomy.berrios"
+                  - cell [ref=f176e362]:
+                    - img "execution time per interval · 4 points" [ref=f176e363]
+                  - cell "2%" [ref=f176e367]
+                  - cell "7.0 ms" [ref=f176e371]
+                  - cell "4" [ref=f176e372]
+                  - cell "1.7 ms" [ref=f176e373]
+                  - cell "32" [ref=f176e374]
+                  - cell "100.0%" [ref=f176e375]
+                  - cell "·" [ref=f176e376]
+                  - cell "·" [ref=f176e377]
+                  - cell [ref=f176e378]:
+                    - link "plan →" [ref=f176e379]:
+                      - /url: /instances/6311/queries/-4671230999858403300
+                - row [ref=f176e380] [cursor=pointer]:
+                  - cell "INSERT INTO brain.chunks (document_id, ordinal, text, tokens) VALUES ($1, $2, $3, $4) 8342385925443270371 · tomy.berrios" [ref=f176e381]:
+                    - generic [ref=f176e382]: INSERT INTO brain.chunks (document_id, ordinal, text, tokens) VALUES ($1, $2, $3, $4)
+                    - generic [ref=f176e383]: 8342385925443270371 · tomy.berrios
+                  - cell "·" [ref=f176e384]
+                  - cell "1%" [ref=f176e385]
+                  - cell "5.6 ms" [ref=f176e389]
+                  - cell "20" [ref=f176e390]
+                  - cell "282 µs" [ref=f176e391]
+                  - cell "20" [ref=f176e392]
+                  - cell "100.0%" [ref=f176e393]
+                  - cell "·" [ref=f176e394]
+                  - cell "306 kB" [ref=f176e395]
+                  - cell [ref=f176e396]:
+                    - link "plan →" [ref=f176e397]:
+                      - /url: /instances/6311/queries/8342385925443270371
+                - row [ref=f176e398] [cursor=pointer]:
+                  - cell "UPDATE brain.documents SET title = $1, kind = $2, project = $3, content = $4, content_hash = $5, updated_at = now(), space_slug = $6, tags = $7, frontmatter = $… 3782664031408435896 · tomy.berrios" [ref=f176e399]:
+                    - generic [ref=f176e400]: UPDATE brain.documents SET title = $1, kind = $2, project = $3, content = $4, content_hash = $5, updated_at = now(), space_slug = $6, tags = $7, frontmatter = $…
+                    - generic [ref=f176e401]: 3782664031408435896 · tomy.berrios
+                  - cell "·" [ref=f176e402]
+                  - cell "1%" [ref=f176e403]
+                  - cell "4.0 ms" [ref=f176e407]
+                  - cell "4" [ref=f176e408]
+                  - cell "991 µs" [ref=f176e409]
+                  - cell "4" [ref=f176e410]
+                  - cell "100.0%" [ref=f176e411]
+                  - cell "·" [ref=f176e412]
+                  - cell "179 kB" [ref=f176e413]
+                  - cell [ref=f176e414]:
+                    - link "plan →" [ref=f176e415]:
+                      - /url: /instances/6311/queries/3782664031408435896
+                - row [ref=f176e416] [cursor=pointer]:
+                  - cell "SELECT document_id, content_hash FROM brain.documents WHERE source_id = $1 AND path = $2 5278927276483934974 · tomy.berrios" [ref=f176e417]:
+                    - generic [ref=f176e418]: SELECT document_id, content_hash FROM brain.documents WHERE source_id = $1 AND path = $2
+                    - generic [ref=f176e419]: 5278927276483934974 · tomy.berrios
+                  - cell "·" [ref=f176e420]
+                  - cell "1%" [ref=f176e421]
+                  - cell "2.3 ms" [ref=f176e425]
+                  - cell "503" [ref=f176e426]
+                  - cell "5 µs" [ref=f176e427]
+                  - cell "502" [ref=f176e428]
+                  - cell "100.0%" [ref=f176e429]
+                  - cell "·" [ref=f176e430]
+                  - cell "·" [ref=f176e431]
+                  - cell [ref=f176e432]:
+                    - link "plan →" [ref=f176e433]:
+                      - /url: /instances/6311/queries/5278927276483934974
+                - row [ref=f176e434] [cursor=pointer]:
+                  - cell "SELECT * FROM brain.v_health 1170512591189691223 · tomy.berrios" [ref=f176e435]:
+                    - generic [ref=f176e436]: SELECT * FROM brain.v_health
+                    - generic [ref=f176e437]: 1170512591189691223 · tomy.berrios
+                  - cell "·" [ref=f176e438]
+                  - cell "0%" [ref=f176e439]
+                  - cell "1.8 ms" [ref=f176e443]
+                  - cell "1" [ref=f176e444]
+                  - cell "1.8 ms" [ref=f176e445]
+                  - cell "1" [ref=f176e446]
+                  - cell "100.0%" [ref=f176e447]
+                  - cell "·" [ref=f176e448]
+                  - cell "7.4 kB" [ref=f176e449]
+                  - cell [ref=f176e450]:
+                    - link "plan →" [ref=f176e451]:
+                      - /url: /instances/6311/queries/1170512591189691223
+                - row [ref=f176e452] [cursor=pointer]:
+                  - cell "SELECT count(*) FROM brain.links WHERE from_document_id = $1 -8563772144391375205 · tomy.berrios" [ref=f176e453]:
+                    - generic [ref=f176e454]: SELECT count(*) FROM brain.links WHERE from_document_id = $1
+                    - generic [ref=f176e455]: "-8563772144391375205 · tomy.berrios"
+                  - cell "·" [ref=f176e456]
+                  - cell "0%" [ref=f176e457]
+                  - cell "1.6 ms" [ref=f176e461]
+                  - cell "498" [ref=f176e462]
+                  - cell "3 µs" [ref=f176e463]
+                  - cell "498" [ref=f176e464]
+                  - cell "100.0%" [ref=f176e465]
+                  - cell "·" [ref=f176e466]
+                  - cell "·" [ref=f176e467]
+                  - cell [ref=f176e468]:
+                    - link "plan →" [ref=f176e469]:
+                      - /url: /instances/6311/queries/-8563772144391375205
+                - row [ref=f176e470] [cursor=pointer]:
+                  - cell "INSERT INTO brain.runs (kind, role, project, session_slug, question, latency_ms, hit_count, ok, error, meta) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::js… -7410209735269262667 · tomy.berrios" [ref=f176e471]:
+                    - generic [ref=f176e472]: INSERT INTO brain.runs (kind, role, project, session_slug, question, latency_ms, hit_count, ok, error, meta) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::js…
+                    - generic [ref=f176e473]: "-7410209735269262667 · tomy.berrios"
+                  - cell [ref=f176e474]:
+                    - img "execution time per interval · 7 points" [ref=f176e475]
+                  - cell "0%" [ref=f176e479]
+                  - cell "1.1 ms" [ref=f176e483]
+                  - cell "7" [ref=f176e484]
+                  - cell "161 µs" [ref=f176e485]
+                  - cell "7" [ref=f176e486]
+                  - cell "100.0%" [ref=f176e487]
+                  - cell "·" [ref=f176e488]
+                  - cell "140 kB" [ref=f176e489]
+                  - cell [ref=f176e490]:
+                    - link "plan →" [ref=f176e491]:
+                      - /url: /instances/6311/queries/-7410209735269262667
+                - row [ref=f176e492] [cursor=pointer]:
+                  - cell "INSERT INTO brain.tag_dict (tag, use_count, updated_at) SELECT t.tag, count(*)::int, now() FROM brain.documents d, unnest(d.tags) AS t(tag) GROUP BY t.tag 8827443143326794295 · tomy.berrios" [ref=f176e493]:
+                    - generic [ref=f176e494]: INSERT INTO brain.tag_dict (tag, use_count, updated_at) SELECT t.tag, count(*)::int, now() FROM brain.documents d, unnest(d.tags) AS t(tag) GROUP BY t.tag
+                    - generic [ref=f176e495]: 8827443143326794295 · tomy.berrios
+                  - cell "·" [ref=f176e496]
+                  - cell "0%" [ref=f176e497]
+                  - cell "1.0 ms" [ref=f176e501]
+                  - cell "1" [ref=f176e502]
+                  - cell "1.0 ms" [ref=f176e503]
+                  - cell "353" [ref=f176e504]
+                  - cell "100.0%" [ref=f176e505]
+                  - cell "·" [ref=f176e506]
+                  - cell "67.4 kB" [ref=f176e507]
+                  - cell [ref=f176e508]:
+                    - link "plan →" [ref=f176e509]:
+                      - /url: /instances/6311/queries/8827443143326794295
+                - row [ref=f176e510] [cursor=pointer]:
+                  - cell "INSERT INTO brain.session_notes (session_id, kind, role, body, importance, meta) VALUES ($1, $2, $3, $4, $5, $6::jsonb) RETURNING note_id, created_at -1535093538972680677 · tomy.berrios" [ref=f176e511]:
+                    - generic [ref=f176e512]: INSERT INTO brain.session_notes (session_id, kind, role, body, importance, meta) VALUES ($1, $2, $3, $4, $5, $6::jsonb) RETURNING note_id, created_at
+                    - generic [ref=f176e513]: "-1535093538972680677 · tomy.berrios"
+                  - cell [ref=f176e514]:
+                    - img "execution time per interval · 3 points" [ref=f176e515]
+                  - cell "0%" [ref=f176e519]
+                  - cell "956 µs" [ref=f176e523]
+                  - cell "3" [ref=f176e524]
+                  - cell "319 µs" [ref=f176e525]
+                  - cell "3" [ref=f176e526]
+                  - cell "100.0%" [ref=f176e527]
+                  - cell "·" [ref=f176e528]
+                  - cell "28.8 kB" [ref=f176e529]
+                  - cell [ref=f176e530]:
+                    - link "plan →" [ref=f176e531]:
+                      - /url: /instances/6311/queries/-1535093538972680677
+                - row [ref=f176e532] [cursor=pointer]:
+                  - cell "INSERT INTO brain.runs (kind, role, project, session_slug, question, latency_ms, hit_count, ok, error, meta) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::js… 7071815067203063509 · tomy.berrios" [ref=f176e533]:
+                    - generic [ref=f176e534]: INSERT INTO brain.runs (kind, role, project, session_slug, question, latency_ms, hit_count, ok, error, meta) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10::js…
+                    - generic [ref=f176e535]: 7071815067203063509 · tomy.berrios
+                  - cell [ref=f176e536]:
+                    - img "execution time per interval · 3 points" [ref=f176e537]
+                  - cell "0%" [ref=f176e541]
+                  - cell "737 µs" [ref=f176e545]
+                  - cell "5" [ref=f176e546]
+                  - cell "147 µs" [ref=f176e547]
+                  - cell "5" [ref=f176e548]
+                  - cell "100.0%" [ref=f176e549]
+                  - cell "·" [ref=f176e550]
+                  - cell "55.8 kB" [ref=f176e551]
+                  - cell [ref=f176e552]:
+                    - link "plan →" [ref=f176e553]:
+                      - /url: /instances/6311/queries/7071815067203063509
+                - row [ref=f176e554] [cursor=pointer]:
+                  - cell "INSERT INTO brain.system_meta (key, value, updated_at) VALUES ( $1, jsonb_build_object( $2, $3, $4, $5, $6, (SELECT count(*) FROM brain.documents), $7, (SELECT … 7548649376669694450 · tomy.berrios" [ref=f176e555]:
+                    - generic [ref=f176e556]: INSERT INTO brain.system_meta (key, value, updated_at) VALUES ( $1, jsonb_build_object( $2, $3, $4, $5, $6, (SELECT count(*) FROM brain.documents), $7, (SELECT …
+                    - generic [ref=f176e557]: 7548649376669694450 · tomy.berrios
+                  - cell "·" [ref=f176e558]
+                  - cell "0%" [ref=f176e559]
+                  - cell "711 µs" [ref=f176e563]
+                  - cell "1" [ref=f176e564]
+                  - cell "711 µs" [ref=f176e565]
+                  - cell "1" [ref=f176e566]
+                  - cell "100.0%" [ref=f176e567]
+                  - cell "·" [ref=f176e568]
+                  - cell "198 B" [ref=f176e569]
+                  - cell [ref=f176e570]:
+                    - link "plan →" [ref=f176e571]:
+                      - /url: /instances/6311/queries/7548649376669694450
+                - row [ref=f176e572] [cursor=pointer]:
+                  - cell "INSERT INTO brain.documents (source_id, path, title, kind, project, content, content_hash, space_slug, tags, frontmatter, wiki_title, is_ssot) VALUES ($1,$2,$3,… 2100220634907279782 · tomy.berrios" [ref=f176e573]:
+                    - generic [ref=f176e574]: INSERT INTO brain.documents (source_id, path, title, kind, project, content, content_hash, space_slug, tags, frontmatter, wiki_title, is_ssot) VALUES ($1,$2,$3,…
+                    - generic [ref=f176e575]: 2100220634907279782 · tomy.berrios
+                  - cell "·" [ref=f176e576]
+                  - cell "0%" [ref=f176e577]
+                  - cell "574 µs" [ref=f176e581]
+                  - cell "1" [ref=f176e582]
+                  - cell "574 µs" [ref=f176e583]
+                  - cell "1" [ref=f176e584]
+                  - cell "100.0%" [ref=f176e585]
+                  - cell "·" [ref=f176e586]
+                  - cell "12.2 kB" [ref=f176e587]
+                  - cell [ref=f176e588]:
+                    - link "plan →" [ref=f176e589]:
+                      - /url: /instances/6311/queries/2100220634907279782
+                - row [ref=f176e590] [cursor=pointer]:
+                  - cell "INSERT INTO brain.links (from_document_id, raw_target, target_title) VALUES ($1, $2, $3) 1866089521132707840 · tomy.berrios" [ref=f176e591]:
+                    - generic [ref=f176e592]: INSERT INTO brain.links (from_document_id, raw_target, target_title) VALUES ($1, $2, $3)
+                    - generic [ref=f176e593]: 1866089521132707840 · tomy.berrios
+                  - cell "·" [ref=f176e594]
+                  - cell "0%" [ref=f176e595]
+                  - cell "527 µs" [ref=f176e599]
+                  - cell "23" [ref=f176e600]
+                  - cell "23 µs" [ref=f176e601]
+                  - cell "23" [ref=f176e602]
+                  - cell "100.0%" [ref=f176e603]
+                  - cell "·" [ref=f176e604]
+                  - cell "48.9 kB" [ref=f176e605]
+                  - cell [ref=f176e606]:
+                    - link "plan →" [ref=f176e607]:
+                      - /url: /instances/6311/queries/1866089521132707840
+                - row [ref=f176e608] [cursor=pointer]:
+                  - cell "SELECT s.source_id FROM brain.sources s LEFT JOIN brain.documents d ON d.source_id = s.source_id WHERE s.kind = $1 GROUP BY s.source_id ORDER BY count(d.documen… -8570909090606242425 · tomy.berrios" [ref=f176e609]:
+                    - generic [ref=f176e610]: SELECT s.source_id FROM brain.sources s LEFT JOIN brain.documents d ON d.source_id = s.source_id WHERE s.kind = $1 GROUP BY s.source_id ORDER BY count(d.documen…
+                    - generic [ref=f176e611]: "-8570909090606242425 · tomy.berrios"
+                  - cell "·" [ref=f176e612]
+                  - cell "0%" [ref=f176e613]
+                  - cell "503 µs" [ref=f176e617]
+                  - cell "1" [ref=f176e618]
+                  - cell "503 µs" [ref=f176e619]
+                  - cell "1" [ref=f176e620]
+                  - cell "100.0%" [ref=f176e621]
+                  - cell "·" [ref=f176e622]
+                  - cell "1.4 kB" [ref=f176e623]
+                  - cell [ref=f176e624]:
+                    - link "plan →" [ref=f176e625]:
+                      - /url: /instances/6311/queries/-8570909090606242425
+                - row [ref=f176e626] [cursor=pointer]:
+                  - cell "INSERT INTO brain.decisions (project_id, slug, title, status, body) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (project_id, slug) DO UPDATE SET title = EXCLUDED.ti… -643145252546193721 · tomy.berrios" [ref=f176e627]:
+                    - generic [ref=f176e628]: INSERT INTO brain.decisions (project_id, slug, title, status, body) VALUES ($1, $2, $3, $4, $5) ON CONFLICT (project_id, slug) DO UPDATE SET title = EXCLUDED.ti…
+                    - generic [ref=f176e629]: "-643145252546193721 · tomy.berrios"
+                  - cell "·" [ref=f176e630]
+                  - cell "0%" [ref=f176e631]
+                  - cell "472 µs" [ref=f176e635]
+                  - cell "2" [ref=f176e636]
+                  - cell "236 µs" [ref=f176e637]
+                  - cell "2" [ref=f176e638]
+                  - cell "100.0%" [ref=f176e639]
+                  - cell "·" [ref=f176e640]
+                  - cell "7.3 kB" [ref=f176e641]
+                  - cell [ref=f176e642]:
+                    - link "plan →" [ref=f176e643]:
+                      - /url: /instances/6311/queries/-643145252546193721
+                - row [ref=f176e644] [cursor=pointer]:
+                  - cell "SELECT count(*) FROM brain.chunks WHERE embedding IS NULL 9139802424763487775 · tomy.berrios" [ref=f176e645]:
+                    - generic [ref=f176e646]: SELECT count(*) FROM brain.chunks WHERE embedding IS NULL
+                    - generic [ref=f176e647]: 9139802424763487775 · tomy.berrios
+                  - cell "·" [ref=f176e648]
+                  - cell "0%" [ref=f176e649]
+                  - cell "409 µs" [ref=f176e653]
+                  - cell "1" [ref=f176e654]
+                  - cell "409 µs" [ref=f176e655]
+                  - cell "1" [ref=f176e656]
+                  - cell "100.0%" [ref=f176e657]
+                  - cell "·" [ref=f176e658]
+                  - cell "·" [ref=f176e659]
+                  - cell [ref=f176e660]:
+                    - link "plan →" [ref=f176e661]:
+                      - /url: /instances/6311/queries/9139802424763487775
+                - row [ref=f176e662] [cursor=pointer]:
+                  - cell "UPDATE brain.documents SET archived_at = coalesce(archived_at, now()), updated_at = now() WHERE source_id = $1 AND archived_at IS NULL AND NOT (path = ANY($2)) … -7390379746109376412 · tomy.berrios" [ref=f176e663]:
+                    - generic [ref=f176e664]: UPDATE brain.documents SET archived_at = coalesce(archived_at, now()), updated_at = now() WHERE source_id = $1 AND archived_at IS NULL AND NOT (path = ANY($2)) …
+                    - generic [ref=f176e665]: "-7390379746109376412 · tomy.berrios"
+                  - cell "·" [ref=f176e666]
+                  - cell "0%" [ref=f176e667]
+                  - cell "401 µs" [ref=f176e671]
+                  - cell "1" [ref=f176e672]
+                  - cell "401 µs" [ref=f176e673]
+                  - cell "0" [ref=f176e674]
+                  - cell "100.0%" [ref=f176e675]
+                  - cell "·" [ref=f176e676]
+                  - cell "·" [ref=f176e677]
+                  - cell [ref=f176e678]:
+                    - link "plan →" [ref=f176e679]:
+                      - /url: /instances/6311/queries/-7390379746109376412
+                - row [ref=f176e680] [cursor=pointer]:
+                  - cell "INSERT INTO brain.events (project_id, kind, actor, payload) VALUES ($1, $3, $4, $2::jsonb) -1766828460144881481 · tomy.berrios" [ref=f176e681]:
+                    - generic [ref=f176e682]: INSERT INTO brain.events (project_id, kind, actor, payload) VALUES ($1, $3, $4, $2::jsonb)
+                    - generic [ref=f176e683]: "-1766828460144881481 · tomy.berrios"
+                  - cell "·" [ref=f176e684]
+                  - cell "0%" [ref=f176e685]
+                  - cell "386 µs" [ref=f176e689]
+                  - cell "2" [ref=f176e690]
+                  - cell "193 µs" [ref=f176e691]
+                  - cell "2" [ref=f176e692]
+                  - cell "100.0%" [ref=f176e693]
+                  - cell "·" [ref=f176e694]
+                  - cell "5.4 kB" [ref=f176e695]
+                  - cell [ref=f176e696]:
+                    - link "plan →" [ref=f176e697]:
+                      - /url: /instances/6311/queries/-1766828460144881481
+                - row [ref=f176e698] [cursor=pointer]:
+                  - cell "SELECT count(*) FROM brain.documents WHERE archived_at IS NOT NULL 4186021543005268496 · tomy.berrios" [ref=f176e699]:
+                    - generic [ref=f176e700]: SELECT count(*) FROM brain.documents WHERE archived_at IS NOT NULL
+                    - generic [ref=f176e701]: 4186021543005268496 · tomy.berrios
+                  - cell "·" [ref=f176e702]
+                  - cell "0%" [ref=f176e703]
+                  - cell "347 µs" [ref=f176e707]
+                  - cell "1" [ref=f176e708]
+                  - cell "347 µs" [ref=f176e709]
+                  - cell "1" [ref=f176e710]
+                  - cell "100.0%" [ref=f176e711]
+                  - cell "·" [ref=f176e712]
+                  - cell "·" [ref=f176e713]
+                  - cell [ref=f176e714]:
+                    - link "plan →" [ref=f176e715]:
+                      - /url: /instances/6311/queries/4186021543005268496
+                - row [ref=f176e716] [cursor=pointer]:
+                  - cell "INSERT INTO brain.sessions (slug, project, title, status, expires_at) VALUES ($1, $2, $3, $5, $4) ON CONFLICT (slug) DO UPDATE SET project = COALESCE(EXCLUDED.p… -2381234773667660997 · tomy.berrios" [ref=f176e717]:
+                    - generic [ref=f176e718]: INSERT INTO brain.sessions (slug, project, title, status, expires_at) VALUES ($1, $2, $3, $5, $4) ON CONFLICT (slug) DO UPDATE SET project = COALESCE(EXCLUDED.p…
+                    - generic [ref=f176e719]: "-2381234773667660997 · tomy.berrios"
+                  - cell [ref=f176e720]:
+                    - img "execution time per interval · 3 points" [ref=f176e721]
+                  - cell "0%" [ref=f176e725]
+                  - cell "333 µs" [ref=f176e729]
+                  - cell "3" [ref=f176e730]
+                  - cell "111 µs" [ref=f176e731]
+                  - cell "3" [ref=f176e732]
+                  - cell "100.0%" [ref=f176e733]
+                  - cell "·" [ref=f176e734]
+                  - cell "18.6 kB" [ref=f176e735]
+                  - cell [ref=f176e736]:
+                    - link "plan →" [ref=f176e737]:
+                      - /url: /instances/6311/queries/-2381234773667660997
+                - row [ref=f176e738] [cursor=pointer]:
+                  - cell "SELECT slug, title, project_status, progress_pct, done, in_progress, blocked, todo, tasks_total FROM brain.v_project_board WHERE slug = $1 1269402009476256299 · tomy.berrios" [ref=f176e739]:
+                    - generic [ref=f176e740]: SELECT slug, title, project_status, progress_pct, done, in_progress, blocked, todo, tasks_total FROM brain.v_project_board WHERE slug = $1
+                    - generic [ref=f176e741]: 1269402009476256299 · tomy.berrios
+                  - cell [ref=f176e742]:
+                    - img "execution time per interval · 4 points" [ref=f176e743]
+                  - cell "0%" [ref=f176e747]
+                  - cell "304 µs" [ref=f176e751]
+                  - cell "4" [ref=f176e752]
+                  - cell "76 µs" [ref=f176e753]
+                  - cell "1" [ref=f176e754]
+                  - cell "100.0%" [ref=f176e755]
+                  - cell "·" [ref=f176e756]
+                  - cell "·" [ref=f176e757]
+                  - cell [ref=f176e758]:
+                    - link "plan →" [ref=f176e759]:
+                      - /url: /instances/6311/queries/1269402009476256299
+  - alert [ref=f176e760]
+  - generic [aria-hidden] [ref=f176e761]: 0.00/s

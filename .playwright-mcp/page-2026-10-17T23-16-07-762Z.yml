@@ -1,0 +1,11 @@
+- generic [active] [ref=f5e1]:
+  - generic:
+    - link "← COMPARE" [ref=f5e3] [cursor=pointer]:
+      - /url: ./index.html
+    - generic:
+      - text: VERDANT HOLLOW
+      - generic: Opcion B · 2D Pixel Art
+    - generic:
+      - generic: "[Sistema] Look pixel — tiles + nearest."
+      - generic: "[Guardia] El bosque al este esta inquieto..."
+    - generic: WASD caminarMisma zona que A

@@ -1,0 +1,177 @@
+- generic [ref=f5e2]:
+  - banner [ref=f5e3]:
+    - generic [ref=f5e5]:
+      - generic [ref=f5e6]:
+        - button "Open menu" [ref=f5e7] [cursor=pointer]
+        - link "Búho v1.6.0" [ref=f5e11] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f5e15]:
+            - generic [ref=f5e16]: Búho
+            - generic [ref=f5e17]: v1.6.0
+        - navigation "Product space" [ref=f5e18]:
+          - link "Databases" [ref=f5e19] [cursor=pointer]:
+            - /url: /
+          - link "Observability" [ref=f5e20] [cursor=pointer]:
+            - /url: /observability/services
+      - generic [ref=f5e21]:
+        - button "Admin" [ref=f5e23] [cursor=pointer]
+        - generic [ref=f5e26]:
+          - generic [aria-hidden] [ref=f5e28]: T
+          - button "Sign out" [ref=f5e30] [cursor=pointer]
+    - navigation "Sections" [ref=f5e31]:
+      - link "Add database" [ref=f5e32] [cursor=pointer]:
+        - /url: /admin/instances
+      - link "Overview" [ref=f5e33] [cursor=pointer]:
+        - /url: /
+      - link "Checks" [ref=f5e34] [cursor=pointer]:
+        - /url: /checks
+      - link "Alerts" [ref=f5e35] [cursor=pointer]:
+        - /url: /alerts
+      - link "Events" [ref=f5e36] [cursor=pointer]:
+        - /url: /events
+      - link "Flow" [ref=f5e37] [cursor=pointer]:
+        - /url: /flow
+      - link "Report" [ref=f5e38] [cursor=pointer]:
+        - /url: /report
+      - link "Estate" [ref=f5e39] [cursor=pointer]:
+        - /url: /estate
+      - link "Cluster" [ref=f5e40] [cursor=pointer]:
+        - /url: /cluster
+  - generic [ref=f5e41]:
+    - complementary [ref=f5e43]:
+      - generic [ref=f5e44]: Instances
+      - navigation [ref=f5e45]:
+        - generic [ref=f5e46]:
+          - generic [ref=f5e47]: untagged
+          - link "mssql-lab 0" [ref=f5e48] [cursor=pointer]:
+            - /url: /instances/6324
+            - generic [ref=f5e50]: mssql-lab
+            - generic [ref=f5e51]: "0"
+          - link "maria-1 49" [ref=f5e52] [cursor=pointer]:
+            - /url: /instances/6323
+            - generic [ref=f5e54]: maria-1
+            - generic [ref=f5e55]: "49"
+          - link "oracle-lab 78" [ref=f5e56] [cursor=pointer]:
+            - /url: /instances/6338
+            - generic [ref=f5e58]: oracle-lab
+            - generic [ref=f5e59]: "78"
+        - generic [ref=f5e60]:
+          - generic [ref=f5e61]: prod
+          - link "brain 99" [ref=f5e62] [cursor=pointer]:
+            - /url: /instances/6311
+            - generic [ref=f5e64]: brain
+            - generic [ref=f5e65]: "99"
+    - button "Close navigation"
+    - main [ref=f5e66]:
+      - generic [ref=f5e67]:
+        - generic [ref=f5e68]:
+          - link "Fleet" [ref=f5e70] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f5e71]:
+            - generic [ref=f5e72]: /
+            - link "oracle-lab" [ref=f5e73] [cursor=pointer]:
+              - /url: /instances/6338
+          - generic [ref=f5e74]:
+            - generic [ref=f5e75]: /
+            - generic [ref=f5e76]: Log
+        - generic [ref=f5e77]:
+          - button "Pause auto-refresh" [ref=f5e78] [cursor=pointer]
+          - button "Refresh now" [ref=f5e82] [cursor=pointer]
+      - generic [ref=f5e86]:
+        - generic [ref=f5e88]:
+          - heading "Log · oracle-lab" [level=1] [ref=f5e89]
+          - paragraph [ref=f5e90]: "What no statistics view shows: the full report of each deadlock with the two queries that crossed, and the errors the application saw. Grouped by message, because a hundred errors from the same insert are one problem, not a hundred."
+        - navigation "Instance sections" [ref=f5e91]:
+          - group "On-call" [ref=f5e92]:
+            - link "Overview" [ref=f5e94] [cursor=pointer]:
+              - /url: /instances/6338
+            - link "Analysis" [ref=f5e95] [cursor=pointer]:
+              - /url: /instances/6338/analysis
+            - link "Sessions" [ref=f5e96] [cursor=pointer]:
+              - /url: /instances/6338/sessions
+            - link "Locks" [ref=f5e97] [cursor=pointer]:
+              - /url: /instances/6338/locks
+            - link "Replication" [ref=f5e98] [cursor=pointer]:
+              - /url: /instances/6338/replication
+            - link "Log" [ref=f5e99] [cursor=pointer]:
+              - /url: /instances/6338/logs
+          - group "Workload" [ref=f5e100]:
+            - link "Queries" [ref=f5e102] [cursor=pointer]:
+              - /url: /instances/6338/queries
+            - link "Slow queries" [ref=f5e103] [cursor=pointer]:
+              - /url: /instances/6338/slow-queries
+            - link "Indexes" [ref=f5e104] [cursor=pointer]:
+              - /url: /instances/6338/indexes
+          - group "Model" [ref=f5e105]:
+            - link "Flow" [ref=f5e107] [cursor=pointer]:
+              - /url: /instances/6338/flow
+            - link "ORM" [ref=f5e108] [cursor=pointer]:
+              - /url: /instances/6338/orm
+          - group "Storage" [ref=f5e109]:
+            - link "Capacity" [ref=f5e111] [cursor=pointer]:
+              - /url: /instances/6338/capacity
+            - link "Host" [ref=f5e112] [cursor=pointer]:
+              - /url: /instances/6338/host
+            - link "Backups" [ref=f5e113] [cursor=pointer]:
+              - /url: /instances/6338/backups
+            - link "Inventory" [ref=f5e114] [cursor=pointer]:
+              - /url: /instances/6338/inventory
+        - generic [ref=f5e115]:
+          - strong [ref=f5e116]: What is not being seen.
+          - text: A screen with no errors can mean there were none or that they could not be read; this says which of the two.
+          - list [ref=f5e117]:
+            - listitem [ref=f5e118]: "Oracle alert log via V$DIAG_ALERT_EXT: deadlocks (ORA-00060) and errors appear here when privileges allow."
+        - generic [ref=f5e119]:
+          - generic [ref=f5e120]:
+            - generic [ref=f5e121]: Fatales
+            - generic [ref=f5e122]: "0"
+            - generic [ref=f5e123]: session terminated by the server
+          - generic [ref=f5e124]:
+            - generic [ref=f5e125]: Errors
+            - generic [ref=f5e126]: "0"
+            - generic [ref=f5e127]: failures the application saw
+          - generic [ref=f5e128]:
+            - generic [ref=f5e129]: Deadlocks
+            - generic [ref=f5e130]: "0"
+            - generic [ref=f5e131]: none in the window
+          - generic [ref=f5e132]:
+            - generic [ref=f5e133]: Canceladas
+            - generic [ref=f5e134]: "0"
+            - generic [ref=f5e135]: by timeout or intervention
+          - generic [ref=f5e136]:
+            - generic [ref=f5e137]: Lock waits
+            - generic [ref=f5e138]: "0"
+            - generic [ref=f5e139]: requires log_lock_waits
+          - generic [ref=f5e140]:
+            - generic [ref=f5e141]: Entries read
+            - generic [ref=f5e142]: "2"
+            - generic [ref=f5e143]: V$DIAG_ALERT_EXT (alert log)
+        - generic [ref=f5e144]:
+          - generic [ref=f5e145]: Window
+          - link "6 h" [ref=f5e146] [cursor=pointer]:
+            - /url: /instances/6338/logs?window=6&tipo=fallas
+          - link "24 h" [ref=f5e147] [cursor=pointer]:
+            - /url: /instances/6338/logs?window=24&tipo=fallas
+          - link "3 d" [ref=f5e148] [cursor=pointer]:
+            - /url: /instances/6338/logs?window=72&tipo=fallas
+          - link "7 d" [ref=f5e149] [cursor=pointer]:
+            - /url: /instances/6338/logs?window=168&tipo=fallas
+          - generic [ref=f5e150]: Tipo
+          - link "Fallas" [ref=f5e151] [cursor=pointer]:
+            - /url: /instances/6338/logs?window=24&tipo=fallas
+          - link "Deadlocks and locks" [ref=f5e152] [cursor=pointer]:
+            - /url: /instances/6338/logs?window=24&tipo=deadlocks
+          - link "Connections" [ref=f5e153] [cursor=pointer]:
+            - /url: /instances/6338/logs?window=24&tipo=connections
+          - link "Mantenimiento" [ref=f5e154] [cursor=pointer]:
+            - /url: /instances/6338/logs?window=24&tipo=mantenimiento
+          - link "Todo" [ref=f5e155] [cursor=pointer]:
+            - /url: /instances/6338/logs?window=24&tipo=todo
+        - generic [ref=f5e157]:
+          - generic [ref=f5e158]: Failures over time
+          - generic [ref=f5e159]: window 24 h
+        - generic [ref=f5e162]:
+          - generic [ref=f5e163]:
+            - generic [ref=f5e164]: Fallas agrupadas · 0
+            - generic [ref=f5e165]: most repeated first
+          - generic [ref=f5e166]: No entries of this type in the 24 h window.

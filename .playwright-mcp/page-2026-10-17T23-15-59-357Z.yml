@@ -1,0 +1,24 @@
+- generic [ref=f3e2]:
+  - heading "Pixel Realm — bake-off 2D" [level=1] [ref=f3e3]
+  - paragraph [ref=f3e4]:
+    - text: "Misma zona, mismos controles. Solo cambia el look. Motor destino:"
+    - strong [ref=f3e5]: Godot 4
+    - text: (MIT, open source). Elige el que te guste y lo fijamos.
+  - generic [ref=f3e6]:
+    - link "Opción A 2D Smooth Formas suaves, sombras blandas, cámara con lerp. Estética indie moderna (sin pixel art)." [ref=f3e7] [cursor=pointer]:
+      - /url: ./smooth.html
+      - generic [ref=f3e8]: Opción A
+      - heading "2D Smooth" [level=2] [ref=f3e9]
+      - paragraph [ref=f3e10]: Formas suaves, sombras blandas, cámara con lerp. Estética indie moderna (sin pixel art).
+    - link "OPCION B 2D PIXEL ART Tiles 16px, cámara a enteros, nearest-neighbor. Feel RPG clásico." [ref=f3e11] [cursor=pointer]:
+      - /url: ./pixel.html
+      - generic [ref=f3e12]: OPCION B
+      - heading "2D PIXEL ART" [level=2] [ref=f3e13]
+      - paragraph [ref=f3e14]: Tiles 16px, cámara a enteros, nearest-neighbor. Feel RPG clásico.
+  - paragraph [ref=f3e15]:
+    - text: "Controles en ambos:"
+    - code [ref=f3e16]: WASD
+    - text: "/ flechas. Proyecto Godot:"
+    - code [ref=f3e17]: ~/Projects/mmorpg-action
+    - text: —
+    - code [ref=f3e18]: godot --path ~/Projects/mmorpg-action

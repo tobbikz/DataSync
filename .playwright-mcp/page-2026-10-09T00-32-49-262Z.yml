@@ -1,0 +1,179 @@
+- generic [active] [ref=f113e1]:
+  - generic [ref=f113e2]:
+    - banner [ref=f113e3]:
+      - generic [ref=f113e5]:
+        - generic [ref=f113e6]:
+          - button "Open menu" [ref=f113e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f113e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f113e15]:
+              - generic [ref=f113e16]: Búho
+              - generic [ref=f113e17]: v1.6.0
+          - navigation "Product space" [ref=f113e18]:
+            - link "Databases" [ref=f113e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f113e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f113e21]:
+          - button "Admin" [ref=f113e23] [cursor=pointer]
+          - generic [ref=f113e26]:
+            - generic [aria-hidden] [ref=f113e28]: T
+            - button "Sign out" [ref=f113e30] [cursor=pointer]
+      - navigation "Sections" [ref=f113e31]:
+        - link "Add database" [ref=f113e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f113e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f113e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f113e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f113e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f113e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f113e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f113e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f113e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f113e41]:
+      - complementary [ref=f113e43]:
+        - generic [ref=f113e44]: Instances
+        - navigation [ref=f113e45]:
+          - generic [ref=f113e46]:
+            - generic [ref=f113e47]: untagged
+            - link "mssql-lab 0" [ref=f113e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f113e50]: mssql-lab
+              - generic [ref=f113e51]: "0"
+            - link "maria-1 49" [ref=f113e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f113e54]: maria-1
+              - generic [ref=f113e55]: "49"
+            - link "oracle-lab 71" [ref=f113e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f113e58]: oracle-lab
+              - generic [ref=f113e59]: "71"
+          - generic [ref=f113e60]:
+            - generic [ref=f113e61]: prod
+            - link "brain 99" [ref=f113e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f113e64]: brain
+              - generic [ref=f113e65]: "99"
+      - button "Close navigation"
+      - main [ref=f113e66]:
+        - generic [ref=f113e67]:
+          - generic [ref=f113e68]:
+            - link "Fleet" [ref=f113e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f113e71]:
+              - generic [ref=f113e72]: /
+              - link "brain" [ref=f113e73] [cursor=pointer]:
+                - /url: /instances/6311
+            - generic [ref=f113e74]:
+              - generic [ref=f113e75]: /
+              - generic [ref=f113e76]: ORM
+          - generic [ref=f113e77]:
+            - button "Pause auto-refresh" [ref=f113e78] [cursor=pointer]
+            - button "Refresh now" [ref=f113e82] [cursor=pointer]
+        - generic [ref=f113e86]:
+          - generic [ref=f113e87]:
+            - generic [ref=f113e88]:
+              - heading "ORM map · brain" [level=1] [ref=f113e89]
+              - paragraph [ref=f113e90]:
+                - text: "Database catalog as a graph:"
+                - strong [ref=f113e91]: schemas
+                - text: ","
+                - strong [ref=f113e92]: tables
+                - text: ", and"
+                - strong [ref=f113e93]: foreign-key relationships
+                - text: . Structure loads first; switch to Traffic or Both for attributed heat. For the write/read Sankey, use
+                - link "Flow" [ref=f113e94] [cursor=pointer]:
+                  - /url: /instances/6311/flow
+                - text: .
+            - generic [ref=f113e95]:
+              - generic [ref=f113e96]: Catalog
+              - link "Topology" [ref=f113e97] [cursor=pointer]:
+                - /url: /instances/6311/topology
+          - navigation "Instance sections" [ref=f113e98]:
+            - group "On-call" [ref=f113e99]:
+              - link "Overview" [ref=f113e101] [cursor=pointer]:
+                - /url: /instances/6311
+              - link "Analysis" [ref=f113e102] [cursor=pointer]:
+                - /url: /instances/6311/analysis
+              - link "Sessions" [ref=f113e103] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+              - link "Locks" [ref=f113e104] [cursor=pointer]:
+                - /url: /instances/6311/locks
+              - link "Replication" [ref=f113e105] [cursor=pointer]:
+                - /url: /instances/6311/replication
+              - link "Log" [ref=f113e106] [cursor=pointer]:
+                - /url: /instances/6311/logs
+            - group "Workload" [ref=f113e107]:
+              - link "Queries" [ref=f113e109] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - link "Indexes" [ref=f113e110] [cursor=pointer]:
+                - /url: /instances/6311/indexes
+            - group "Model" [ref=f113e111]:
+              - link "Flow" [ref=f113e113] [cursor=pointer]:
+                - /url: /instances/6311/flow
+              - link "ORM" [ref=f113e114] [cursor=pointer]:
+                - /url: /instances/6311/orm
+            - group "Storage" [ref=f113e115]:
+              - link "Vacuum" [ref=f113e117] [cursor=pointer]:
+                - /url: /instances/6311/vacuum
+              - link "Capacity" [ref=f113e118] [cursor=pointer]:
+                - /url: /instances/6311/capacity
+              - link "Host" [ref=f113e119] [cursor=pointer]:
+                - /url: /instances/6311/host
+              - link "Backups" [ref=f113e120] [cursor=pointer]:
+                - /url: /instances/6311/backups
+              - link "Extensions" [ref=f113e121] [cursor=pointer]:
+                - /url: /instances/6311/extensions
+              - link "Inventory" [ref=f113e122] [cursor=pointer]:
+                - /url: /instances/6311/inventory
+          - generic [ref=f113e123]:
+            - generic [ref=f113e124]:
+              - generic [ref=f113e125]: Schemas
+              - generic [ref=f113e126]: "1"
+              - generic [ref=f113e127]: in catalog
+            - generic [ref=f113e128]:
+              - generic [ref=f113e129]: Tables
+              - generic [ref=f113e130]: "29"
+              - generic [ref=f113e131]: user tables
+            - generic [ref=f113e132]:
+              - generic [ref=f113e133]: Foreign keys
+              - generic [ref=f113e134]: "14"
+              - generic [ref=f113e135]: structural links
+            - generic [ref=f113e136]:
+              - generic [ref=f113e137]: Tables with traffic
+              - generic [ref=f113e138]: "0"
+              - generic [ref=f113e139]: enable Traffic or Both
+          - generic [ref=f113e140]:
+            - generic [ref=f113e141]:
+              - generic [ref=f113e142]: Catalog graph
+              - generic [ref=f113e143]:
+                - link "Structure" [ref=f113e144] [cursor=pointer]:
+                  - /url: /instances/6311/orm?peso=rows&v=24h&capa=estructura
+                - link "Traffic" [ref=f113e145] [cursor=pointer]:
+                  - /url: /instances/6311/orm?peso=rows&v=24h&capa=trafico
+                - link "Both" [ref=f113e146] [cursor=pointer]:
+                  - /url: /instances/6311/orm?peso=rows&v=24h&capa=ambos
+                - generic [ref=f113e147]: ·
+            - generic [ref=f113e149]:
+              - generic [ref=f113e150]:
+                - generic:
+                  - generic [ref=f113e152]:
+                    - searchbox "Filter tables…" [ref=f113e153]
+                    - generic [ref=f113e154]:
+                      - generic [ref=f113e155]: Dashed ring = schema
+                      - generic [ref=f113e156]: "|"
+                      - generic [ref=f113e157]: Dot = table
+                  - button "Reset view" [ref=f113e158]
+                - generic: Pan · zoom · drag · curved FK · dual bands = write/read traffic
+              - complementary [ref=f113e159]:
+                - generic [ref=f113e160]: Catalog graph
+                - paragraph [ref=f113e163]: Schemas group tables; dashed curves are foreign keys. In traffic mode, each FK carries two bands — green for writes, blue for reads.
+  - alert [ref=f113e164]

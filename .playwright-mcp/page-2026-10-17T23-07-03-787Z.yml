@@ -1,0 +1,31 @@
+- generic [active] [ref=e1]:
+  - generic:
+    - generic:
+      - text: Verdant Hollow
+      - generic: Nivel 1 · Zona de inicio
+    - generic:
+      - generic: HP 78/100
+      - generic: MP 55/100
+    - generic:
+      - generic: "[Sistema] Bienvenido a Pixel Realm (demo visual)."
+      - generic: "[Guardia] El bosque al este está inquieto…"
+      - generic: WASD para caminar · mouse para mirar · click para capturar cursor
+    - generic:
+      - text: "Demo de look: 3D + pixel No es un MMO aún"
+      - generic: W
+      - generic: A
+      - generic: S
+      - generic: D
+      - text: mover
+      - generic: Espacio
+      - text: saltar ·
+      - generic: Esc
+      - text: soltar mouse
+  - generic:
+    - generic: Tú · Aventurero
+    - generic: Guardia Elowen
+  - generic:
+    - generic:
+      - heading "PIXEL REALM" [level=1]
+      - paragraph: MMORPG vibe · mundo 3D con look pixelado. Solo visualización — sin servidor ni combate.
+      - generic: CLICK PARA ENTRAR

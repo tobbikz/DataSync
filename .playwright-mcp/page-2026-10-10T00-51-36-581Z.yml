@@ -1,0 +1,2109 @@
+- generic [active] [ref=f22e1]:
+  - generic [ref=f22e2]:
+    - banner [ref=f22e3]:
+      - generic [ref=f22e5]:
+        - generic [ref=f22e6]:
+          - button "Open menu" [ref=f22e7] [cursor=pointer]
+          - link "Búho v1.6.1" [ref=f22e11] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f22e15]:
+              - generic [ref=f22e16]: Búho
+              - generic [ref=f22e17]: v1.6.1
+          - navigation "Product space" [ref=f22e18]:
+            - link "Databases" [ref=f22e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f22e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f22e21]:
+          - button "Admin" [ref=f22e23] [cursor=pointer]
+          - generic [ref=f22e26]:
+            - generic [aria-hidden] [ref=f22e28]: S
+            - button "Sign out" [ref=f22e30] [cursor=pointer]
+      - navigation "Sections" [ref=f22e31]:
+        - link "Services" [ref=f22e32] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f22e33] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f22e34] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f22e35] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f22e36] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f22e37] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=f22e38] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=f22e39] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f22e40]:
+      - complementary [ref=f22e42]:
+        - generic [ref=f22e43]: Observability
+        - navigation "Observability navigation" [ref=f22e44]:
+          - link "Services" [ref=f22e45] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f22e47] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f22e49] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f22e51] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f22e53] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f22e55] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=f22e57] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=f22e59] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f22e61]:
+            - generic [ref=f22e62]: Security
+            - link "Dashboards" [ref=f22e63] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=f22e65] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=f22e67] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=f22e69] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=f22e71] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=f22e73] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=f22e75]: Ops
+          - link "App alerts" [ref=f22e76] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f22e78] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f22e80] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "Probe RPO" [ref=f22e82] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f22e84]: Views
+          - link "Service map" [ref=f22e85] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=f22e87] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f22e89]: Services (probes)
+        - navigation [ref=f22e90]:
+          - link "buho-console 100" [ref=f22e91] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f22e93]: buho-console
+            - generic [ref=f22e94]: "100"
+          - link "httpbin-probe 100" [ref=f22e95] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=f22e97]: httpbin-probe
+            - generic [ref=f22e98]: "100"
+          - link "orders-api 100" [ref=f22e99] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f22e101]: orders-api
+            - generic [ref=f22e102]: "100"
+      - main [ref=f22e103]:
+        - generic [ref=f22e104]:
+          - generic [ref=f22e105]:
+            - generic [ref=f22e106]:
+              - paragraph [ref=f22e107]: Observability · Logs
+              - heading "Logs" [level=1] [ref=f22e108]
+              - paragraph [ref=f22e109]:
+                - text: Database engine logs from monitored instances · last 24h · not app/APM logs ·
+                - link "Databases → Events" [ref=f22e110] [cursor=pointer]:
+                  - /url: /events
+                - text: for acknowledgements
+            - link "Databases fleet" [ref=f22e112] [cursor=pointer]:
+              - /url: /
+          - generic [ref=f22e113]:
+            - generic [ref=f22e114]:
+              - generic [ref=f22e115]: Lines
+              - generic [ref=f22e116]: "200"
+              - generic [ref=f22e117]: recent sample
+            - generic [ref=f22e118]:
+              - generic [ref=f22e119]: Errors
+              - generic [ref=f22e120]: "959"
+              - generic [ref=f22e121]: error/fatal/critical
+            - generic [ref=f22e122]:
+              - generic [ref=f22e123]: Warnings
+              - generic [ref=f22e124]: "0"
+              - generic [ref=f22e125]: warn level
+            - generic [ref=f22e126]:
+              - generic [ref=f22e127]: Patterns
+              - generic [ref=f22e128]: "13"
+              - generic [ref=f22e129]: fingerprints
+          - generic [ref=f22e130]:
+            - generic [ref=f22e131]:
+              - generic [ref=f22e132]: Top patterns
+              - generic [ref=f22e133]: last 24h
+            - generic [ref=f22e135]:
+              - generic [ref=f22e136]:
+                - generic [ref=f22e137]:
+                  - generic [ref=f22e138]: Fleet log levels · last 24h
+                  - generic [ref=f22e139]: fatal / error / warning from engine logs
+                - table [ref=f22e141]:
+                  - rowgroup [ref=f22e142]:
+                    - row [ref=f22e143]:
+                      - columnheader "Instance" [ref=f22e144]
+                      - columnheader "Engine" [ref=f22e145]
+                      - columnheader "Fatal/Critical" [ref=f22e146]
+                      - columnheader "Error" [ref=f22e147]
+                      - columnheader "Warning" [ref=f22e148]
+                  - rowgroup [ref=f22e149]:
+                    - row [ref=f22e150]:
+                      - cell [ref=f22e151]:
+                        - link "brain" [ref=f22e152] [cursor=pointer]:
+                          - /url: /instances/6311/logs
+                      - cell "PostgreSQL" [ref=f22e153]
+                      - cell "9" [ref=f22e154]
+                      - cell "947" [ref=f22e155]
+                      - cell "0" [ref=f22e156]
+                    - row [ref=f22e157]:
+                      - cell [ref=f22e158]:
+                        - link "mssql-lab" [ref=f22e159] [cursor=pointer]:
+                          - /url: /instances/6324/logs
+                      - cell "SQL Server" [ref=f22e160]
+                      - cell "0" [ref=f22e161]
+                      - cell "3" [ref=f22e162]
+                      - cell "0" [ref=f22e163]
+              - generic [ref=f22e164]:
+                - generic [ref=f22e165]:
+                  - generic [ref=f22e166]: Top log patterns · last 24h
+                  - generic [ref=f22e167]: grouped by fingerprint across the fleet
+                - table [ref=f22e169]:
+                  - rowgroup [ref=f22e170]:
+                    - row [ref=f22e171]:
+                      - columnheader "Instance" [ref=f22e172]
+                      - columnheader "Level" [ref=f22e173]
+                      - columnheader "Kind" [ref=f22e174]
+                      - columnheader "×" [ref=f22e175]
+                      - columnheader "Last" [ref=f22e176]
+                      - columnheader "Sample" [ref=f22e177]
+                  - rowgroup [ref=f22e178]:
+                    - row [ref=f22e179]:
+                      - cell [ref=f22e180]:
+                        - link "brain" [ref=f22e181] [cursor=pointer]:
+                          - /url: /instances/6311/logs
+                      - cell "ERROR" [ref=f22e182]
+                      - cell "Error" [ref=f22e184]
+                      - cell "809" [ref=f22e185]
+                      - cell "41s ago" [ref=f22e186]
+                      - cell "relation \"trading.trades\" does not exist" [ref=f22e187]
+                    - row [ref=f22e188]:
+                      - cell [ref=f22e189]:
+                        - link "brain" [ref=f22e190] [cursor=pointer]:
+                          - /url: /instances/6311/logs
+                      - cell "ERROR" [ref=f22e191]
+                      - cell "Error" [ref=f22e193]
+                      - cell "90" [ref=f22e194]
+                      - cell "23m ago" [ref=f22e195]
+                      - cell "relation \"cerebro.queries\" does not exist at character 275" [ref=f22e196]
+                    - row [ref=f22e197]:
+                      - cell [ref=f22e198]:
+                        - link "brain" [ref=f22e199] [cursor=pointer]:
+                          - /url: /instances/6311/logs
+                      - cell "ERROR" [ref=f22e200]
+                      - cell "Error" [ref=f22e202]
+                      - cell "24" [ref=f22e203]
+                      - cell "2m ago" [ref=f22e204]
+                      - cell "permission denied for function pg_show_all_file_settings" [ref=f22e205]
+                    - row [ref=f22e206]:
+                      - cell [ref=f22e207]:
+                        - link "brain" [ref=f22e208] [cursor=pointer]:
+                          - /url: /instances/6311/logs
+                      - cell "ERROR" [ref=f22e209]
+                      - cell "Error" [ref=f22e211]
+                      - cell "6" [ref=f22e212]
+                      - cell "8m ago" [ref=f22e213]
+                      - cell "permission denied for table pg_authid" [ref=f22e214]
+                    - row [ref=f22e215]:
+                      - cell [ref=f22e216]:
+                        - link "brain" [ref=f22e217] [cursor=pointer]:
+                          - /url: /instances/6311/logs
+                      - cell "ERROR" [ref=f22e218]
+                      - cell "Error" [ref=f22e220]
+                      - cell "6" [ref=f22e221]
+                      - cell "8m ago" [ref=f22e222]
+                      - cell "permission denied for view pg_hba_file_rules" [ref=f22e223]
+                    - row [ref=f22e224]:
+                      - cell [ref=f22e225]:
+                        - link "brain" [ref=f22e226] [cursor=pointer]:
+                          - /url: /instances/6311/logs
+                      - cell "ERROR" [ref=f22e227]
+                      - cell "Error" [ref=f22e229]
+                      - cell "6" [ref=f22e230]
+                      - cell "21m ago" [ref=f22e231]
+                      - cell "column \"bucket\" does not exist at character 42" [ref=f22e232]
+                    - row [ref=f22e233]:
+                      - cell [ref=f22e234]:
+                        - link "brain" [ref=f22e235] [cursor=pointer]:
+                          - /url: /instances/6311/logs
+                      - cell "FATAL" [ref=f22e236]
+                      - cell "Fatal" [ref=f22e238]
+                      - cell "6" [ref=f22e239]
+                      - cell "18h ago" [ref=f22e240]
+                      - cell "terminating connection due to administrator command" [ref=f22e241]
+                    - row [ref=f22e242]:
+                      - cell [ref=f22e243]:
+                        - link "brain" [ref=f22e244] [cursor=pointer]:
+                          - /url: /instances/6311/logs
+                      - cell "ERROR" [ref=f22e245]
+                      - cell "Error" [ref=f22e247]
+                      - cell "5" [ref=f22e248]
+                      - cell "5m ago" [ref=f22e249]
+                      - cell "column reference \"status\" is ambiguous at character 32" [ref=f22e250]
+                    - row [ref=f22e251]:
+                      - cell [ref=f22e252]:
+                        - link "brain" [ref=f22e253] [cursor=pointer]:
+                          - /url: /instances/6311/logs
+                      - cell "FATAL" [ref=f22e254]
+                      - cell "Fatal" [ref=f22e256]
+                      - cell "3" [ref=f22e257]
+                      - cell "39m ago" [ref=f22e258]
+                      - cell "role \"iks\" does not exist" [ref=f22e259]
+                    - row [ref=f22e260]:
+                      - cell [ref=f22e261]:
+                        - link "brain" [ref=f22e262] [cursor=pointer]:
+                          - /url: /instances/6311/logs
+                      - cell "ERROR" [ref=f22e263]
+                      - cell "Error" [ref=f22e265]
+                      - cell "1" [ref=f22e266]
+                      - cell "19m ago" [ref=f22e267]
+                      - cell "cannot insert multiple commands into a prepared statement" [ref=f22e268]
+                    - row [ref=f22e269]:
+                      - cell [ref=f22e270]:
+                        - link "mssql-lab" [ref=f22e271] [cursor=pointer]:
+                          - /url: /instances/6324/logs
+                      - cell "ERROR" [ref=f22e272]
+                      - cell "Other" [ref=f22e274]
+                      - cell "1" [ref=f22e275]
+                      - cell "41m ago" [ref=f22e276]
+                      - cell "Using 'xpstar.dll' version '2022.160.4295' to execute extended stored procedure 'xp_readerrorlog'. This is an informational message only; no user action is required." [ref=f22e277]
+                    - row [ref=f22e278]:
+                      - cell [ref=f22e279]:
+                        - link "mssql-lab" [ref=f22e280] [cursor=pointer]:
+                          - /url: /instances/6324/logs
+                      - cell "ERROR" [ref=f22e281]
+                      - cell "Other" [ref=f22e283]
+                      - cell "1" [ref=f22e284]
+                      - cell "5h ago" [ref=f22e285]
+                      - cell "Logging SQL Server messages in file '/var/opt/mssql/log/errorlog'." [ref=f22e286]
+                    - row [ref=f22e287]:
+                      - cell [ref=f22e288]:
+                        - link "mssql-lab" [ref=f22e289] [cursor=pointer]:
+                          - /url: /instances/6324/logs
+                      - cell "ERROR" [ref=f22e290]
+                      - cell "Other" [ref=f22e292]
+                      - cell "1" [ref=f22e293]
+                      - cell "5h ago" [ref=f22e294]
+                      - 'cell "Registry startup parameters: -d /var/opt/mssql/data/master.mdf -l /var/opt/mssql/data/mastlog.ldf -e /var/opt/mssql/log/errorlog" [ref=f22e295]'
+          - generic [ref=f22e296]:
+            - generic [ref=f22e297]:
+              - generic [ref=f22e298]: Recent log lines
+              - generic [ref=f22e299]: 200 shown
+            - table [ref=f22e301]:
+              - rowgroup [ref=f22e302]:
+                - row [ref=f22e303]:
+                  - columnheader "When" [ref=f22e304]
+                  - columnheader "Level" [ref=f22e305]
+                  - columnheader "Instance" [ref=f22e306]
+                  - columnheader "Kind" [ref=f22e307]
+                  - columnheader "Message" [ref=f22e308]
+              - rowgroup [ref=f22e309]:
+                - row [ref=f22e310]:
+                  - cell "12s ago" [ref=f22e311]
+                  - cell "LOG" [ref=f22e312]
+                  - cell "brain postgres" [ref=f22e314]:
+                    - link "brain" [ref=f22e315] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e316]: postgres
+                  - cell "autovacuum" [ref=f22e317]
+                  - cell [ref=f22e319]
+                - row [ref=f22e321]:
+                  - cell "12s ago" [ref=f22e322]
+                  - cell "LOG" [ref=f22e323]
+                  - cell "brain postgres" [ref=f22e325]:
+                    - link "brain" [ref=f22e326] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e327]: postgres
+                  - cell "autovacuum" [ref=f22e328]
+                  - 'cell "automatic analyze of table \"brain.brain.relations\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 23.438 MB/s buffer usage: 233 hits, 0 reads, 3 dirtied WAL usage: 14 records, 3 full page images, 24831 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e330]'
+                - row [ref=f22e332]:
+                  - cell "12s ago" [ref=f22e333]
+                  - cell "LOG" [ref=f22e334]
+                  - cell "brain postgres" [ref=f22e336]:
+                    - link "brain" [ref=f22e337] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e338]: postgres
+                  - cell "autovacuum" [ref=f22e339]
+                  - 'cell "automatic analyze of table \"brain.brain.entities\" I/O timings: read: 0.000 ms, write: 0.011 ms avg read rate: 0.000 MB/s, avg write rate: 6.168 MB/s buffer usage: 1357 hits, 0 reads, 15 dirtied WAL usage: 602 records, 14 full page images, 159786 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s" [ref=f22e341]'
+                - row [ref=f22e343]:
+                  - cell "12s ago" [ref=f22e344]
+                  - cell "LOG" [ref=f22e345]
+                  - cell "brain postgres" [ref=f22e347]:
+                    - link "brain" [ref=f22e348] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e349]: postgres
+                  - cell "autovacuum" [ref=f22e350]
+                  - 'cell "automatic analyze of table \"brain.brain.documents\" I/O timings: read: 0.000 ms, write: 0.056 ms avg read rate: 0.000 MB/s, avg write rate: 0.651 MB/s buffer usage: 2648 hits, 0 reads, 9 dirtied WAL usage: 156 records, 0 full page images, 80109 bytes, 0 buffers full system usage: CPU: user: 0.08 s, system: 0.00 s, elapsed: 0.10 s" [ref=f22e352]'
+                - row [ref=f22e354]:
+                  - cell "12s ago" [ref=f22e355]
+                  - cell "LOG" [ref=f22e356]
+                  - cell "brain postgres" [ref=f22e358]:
+                    - link "brain" [ref=f22e359] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e360]: postgres
+                  - cell "autovacuum" [ref=f22e361]
+                  - cell [ref=f22e363]
+                - row [ref=f22e365]:
+                  - cell "13s ago" [ref=f22e366]
+                  - cell "LOG" [ref=f22e367]
+                  - cell "brain postgres" [ref=f22e369]:
+                    - link "brain" [ref=f22e370] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e371]: postgres
+                  - cell "autovacuum" [ref=f22e372]
+                  - 'cell "automatic analyze of table \"brain.pg_catalog.pg_shdepend\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 5.859 MB/s buffer usage: 271 hits, 0 reads, 3 dirtied WAL usage: 11 records, 3 full page images, 24597 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e374]'
+                - row [ref=f22e376]:
+                  - cell "13s ago" [ref=f22e377]
+                  - cell "LOG" [ref=f22e378]
+                  - cell "brain postgres" [ref=f22e380]:
+                    - link "brain" [ref=f22e381] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e382]: postgres
+                  - cell "autovacuum" [ref=f22e383]
+                  - 'cell "automatic analyze of table \"brain.brain.tag_dict\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 325 hits, 0 reads, 0 dirtied WAL usage: 3 records, 0 full page images, 1639 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e385]'
+                - row [ref=f22e387]:
+                  - cell "13s ago" [ref=f22e388]
+                  - cell "LOG" [ref=f22e389]
+                  - cell "brain postgres" [ref=f22e391]:
+                    - link "brain" [ref=f22e392] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e393]: postgres
+                  - cell "autovacuum" [ref=f22e394]
+                  - cell [ref=f22e396]
+                - row [ref=f22e398]:
+                  - cell "41s ago" [ref=f22e399]
+                  - cell "ERROR" [ref=f22e400]
+                  - cell "brain postgres" [ref=f22e402]:
+                    - link "brain" [ref=f22e403] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e404]: postgres
+                  - cell "error" [ref=f22e405]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e407]
+                - row [ref=f22e409]:
+                  - cell "58s ago" [ref=f22e410]
+                  - cell "LOG" [ref=f22e411]
+                  - cell "brain postgres" [ref=f22e413]:
+                    - link "brain" [ref=f22e414] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e415]: postgres
+                  - cell "autovacuum" [ref=f22e416]
+                  - cell [ref=f22e418]
+                - row [ref=f22e420]:
+                  - cell "58s ago" [ref=f22e421]
+                  - cell "LOG" [ref=f22e422]
+                  - cell "brain postgres" [ref=f22e424]:
+                    - link "brain" [ref=f22e425] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e426]: postgres
+                  - cell "autovacuum" [ref=f22e427]
+                  - 'cell "automatic analyze of table \"datalake.airflow.dag\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 1.953 MB/s buffer usage: 472 hits, 0 reads, 1 dirtied WAL usage: 40 records, 1 full page images, 10443 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e429]'
+                - row [ref=f22e431]:
+                  - cell "58s ago" [ref=f22e432]
+                  - cell "LOG" [ref=f22e433]
+                  - cell "brain postgres" [ref=f22e435]:
+                    - link "brain" [ref=f22e436] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e437]: postgres
+                  - cell "autovacuum" [ref=f22e438]
+                  - cell [ref=f22e440]
+                - row [ref=f22e442]:
+                  - cell "58s ago" [ref=f22e443]
+                  - cell "LOG" [ref=f22e444]
+                  - cell "brain postgres" [ref=f22e446]:
+                    - link "brain" [ref=f22e447] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e448]: postgres
+                  - cell "autovacuum" [ref=f22e449]
+                  - 'cell "automatic analyze of table \"datalake.stocks.portfolio_snapshots\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 1.953 MB/s buffer usage: 293 hits, 0 reads, 1 dirtied WAL usage: 15 records, 1 full page images, 8359 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e451]'
+                - row [ref=f22e453]:
+                  - cell "58s ago" [ref=f22e454]
+                  - cell "LOG" [ref=f22e455]
+                  - cell "brain postgres" [ref=f22e457]:
+                    - link "brain" [ref=f22e458] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e459]: postgres
+                  - cell "autovacuum" [ref=f22e460]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_type\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.710 MB/s buffer usage: 962 hits, 0 reads, 1 dirtied WAL usage: 38 records, 0 full page images, 3143 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s" [ref=f22e462]'
+                - row [ref=f22e464]:
+                  - cell "1m ago" [ref=f22e465]
+                  - cell "LOG" [ref=f22e466]
+                  - cell "brain postgres" [ref=f22e468]:
+                    - link "brain" [ref=f22e469] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e470]: postgres
+                  - cell "temp_file" [ref=f22e471]
+                  - 'cell "temporary file: path \"base/pgsql_tmp/pgsql_tmp755329.1\", size 4169216" [ref=f22e473]'
+                - row [ref=f22e475]:
+                  - cell "1m ago" [ref=f22e476]
+                  - cell "LOG" [ref=f22e477]
+                  - cell "brain postgres" [ref=f22e479]:
+                    - link "brain" [ref=f22e480] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e481]: postgres
+                  - cell "autovacuum" [ref=f22e482]
+                  - 'cell "automatic analyze of table \"brain.brain.runs\" I/O timings: read: 1.460 ms, write: 0.026 ms avg read rate: 3.906 MB/s, avg write rate: 4.972 MB/s buffer usage: 672 hits, 11 reads, 14 dirtied WAL usage: 63 records, 13 full page images, 114683 bytes, 0 buffers full system usage: CPU: user: 0.01 s, system: 0.00 s, elapsed: 0.02 s" [ref=f22e484]'
+                - row [ref=f22e486]:
+                  - cell "1m ago" [ref=f22e487]
+                  - cell "LOG" [ref=f22e488]
+                  - cell "brain postgres" [ref=f22e490]:
+                    - link "brain" [ref=f22e491] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e492]: postgres
+                  - cell "autovacuum" [ref=f22e493]
+                  - 'cell "automatic analyze of table \"brain.brain.documents\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 2.263 MB/s buffer usage: 2615 hits, 0 reads, 31 dirtied WAL usage: 157 records, 23 full page images, 233629 bytes, 0 buffers full system usage: CPU: user: 0.08 s, system: 0.00 s, elapsed: 0.10 s" [ref=f22e495]'
+                - row [ref=f22e497]:
+                  - cell "1m ago" [ref=f22e498]
+                  - cell "LOG" [ref=f22e499]
+                  - cell "brain postgres" [ref=f22e501]:
+                    - link "brain" [ref=f22e502] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e503]: postgres
+                  - cell "autovacuum" [ref=f22e504]
+                  - cell [ref=f22e506]
+                - row [ref=f22e508]:
+                  - cell "1m ago" [ref=f22e509]
+                  - cell "LOG" [ref=f22e510]
+                  - cell "brain postgres" [ref=f22e512]:
+                    - link "brain" [ref=f22e513] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e514]: postgres
+                  - cell "autovacuum" [ref=f22e515]
+                  - 'cell "automatic analyze of table \"brain.brain.tag_dict\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 2.604 MB/s buffer usage: 315 hits, 0 reads, 2 dirtied WAL usage: 3 records, 2 full page images, 14412 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e517]'
+                - row [ref=f22e519]:
+                  - cell "1m ago" [ref=f22e520]
+                  - cell "LOG" [ref=f22e521]
+                  - cell "brain postgres" [ref=f22e523]:
+                    - link "brain" [ref=f22e524] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e525]: postgres
+                  - cell "autovacuum" [ref=f22e526]
+                  - cell [ref=f22e528]
+                - row [ref=f22e530]:
+                  - cell "1m ago" [ref=f22e531]
+                  - cell "ERROR" [ref=f22e532]
+                  - cell "brain postgres" [ref=f22e534]:
+                    - link "brain" [ref=f22e535] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e536]: postgres
+                  - cell "error" [ref=f22e537]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e539]
+                - row [ref=f22e541]:
+                  - cell "1m ago" [ref=f22e542]
+                  - cell "LOG" [ref=f22e543]
+                  - cell "brain postgres" [ref=f22e545]:
+                    - link "brain" [ref=f22e546] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e547]: postgres
+                  - cell "autovacuum" [ref=f22e548]
+                  - 'cell "automatic analyze of table \"datalake.airflow.job\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 5.859 MB/s buffer usage: 333 hits, 0 reads, 3 dirtied WAL usage: 11 records, 0 full page images, 1044 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e550]'
+                - row [ref=f22e552]:
+                  - cell "1m ago" [ref=f22e553]
+                  - cell "LOG" [ref=f22e554]
+                  - cell "brain postgres" [ref=f22e556]:
+                    - link "brain" [ref=f22e557] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e558]: postgres
+                  - cell "autovacuum" [ref=f22e559]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_depend\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 5.859 MB/s buffer usage: 377 hits, 0 reads, 6 dirtied WAL usage: 12 records, 1 full page images, 7916 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e561]'
+                - row [ref=f22e563]:
+                  - cell "1m ago" [ref=f22e564]
+                  - cell "LOG" [ref=f22e565]
+                  - cell "brain postgres" [ref=f22e567]:
+                    - link "brain" [ref=f22e568] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e569]: postgres
+                  - cell "autovacuum" [ref=f22e570]
+                  - cell [ref=f22e572]
+                - row [ref=f22e574]:
+                  - cell "1m ago" [ref=f22e575]
+                  - cell "LOG" [ref=f22e576]
+                  - cell "brain postgres" [ref=f22e578]:
+                    - link "brain" [ref=f22e579] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e580]: postgres
+                  - cell "autovacuum" [ref=f22e581]
+                  - cell [ref=f22e583]
+                - row [ref=f22e585]:
+                  - cell "1m ago" [ref=f22e586]
+                  - cell "LOG" [ref=f22e587]
+                  - cell "brain postgres" [ref=f22e589]:
+                    - link "brain" [ref=f22e590] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e591]: postgres
+                  - cell "autovacuum" [ref=f22e592]
+                  - cell [ref=f22e594]
+                - row [ref=f22e596]:
+                  - cell "2m ago" [ref=f22e597]
+                  - cell "LOG" [ref=f22e598]
+                  - cell "brain postgres" [ref=f22e600]:
+                    - link "brain" [ref=f22e601] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e602]: postgres
+                  - cell "temp_file" [ref=f22e603]
+                  - 'cell "temporary file: path \"base/pgsql_tmp/pgsql_tmp755329.0\", size 4157572" [ref=f22e605]'
+                - row [ref=f22e607]:
+                  - cell "2m ago" [ref=f22e608]
+                  - cell "LOG" [ref=f22e609]
+                  - cell "brain postgres" [ref=f22e611]:
+                    - link "brain" [ref=f22e612] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e613]: postgres
+                  - cell "other" [ref=f22e614]
+                  - 'cell "duration: 1322.402 ms statement: COMMIT" [ref=f22e616]'
+                - row [ref=f22e618]:
+                  - cell "2m ago" [ref=f22e619]
+                  - cell "LOG" [ref=f22e620]
+                  - cell "brain postgres" [ref=f22e622]:
+                    - link "brain" [ref=f22e623] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e624]: postgres
+                  - cell "other" [ref=f22e625]
+                  - 'cell "duration: 4577.384 ms statement: COMMIT" [ref=f22e627]'
+                - row [ref=f22e629]:
+                  - cell "2m ago" [ref=f22e630]
+                  - cell "LOG" [ref=f22e631]
+                  - cell "brain postgres" [ref=f22e633]:
+                    - link "brain" [ref=f22e634] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e635]: postgres
+                  - cell "other" [ref=f22e636]
+                  - 'cell "duration: 4609.429 ms statement: COMMIT" [ref=f22e638]'
+                - row [ref=f22e640]:
+                  - cell "2m ago" [ref=f22e641]
+                  - cell "LOG" [ref=f22e642]
+                  - cell "brain postgres" [ref=f22e644]:
+                    - link "brain" [ref=f22e645] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e646]: postgres
+                  - cell "other" [ref=f22e647]
+                  - 'cell "duration: 3779.499 ms statement: COMMIT" [ref=f22e649]'
+                - row [ref=f22e651]:
+                  - cell "2m ago" [ref=f22e652]
+                  - cell "LOG" [ref=f22e653]
+                  - cell "brain postgres" [ref=f22e655]:
+                    - link "brain" [ref=f22e656] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e657]: postgres
+                  - cell "other" [ref=f22e658]
+                  - 'cell "duration: 3653.883 ms statement: COMMIT" [ref=f22e660]'
+                - row [ref=f22e662]:
+                  - cell "2m ago" [ref=f22e663]
+                  - cell "LOG" [ref=f22e664]
+                  - cell "brain postgres" [ref=f22e666]:
+                    - link "brain" [ref=f22e667] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e668]: postgres
+                  - cell "other" [ref=f22e669]
+                  - 'cell "duration: 4606.235 ms statement: COMMIT" [ref=f22e671]'
+                - row [ref=f22e673]:
+                  - cell "2m ago" [ref=f22e674]
+                  - cell "LOG" [ref=f22e675]
+                  - cell "brain postgres" [ref=f22e677]:
+                    - link "brain" [ref=f22e678] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e679]: postgres
+                  - cell "other" [ref=f22e680]
+                  - 'cell "duration: 4586.994 ms statement: COMMIT" [ref=f22e682]'
+                - row [ref=f22e684]:
+                  - cell "2m ago" [ref=f22e685]
+                  - cell "LOG" [ref=f22e686]
+                  - cell "brain postgres" [ref=f22e688]:
+                    - link "brain" [ref=f22e689] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e690]: postgres
+                  - cell "other" [ref=f22e691]
+                  - 'cell "duration: 4151.690 ms statement: COMMIT" [ref=f22e693]'
+                - row [ref=f22e695]:
+                  - cell "2m ago" [ref=f22e696]
+                  - cell "LOG" [ref=f22e697]
+                  - cell "brain postgres" [ref=f22e699]:
+                    - link "brain" [ref=f22e700] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e701]: postgres
+                  - cell "autovacuum" [ref=f22e702]
+                  - 'cell "automatic analyze of table \"brain.brain.tasks\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 14.205 MB/s buffer usage: 864 hits, 0 reads, 20 dirtied WAL usage: 77 records, 15 full page images, 131603 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s" [ref=f22e704]'
+                - row [ref=f22e706]:
+                  - cell "2m ago" [ref=f22e707]
+                  - cell "LOG" [ref=f22e708]
+                  - cell "brain postgres" [ref=f22e710]:
+                    - link "brain" [ref=f22e711] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e712]: postgres
+                  - cell "autovacuum" [ref=f22e713]
+                  - cell [ref=f22e715]
+                - row [ref=f22e717]:
+                  - cell "2m ago" [ref=f22e718]
+                  - cell "ERROR" [ref=f22e719]
+                  - cell "brain postgres" [ref=f22e721]:
+                    - link "brain" [ref=f22e722] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e723]: postgres
+                  - cell "error" [ref=f22e724]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e726]
+                - row [ref=f22e728]:
+                  - cell "2m ago" [ref=f22e729]
+                  - cell "LOG" [ref=f22e730]
+                  - cell "brain postgres" [ref=f22e732]:
+                    - link "brain" [ref=f22e733] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e734]: postgres
+                  - cell "checkpoint" [ref=f22e735]
+                  - 'cell "checkpoint complete: wrote 832 buffers (5.1%), wrote 5 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=86.324 s, sync=0.073 s, total=86.410 s; sync files=201, longest=0.037 s, average=0.001 s; distance=15091 kB, estimate=27212 kB; lsn=34/678898D0, redo lsn=34/675E33C0" [ref=f22e737]'
+                - row [ref=f22e739]:
+                  - cell "2m ago" [ref=f22e740]
+                  - cell "ERROR" [ref=f22e741]
+                  - cell "brain postgres" [ref=f22e743]:
+                    - link "brain" [ref=f22e744] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e745]: postgres
+                  - cell "error" [ref=f22e746]
+                  - cell "permission denied for function pg_show_all_file_settings" [ref=f22e748]
+                - row [ref=f22e750]:
+                  - cell "2m ago" [ref=f22e751]
+                  - cell "LOG" [ref=f22e752]
+                  - cell "brain postgres" [ref=f22e754]:
+                    - link "brain" [ref=f22e755] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e756]: postgres
+                  - cell "autovacuum" [ref=f22e757]
+                  - cell [ref=f22e759]
+                - row [ref=f22e761]:
+                  - cell "2m ago" [ref=f22e762]
+                  - cell "LOG" [ref=f22e763]
+                  - cell "brain postgres" [ref=f22e765]:
+                    - link "brain" [ref=f22e766] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e767]: postgres
+                  - cell "autovacuum" [ref=f22e768]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_attribute\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 9.766 MB/s buffer usage: 1015 hits, 0 reads, 35 dirtied WAL usage: 55 records, 23 full page images, 155240 bytes, 0 buffers full system usage: CPU: user: 0.01 s, system: 0.00 s, elapsed: 0.02 s" [ref=f22e770]'
+                - row [ref=f22e772]:
+                  - cell "2m ago" [ref=f22e773]
+                  - cell "LOG" [ref=f22e774]
+                  - cell "brain postgres" [ref=f22e776]:
+                    - link "brain" [ref=f22e777] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e778]: postgres
+                  - cell "autovacuum" [ref=f22e779]
+                  - 'cell "automatic analyze of table \"datalake.stocks.portfolio_snapshots\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 14.062 MB/s buffer usage: 389 hits, 0 reads, 9 dirtied WAL usage: 14 records, 3 full page images, 24975 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e781]'
+                - row [ref=f22e783]:
+                  - cell "3m ago" [ref=f22e784]
+                  - cell "ERROR" [ref=f22e785]
+                  - cell "brain postgres" [ref=f22e787]:
+                    - link "brain" [ref=f22e788] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e789]: postgres
+                  - cell "error" [ref=f22e790]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e792]
+                - row [ref=f22e794]:
+                  - cell "3m ago" [ref=f22e795]
+                  - cell "LOG" [ref=f22e796]
+                  - cell "brain postgres" [ref=f22e798]:
+                    - link "brain" [ref=f22e799] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e800]: postgres
+                  - cell "temp_file" [ref=f22e801]
+                  - 'cell "temporary file: path \"base/pgsql_tmp/pgsql_tmp739366.2\", size 4112054" [ref=f22e803]'
+                - row [ref=f22e805]:
+                  - cell "3m ago" [ref=f22e806]
+                  - cell "LOG" [ref=f22e807]
+                  - cell "brain postgres" [ref=f22e809]:
+                    - link "brain" [ref=f22e810] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e811]: postgres
+                  - cell "other" [ref=f22e812]
+                  - 'cell "duration: 1392.174 ms statement: COMMIT" [ref=f22e814]'
+                - row [ref=f22e816]:
+                  - cell "3m ago" [ref=f22e817]
+                  - cell "ERROR" [ref=f22e818]
+                  - cell "brain postgres" [ref=f22e820]:
+                    - link "brain" [ref=f22e821] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e822]: postgres
+                  - cell "error" [ref=f22e823]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e825]
+                - row [ref=f22e827]:
+                  - cell "3m ago" [ref=f22e828]
+                  - cell "LOG" [ref=f22e829]
+                  - cell "brain postgres" [ref=f22e831]:
+                    - link "brain" [ref=f22e832] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e833]: postgres
+                  - cell "autovacuum" [ref=f22e834]
+                  - cell [ref=f22e836]
+                - row [ref=f22e838]:
+                  - cell "3m ago" [ref=f22e839]
+                  - cell "LOG" [ref=f22e840]
+                  - cell "brain postgres" [ref=f22e842]:
+                    - link "brain" [ref=f22e843] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e844]: postgres
+                  - cell "autovacuum" [ref=f22e845]
+                  - 'cell "automatic analyze of table \"datalake.airflow.job\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 226 hits, 0 reads, 0 dirtied WAL usage: 12 records, 3 full page images, 18147 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e847]'
+                - row [ref=f22e849]:
+                  - cell "3m ago" [ref=f22e850]
+                  - cell "LOG" [ref=f22e851]
+                  - cell "brain postgres" [ref=f22e853]:
+                    - link "brain" [ref=f22e854] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e855]: postgres
+                  - cell "autovacuum" [ref=f22e856]
+                  - cell [ref=f22e858]
+                - row [ref=f22e860]:
+                  - cell "3m ago" [ref=f22e861]
+                  - cell "LOG" [ref=f22e862]
+                  - cell "brain postgres" [ref=f22e864]:
+                    - link "brain" [ref=f22e865] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e866]: postgres
+                  - cell "autovacuum" [ref=f22e867]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_depend\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 177 hits, 0 reads, 0 dirtied WAL usage: 10 records, 4 full page images, 26065 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e869]'
+                - row [ref=f22e871]:
+                  - cell "3m ago" [ref=f22e872]
+                  - cell "LOG" [ref=f22e873]
+                  - cell "brain postgres" [ref=f22e875]:
+                    - link "brain" [ref=f22e876] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e877]: postgres
+                  - cell "autovacuum" [ref=f22e878]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_rewrite\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 106 hits, 0 reads, 0 dirtied WAL usage: 10 records, 2 full page images, 15837 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e880]'
+                - row [ref=f22e882]:
+                  - cell "3m ago" [ref=f22e883]
+                  - cell "LOG" [ref=f22e884]
+                  - cell "brain postgres" [ref=f22e886]:
+                    - link "brain" [ref=f22e887] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e888]: postgres
+                  - cell "autovacuum" [ref=f22e889]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_class\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 591 hits, 0 reads, 0 dirtied WAL usage: 47 records, 8 full page images, 50565 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e891]'
+                - row [ref=f22e893]:
+                  - cell "3m ago" [ref=f22e894]
+                  - cell "LOG" [ref=f22e895]
+                  - cell "brain postgres" [ref=f22e897]:
+                    - link "brain" [ref=f22e898] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e899]: postgres
+                  - cell "autovacuum" [ref=f22e900]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_type\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 943 hits, 0 reads, 0 dirtied WAL usage: 37 records, 17 full page images, 116327 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s" [ref=f22e902]'
+                - row [ref=f22e904]:
+                  - cell "3m ago" [ref=f22e905]
+                  - cell "LOG" [ref=f22e906]
+                  - cell "brain postgres" [ref=f22e908]:
+                    - link "brain" [ref=f22e909] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e910]: postgres
+                  - cell "autovacuum" [ref=f22e911]
+                  - cell [ref=f22e913]
+                - row [ref=f22e915]:
+                  - cell "3m ago" [ref=f22e916]
+                  - cell "LOG" [ref=f22e917]
+                  - cell "brain postgres" [ref=f22e919]:
+                    - link "brain" [ref=f22e920] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e921]: postgres
+                  - cell "checkpoint" [ref=f22e922]
+                  - 'cell "checkpoint starting: time" [ref=f22e924]'
+                - row [ref=f22e926]:
+                  - cell "4m ago" [ref=f22e927]
+                  - cell "LOG" [ref=f22e928]
+                  - cell "brain postgres" [ref=f22e930]:
+                    - link "brain" [ref=f22e931] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e932]: postgres
+                  - cell "temp_file" [ref=f22e933]
+                  - 'cell "temporary file: path \"base/pgsql_tmp/pgsql_tmp739366.1\", size 4112054" [ref=f22e935]'
+                - row [ref=f22e937]:
+                  - cell "4m ago" [ref=f22e938]
+                  - cell "ERROR" [ref=f22e939]
+                  - cell "brain postgres" [ref=f22e941]:
+                    - link "brain" [ref=f22e942] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e943]: postgres
+                  - cell "error" [ref=f22e944]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e946]
+                - row [ref=f22e948]:
+                  - cell "4m ago" [ref=f22e949]
+                  - cell "LOG" [ref=f22e950]
+                  - cell "brain postgres" [ref=f22e952]:
+                    - link "brain" [ref=f22e953] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e954]: postgres
+                  - cell "autovacuum" [ref=f22e955]
+                  - 'cell "automatic analyze of table \"datalake.stocks.portfolio_snapshots\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 389 hits, 0 reads, 0 dirtied WAL usage: 14 records, 0 full page images, 3409 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e957]'
+                - row [ref=f22e959]:
+                  - cell "4m ago" [ref=f22e960]
+                  - cell "LOG" [ref=f22e961]
+                  - cell "brain postgres" [ref=f22e963]:
+                    - link "brain" [ref=f22e964] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e965]: postgres
+                  - cell "autovacuum" [ref=f22e966]
+                  - cell [ref=f22e968]
+                - row [ref=f22e970]:
+                  - cell "5m ago" [ref=f22e971]
+                  - cell "LOG" [ref=f22e972]
+                  - cell "brain postgres" [ref=f22e974]:
+                    - link "brain" [ref=f22e975] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e976]: postgres
+                  - cell "temp_file" [ref=f22e977]
+                  - 'cell "temporary file: path \"base/pgsql_tmp/pgsql_tmp739366.0\", size 4112054" [ref=f22e979]'
+                - row [ref=f22e981]:
+                  - cell "5m ago" [ref=f22e982]
+                  - cell "LOG" [ref=f22e983]
+                  - cell "brain postgres" [ref=f22e985]:
+                    - link "brain" [ref=f22e986] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e987]: postgres
+                  - cell "checkpoint" [ref=f22e988]
+                  - 'cell "checkpoint complete: wrote 2219 buffers (13.5%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 1 recycled; write=225.999 s, sync=0.069 s, total=226.086 s; sync files=415, longest=0.043 s, average=0.001 s; distance=20905 kB, estimate=28559 kB; lsn=34/67579668, redo lsn=34/667263E0" [ref=f22e990]'
+                - row [ref=f22e992]:
+                  - cell "5m ago" [ref=f22e993]
+                  - cell "ERROR" [ref=f22e994]
+                  - cell "brain postgres" [ref=f22e996]:
+                    - link "brain" [ref=f22e997] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e998]: postgres
+                  - cell "error" [ref=f22e999]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e1001]
+                - row [ref=f22e1003]:
+                  - cell "5m ago" [ref=f22e1004]
+                  - cell "ERROR" [ref=f22e1005]
+                  - cell "brain postgres" [ref=f22e1007]:
+                    - link "brain" [ref=f22e1008] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1009]: postgres
+                  - cell "error" [ref=f22e1010]
+                  - cell "column reference \"status\" is ambiguous at character 32" [ref=f22e1012]
+                - row [ref=f22e1014]:
+                  - cell "5m ago" [ref=f22e1015]
+                  - cell "LOG" [ref=f22e1016]
+                  - cell "brain postgres" [ref=f22e1018]:
+                    - link "brain" [ref=f22e1019] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1020]: postgres
+                  - cell "autovacuum" [ref=f22e1021]
+                  - 'cell "automatic analyze of table \"datalake.airflow.job\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 322 hits, 0 reads, 0 dirtied WAL usage: 11 records, 0 full page images, 1875 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1023]'
+                - row [ref=f22e1025]:
+                  - cell "5m ago" [ref=f22e1026]
+                  - cell "LOG" [ref=f22e1027]
+                  - cell "brain postgres" [ref=f22e1029]:
+                    - link "brain" [ref=f22e1030] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1031]: postgres
+                  - cell "autovacuum" [ref=f22e1032]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_depend\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 185 hits, 0 reads, 0 dirtied WAL usage: 12 records, 0 full page images, 3392 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1034]'
+                - row [ref=f22e1036]:
+                  - cell "5m ago" [ref=f22e1037]
+                  - cell "LOG" [ref=f22e1038]
+                  - cell "brain postgres" [ref=f22e1040]:
+                    - link "brain" [ref=f22e1041] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1042]: postgres
+                  - cell "autovacuum" [ref=f22e1043]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_attribute\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 2.500 MB/s buffer usage: 1105 hits, 0 reads, 8 dirtied WAL usage: 36 records, 0 full page images, 6125 bytes, 0 buffers full system usage: CPU: user: 0.01 s, system: 0.00 s, elapsed: 0.02 s" [ref=f22e1045]'
+                - row [ref=f22e1047]:
+                  - cell "6m ago" [ref=f22e1048]
+                  - cell "ERROR" [ref=f22e1049]
+                  - cell "brain postgres" [ref=f22e1051]:
+                    - link "brain" [ref=f22e1052] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1053]: postgres
+                  - cell "error" [ref=f22e1054]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e1056]
+                - row [ref=f22e1058]:
+                  - cell "6m ago" [ref=f22e1059]
+                  - cell "LOG" [ref=f22e1060]
+                  - cell "brain postgres" [ref=f22e1062]:
+                    - link "brain" [ref=f22e1063] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1064]: postgres
+                  - cell "autovacuum" [ref=f22e1065]
+                  - cell [ref=f22e1067]
+                - row [ref=f22e1069]:
+                  - cell "6m ago" [ref=f22e1070]
+                  - cell "LOG" [ref=f22e1071]
+                  - cell "brain postgres" [ref=f22e1073]:
+                    - link "brain" [ref=f22e1074] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1075]: postgres
+                  - cell "autovacuum" [ref=f22e1076]
+                  - 'cell "automatic analyze of table \"datalake.airflow.dag\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 3.906 MB/s buffer usage: 472 hits, 0 reads, 2 dirtied WAL usage: 41 records, 1 full page images, 10438 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1078]'
+                - row [ref=f22e1080]:
+                  - cell "6m ago" [ref=f22e1081]
+                  - cell "LOG" [ref=f22e1082]
+                  - cell "brain postgres" [ref=f22e1084]:
+                    - link "brain" [ref=f22e1085] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1086]: postgres
+                  - cell "autovacuum" [ref=f22e1087]
+                  - cell [ref=f22e1089]
+                - row [ref=f22e1091]:
+                  - cell "6m ago" [ref=f22e1092]
+                  - cell "LOG" [ref=f22e1093]
+                  - cell "brain postgres" [ref=f22e1095]:
+                    - link "brain" [ref=f22e1096] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1097]: postgres
+                  - cell "autovacuum" [ref=f22e1098]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_rewrite\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 15.625 MB/s buffer usage: 115 hits, 0 reads, 2 dirtied WAL usage: 13 records, 1 full page images, 9305 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1100]'
+                - row [ref=f22e1102]:
+                  - cell "6m ago" [ref=f22e1103]
+                  - cell "LOG" [ref=f22e1104]
+                  - cell "brain postgres" [ref=f22e1106]:
+                    - link "brain" [ref=f22e1107] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1108]: postgres
+                  - cell "autovacuum" [ref=f22e1109]
+                  - cell [ref=f22e1111]
+                - row [ref=f22e1113]:
+                  - cell "6m ago" [ref=f22e1114]
+                  - cell "LOG" [ref=f22e1115]
+                  - cell "brain postgres" [ref=f22e1117]:
+                    - link "brain" [ref=f22e1118] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1119]: postgres
+                  - cell "autovacuum" [ref=f22e1120]
+                  - 'cell "automatic analyze of table \"datalake.stocks.portfolio_snapshots\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 4.688 MB/s buffer usage: 286 hits, 0 reads, 3 dirtied WAL usage: 14 records, 0 full page images, 3388 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1122]'
+                - row [ref=f22e1124]:
+                  - cell "6m ago" [ref=f22e1125]
+                  - cell "LOG" [ref=f22e1126]
+                  - cell "brain postgres" [ref=f22e1128]:
+                    - link "brain" [ref=f22e1129] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1130]: postgres
+                  - cell "autovacuum" [ref=f22e1131]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_type\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 9.943 MB/s buffer usage: 962 hits, 0 reads, 14 dirtied WAL usage: 44 records, 3 full page images, 27279 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s" [ref=f22e1133]'
+                - row [ref=f22e1135]:
+                  - cell "7m ago" [ref=f22e1136]
+                  - cell "ERROR" [ref=f22e1137]
+                  - cell "brain postgres" [ref=f22e1139]:
+                    - link "brain" [ref=f22e1140] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1141]: postgres
+                  - cell "error" [ref=f22e1142]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e1144]
+                - row [ref=f22e1146]:
+                  - cell "7m ago" [ref=f22e1147]
+                  - cell "LOG" [ref=f22e1148]
+                  - cell "brain postgres" [ref=f22e1150]:
+                    - link "brain" [ref=f22e1151] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1152]: postgres
+                  - cell "autovacuum" [ref=f22e1153]
+                  - 'cell "automatic analyze of table \"brain.pg_catalog.pg_shdepend\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 9.375 MB/s buffer usage: 377 hits, 0 reads, 6 dirtied WAL usage: 13 records, 3 full page images, 26145 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1155]'
+                - row [ref=f22e1157]:
+                  - cell "7m ago" [ref=f22e1158]
+                  - cell "LOG" [ref=f22e1159]
+                  - cell "brain postgres" [ref=f22e1161]:
+                    - link "brain" [ref=f22e1162] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1163]: postgres
+                  - cell "autovacuum" [ref=f22e1164]
+                  - 'cell "automatic analyze of table \"datalake.airflow.job\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 13.672 MB/s buffer usage: 333 hits, 0 reads, 7 dirtied WAL usage: 11 records, 5 full page images, 32424 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1166]'
+                - row [ref=f22e1168]:
+                  - cell "7m ago" [ref=f22e1169]
+                  - cell "LOG" [ref=f22e1170]
+                  - cell "brain postgres" [ref=f22e1172]:
+                    - link "brain" [ref=f22e1173] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1174]: postgres
+                  - cell "autovacuum" [ref=f22e1175]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_depend\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 13.281 MB/s buffer usage: 384 hits, 0 reads, 17 dirtied WAL usage: 20 records, 10 full page images, 63837 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1177]'
+                - row [ref=f22e1179]:
+                  - cell "8m ago" [ref=f22e1180]
+                  - cell "ERROR" [ref=f22e1181]
+                  - cell "brain postgres" [ref=f22e1183]:
+                    - link "brain" [ref=f22e1184] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1185]: postgres
+                  - cell "error" [ref=f22e1186]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e1188]
+                - row [ref=f22e1190]:
+                  - cell "8m ago" [ref=f22e1191]
+                  - cell "ERROR" [ref=f22e1192]
+                  - cell "brain postgres" [ref=f22e1194]:
+                    - link "brain" [ref=f22e1195] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1196]: postgres
+                  - cell "error" [ref=f22e1197]
+                  - cell "permission denied for function pg_show_all_file_settings" [ref=f22e1199]
+                - row [ref=f22e1201]:
+                  - cell "8m ago" [ref=f22e1202]
+                  - cell "ERROR" [ref=f22e1203]
+                  - cell "brain postgres" [ref=f22e1205]:
+                    - link "brain" [ref=f22e1206] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1207]: postgres
+                  - cell "error" [ref=f22e1208]
+                  - cell "permission denied for table pg_authid" [ref=f22e1210]
+                - row [ref=f22e1212]:
+                  - cell "8m ago" [ref=f22e1213]
+                  - cell "ERROR" [ref=f22e1214]
+                  - cell "brain postgres" [ref=f22e1216]:
+                    - link "brain" [ref=f22e1217] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1218]: postgres
+                  - cell "error" [ref=f22e1219]
+                  - cell "permission denied for view pg_hba_file_rules" [ref=f22e1221]
+                - row [ref=f22e1223]:
+                  - cell "8m ago" [ref=f22e1224]
+                  - cell "LOG" [ref=f22e1225]
+                  - cell "brain postgres" [ref=f22e1227]:
+                    - link "brain" [ref=f22e1228] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1229]: postgres
+                  - cell "autovacuum" [ref=f22e1230]
+                  - 'cell "automatic analyze of table \"brain.brain.relations\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 31.250 MB/s buffer usage: 233 hits, 0 reads, 4 dirtied WAL usage: 15 records, 4 full page images, 31092 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1232]'
+                - row [ref=f22e1234]:
+                  - cell "8m ago" [ref=f22e1235]
+                  - cell "LOG" [ref=f22e1236]
+                  - cell "brain postgres" [ref=f22e1238]:
+                    - link "brain" [ref=f22e1239] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1240]: postgres
+                  - cell "autovacuum" [ref=f22e1241]
+                  - 'cell "automatic analyze of table \"brain.brain.entities\" I/O timings: read: 0.296 ms, write: 0.000 ms avg read rate: 2.963 MB/s, avg write rate: 5.119 MB/s buffer usage: 2127 hits, 11 reads, 19 dirtied WAL usage: 980 records, 19 full page images, 203005 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.02 s" [ref=f22e1243]'
+                - row [ref=f22e1245]:
+                  - cell "8m ago" [ref=f22e1246]
+                  - cell "LOG" [ref=f22e1247]
+                  - cell "brain postgres" [ref=f22e1249]:
+                    - link "brain" [ref=f22e1250] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1251]: postgres
+                  - cell "autovacuum" [ref=f22e1252]
+                  - 'cell "automatic analyze of table \"brain.brain.documents\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 2.675 MB/s buffer usage: 2686 hits, 0 reads, 38 dirtied WAL usage: 154 records, 32 full page images, 289663 bytes, 0 buffers full system usage: CPU: user: 0.08 s, system: 0.00 s, elapsed: 0.11 s" [ref=f22e1254]'
+                - row [ref=f22e1256]:
+                  - cell "8m ago" [ref=f22e1257]
+                  - cell "LOG" [ref=f22e1258]
+                  - cell "brain postgres" [ref=f22e1260]:
+                    - link "brain" [ref=f22e1261] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1262]: postgres
+                  - cell "autovacuum" [ref=f22e1263]
+                  - cell [ref=f22e1265]
+                - row [ref=f22e1267]:
+                  - cell "8m ago" [ref=f22e1268]
+                  - cell "LOG" [ref=f22e1269]
+                  - cell "brain postgres" [ref=f22e1271]:
+                    - link "brain" [ref=f22e1272] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1273]: postgres
+                  - cell "autovacuum" [ref=f22e1274]
+                  - 'cell "automatic analyze of table \"brain.brain.tag_dict\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 3.906 MB/s buffer usage: 321 hits, 0 reads, 3 dirtied WAL usage: 4 records, 3 full page images, 17009 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1276]'
+                - row [ref=f22e1278]:
+                  - cell "8m ago" [ref=f22e1279]
+                  - cell "LOG" [ref=f22e1280]
+                  - cell "brain postgres" [ref=f22e1282]:
+                    - link "brain" [ref=f22e1283] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1284]: postgres
+                  - cell "autovacuum" [ref=f22e1285]
+                  - cell [ref=f22e1287]
+                - row [ref=f22e1289]:
+                  - cell "8m ago" [ref=f22e1290]
+                  - cell "ERROR" [ref=f22e1291]
+                  - cell "brain postgres" [ref=f22e1293]:
+                    - link "brain" [ref=f22e1294] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1295]: postgres
+                  - cell "error" [ref=f22e1296]
+                  - cell "column reference \"status\" is ambiguous at character 21" [ref=f22e1298]
+                - row [ref=f22e1300]:
+                  - cell "8m ago" [ref=f22e1301]
+                  - cell "ERROR" [ref=f22e1302]
+                  - cell "brain postgres" [ref=f22e1304]:
+                    - link "brain" [ref=f22e1305] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1306]: postgres
+                  - cell "error" [ref=f22e1307]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e1309]
+                - row [ref=f22e1311]:
+                  - cell "8m ago" [ref=f22e1312]
+                  - cell "LOG" [ref=f22e1313]
+                  - cell "brain postgres" [ref=f22e1315]:
+                    - link "brain" [ref=f22e1316] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1317]: postgres
+                  - cell "autovacuum" [ref=f22e1318]
+                  - cell [ref=f22e1320]
+                - row [ref=f22e1322]:
+                  - cell "8m ago" [ref=f22e1323]
+                  - cell "LOG" [ref=f22e1324]
+                  - cell "brain postgres" [ref=f22e1326]:
+                    - link "brain" [ref=f22e1327] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1328]: postgres
+                  - cell "autovacuum" [ref=f22e1329]
+                  - cell [ref=f22e1331]
+                - row [ref=f22e1333]:
+                  - cell "8m ago" [ref=f22e1334]
+                  - cell "LOG" [ref=f22e1335]
+                  - cell "brain postgres" [ref=f22e1337]:
+                    - link "brain" [ref=f22e1338] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1339]: postgres
+                  - cell "autovacuum" [ref=f22e1340]
+                  - cell [ref=f22e1342]
+                - row [ref=f22e1344]:
+                  - cell "8m ago" [ref=f22e1345]
+                  - cell "LOG" [ref=f22e1346]
+                  - cell "brain postgres" [ref=f22e1348]:
+                    - link "brain" [ref=f22e1349] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1350]: postgres
+                  - cell "autovacuum" [ref=f22e1351]
+                  - cell [ref=f22e1353]
+                - row [ref=f22e1355]:
+                  - cell "8m ago" [ref=f22e1356]
+                  - cell "LOG" [ref=f22e1357]
+                  - cell "brain postgres" [ref=f22e1359]:
+                    - link "brain" [ref=f22e1360] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1361]: postgres
+                  - cell "autovacuum" [ref=f22e1362]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_class\" I/O timings: read: 0.000 ms, write: 0.060 ms avg read rate: 0.000 MB/s, avg write rate: 2.232 MB/s buffer usage: 515 hits, 0 reads, 2 dirtied WAL usage: 50 records, 9 full page images, 69963 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1364]'
+                - row [ref=f22e1366]:
+                  - cell "8m ago" [ref=f22e1367]
+                  - cell "LOG" [ref=f22e1368]
+                  - cell "brain postgres" [ref=f22e1370]:
+                    - link "brain" [ref=f22e1371] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1372]: postgres
+                  - cell "autovacuum" [ref=f22e1373]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_attribute\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 1002 hits, 0 reads, 0 dirtied WAL usage: 37 records, 15 full page images, 101814 bytes, 0 buffers full system usage: CPU: user: 0.01 s, system: 0.00 s, elapsed: 0.02 s" [ref=f22e1375]'
+                - row [ref=f22e1377]:
+                  - cell "8m ago" [ref=f22e1378]
+                  - cell "LOG" [ref=f22e1379]
+                  - cell "brain postgres" [ref=f22e1381]:
+                    - link "brain" [ref=f22e1382] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1383]: postgres
+                  - cell "autovacuum" [ref=f22e1384]
+                  - 'cell "automatic analyze of table \"datalake.stocks.portfolio_snapshots\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 389 hits, 0 reads, 0 dirtied WAL usage: 12 records, 9 full page images, 62219 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1386]'
+                - row [ref=f22e1388]:
+                  - cell "9m ago" [ref=f22e1389]
+                  - cell "LOG" [ref=f22e1390]
+                  - cell "brain postgres" [ref=f22e1392]:
+                    - link "brain" [ref=f22e1393] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1394]: postgres
+                  - cell "checkpoint" [ref=f22e1395]
+                  - 'cell "checkpoint starting: time" [ref=f22e1397]'
+                - row [ref=f22e1399]:
+                  - cell "9m ago" [ref=f22e1400]
+                  - cell "LOG" [ref=f22e1401]
+                  - cell "brain postgres" [ref=f22e1403]:
+                    - link "brain" [ref=f22e1404] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1405]: postgres
+                  - cell "other" [ref=f22e1406]
+                  - 'cell "duration: 1031.408 ms statement: COMMIT" [ref=f22e1408]'
+                - row [ref=f22e1410]:
+                  - cell "9m ago" [ref=f22e1411]
+                  - cell "LOG" [ref=f22e1412]
+                  - cell "brain postgres" [ref=f22e1414]:
+                    - link "brain" [ref=f22e1415] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1416]: postgres
+                  - cell "autovacuum" [ref=f22e1417]
+                  - cell [ref=f22e1419]
+                - row [ref=f22e1421]:
+                  - cell "9m ago" [ref=f22e1422]
+                  - cell "LOG" [ref=f22e1423]
+                  - cell "brain postgres" [ref=f22e1425]:
+                    - link "brain" [ref=f22e1426] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1427]: postgres
+                  - cell "other" [ref=f22e1428]
+                  - 'cell "duration: 2112.814 ms statement: COMMIT" [ref=f22e1430]'
+                - row [ref=f22e1432]:
+                  - cell "9m ago" [ref=f22e1433]
+                  - cell "LOG" [ref=f22e1434]
+                  - cell "brain postgres" [ref=f22e1436]:
+                    - link "brain" [ref=f22e1437] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1438]: postgres
+                  - cell "other" [ref=f22e1439]
+                  - 'cell "duration: 2182.956 ms statement: COMMIT" [ref=f22e1441]'
+                - row [ref=f22e1443]:
+                  - cell "9m ago" [ref=f22e1444]
+                  - cell "LOG" [ref=f22e1445]
+                  - cell "brain postgres" [ref=f22e1447]:
+                    - link "brain" [ref=f22e1448] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1449]: postgres
+                  - cell "other" [ref=f22e1450]
+                  - 'cell "duration: 1528.960 ms statement: COMMIT" [ref=f22e1452]'
+                - row [ref=f22e1454]:
+                  - cell "9m ago" [ref=f22e1455]
+                  - cell "ERROR" [ref=f22e1456]
+                  - cell "brain postgres" [ref=f22e1458]:
+                    - link "brain" [ref=f22e1459] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1460]: postgres
+                  - cell "error" [ref=f22e1461]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e1463]
+                - row [ref=f22e1465]:
+                  - cell "9m ago" [ref=f22e1466]
+                  - cell "LOG" [ref=f22e1467]
+                  - cell "brain postgres" [ref=f22e1469]:
+                    - link "brain" [ref=f22e1470] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1471]: postgres
+                  - cell "autovacuum" [ref=f22e1472]
+                  - 'cell "automatic analyze of table \"datalake.airflow.job\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 168 hits, 0 reads, 0 dirtied WAL usage: 13 records, 0 full page images, 1935 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1474]'
+                - row [ref=f22e1476]:
+                  - cell "9m ago" [ref=f22e1477]
+                  - cell "LOG" [ref=f22e1478]
+                  - cell "brain postgres" [ref=f22e1480]:
+                    - link "brain" [ref=f22e1481] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1482]: postgres
+                  - cell "autovacuum" [ref=f22e1483]
+                  - cell [ref=f22e1485]
+                - row [ref=f22e1487]:
+                  - cell "9m ago" [ref=f22e1488]
+                  - cell "LOG" [ref=f22e1489]
+                  - cell "brain postgres" [ref=f22e1491]:
+                    - link "brain" [ref=f22e1492] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1493]: postgres
+                  - cell "autovacuum" [ref=f22e1494]
+                  - 'cell "automatic analyze of table \"datalake.superset.table_columns\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 7.812 MB/s buffer usage: 444 hits, 0 reads, 6 dirtied WAL usage: 67 records, 5 full page images, 50703 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1496]'
+                - row [ref=f22e1498]:
+                  - cell "9m ago" [ref=f22e1499]
+                  - cell "LOG" [ref=f22e1500]
+                  - cell "brain postgres" [ref=f22e1502]:
+                    - link "brain" [ref=f22e1503] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1504]: postgres
+                  - cell "autovacuum" [ref=f22e1505]
+                  - 'cell "automatic analyze of table \"datalake.superset.logs\" I/O timings: read: 6.796 ms, write: 0.077 ms avg read rate: 58.191 MB/s, avg write rate: 11.840 MB/s buffer usage: 797 hits, 1445 reads, 294 dirtied WAL usage: 328 records, 286 full page images, 2258411 bytes, 0 buffers full system usage: CPU: user: 0.08 s, system: 0.00 s, elapsed: 0.19 s" [ref=f22e1507]'
+                - row [ref=f22e1509]:
+                  - cell "9m ago" [ref=f22e1510]
+                  - cell "LOG" [ref=f22e1511]
+                  - cell "brain postgres" [ref=f22e1513]:
+                    - link "brain" [ref=f22e1514] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1515]: postgres
+                  - cell "autovacuum" [ref=f22e1516]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_rewrite\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 106 hits, 0 reads, 0 dirtied WAL usage: 11 records, 0 full page images, 1747 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1518]'
+                - row [ref=f22e1520]:
+                  - cell "9m ago" [ref=f22e1521]
+                  - cell "LOG" [ref=f22e1522]
+                  - cell "brain postgres" [ref=f22e1524]:
+                    - link "brain" [ref=f22e1525] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1526]: postgres
+                  - cell "autovacuum" [ref=f22e1527]
+                  - 'cell "automatic analyze of table \"datalake.superset.dashboard_slices\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 7.812 MB/s buffer usage: 97 hits, 0 reads, 1 dirtied WAL usage: 7 records, 1 full page images, 9971 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1529]'
+                - row [ref=f22e1531]:
+                  - cell "9m ago" [ref=f22e1532]
+                  - cell "LOG" [ref=f22e1533]
+                  - cell "brain postgres" [ref=f22e1535]:
+                    - link "brain" [ref=f22e1536] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1537]: postgres
+                  - cell "autovacuum" [ref=f22e1538]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_type\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 962 hits, 0 reads, 0 dirtied WAL usage: 40 records, 0 full page images, 5139 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s" [ref=f22e1540]'
+                - row [ref=f22e1542]:
+                  - cell "10m ago" [ref=f22e1543]
+                  - cell "LOG" [ref=f22e1544]
+                  - cell "brain postgres" [ref=f22e1546]:
+                    - link "brain" [ref=f22e1547] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1548]: postgres
+                  - cell "autovacuum" [ref=f22e1549]
+                  - 'cell "automatic analyze of table \"brain.brain.documents\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 1.760 MB/s buffer usage: 2617 hits, 0 reads, 25 dirtied WAL usage: 157 records, 19 full page images, 197968 bytes, 0 buffers full system usage: CPU: user: 0.08 s, system: 0.00 s, elapsed: 0.11 s" [ref=f22e1551]'
+                - row [ref=f22e1553]:
+                  - cell "10m ago" [ref=f22e1554]
+                  - cell "LOG" [ref=f22e1555]
+                  - cell "brain postgres" [ref=f22e1557]:
+                    - link "brain" [ref=f22e1558] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1559]: postgres
+                  - cell "autovacuum" [ref=f22e1560]
+                  - cell [ref=f22e1562]
+                - row [ref=f22e1564]:
+                  - cell "10m ago" [ref=f22e1565]
+                  - cell "LOG" [ref=f22e1566]
+                  - cell "brain postgres" [ref=f22e1568]:
+                    - link "brain" [ref=f22e1569] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1570]: postgres
+                  - cell "autovacuum" [ref=f22e1571]
+                  - 'cell "automatic analyze of table \"brain.brain.tag_dict\" I/O timings: read: 0.000 ms, write: 0.046 ms avg read rate: 0.000 MB/s, avg write rate: 9.375 MB/s buffer usage: 333 hits, 0 reads, 6 dirtied WAL usage: 10 records, 5 full page images, 40361 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1573]'
+                - row [ref=f22e1575]:
+                  - cell "10m ago" [ref=f22e1576]
+                  - cell "LOG" [ref=f22e1577]
+                  - cell "brain postgres" [ref=f22e1579]:
+                    - link "brain" [ref=f22e1580] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1581]: postgres
+                  - cell "autovacuum" [ref=f22e1582]
+                  - cell [ref=f22e1584]
+                - row [ref=f22e1586]:
+                  - cell "10m ago" [ref=f22e1587]
+                  - cell "ERROR" [ref=f22e1588]
+                  - cell "brain postgres" [ref=f22e1590]:
+                    - link "brain" [ref=f22e1591] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1592]: postgres
+                  - cell "error" [ref=f22e1593]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e1595]
+                - row [ref=f22e1597]:
+                  - cell "10m ago" [ref=f22e1598]
+                  - cell "LOG" [ref=f22e1599]
+                  - cell "brain postgres" [ref=f22e1601]:
+                    - link "brain" [ref=f22e1602] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1603]: postgres
+                  - cell "autovacuum" [ref=f22e1604]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_depend\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 1.953 MB/s buffer usage: 378 hits, 0 reads, 2 dirtied WAL usage: 13 records, 2 full page images, 16105 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1606]'
+                - row [ref=f22e1608]:
+                  - cell "10m ago" [ref=f22e1609]
+                  - cell "LOG" [ref=f22e1610]
+                  - cell "brain postgres" [ref=f22e1612]:
+                    - link "brain" [ref=f22e1613] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1614]: postgres
+                  - cell "autovacuum" [ref=f22e1615]
+                  - cell [ref=f22e1617]
+                - row [ref=f22e1619]:
+                  - cell "10m ago" [ref=f22e1620]
+                  - cell "LOG" [ref=f22e1621]
+                  - cell "brain postgres" [ref=f22e1623]:
+                    - link "brain" [ref=f22e1624] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1625]: postgres
+                  - cell "autovacuum" [ref=f22e1626]
+                  - cell [ref=f22e1628]
+                - row [ref=f22e1630]:
+                  - cell "11m ago" [ref=f22e1631]
+                  - cell "ERROR" [ref=f22e1632]
+                  - cell "brain postgres" [ref=f22e1634]:
+                    - link "brain" [ref=f22e1635] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1636]: postgres
+                  - cell "error" [ref=f22e1637]
+                  - cell "permission denied for function pg_show_all_file_settings" [ref=f22e1639]
+                - row [ref=f22e1641]:
+                  - cell "11m ago" [ref=f22e1642]
+                  - cell "LOG" [ref=f22e1643]
+                  - cell "brain postgres" [ref=f22e1645]:
+                    - link "brain" [ref=f22e1646] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1647]: postgres
+                  - cell "autovacuum" [ref=f22e1648]
+                  - 'cell "automatic analyze of table \"brain.brain.tasks\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 13.672 MB/s buffer usage: 867 hits, 0 reads, 21 dirtied WAL usage: 77 records, 16 full page images, 138332 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s" [ref=f22e1650]'
+                - row [ref=f22e1652]:
+                  - cell "11m ago" [ref=f22e1653]
+                  - cell "LOG" [ref=f22e1654]
+                  - cell "brain postgres" [ref=f22e1656]:
+                    - link "brain" [ref=f22e1657] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1658]: postgres
+                  - cell "autovacuum" [ref=f22e1659]
+                  - cell [ref=f22e1661]
+                - row [ref=f22e1663]:
+                  - cell "11m ago" [ref=f22e1664]
+                  - cell "ERROR" [ref=f22e1665]
+                  - cell "brain postgres" [ref=f22e1667]:
+                    - link "brain" [ref=f22e1668] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1669]: postgres
+                  - cell "error" [ref=f22e1670]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e1672]
+                - row [ref=f22e1674]:
+                  - cell "11m ago" [ref=f22e1675]
+                  - cell "LOG" [ref=f22e1676]
+                  - cell "brain postgres" [ref=f22e1678]:
+                    - link "brain" [ref=f22e1679] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1680]: postgres
+                  - cell "checkpoint" [ref=f22e1681]
+                  - 'cell "checkpoint complete: wrote 1469 buffers (9.0%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=151.028 s, sync=0.015 s, total=151.069 s; sync files=237, longest=0.003 s, average=0.001 s; distance=22256 kB, estimate=29409 kB; lsn=34/6562ECA0, redo lsn=34/652BBD60" [ref=f22e1683]'
+                - row [ref=f22e1685]:
+                  - cell "11m ago" [ref=f22e1686]
+                  - cell "ERROR" [ref=f22e1687]
+                  - cell "brain postgres" [ref=f22e1689]:
+                    - link "brain" [ref=f22e1690] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1691]: postgres
+                  - cell "error" [ref=f22e1692]
+                  - cell "column reference \"status\" is ambiguous at character 31" [ref=f22e1694]
+                - row [ref=f22e1696]:
+                  - cell "11m ago" [ref=f22e1697]
+                  - cell "LOG" [ref=f22e1698]
+                  - cell "brain postgres" [ref=f22e1700]:
+                    - link "brain" [ref=f22e1701] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1702]: postgres
+                  - cell "autovacuum" [ref=f22e1703]
+                  - 'cell "automatic analyze of table \"datalake.airflow.job\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 5.208 MB/s buffer usage: 281 hits, 0 reads, 2 dirtied WAL usage: 11 records, 0 full page images, 1875 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1705]'
+                - row [ref=f22e1707]:
+                  - cell "11m ago" [ref=f22e1708]
+                  - cell "LOG" [ref=f22e1709]
+                  - cell "brain postgres" [ref=f22e1711]:
+                    - link "brain" [ref=f22e1712] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1713]: postgres
+                  - cell "autovacuum" [ref=f22e1714]
+                  - 'cell "automatic analyze of table \"datalake.stocks.portfolio_snapshots\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 6.250 MB/s buffer usage: 368 hits, 0 reads, 4 dirtied WAL usage: 13 records, 0 full page images, 3319 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1716]'
+                - row [ref=f22e1718]:
+                  - cell "11m ago" [ref=f22e1719]
+                  - cell "LOG" [ref=f22e1720]
+                  - cell "brain postgres" [ref=f22e1722]:
+                    - link "brain" [ref=f22e1723] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1724]: postgres
+                  - cell "autovacuum" [ref=f22e1725]
+                  - cell [ref=f22e1727]
+                - row [ref=f22e1729]:
+                  - cell "12m ago" [ref=f22e1730]
+                  - cell "ERROR" [ref=f22e1731]
+                  - cell "brain postgres" [ref=f22e1733]:
+                    - link "brain" [ref=f22e1734] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1735]: postgres
+                  - cell "error" [ref=f22e1736]
+                  - cell "column reference \"title\" is ambiguous at character 21" [ref=f22e1738]
+                - row [ref=f22e1740]:
+                  - cell "12m ago" [ref=f22e1741]
+                  - cell "ERROR" [ref=f22e1742]
+                  - cell "brain postgres" [ref=f22e1744]:
+                    - link "brain" [ref=f22e1745] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1746]: postgres
+                  - cell "error" [ref=f22e1747]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e1749]
+                - row [ref=f22e1751]:
+                  - cell "12m ago" [ref=f22e1752]
+                  - cell "LOG" [ref=f22e1753]
+                  - cell "brain postgres" [ref=f22e1755]:
+                    - link "brain" [ref=f22e1756] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1757]: postgres
+                  - cell "autovacuum" [ref=f22e1758]
+                  - cell [ref=f22e1760]
+                - row [ref=f22e1762]:
+                  - cell "12m ago" [ref=f22e1763]
+                  - cell "LOG" [ref=f22e1764]
+                  - cell "brain postgres" [ref=f22e1766]:
+                    - link "brain" [ref=f22e1767] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1768]: postgres
+                  - cell "autovacuum" [ref=f22e1769]
+                  - 'cell "automatic analyze of table \"datalake.airflow.dag\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 5.859 MB/s buffer usage: 479 hits, 0 reads, 3 dirtied WAL usage: 40 records, 2 full page images, 12354 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1771]'
+                - row [ref=f22e1773]:
+                  - cell "12m ago" [ref=f22e1774]
+                  - cell "LOG" [ref=f22e1775]
+                  - cell "brain postgres" [ref=f22e1777]:
+                    - link "brain" [ref=f22e1778] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1779]: postgres
+                  - cell "autovacuum" [ref=f22e1780]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_depend\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 1.116 MB/s buffer usage: 139 hits, 0 reads, 1 dirtied WAL usage: 11 records, 1 full page images, 10591 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1782]'
+                - row [ref=f22e1784]:
+                  - cell "12m ago" [ref=f22e1785]
+                  - cell "LOG" [ref=f22e1786]
+                  - cell "brain postgres" [ref=f22e1788]:
+                    - link "brain" [ref=f22e1789] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1790]: postgres
+                  - cell "autovacuum" [ref=f22e1791]
+                  - cell [ref=f22e1793]
+                - row [ref=f22e1795]:
+                  - cell "12m ago" [ref=f22e1796]
+                  - cell "LOG" [ref=f22e1797]
+                  - cell "brain postgres" [ref=f22e1799]:
+                    - link "brain" [ref=f22e1800] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1801]: postgres
+                  - cell "autovacuum" [ref=f22e1802]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_rewrite\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 39.062 MB/s buffer usage: 115 hits, 0 reads, 5 dirtied WAL usage: 14 records, 4 full page images, 30285 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1804]'
+                - row [ref=f22e1806]:
+                  - cell "12m ago" [ref=f22e1807]
+                  - cell "LOG" [ref=f22e1808]
+                  - cell "brain postgres" [ref=f22e1810]:
+                    - link "brain" [ref=f22e1811] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1812]: postgres
+                  - cell "autovacuum" [ref=f22e1813]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_attribute\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 5.371 MB/s buffer usage: 527 hits, 0 reads, 11 dirtied WAL usage: 38 records, 8 full page images, 52979 bytes, 0 buffers full system usage: CPU: user: 0.01 s, system: 0.00 s, elapsed: 0.01 s" [ref=f22e1815]'
+                - row [ref=f22e1817]:
+                  - cell "12m ago" [ref=f22e1818]
+                  - cell "LOG" [ref=f22e1819]
+                  - cell "brain postgres" [ref=f22e1821]:
+                    - link "brain" [ref=f22e1822] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1823]: postgres
+                  - cell "autovacuum" [ref=f22e1824]
+                  - 'cell "automatic analyze of table \"datalake.stocks.portfolio_status\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 15.625 MB/s buffer usage: 272 hits, 0 reads, 6 dirtied WAL usage: 16 records, 3 full page images, 24411 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1826]'
+                - row [ref=f22e1828]:
+                  - cell "12m ago" [ref=f22e1829]
+                  - cell "LOG" [ref=f22e1830]
+                  - cell "brain postgres" [ref=f22e1832]:
+                    - link "brain" [ref=f22e1833] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1834]: postgres
+                  - cell "autovacuum" [ref=f22e1835]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_type\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 13.494 MB/s buffer usage: 962 hits, 0 reads, 19 dirtied WAL usage: 45 records, 5 full page images, 33753 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s" [ref=f22e1837]'
+                - row [ref=f22e1839]:
+                  - cell "13m ago" [ref=f22e1840]
+                  - cell "ERROR" [ref=f22e1841]
+                  - cell "brain postgres" [ref=f22e1843]:
+                    - link "brain" [ref=f22e1844] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1845]: postgres
+                  - cell "error" [ref=f22e1846]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e1848]
+                - row [ref=f22e1850]:
+                  - cell "13m ago" [ref=f22e1851]
+                  - cell "LOG" [ref=f22e1852]
+                  - cell "brain postgres" [ref=f22e1854]:
+                    - link "brain" [ref=f22e1855] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1856]: postgres
+                  - cell "other" [ref=f22e1857]
+                  - 'cell "duration: 1232.852 ms statement: COMMIT" [ref=f22e1859]'
+                - row [ref=f22e1861]:
+                  - cell "13m ago" [ref=f22e1862]
+                  - cell "LOG" [ref=f22e1863]
+                  - cell "brain postgres" [ref=f22e1865]:
+                    - link "brain" [ref=f22e1866] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1867]: postgres
+                  - cell "other" [ref=f22e1868]
+                  - 'cell "duration: 1194.207 ms statement: COMMIT" [ref=f22e1870]'
+                - row [ref=f22e1872]:
+                  - cell "13m ago" [ref=f22e1873]
+                  - cell "LOG" [ref=f22e1874]
+                  - cell "brain postgres" [ref=f22e1876]:
+                    - link "brain" [ref=f22e1877] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1878]: postgres
+                  - cell "other" [ref=f22e1879]
+                  - 'cell "duration: 1233.301 ms statement: COMMIT" [ref=f22e1881]'
+                - row [ref=f22e1883]:
+                  - cell "13m ago" [ref=f22e1884]
+                  - cell "LOG" [ref=f22e1885]
+                  - cell "brain postgres" [ref=f22e1887]:
+                    - link "brain" [ref=f22e1888] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1889]: postgres
+                  - cell "other" [ref=f22e1890]
+                  - 'cell "duration: 1195.546 ms statement: COMMIT" [ref=f22e1892]'
+                - row [ref=f22e1894]:
+                  - cell "13m ago" [ref=f22e1895]
+                  - cell "LOG" [ref=f22e1896]
+                  - cell "brain postgres" [ref=f22e1898]:
+                    - link "brain" [ref=f22e1899] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1900]: postgres
+                  - cell "other" [ref=f22e1901]
+                  - 'cell "duration: 1185.856 ms statement: COMMIT" [ref=f22e1903]'
+                - row [ref=f22e1905]:
+                  - cell "13m ago" [ref=f22e1906]
+                  - cell "LOG" [ref=f22e1907]
+                  - cell "brain postgres" [ref=f22e1909]:
+                    - link "brain" [ref=f22e1910] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1911]: postgres
+                  - cell "autovacuum" [ref=f22e1912]
+                  - 'cell "automatic analyze of table \"datalake.airflow.job\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 220 hits, 0 reads, 0 dirtied WAL usage: 12 records, 3 full page images, 17786 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1914]'
+                - row [ref=f22e1916]:
+                  - cell "13m ago" [ref=f22e1917]
+                  - cell "LOG" [ref=f22e1918]
+                  - cell "brain postgres" [ref=f22e1920]:
+                    - link "brain" [ref=f22e1921] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1922]: postgres
+                  - cell "autovacuum" [ref=f22e1923]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_class\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 1017 hits, 0 reads, 0 dirtied WAL usage: 42 records, 12 full page images, 77529 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s" [ref=f22e1925]'
+                - row [ref=f22e1927]:
+                  - cell "13m ago" [ref=f22e1928]
+                  - cell "LOG" [ref=f22e1929]
+                  - cell "brain postgres" [ref=f22e1931]:
+                    - link "brain" [ref=f22e1932] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1933]: postgres
+                  - cell "autovacuum" [ref=f22e1934]
+                  - cell [ref=f22e1936]
+                - row [ref=f22e1938]:
+                  - cell "13m ago" [ref=f22e1939]
+                  - cell "LOG" [ref=f22e1940]
+                  - cell "brain postgres" [ref=f22e1942]:
+                    - link "brain" [ref=f22e1943] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1944]: postgres
+                  - cell "autovacuum" [ref=f22e1945]
+                  - 'cell "automatic analyze of table \"datalake.stocks.portfolio_snapshots\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 144 hits, 0 reads, 0 dirtied WAL usage: 13 records, 9 full page images, 57227 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1947]'
+                - row [ref=f22e1949]:
+                  - cell "13m ago" [ref=f22e1950]
+                  - cell "LOG" [ref=f22e1951]
+                  - cell "brain postgres" [ref=f22e1953]:
+                    - link "brain" [ref=f22e1954] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1955]: postgres
+                  - cell "autovacuum" [ref=f22e1956]
+                  - cell [ref=f22e1958]
+                - row [ref=f22e1960]:
+                  - cell "13m ago" [ref=f22e1961]
+                  - cell "LOG" [ref=f22e1962]
+                  - cell "brain postgres" [ref=f22e1964]:
+                    - link "brain" [ref=f22e1965] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1966]: postgres
+                  - cell "autovacuum" [ref=f22e1967]
+                  - 'cell "automatic analyze of table \"datalake.stocks.bot_status\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 174 hits, 0 reads, 0 dirtied WAL usage: 18 records, 3 full page images, 15221 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1969]'
+                - row [ref=f22e1971]:
+                  - cell "13m ago" [ref=f22e1972]
+                  - cell "LOG" [ref=f22e1973]
+                  - cell "brain postgres" [ref=f22e1975]:
+                    - link "brain" [ref=f22e1976] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1977]: postgres
+                  - cell "autovacuum" [ref=f22e1978]
+                  - 'cell "automatic analyze of table \"datalake.stocks.session\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 337 hits, 0 reads, 0 dirtied WAL usage: 5 records, 2 full page images, 11634 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e1980]'
+                - row [ref=f22e1982]:
+                  - cell "13m ago" [ref=f22e1983]
+                  - cell "LOG" [ref=f22e1984]
+                  - cell "brain postgres" [ref=f22e1986]:
+                    - link "brain" [ref=f22e1987] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1988]: postgres
+                  - cell "autovacuum" [ref=f22e1989]
+                  - cell [ref=f22e1991]
+                - row [ref=f22e1993]:
+                  - cell "14m ago" [ref=f22e1994]
+                  - cell "LOG" [ref=f22e1995]
+                  - cell "brain postgres" [ref=f22e1997]:
+                    - link "brain" [ref=f22e1998] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e1999]: postgres
+                  - cell "checkpoint" [ref=f22e2000]
+                  - 'cell "checkpoint starting: time" [ref=f22e2002]'
+                - row [ref=f22e2004]:
+                  - cell "14m ago" [ref=f22e2005]
+                  - cell "ERROR" [ref=f22e2006]
+                  - cell "brain postgres" [ref=f22e2008]:
+                    - link "brain" [ref=f22e2009] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2010]: postgres
+                  - cell "error" [ref=f22e2011]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e2013]
+                - row [ref=f22e2015]:
+                  - cell "14m ago" [ref=f22e2016]
+                  - cell "LOG" [ref=f22e2017]
+                  - cell "brain postgres" [ref=f22e2019]:
+                    - link "brain" [ref=f22e2020] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2021]: postgres
+                  - cell "autovacuum" [ref=f22e2022]
+                  - 'cell "automatic analyze of table \"brain.brain.sessions\" I/O timings: read: 0.295 ms, write: 0.000 ms avg read rate: 7.812 MB/s, avg write rate: 15.625 MB/s buffer usage: 139 hits, 1 reads, 2 dirtied WAL usage: 16 records, 2 full page images, 18372 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e2024]'
+                - row [ref=f22e2026]:
+                  - cell "14m ago" [ref=f22e2027]
+                  - cell "LOG" [ref=f22e2028]
+                  - cell "brain postgres" [ref=f22e2030]:
+                    - link "brain" [ref=f22e2031] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2032]: postgres
+                  - cell "autovacuum" [ref=f22e2033]
+                  - 'cell "automatic analyze of table \"brain.brain.documents\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.645 MB/s buffer usage: 2670 hits, 0 reads, 9 dirtied WAL usage: 151 records, 3 full page images, 95299 bytes, 0 buffers full system usage: CPU: user: 0.08 s, system: 0.00 s, elapsed: 0.10 s" [ref=f22e2035]'
+                - row [ref=f22e2037]:
+                  - cell "14m ago" [ref=f22e2038]
+                  - cell "LOG" [ref=f22e2039]
+                  - cell "brain postgres" [ref=f22e2041]:
+                    - link "brain" [ref=f22e2042] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2043]: postgres
+                  - cell "autovacuum" [ref=f22e2044]
+                  - cell [ref=f22e2046]
+                - row [ref=f22e2048]:
+                  - cell "14m ago" [ref=f22e2049]
+                  - cell "LOG" [ref=f22e2050]
+                  - cell "brain postgres" [ref=f22e2052]:
+                    - link "brain" [ref=f22e2053] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2054]: postgres
+                  - cell "autovacuum" [ref=f22e2055]
+                  - 'cell "automatic analyze of table \"brain.brain.tag_dict\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 321 hits, 0 reads, 0 dirtied WAL usage: 3 records, 0 full page images, 1737 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e2057]'
+                - row [ref=f22e2059]:
+                  - cell "14m ago" [ref=f22e2060]
+                  - cell "LOG" [ref=f22e2061]
+                  - cell "brain postgres" [ref=f22e2063]:
+                    - link "brain" [ref=f22e2064] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2065]: postgres
+                  - cell "autovacuum" [ref=f22e2066]
+                  - cell [ref=f22e2068]
+                - row [ref=f22e2070]:
+                  - cell "14m ago" [ref=f22e2071]
+                  - cell "LOG" [ref=f22e2072]
+                  - cell "brain postgres" [ref=f22e2074]:
+                    - link "brain" [ref=f22e2075] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2076]: postgres
+                  - cell "autovacuum" [ref=f22e2077]
+                  - 'cell "automatic analyze of table \"postgres.pg_catalog.pg_shdepend\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 5.859 MB/s buffer usage: 324 hits, 0 reads, 3 dirtied WAL usage: 13 records, 3 full page images, 19673 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e2079]'
+                - row [ref=f22e2081]:
+                  - cell "14m ago" [ref=f22e2082]
+                  - cell "LOG" [ref=f22e2083]
+                  - cell "brain postgres" [ref=f22e2085]:
+                    - link "brain" [ref=f22e2086] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2087]: postgres
+                  - cell "checkpoint" [ref=f22e2088]
+                  - 'cell "checkpoint complete: wrote 2977 buffers (18.2%), wrote 4 SLRU buffers; 0 WAL file(s) added, 0 removed, 2 recycled; write=269.804 s, sync=0.025 s, total=269.840 s; sync files=375, longest=0.013 s, average=0.001 s; distance=30204 kB, estimate=30204 kB; lsn=34/64C391F8, redo lsn=34/63CFF9D8" [ref=f22e2090]'
+                - row [ref=f22e2092]:
+                  - cell "14m ago" [ref=f22e2093]
+                  - cell "LOG" [ref=f22e2094]
+                  - cell "brain postgres" [ref=f22e2096]:
+                    - link "brain" [ref=f22e2097] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2098]: postgres
+                  - cell "other" [ref=f22e2099]
+                  - 'cell "duration: 1210.797 ms statement: COMMIT" [ref=f22e2101]'
+                - row [ref=f22e2103]:
+                  - cell "14m ago" [ref=f22e2104]
+                  - cell "LOG" [ref=f22e2105]
+                  - cell "brain postgres" [ref=f22e2107]:
+                    - link "brain" [ref=f22e2108] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2109]: postgres
+                  - cell "other" [ref=f22e2110]
+                  - 'cell "duration: 1500.986 ms statement: COMMIT" [ref=f22e2112]'
+                - row [ref=f22e2114]:
+                  - cell "14m ago" [ref=f22e2115]
+                  - cell "LOG" [ref=f22e2116]
+                  - cell "brain postgres" [ref=f22e2118]:
+                    - link "brain" [ref=f22e2119] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2120]: postgres
+                  - cell "other" [ref=f22e2121]
+                  - 'cell "duration: 1810.058 ms statement: COMMIT" [ref=f22e2123]'
+                - row [ref=f22e2125]:
+                  - cell "14m ago" [ref=f22e2126]
+                  - cell "LOG" [ref=f22e2127]
+                  - cell "brain postgres" [ref=f22e2129]:
+                    - link "brain" [ref=f22e2130] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2131]: postgres
+                  - cell "other" [ref=f22e2132]
+                  - 'cell "duration: 1600.216 ms statement: COMMIT" [ref=f22e2134]'
+                - row [ref=f22e2136]:
+                  - cell "14m ago" [ref=f22e2137]
+                  - cell "LOG" [ref=f22e2138]
+                  - cell "brain postgres" [ref=f22e2140]:
+                    - link "brain" [ref=f22e2141] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2142]: postgres
+                  - cell "other" [ref=f22e2143]
+                  - 'cell "duration: 1140.101 ms statement: COMMIT" [ref=f22e2145]'
+                - row [ref=f22e2147]:
+                  - cell "14m ago" [ref=f22e2148]
+                  - cell "LOG" [ref=f22e2149]
+                  - cell "brain postgres" [ref=f22e2151]:
+                    - link "brain" [ref=f22e2152] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2153]: postgres
+                  - cell "other" [ref=f22e2154]
+                  - 'cell "duration: 2188.743 ms statement: COMMIT" [ref=f22e2156]'
+                - row [ref=f22e2158]:
+                  - cell "14m ago" [ref=f22e2159]
+                  - cell "LOG" [ref=f22e2160]
+                  - cell "brain postgres" [ref=f22e2162]:
+                    - link "brain" [ref=f22e2163] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2164]: postgres
+                  - cell "other" [ref=f22e2165]
+                  - 'cell "duration: 1847.267 ms statement: COMMIT" [ref=f22e2167]'
+                - row [ref=f22e2169]:
+                  - cell "14m ago" [ref=f22e2170]
+                  - cell "ERROR" [ref=f22e2171]
+                  - cell "brain postgres" [ref=f22e2173]:
+                    - link "brain" [ref=f22e2174] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2175]: postgres
+                  - cell "error" [ref=f22e2176]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e2178]
+                - row [ref=f22e2180]:
+                  - cell "14m ago" [ref=f22e2181]
+                  - cell "LOG" [ref=f22e2182]
+                  - cell "brain postgres" [ref=f22e2184]:
+                    - link "brain" [ref=f22e2185] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2186]: postgres
+                  - cell "autovacuum" [ref=f22e2187]
+                  - cell [ref=f22e2189]
+                - row [ref=f22e2191]:
+                  - cell "14m ago" [ref=f22e2192]
+                  - cell "LOG" [ref=f22e2193]
+                  - cell "brain postgres" [ref=f22e2195]:
+                    - link "brain" [ref=f22e2196] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2197]: postgres
+                  - cell "autovacuum" [ref=f22e2198]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_depend\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 377 hits, 0 reads, 0 dirtied WAL usage: 9 records, 0 full page images, 2677 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e2200]'
+                - row [ref=f22e2202]:
+                  - cell "15m ago" [ref=f22e2203]
+                  - cell "ERROR" [ref=f22e2204]
+                  - cell "brain postgres" [ref=f22e2206]:
+                    - link "brain" [ref=f22e2207] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2208]: postgres
+                  - cell "error" [ref=f22e2209]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e2211]
+                - row [ref=f22e2213]:
+                  - cell "15m ago" [ref=f22e2214]
+                  - cell "ERROR" [ref=f22e2215]
+                  - cell "brain postgres" [ref=f22e2217]:
+                    - link "brain" [ref=f22e2218] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2219]: postgres
+                  - cell "error" [ref=f22e2220]
+                  - cell "permission denied for function pg_show_all_file_settings" [ref=f22e2222]
+                - row [ref=f22e2224]:
+                  - cell "15m ago" [ref=f22e2225]
+                  - cell "LOG" [ref=f22e2226]
+                  - cell "brain postgres" [ref=f22e2228]:
+                    - link "brain" [ref=f22e2229] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2230]: postgres
+                  - cell "autovacuum" [ref=f22e2231]
+                  - 'cell "automatic analyze of table \"datalake.airflow.job\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 156 hits, 0 reads, 0 dirtied WAL usage: 10 records, 0 full page images, 1613 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e2233]'
+                - row [ref=f22e2235]:
+                  - cell "15m ago" [ref=f22e2236]
+                  - cell "LOG" [ref=f22e2237]
+                  - cell "brain postgres" [ref=f22e2239]:
+                    - link "brain" [ref=f22e2240] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2241]: postgres
+                  - cell "autovacuum" [ref=f22e2242]
+                  - cell [ref=f22e2244]
+                - row [ref=f22e2246]:
+                  - cell "15m ago" [ref=f22e2247]
+                  - cell "LOG" [ref=f22e2248]
+                  - cell "brain postgres" [ref=f22e2250]:
+                    - link "brain" [ref=f22e2251] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2252]: postgres
+                  - cell "autovacuum" [ref=f22e2253]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_rewrite\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 96 hits, 0 reads, 0 dirtied WAL usage: 8 records, 0 full page images, 1509 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e2255]'
+                - row [ref=f22e2257]:
+                  - cell "15m ago" [ref=f22e2258]
+                  - cell "LOG" [ref=f22e2259]
+                  - cell "brain postgres" [ref=f22e2261]:
+                    - link "brain" [ref=f22e2262] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2263]: postgres
+                  - cell "autovacuum" [ref=f22e2264]
+                  - cell [ref=f22e2266]
+                - row [ref=f22e2268]:
+                  - cell "15m ago" [ref=f22e2269]
+                  - cell "LOG" [ref=f22e2270]
+                  - cell "brain postgres" [ref=f22e2272]:
+                    - link "brain" [ref=f22e2273] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2274]: postgres
+                  - cell "autovacuum" [ref=f22e2275]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_attribute\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 1.953 MB/s buffer usage: 552 hits, 0 reads, 5 dirtied WAL usage: 31 records, 1 full page images, 11259 bytes, 0 buffers full system usage: CPU: user: 0.01 s, system: 0.00 s, elapsed: 0.01 s" [ref=f22e2277]'
+                - row [ref=f22e2279]:
+                  - cell "15m ago" [ref=f22e2280]
+                  - cell "LOG" [ref=f22e2281]
+                  - cell "brain postgres" [ref=f22e2283]:
+                    - link "brain" [ref=f22e2284] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2285]: postgres
+                  - cell "autovacuum" [ref=f22e2286]
+                  - 'cell "automatic analyze of table \"datalake.stocks.portfolio_snapshots\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 288 hits, 0 reads, 0 dirtied WAL usage: 12 records, 0 full page images, 3256 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e2288]'
+                - row [ref=f22e2290]:
+                  - cell "15m ago" [ref=f22e2291]
+                  - cell "LOG" [ref=f22e2292]
+                  - cell "brain postgres" [ref=f22e2294]:
+                    - link "brain" [ref=f22e2295] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2296]: postgres
+                  - cell "autovacuum" [ref=f22e2297]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_type\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 0.000 MB/s buffer usage: 976 hits, 0 reads, 0 dirtied WAL usage: 34 records, 0 full page images, 4693 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.01 s" [ref=f22e2299]'
+                - row [ref=f22e2301]:
+                  - cell "16m ago" [ref=f22e2302]
+                  - cell "LOG" [ref=f22e2303]
+                  - cell "brain postgres" [ref=f22e2305]:
+                    - link "brain" [ref=f22e2306] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2307]: postgres
+                  - cell "autovacuum" [ref=f22e2308]
+                  - cell [ref=f22e2310]
+                - row [ref=f22e2312]:
+                  - cell "16m ago" [ref=f22e2313]
+                  - cell "ERROR" [ref=f22e2314]
+                  - cell "brain postgres" [ref=f22e2316]:
+                    - link "brain" [ref=f22e2317] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2318]: postgres
+                  - cell "error" [ref=f22e2319]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e2321]
+                - row [ref=f22e2323]:
+                  - cell "16m ago" [ref=f22e2324]
+                  - cell "LOG" [ref=f22e2325]
+                  - cell "brain postgres" [ref=f22e2327]:
+                    - link "brain" [ref=f22e2328] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2329]: postgres
+                  - cell "autovacuum" [ref=f22e2330]
+                  - 'cell "automatic analyze of table \"datalake.pg_catalog.pg_depend\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 3.348 MB/s buffer usage: 399 hits, 0 reads, 3 dirtied WAL usage: 8 records, 0 full page images, 2587 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e2332]'
+                - row [ref=f22e2334]:
+                  - cell "16m ago" [ref=f22e2335]
+                  - cell "LOG" [ref=f22e2336]
+                  - cell "brain postgres" [ref=f22e2338]:
+                    - link "brain" [ref=f22e2339] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2340]: postgres
+                  - cell "autovacuum" [ref=f22e2341]
+                  - cell [ref=f22e2343]
+                - row [ref=f22e2345]:
+                  - cell "16m ago" [ref=f22e2346]
+                  - cell "LOG" [ref=f22e2347]
+                  - cell "brain postgres" [ref=f22e2349]:
+                    - link "brain" [ref=f22e2350] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2351]: postgres
+                  - cell "autovacuum" [ref=f22e2352]
+                  - cell [ref=f22e2354]
+                - row [ref=f22e2356]:
+                  - cell "17m ago" [ref=f22e2357]
+                  - cell "LOG" [ref=f22e2358]
+                  - cell "brain postgres" [ref=f22e2360]:
+                    - link "brain" [ref=f22e2361] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2362]: postgres
+                  - cell "autovacuum" [ref=f22e2363]
+                  - 'cell "automatic analyze of table \"brain.brain.documents\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 2.702 MB/s buffer usage: 2615 hits, 0 reads, 37 dirtied WAL usage: 150 records, 28 full page images, 243538 bytes, 0 buffers full system usage: CPU: user: 0.07 s, system: 0.00 s, elapsed: 0.10 s" [ref=f22e2365]'
+                - row [ref=f22e2367]:
+                  - cell "17m ago" [ref=f22e2368]
+                  - cell "LOG" [ref=f22e2369]
+                  - cell "brain postgres" [ref=f22e2371]:
+                    - link "brain" [ref=f22e2372] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2373]: postgres
+                  - cell "autovacuum" [ref=f22e2374]
+                  - cell [ref=f22e2376]
+                - row [ref=f22e2378]:
+                  - cell "17m ago" [ref=f22e2379]
+                  - cell "LOG" [ref=f22e2380]
+                  - cell "brain postgres" [ref=f22e2382]:
+                    - link "brain" [ref=f22e2383] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2384]: postgres
+                  - cell "autovacuum" [ref=f22e2385]
+                  - 'cell "automatic analyze of table \"brain.brain.tag_dict\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 5.208 MB/s buffer usage: 326 hits, 0 reads, 4 dirtied WAL usage: 6 records, 4 full page images, 29166 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e2387]'
+                - row [ref=f22e2389]:
+                  - cell "17m ago" [ref=f22e2390]
+                  - cell "LOG" [ref=f22e2391]
+                  - cell "brain postgres" [ref=f22e2393]:
+                    - link "brain" [ref=f22e2394] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2395]: postgres
+                  - cell "autovacuum" [ref=f22e2396]
+                  - cell [ref=f22e2398]
+                - row [ref=f22e2400]:
+                  - cell "17m ago" [ref=f22e2401]
+                  - cell "ERROR" [ref=f22e2402]
+                  - cell "brain postgres" [ref=f22e2404]:
+                    - link "brain" [ref=f22e2405] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2406]: postgres
+                  - cell "error" [ref=f22e2407]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e2409]
+                - row [ref=f22e2411]:
+                  - cell "17m ago" [ref=f22e2412]
+                  - cell "LOG" [ref=f22e2413]
+                  - cell "brain postgres" [ref=f22e2415]:
+                    - link "brain" [ref=f22e2416] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2417]: postgres
+                  - cell "autovacuum" [ref=f22e2418]
+                  - cell [ref=f22e2420]
+                - row [ref=f22e2422]:
+                  - cell "17m ago" [ref=f22e2423]
+                  - cell "LOG" [ref=f22e2424]
+                  - cell "brain postgres" [ref=f22e2426]:
+                    - link "brain" [ref=f22e2427] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2428]: postgres
+                  - cell "autovacuum" [ref=f22e2429]
+                  - 'cell "automatic analyze of table \"datalake.airflow.job\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 10.417 MB/s buffer usage: 281 hits, 0 reads, 4 dirtied WAL usage: 11 records, 2 full page images, 14853 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e2431]'
+                - row [ref=f22e2433]:
+                  - cell "17m ago" [ref=f22e2434]
+                  - cell "LOG" [ref=f22e2435]
+                  - cell "brain postgres" [ref=f22e2437]:
+                    - link "brain" [ref=f22e2438] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2439]: postgres
+                  - cell "autovacuum" [ref=f22e2440]
+                  - 'cell "automatic analyze of table \"datalake.stocks.portfolio_snapshots\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 14.062 MB/s buffer usage: 378 hits, 0 reads, 9 dirtied WAL usage: 14 records, 4 full page images, 30616 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e2442]'
+                - row [ref=f22e2444]:
+                  - cell "17m ago" [ref=f22e2445]
+                  - cell "LOG" [ref=f22e2446]
+                  - cell "brain postgres" [ref=f22e2448]:
+                    - link "brain" [ref=f22e2449] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2450]: postgres
+                  - cell "autovacuum" [ref=f22e2451]
+                  - cell [ref=f22e2453]
+                - row [ref=f22e2455]:
+                  - cell "18m ago" [ref=f22e2456]
+                  - cell "ERROR" [ref=f22e2457]
+                  - cell "brain postgres" [ref=f22e2459]:
+                    - link "brain" [ref=f22e2460] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2461]: postgres
+                  - cell "error" [ref=f22e2462]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e2464]
+                - row [ref=f22e2466]:
+                  - cell "18m ago" [ref=f22e2467]
+                  - cell "LOG" [ref=f22e2468]
+                  - cell "brain postgres" [ref=f22e2470]:
+                    - link "brain" [ref=f22e2471] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2472]: postgres
+                  - cell "temp_file" [ref=f22e2473]
+                  - 'cell "temporary file: path \"base/pgsql_tmp/pgsql_tmp668125.0\", size 4135246" [ref=f22e2475]'
+                - row [ref=f22e2477]:
+                  - cell "18m ago" [ref=f22e2478]
+                  - cell "ERROR" [ref=f22e2479]
+                  - cell "brain postgres" [ref=f22e2481]:
+                    - link "brain" [ref=f22e2482] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2483]: postgres
+                  - cell "error" [ref=f22e2484]
+                  - cell "relation \"trading.trades\" does not exist" [ref=f22e2486]
+                - row [ref=f22e2488]:
+                  - cell "18m ago" [ref=f22e2489]
+                  - cell "LOG" [ref=f22e2490]
+                  - cell "brain postgres" [ref=f22e2492]:
+                    - link "brain" [ref=f22e2493] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2494]: postgres
+                  - cell "autovacuum" [ref=f22e2495]
+                  - cell [ref=f22e2497]
+                - row [ref=f22e2499]:
+                  - cell "18m ago" [ref=f22e2500]
+                  - cell "LOG" [ref=f22e2501]
+                  - cell "brain postgres" [ref=f22e2503]:
+                    - link "brain" [ref=f22e2504] [cursor=pointer]:
+                      - /url: /instances/6311
+                    - generic [ref=f22e2505]: postgres
+                  - cell "autovacuum" [ref=f22e2506]
+                  - 'cell "automatic analyze of table \"datalake.airflow.dag\" I/O timings: read: 0.000 ms, write: 0.000 ms avg read rate: 0.000 MB/s, avg write rate: 2.604 MB/s buffer usage: 557 hits, 0 reads, 2 dirtied WAL usage: 40 records, 2 full page images, 12820 bytes, 0 buffers full system usage: CPU: user: 0.00 s, system: 0.00 s, elapsed: 0.00 s" [ref=f22e2508]'
+  - alert [ref=f22e2510]

@@ -1,0 +1,6 @@
+- generic [active] [ref=f168e1]:
+  - generic [ref=f168e3]:
+    - heading "This page couldn’t load" [level=1] [ref=f168e6]
+    - paragraph [ref=f168e7]: A server error occurred. Reload to try again.
+    - button "Reload" [ref=f168e10] [cursor=pointer]
+  - paragraph [ref=f168e11]: ERROR 2812802309

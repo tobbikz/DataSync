@@ -1,0 +1,298 @@
+- generic [active] [ref=f25e1]:
+  - generic [ref=f25e2]:
+    - banner [ref=f25e3]:
+      - generic [ref=f25e5]:
+        - generic [ref=f25e6]:
+          - button "Open menu" [ref=f25e7] [cursor=pointer]
+          - link "Búho v1.6.1" [ref=f25e11] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f25e15]:
+              - generic [ref=f25e16]: Búho
+              - generic [ref=f25e17]: v1.6.1
+          - navigation "Product space" [ref=f25e18]:
+            - link "Databases" [ref=f25e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f25e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f25e21]:
+          - button "Admin" [ref=f25e23] [cursor=pointer]
+          - generic [ref=f25e26]:
+            - generic [aria-hidden] [ref=f25e28]: S
+            - button "Sign out" [ref=f25e30] [cursor=pointer]
+      - navigation "Sections" [ref=f25e31]:
+        - link "Services" [ref=f25e32] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f25e33] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f25e34] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f25e35] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f25e36] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f25e37] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=f25e38] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=f25e39] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f25e40]:
+      - complementary [ref=f25e42]:
+        - generic [ref=f25e43]: Observability
+        - navigation "Observability navigation" [ref=f25e44]:
+          - link "Services" [ref=f25e45] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f25e47] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f25e49] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f25e51] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f25e53] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f25e55] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=f25e57] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=f25e59] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f25e61]:
+            - generic [ref=f25e62]: Security
+            - link "Dashboards" [ref=f25e63] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=f25e65] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=f25e67] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=f25e69] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=f25e71] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=f25e73] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=f25e75]: Ops
+          - link "App alerts" [ref=f25e76] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f25e78] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f25e80] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "Probe RPO" [ref=f25e82] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f25e84]: Views
+          - link "Service map" [ref=f25e85] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=f25e87] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f25e89]: Services (probes)
+        - navigation [ref=f25e90]:
+          - link "buho-console 100" [ref=f25e91] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f25e93]: buho-console
+            - generic [ref=f25e94]: "100"
+          - link "httpbin-probe 100" [ref=f25e95] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=f25e97]: httpbin-probe
+            - generic [ref=f25e98]: "100"
+          - link "orders-api 100" [ref=f25e99] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f25e101]: orders-api
+            - generic [ref=f25e102]: "100"
+      - main [ref=f25e103]:
+        - generic [ref=f25e104]:
+          - generic [ref=f25e105]:
+            - generic [ref=f25e106]:
+              - paragraph [ref=f25e107]: Observability · Probes
+              - heading "Probes" [level=1] [ref=f25e108]
+              - paragraph [ref=f25e109]: HTTP black-box checks · not APM
+            - generic [ref=f25e110]:
+              - link "TLS" [ref=f25e111] [cursor=pointer]:
+                - /url: /observability/synthetics/tls
+              - link "Add APM" [ref=f25e112] [cursor=pointer]:
+                - /url: /observability/apm/setup
+              - link "Services · PROBES" [ref=f25e113] [cursor=pointer]:
+                - /url: /observability/services?lens=probes
+          - generic [ref=f25e114]:
+            - generic [ref=f25e115]:
+              - button "Add probe" [ref=f25e116] [cursor=pointer]
+              - button "Live probes" [ref=f25e117] [cursor=pointer]
+            - generic [ref=f25e118]:
+              - textbox "Filter · e.g. status:up path:/api orders-api" [ref=f25e119]
+              - generic [ref=f25e120]:
+                - strong [ref=f25e121]: "33"
+                - text: hits · 33 up · 0 slow · 0 down
+            - generic [ref=f25e122]:
+              - generic [ref=f25e123]: Availability (last 60m)
+              - application [ref=f25e128]:
+                - generic [ref=f25e139]:
+                  - generic [ref=f25e140]:
+                    - generic [ref=f25e141]: 18:10
+                    - generic [ref=f25e143]: 18:12
+                    - generic [ref=f25e145]: 18:14
+                    - generic [ref=f25e147]: 18:16
+                    - generic [ref=f25e149]: 18:18
+                    - generic [ref=f25e151]: 18:20
+                    - generic [ref=f25e153]: 18:22
+                    - generic [ref=f25e155]: 18:24
+                    - generic [ref=f25e157]: 18:26
+                    - generic [ref=f25e159]: 18:28
+                    - generic [ref=f25e161]: 18:30
+                    - generic [ref=f25e163]: 18:32
+                    - generic [ref=f25e165]: 18:34
+                    - generic [ref=f25e167]: 18:36
+                    - generic [ref=f25e169]: 18:38
+                    - generic [ref=f25e171]: 18:40
+                    - generic [ref=f25e173]: 18:42
+                    - generic [ref=f25e175]: 18:44
+                    - generic [ref=f25e177]: 18:46
+                    - generic [ref=f25e179]: 18:48
+                    - generic [ref=f25e181]: 18:51
+                  - generic [ref=f25e183]:
+                    - generic [ref=f25e184]: "0"
+                    - generic [ref=f25e186]: "2"
+                    - generic [ref=f25e188]: "4"
+                    - generic [ref=f25e190]: "8"
+            - generic [ref=f25e192]:
+              - complementary [ref=f25e193]:
+                - generic [ref=f25e194]: Fields
+                - generic [ref=f25e196]:
+                  - button "status:up" [ref=f25e197] [cursor=pointer]
+                  - button "status:down" [ref=f25e198] [cursor=pointer]
+                  - button "status:slow" [ref=f25e199] [cursor=pointer]
+                  - button "path:/api" [ref=f25e200] [cursor=pointer]
+                  - button "path:/admin" [ref=f25e201] [cursor=pointer]
+                  - button "clear" [ref=f25e202] [cursor=pointer]
+                  - generic [ref=f25e203]:
+                    - generic [ref=f25e204]: Depends on
+                    - generic [ref=f25e206]:
+                      - button "PostgreSQL brain 127.0.0.1:5432 2" [ref=f25e207] [cursor=pointer]:
+                        - generic [ref=f25e212]:
+                          - generic [ref=f25e213]: PostgreSQL
+                          - generic [ref=f25e214]: brain
+                          - generic [ref=f25e215]: 127.0.0.1:5432
+                        - generic [ref=f25e216]: "2"
+                      - generic [ref=f25e217]:
+                        - generic [ref=f25e218]: used by
+                        - generic [ref=f25e219]:
+                          - button "buho-console" [ref=f25e220] [cursor=pointer]
+                          - button "httpbin-probe" [ref=f25e227] [cursor=pointer]
+              - generic [ref=f25e234]:
+                - generic [ref=f25e235]:
+                  - generic [ref=f25e236]: Documents
+                  - generic [ref=f25e237]: Live probe samples
+                  - generic "Row color legend" [ref=f25e238]:
+                    - generic [ref=f25e239]: Up
+                    - generic [ref=f25e241]: Slow
+                    - generic [ref=f25e243]: Down
+                - generic [ref=f25e245]:
+                  - generic [ref=f25e246]:
+                    - button "200 buho-console / tendencia 61 ms" [ref=f25e247] [cursor=pointer]:
+                      - generic [ref=f25e250]:
+                        - generic [ref=f25e251]: "200"
+                        - link "buho-console" [ref=f25e253]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=f25e254]: /
+                        - generic "Latency trend" [ref=f25e255]:
+                          - img "tendencia" [ref=f25e256]
+                        - generic [ref=f25e260]: 61 ms
+                    - button "200 buho-console /admin/alerts tendencia 68 ms" [ref=f25e261] [cursor=pointer]:
+                      - generic [ref=f25e264]:
+                        - generic [ref=f25e265]: "200"
+                        - link "buho-console" [ref=f25e267]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=f25e268]: /admin/alerts
+                        - generic "Latency trend" [ref=f25e269]:
+                          - img "tendencia" [ref=f25e270]
+                        - generic [ref=f25e274]: 68 ms
+                    - button "200 buho-console /admin/audit tendencia 48 ms" [ref=f25e275] [cursor=pointer]:
+                      - generic [ref=f25e278]:
+                        - generic [ref=f25e279]: "200"
+                        - link "buho-console" [ref=f25e281]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=f25e282]: /admin/audit
+                        - generic "Latency trend" [ref=f25e283]:
+                          - img "tendencia" [ref=f25e284]
+                        - generic [ref=f25e288]: 48 ms
+                    - button "200 buho-console /admin/discovery tendencia 68 ms" [ref=f25e289] [cursor=pointer]:
+                      - generic [ref=f25e292]:
+                        - generic [ref=f25e293]: "200"
+                        - link "buho-console" [ref=f25e295]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=f25e296]: /admin/discovery
+                        - generic "Latency trend" [ref=f25e297]:
+                          - img "tendencia" [ref=f25e298]
+                        - generic [ref=f25e302]: 68 ms
+                    - button "200 buho-console /admin/instances tendencia 54 ms" [ref=f25e303] [cursor=pointer]:
+                      - generic [ref=f25e306]:
+                        - generic [ref=f25e307]: "200"
+                        - link "buho-console" [ref=f25e309]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=f25e310]: /admin/instances
+                        - generic "Latency trend" [ref=f25e311]:
+                          - img "tendencia" [ref=f25e312]
+                        - generic [ref=f25e316]: 54 ms
+                    - button "200 buho-console /admin/retention tendencia 48 ms" [ref=f25e317] [cursor=pointer]:
+                      - generic [ref=f25e320]:
+                        - generic [ref=f25e321]: "200"
+                        - link "buho-console" [ref=f25e323]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=f25e324]: /admin/retention
+                        - generic "Latency trend" [ref=f25e325]:
+                          - img "tendencia" [ref=f25e326]
+                        - generic [ref=f25e330]: 48 ms
+                    - button "200 buho-console /admin/users tendencia 48 ms" [ref=f25e331] [cursor=pointer]:
+                      - generic [ref=f25e334]:
+                        - generic [ref=f25e335]: "200"
+                        - link "buho-console" [ref=f25e337]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=f25e338]: /admin/users
+                        - generic "Latency trend" [ref=f25e339]:
+                          - img "tendencia" [ref=f25e340]
+                        - generic [ref=f25e344]: 48 ms
+                    - button "200 buho-console /alerts tendencia 54 ms" [ref=f25e345] [cursor=pointer]:
+                      - generic [ref=f25e348]:
+                        - generic [ref=f25e349]: "200"
+                        - link "buho-console" [ref=f25e351]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=f25e352]: /alerts
+                        - generic "Latency trend" [ref=f25e353]:
+                          - img "tendencia" [ref=f25e354]
+                        - generic [ref=f25e358]: 54 ms
+                    - button "200 buho-console /api/admin/get-started-status tendencia 47 ms" [ref=f25e359] [cursor=pointer]:
+                      - generic [ref=f25e362]:
+                        - generic [ref=f25e363]: "200"
+                        - link "buho-console" [ref=f25e365]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=f25e366]: /api/admin/get-started-status
+                        - generic "Latency trend" [ref=f25e367]:
+                          - img "tendencia" [ref=f25e368]
+                        - generic [ref=f25e372]: 47 ms
+                    - button "200 buho-console /api/flow-live tendencia 19 ms" [ref=f25e373] [cursor=pointer]:
+                      - generic [ref=f25e376]:
+                        - generic [ref=f25e377]: "200"
+                        - link "buho-console" [ref=f25e379]:
+                          - /url: /observability/monitors/6204
+                        - generic [ref=f25e380]: /api/flow-live
+                        - generic "Latency trend" [ref=f25e381]:
+                          - img "tendencia" [ref=f25e382]
+                        - generic [ref=f25e386]: 19 ms
+                  - generic [ref=f25e387]:
+                    - generic [ref=f25e388]:
+                      - text: Showing
+                      - strong [ref=f25e389]: "1"
+                      - text: –
+                      - strong [ref=f25e390]: "10"
+                      - text: of
+                      - strong [ref=f25e391]: "33"
+                      - text: · use Prev/Next to browse
+                    - generic [ref=f25e392]:
+                      - generic [ref=f25e393]:
+                        - text: Per page
+                        - combobox "Per page" [ref=f25e394] [cursor=pointer]:
+                          - option "5"
+                          - option "10" [selected]
+                      - button "Prev" [disabled] [ref=f25e395]
+                      - generic [ref=f25e396]: 1 / 4
+                      - button "Next" [ref=f25e397] [cursor=pointer]
+  - alert [ref=f25e398]
+  - generic [aria-hidden] [ref=f25e399]: "0"

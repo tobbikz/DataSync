@@ -1,0 +1,717 @@
+- generic [active] [ref=f122e1]:
+  - generic [ref=f122e2]:
+    - banner [ref=f122e3]:
+      - generic [ref=f122e5]:
+        - generic [ref=f122e6]:
+          - button "Open menu" [ref=f122e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f122e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f122e15]:
+              - generic [ref=f122e16]: Búho
+              - generic [ref=f122e17]: v1.6.0
+          - navigation "Product space" [ref=f122e18]:
+            - link "Databases" [ref=f122e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f122e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f122e21]:
+          - button "Admin" [ref=f122e23] [cursor=pointer]
+          - generic [ref=f122e26]:
+            - generic [aria-hidden] [ref=f122e28]: T
+            - button "Sign out" [ref=f122e30] [cursor=pointer]
+      - navigation "Sections" [ref=f122e31]:
+        - link "Add database" [ref=f122e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f122e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f122e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f122e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f122e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f122e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f122e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f122e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f122e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f122e41]:
+      - complementary [ref=f122e43]:
+        - generic [ref=f122e44]: Instances
+        - navigation [ref=f122e45]:
+          - generic [ref=f122e46]:
+            - generic [ref=f122e47]: untagged
+            - link "mssql-lab 0" [ref=f122e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f122e50]: mssql-lab
+              - generic [ref=f122e51]: "0"
+            - link "maria-1 49" [ref=f122e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f122e54]: maria-1
+              - generic [ref=f122e55]: "49"
+            - link "oracle-lab 71" [ref=f122e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f122e58]: oracle-lab
+              - generic [ref=f122e59]: "71"
+          - generic [ref=f122e60]:
+            - generic [ref=f122e61]: prod
+            - link "brain 99" [ref=f122e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f122e64]: brain
+              - generic [ref=f122e65]: "99"
+      - button "Close navigation"
+      - main [ref=f122e66]:
+        - generic [ref=f122e67]:
+          - generic [ref=f122e68]:
+            - link "Fleet" [ref=f122e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f122e71]:
+              - generic [ref=f122e72]: /
+              - link "maria-1" [ref=f122e73] [cursor=pointer]:
+                - /url: /instances/6323
+            - generic [ref=f122e74]:
+              - generic [ref=f122e75]: /
+              - generic [ref=f122e76]: Queries
+          - generic [ref=f122e77]:
+            - button "Pause auto-refresh" [ref=f122e78] [cursor=pointer]
+            - button "Refresh now" [ref=f122e82] [cursor=pointer]
+        - generic [ref=f122e86]:
+          - generic [ref=f122e87]:
+            - generic [ref=f122e88]:
+              - heading "Queries · maria-1" [level=1] [ref=f122e89]
+              - paragraph [ref=f122e90]: "Activity by normalized query, summed over intervals — not the cumulative counter since the last server reset: only what happened in the selected window."
+              - paragraph [ref=f122e91]:
+                - text: "Trail:"
+                - link "Indexes" [ref=f122e92] [cursor=pointer]:
+                  - /url: /instances/6323/indexes
+                - text: →
+                - link "Slow queries" [ref=f122e93] [cursor=pointer]:
+                  - /url: /instances/6323/slow-queries
+                - text: · digests often need index coverage, then confirm with the slow list.
+            - generic [ref=f122e94]:
+              - link "Top queries" [ref=f122e95] [cursor=pointer]:
+                - /url: /instances/6323/queries?w=1h&order=time
+              - link "Live" [ref=f122e96] [cursor=pointer]:
+                - /url: /instances/6323/queries?w=1h&order=time&vista=live
+              - link "15m" [ref=f122e97] [cursor=pointer]:
+                - /url: /instances/6323/queries?w=15m&order=time
+              - link "1h" [ref=f122e98] [cursor=pointer]:
+                - /url: /instances/6323/queries?w=1h&order=time
+              - link "6h" [ref=f122e99] [cursor=pointer]:
+                - /url: /instances/6323/queries?w=6h&order=time
+              - link "24h" [ref=f122e100] [cursor=pointer]:
+                - /url: /instances/6323/queries?w=24h&order=time
+              - link "7d" [ref=f122e101] [cursor=pointer]:
+                - /url: /instances/6323/queries?w=7d&order=time
+          - navigation "Instance sections" [ref=f122e102]:
+            - group "On-call" [ref=f122e103]:
+              - link "Overview" [ref=f122e105] [cursor=pointer]:
+                - /url: /instances/6323
+              - link "Analysis" [ref=f122e106] [cursor=pointer]:
+                - /url: /instances/6323/analysis
+              - link "Sessions" [ref=f122e107] [cursor=pointer]:
+                - /url: /instances/6323/sessions
+              - link "Locks" [ref=f122e108] [cursor=pointer]:
+                - /url: /instances/6323/locks
+              - link "Replication" [ref=f122e109] [cursor=pointer]:
+                - /url: /instances/6323/replication
+              - link "Log" [ref=f122e110] [cursor=pointer]:
+                - /url: /instances/6323/logs
+            - group "Workload" [ref=f122e111]:
+              - link "Queries" [ref=f122e113] [cursor=pointer]:
+                - /url: /instances/6323/queries
+              - link "Slow queries" [ref=f122e114] [cursor=pointer]:
+                - /url: /instances/6323/slow-queries
+              - link "Indexes" [ref=f122e115] [cursor=pointer]:
+                - /url: /instances/6323/indexes
+            - group "Model" [ref=f122e116]:
+              - link "Flow" [ref=f122e118] [cursor=pointer]:
+                - /url: /instances/6323/flow
+              - link "ORM" [ref=f122e119] [cursor=pointer]:
+                - /url: /instances/6323/orm
+            - group "Storage" [ref=f122e120]:
+              - link "Maintenance" [ref=f122e122] [cursor=pointer]:
+                - /url: /instances/6323/vacuum
+              - link "Capacity" [ref=f122e123] [cursor=pointer]:
+                - /url: /instances/6323/capacity
+              - link "Host" [ref=f122e124] [cursor=pointer]:
+                - /url: /instances/6323/host
+              - link "Backups" [ref=f122e125] [cursor=pointer]:
+                - /url: /instances/6323/backups
+              - link "Inventory" [ref=f122e126] [cursor=pointer]:
+                - /url: /instances/6323/inventory
+          - generic [ref=f122e127]:
+            - generic [ref=f122e128]:
+              - generic [ref=f122e129]: Distinct queries
+              - generic [ref=f122e130]: "25"
+              - generic [ref=f122e131]: window 1h
+            - generic [ref=f122e132]:
+              - generic [ref=f122e133]: Execution time
+              - generic [ref=f122e134]: 653 ms
+              - generic [ref=f122e135]: sum of top 25
+            - generic [ref=f122e136]:
+              - generic [ref=f122e137]: Calls
+              - generic [ref=f122e138]: 1,560
+              - generic [ref=f122e139]: sum of top 25
+            - generic [ref=f122e140]:
+              - generic [ref=f122e141]: Peak DB time
+              - generic [ref=f122e142]: <0.01 sessions
+              - generic [ref=f122e143]: 1.00 = one fully busy session
+          - generic [ref=f122e144]:
+            - generic [ref=f122e145]:
+              - generic [ref=f122e146]:
+                - generic [ref=f122e147]: DB time (equivalent sessions)
+                - generic [ref=f122e148]: load approximation from engine session activity
+              - application [ref=f122e152]:
+                - generic [ref=f122e167]:
+                  - generic [ref=f122e168]:
+                    - generic [ref=f122e169]: 18:06
+                    - generic [ref=f122e171]: 18:08
+                    - generic [ref=f122e173]: 18:17
+                    - generic [ref=f122e175]: 18:20
+                    - generic [ref=f122e177]: 18:22
+                    - generic [ref=f122e179]: 18:24
+                    - generic [ref=f122e181]: 18:26
+                    - generic [ref=f122e183]: 18:28
+                    - generic [ref=f122e185]: 18:30
+                    - generic [ref=f122e187]: 18:32
+                  - generic [ref=f122e189]:
+                    - generic [ref=f122e190]: "0"
+                    - generic [ref=f122e192]: "0.00025"
+                    - generic [ref=f122e194]: "0.0005"
+                    - generic [ref=f122e196]: "0.00075"
+                    - generic [ref=f122e198]: "0.001"
+            - generic [ref=f122e200]:
+              - generic [ref=f122e201]:
+                - generic [ref=f122e202]: Calls per second
+                - generic [ref=f122e203]: window 1h
+              - application [ref=f122e207]:
+                - generic [ref=f122e222]:
+                  - generic [ref=f122e223]:
+                    - generic [ref=f122e224]: 18:06
+                    - generic [ref=f122e226]: 18:08
+                    - generic [ref=f122e228]: 18:17
+                    - generic [ref=f122e230]: 18:20
+                    - generic [ref=f122e232]: 18:22
+                    - generic [ref=f122e234]: 18:24
+                    - generic [ref=f122e236]: 18:26
+                    - generic [ref=f122e238]: 18:28
+                    - generic [ref=f122e240]: 18:30
+                    - generic [ref=f122e242]: 18:32
+                  - generic [ref=f122e244]:
+                    - generic [ref=f122e245]: 0.00/s
+                    - generic [ref=f122e247]: 0.50/s
+                    - generic [ref=f122e249]: 1.00/s
+                    - generic [ref=f122e251]: 1.50/s
+                    - generic [ref=f122e253]: 2.00/s
+          - generic [ref=f122e255]:
+            - generic [ref=f122e256]:
+              - generic [ref=f122e257]:
+                - generic [ref=f122e258]: Slow queries /s
+                - generic [ref=f122e259]: 1h · SLOW_QUERIES counter (long_query_time)
+              - application [ref=f122e263]:
+                - generic [ref=f122e274]:
+                  - generic [ref=f122e275]:
+                    - generic [ref=f122e276]: 18:01
+                    - generic [ref=f122e278]: 18:06
+                    - generic [ref=f122e280]: 18:09
+                    - generic [ref=f122e282]: 18:17
+                    - generic [ref=f122e284]: 18:20
+                    - generic [ref=f122e286]: 18:23
+                    - generic [ref=f122e288]: 18:26
+                    - generic [ref=f122e290]: 18:29
+                    - generic [ref=f122e292]: 18:32
+                  - generic [ref=f122e294]:
+                    - generic [ref=f122e295]: 0.00/s
+                    - generic [ref=f122e297]: 1.00/s
+                    - generic [ref=f122e299]: 2.00/s
+                    - generic [ref=f122e301]: 3.00/s
+                    - generic [ref=f122e303]: 4.00/s
+            - generic [ref=f122e305]:
+              - generic [ref=f122e306]:
+                - generic [ref=f122e307]: Slow digests
+                - generic [ref=f122e308]: digests with avg ≥ long_query_time (performance_schema)
+              - application [ref=f122e312]:
+                - generic [ref=f122e328]:
+                  - generic [ref=f122e329]:
+                    - generic [ref=f122e330]: 18:01
+                    - generic [ref=f122e332]: 18:06
+                    - generic [ref=f122e334]: 18:09
+                    - generic [ref=f122e336]: 18:17
+                    - generic [ref=f122e338]: 18:20
+                    - generic [ref=f122e340]: 18:23
+                    - generic [ref=f122e342]: 18:26
+                    - generic [ref=f122e344]: 18:29
+                    - generic [ref=f122e346]: 18:32
+                  - generic [ref=f122e348]:
+                    - generic [ref=f122e349]: "0"
+                    - generic [ref=f122e351]: "0.25"
+                    - generic [ref=f122e353]: "0.5"
+                    - generic [ref=f122e355]: "0.75"
+                    - generic [ref=f122e357]: "1"
+          - generic [ref=f122e359]:
+            - generic [ref=f122e360]:
+              - generic [ref=f122e361]: Slow queries · mean ≥ 500 ms
+              - generic [ref=f122e362]:
+                - generic [ref=f122e363]: 0 in window 1h
+                - link "Full Slow queries tab →" [ref=f122e364] [cursor=pointer]:
+                  - /url: /instances/6323/slow-queries?w=1h
+            - generic [ref=f122e365]: No digests with mean ≥ 500 ms in this window. Lower long_query_time or wait for slower traffic. Without performance_schema, sort Top queries by Mean after PROCESSLIST sampling catches a long statement.
+          - generic [ref=f122e366]:
+            - generic [ref=f122e367]:
+              - generic [ref=f122e368]: Top queries
+              - generic [ref=f122e369]:
+                - generic [ref=f122e370]: sort by
+                - generic [ref=f122e371]:
+                  - link "Total time" [ref=f122e372] [cursor=pointer]:
+                    - /url: /instances/6323/queries?w=1h&order=time
+                  - link "Calls" [ref=f122e373] [cursor=pointer]:
+                    - /url: /instances/6323/queries?w=1h&order=calls
+                  - link "Mean" [ref=f122e374] [cursor=pointer]:
+                    - /url: /instances/6323/queries?w=1h&order=mean
+                  - link "Rows" [ref=f122e375] [cursor=pointer]:
+                    - /url: /instances/6323/queries?w=1h&order=rows
+                - link "without monitor queries" [ref=f122e376] [cursor=pointer]:
+                  - /url: /instances/6323/queries?w=1h&order=time&monitor=on
+            - table [ref=f122e378]:
+              - rowgroup [ref=f122e379]:
+                - row [ref=f122e380]:
+                  - columnheader "Query" [ref=f122e381]
+                  - columnheader "Tendencia" [ref=f122e382]
+                  - columnheader "% of time" [ref=f122e383]
+                  - columnheader "Tiempo total" [ref=f122e384]
+                  - columnheader "Calls" [ref=f122e385]
+                  - columnheader "Mean" [ref=f122e386]
+                  - columnheader "Rows" [ref=f122e387]
+                  - columnheader "Cache hit" [ref=f122e388]
+                  - columnheader "Temp" [ref=f122e389]
+                  - columnheader "WAL" [ref=f122e390]
+                  - columnheader [ref=f122e391]
+              - rowgroup [ref=f122e392]:
+                - row [ref=f122e393] [cursor=pointer]:
+                  - 'cell "SELECT ( SELECT `variable_value` FROM `information_schema` . `global_variables` WHERE `variable_name` = ? ) AS `max_connections` , ( SELECT `variable_value` FRO… -8383301957309407162" [ref=f122e394]':
+                    - generic [ref=f122e395]: "SELECT ( SELECT `variable_value` FROM `information_schema` . `global_variables` WHERE `variable_name` = ? ) AS `max_connections` , ( SELECT `variable_value` FRO…"
+                    - generic [ref=f122e396]: "-8383301957309407162"
+                  - cell [ref=f122e397]:
+                    - img "execution time per interval · 19 points" [ref=f122e398]
+                  - cell "19%" [ref=f122e402]
+                  - cell "125.9 ms" [ref=f122e406]
+                  - cell "114" [ref=f122e407]
+                  - cell "1.1 ms" [ref=f122e408]
+                  - cell "114" [ref=f122e409]
+                  - cell "83.3%" [ref=f122e410]
+                  - cell "342" [ref=f122e411]
+                  - cell "·" [ref=f122e412]
+                  - cell [ref=f122e413]:
+                    - link "plan →" [ref=f122e414]:
+                      - /url: /instances/6323/queries/-8383301957309407162
+                - row [ref=f122e415] [cursor=pointer]:
+                  - 'cell "SELECT `event_name` , `count_star` , `sum_timer_wait` / ? AS `wait_ms` FROM `performance_schema` . `events_waits_summary_global_by_event_name` WHERE `sum_timer_… 4055883193126292667" [ref=f122e416]':
+                    - generic [ref=f122e417]: "SELECT `event_name` , `count_star` , `sum_timer_wait` / ? AS `wait_ms` FROM `performance_schema` . `events_waits_summary_global_by_event_name` WHERE `sum_timer_…"
+                    - generic [ref=f122e418]: "4055883193126292667"
+                  - cell [ref=f122e419]:
+                    - img "execution time per interval · 19 points" [ref=f122e420]
+                  - cell "18%" [ref=f122e424]
+                  - cell "118.5 ms" [ref=f122e428]
+                  - cell "114" [ref=f122e429]
+                  - cell "1.0 ms" [ref=f122e430]
+                  - cell "1,596" [ref=f122e431]
+                  - cell "99.7%" [ref=f122e432]
+                  - cell "·" [ref=f122e433]
+                  - cell "·" [ref=f122e434]
+                  - cell [ref=f122e435]:
+                    - link "plan →" [ref=f122e436]:
+                      - /url: /instances/6323/queries/4055883193126292667
+                - row [ref=f122e437] [cursor=pointer]:
+                  - 'cell "SELECT `esperando` . `trx_mysql_thread_id` AS `waiter_pid` , TIMESTAMPDIFF ( SQL_TSI_SECOND , `esperando` . `trx_wait_started` , NOW ( ) ) AS `wait_seconds` , `… 1945701991671776016" [ref=f122e438]':
+                    - generic [ref=f122e439]: "SELECT `esperando` . `trx_mysql_thread_id` AS `waiter_pid` , TIMESTAMPDIFF ( SQL_TSI_SECOND , `esperando` . `trx_wait_started` , NOW ( ) ) AS `wait_seconds` , `…"
+                    - generic [ref=f122e440]: "1945701991671776016"
+                  - cell [ref=f122e441]:
+                    - img "execution time per interval · 19 points" [ref=f122e442]
+                  - cell "11%" [ref=f122e446]
+                  - cell "71.0 ms" [ref=f122e450]
+                  - cell "111" [ref=f122e451]
+                  - cell "639 µs" [ref=f122e452]
+                  - cell "0" [ref=f122e453]
+                  - cell "0.0%" [ref=f122e454]
+                  - cell "222" [ref=f122e455]
+                  - cell "·" [ref=f122e456]
+                  - cell [ref=f122e457]:
+                    - link "plan →" [ref=f122e458]:
+                      - /url: /instances/6323/queries/1945701991671776016
+                - row [ref=f122e459] [cursor=pointer]:
+                  - 'cell "SELECT ID AS `pid` , `command` AS `command` , `state` AS `state` , SYSTEM_USER AS `username` , COALESCE ( `nullif` ( `db` , ? ) , ? ) AS `database_name` , TIME … 6765226877010123204" [ref=f122e460]':
+                    - generic [ref=f122e461]: "SELECT ID AS `pid` , `command` AS `command` , `state` AS `state` , SYSTEM_USER AS `username` , COALESCE ( `nullif` ( `db` , ? ) , ? ) AS `database_name` , TIME …"
+                    - generic [ref=f122e462]: "6765226877010123204"
+                  - cell [ref=f122e463]:
+                    - img "execution time per interval · 19 points" [ref=f122e464]
+                  - cell "9%" [ref=f122e468]
+                  - cell "57.7 ms" [ref=f122e472]
+                  - cell "112" [ref=f122e473]
+                  - cell "515 µs" [ref=f122e474]
+                  - cell "0" [ref=f122e475]
+                  - cell "50.0%" [ref=f122e476]
+                  - cell "112" [ref=f122e477]
+                  - cell "·" [ref=f122e478]
+                  - cell [ref=f122e479]:
+                    - link "plan →" [ref=f122e480]:
+                      - /url: /instances/6323/queries/6765226877010123204
+                - row [ref=f122e481] [cursor=pointer]:
+                  - 'cell "SELECT `variable_name` , `variable_value` FROM `information_schema` . `global_status` WHERE `variable_name` = ? 2376342381033051452" [ref=f122e482]':
+                    - generic [ref=f122e483]: "SELECT `variable_name` , `variable_value` FROM `information_schema` . `global_status` WHERE `variable_name` = ?"
+                    - generic [ref=f122e484]: "2376342381033051452"
+                  - cell [ref=f122e485]:
+                    - img "execution time per interval · 19 points" [ref=f122e486]
+                  - cell "6%" [ref=f122e490]
+                  - cell "37.9 ms" [ref=f122e494]
+                  - cell "114" [ref=f122e495]
+                  - cell "332 µs" [ref=f122e496]
+                  - cell "114" [ref=f122e497]
+                  - cell "0.0%" [ref=f122e498]
+                  - cell "·" [ref=f122e499]
+                  - cell "·" [ref=f122e500]
+                  - cell [ref=f122e501]:
+                    - link "plan →" [ref=f122e502]:
+                      - /url: /instances/6323/queries/2376342381033051452
+                - row [ref=f122e503] [cursor=pointer]:
+                  - 'cell "SELECT ? FROM `information_schema` . `ENGINES` WHERE ENGINE = ? AND `support` IN (...) -8165653019527308114" [ref=f122e504]':
+                    - generic [ref=f122e505]: "SELECT ? FROM `information_schema` . `ENGINES` WHERE ENGINE = ? AND `support` IN (...)"
+                    - generic [ref=f122e506]: "-8165653019527308114"
+                  - cell [ref=f122e507]:
+                    - img "execution time per interval · 19 points" [ref=f122e508]
+                  - cell "5%" [ref=f122e512]
+                  - cell "31.6 ms" [ref=f122e516]
+                  - cell "227" [ref=f122e517]
+                  - cell "139 µs" [ref=f122e518]
+                  - cell "227" [ref=f122e519]
+                  - cell "87.5%" [ref=f122e520]
+                  - cell "·" [ref=f122e521]
+                  - cell "·" [ref=f122e522]
+                  - cell [ref=f122e523]:
+                    - link "plan →" [ref=f122e524]:
+                      - /url: /instances/6323/queries/-8165653019527308114
+                - row [ref=f122e525] [cursor=pointer]:
+                  - 'cell "SELECT `variable_name` , `variable_value` FROM `information_schema` . `global_status` WHERE `variable_name` IN (...) -3465208018177163045" [ref=f122e526]':
+                    - generic [ref=f122e527]: "SELECT `variable_name` , `variable_value` FROM `information_schema` . `global_status` WHERE `variable_name` IN (...)"
+                    - generic [ref=f122e528]: "-3465208018177163045"
+                  - cell [ref=f122e529]:
+                    - img "execution time per interval · 19 points" [ref=f122e530]
+                  - cell "5%" [ref=f122e534]
+                  - cell "31.4 ms" [ref=f122e538]
+                  - cell "114" [ref=f122e539]
+                  - cell "276 µs" [ref=f122e540]
+                  - cell "5,358" [ref=f122e541]
+                  - cell "0.0%" [ref=f122e542]
+                  - cell "·" [ref=f122e543]
+                  - cell "·" [ref=f122e544]
+                  - cell [ref=f122e545]:
+                    - link "plan →" [ref=f122e546]:
+                      - /url: /instances/6323/queries/-3465208018177163045
+                - row [ref=f122e547] [cursor=pointer]:
+                  - 'cell "SELECT COALESCE ( `nullif` ( `state` , ? ) , `command` ) AS `estado` , COUNT ( * ) AS `sesiones` , COALESCE ( SUM ( TIME ) , ? ) * ? AS `wait_ms` FROM `informat… -8220875423646528508" [ref=f122e548]':
+                    - generic [ref=f122e549]: "SELECT COALESCE ( `nullif` ( `state` , ? ) , `command` ) AS `estado` , COUNT ( * ) AS `sesiones` , COALESCE ( SUM ( TIME ) , ? ) * ? AS `wait_ms` FROM `informat…"
+                    - generic [ref=f122e550]: "-8220875423646528508"
+                  - cell [ref=f122e551]:
+                    - img "execution time per interval · 19 points" [ref=f122e552]
+                  - cell "5%" [ref=f122e556]
+                  - cell "31.4 ms" [ref=f122e560]
+                  - cell "114" [ref=f122e561]
+                  - cell "276 µs" [ref=f122e562]
+                  - cell "114" [ref=f122e563]
+                  - cell "66.7%" [ref=f122e564]
+                  - cell "114" [ref=f122e565]
+                  - cell "·" [ref=f122e566]
+                  - cell [ref=f122e567]:
+                    - link "plan →" [ref=f122e568]:
+                      - /url: /instances/6323/queries/-8220875423646528508
+                - row [ref=f122e569] [cursor=pointer]:
+                  - 'cell "SELECT `digest` AS `digest` , SCHEMA_NAME AS `db` , LEFT ( `digest_text` , ? ) AS QUERY , `length` ( `digest_text` ) > ? AS `truncated` , `count_star` AS `calls… 1638100470200475529" [ref=f122e570]':
+                    - generic [ref=f122e571]: "SELECT `digest` AS `digest` , SCHEMA_NAME AS `db` , LEFT ( `digest_text` , ? ) AS QUERY , `length` ( `digest_text` ) > ? AS `truncated` , `count_star` AS `calls…"
+                    - generic [ref=f122e572]: "1638100470200475529"
+                  - cell [ref=f122e573]:
+                    - img "execution time per interval · 19 points" [ref=f122e574]
+                  - cell "4%" [ref=f122e578]
+                  - cell "23.6 ms" [ref=f122e582]
+                  - cell "36" [ref=f122e583]
+                  - cell "654 µs" [ref=f122e584]
+                  - cell "29" [ref=f122e585]
+                  - cell "99.0%" [ref=f122e586]
+                  - cell "·" [ref=f122e587]
+                  - cell "·" [ref=f122e588]
+                  - cell [ref=f122e589]:
+                    - link "plan →" [ref=f122e590]:
+                      - /url: /instances/6323/queries/1638100470200475529
+                - row [ref=f122e591] [cursor=pointer]:
+                  - 'cell "SELECT `s` . `table_schema` AS SCHEMA_NAME , `s` . `table_name` , `s` . `index_name` , `s` . `non_unique` , `s` . `seq_in_index` , `s` . `column_name` , `s` . `… 7802186316825621430" [ref=f122e592]':
+                    - generic [ref=f122e593]: "SELECT `s` . `table_schema` AS SCHEMA_NAME , `s` . `table_name` , `s` . `index_name` , `s` . `non_unique` , `s` . `seq_in_index` , `s` . `column_name` , `s` . `…"
+                    - generic [ref=f122e594]: "7802186316825621430"
+                  - cell [ref=f122e595]:
+                    - img "execution time per interval · 2 points" [ref=f122e596]
+                  - cell "3%" [ref=f122e600]
+                  - cell "21.5 ms" [ref=f122e604]
+                  - cell "2" [ref=f122e605]
+                  - cell "10.8 ms" [ref=f122e606]
+                  - cell "9" [ref=f122e607]
+                  - cell "90.0%" [ref=f122e608]
+                  - cell "38" [ref=f122e609]
+                  - cell "·" [ref=f122e610]
+                  - cell [ref=f122e611]:
+                    - link "plan →" [ref=f122e612]:
+                      - /url: /instances/6323/queries/7802186316825621430
+                - row [ref=f122e613] [cursor=pointer]:
+                  - 'cell "SELECT ( SELECT COUNT ( * ) FROM `information_schema` . `processlist` WHERE `command` = ? ) AS SLAVES , ( SELECT `variable_value` FROM `information_schema` . `g… -7206494205759905732" [ref=f122e614]':
+                    - generic [ref=f122e615]: "SELECT ( SELECT COUNT ( * ) FROM `information_schema` . `processlist` WHERE `command` = ? ) AS SLAVES , ( SELECT `variable_value` FROM `information_schema` . `g…"
+                    - generic [ref=f122e616]: "-7206494205759905732"
+                  - cell [ref=f122e617]:
+                    - img "execution time per interval · 17 points" [ref=f122e618]
+                  - cell "3%" [ref=f122e622]
+                  - cell "21.2 ms" [ref=f122e626]
+                  - cell "20" [ref=f122e627]
+                  - cell "1.1 ms" [ref=f122e628]
+                  - cell "20" [ref=f122e629]
+                  - cell "50.0%" [ref=f122e630]
+                  - cell "20" [ref=f122e631]
+                  - cell "·" [ref=f122e632]
+                  - cell [ref=f122e633]:
+                    - link "plan →" [ref=f122e634]:
+                      - /url: /instances/6323/queries/-7206494205759905732
+                - row [ref=f122e635] [cursor=pointer]:
+                  - 'cell "SELECT @@`skip_networking` 8592125030151982814" [ref=f122e636]':
+                    - generic [ref=f122e637]: "SELECT @@`skip_networking`"
+                    - generic [ref=f122e638]: "8592125030151982814"
+                  - cell [ref=f122e639]:
+                    - img "execution time per interval · 19 points" [ref=f122e640]
+                  - cell "2%" [ref=f122e644]
+                  - cell "14.8 ms" [ref=f122e648]
+                  - cell "227" [ref=f122e649]
+                  - cell "65 µs" [ref=f122e650]
+                  - cell "227" [ref=f122e651]
+                  - cell "—" [ref=f122e652]
+                  - cell "·" [ref=f122e653]
+                  - cell "·" [ref=f122e654]
+                  - cell [ref=f122e655]:
+                    - link "plan →" [ref=f122e656]:
+                      - /url: /instances/6323/queries/8592125030151982814
+                - row [ref=f122e657] [cursor=pointer]:
+                  - 'cell "SELECT `digest` AS `digest` , SCHEMA_NAME AS `db` , LEFT ( `digest_text` , ? ) AS QUERY , `length` ( `digest_text` ) > ? AS `truncated` , `count_star` AS `calls… 8975389084840373785" [ref=f122e658]':
+                    - generic [ref=f122e659]: "SELECT `digest` AS `digest` , SCHEMA_NAME AS `db` , LEFT ( `digest_text` , ? ) AS QUERY , `length` ( `digest_text` ) > ? AS `truncated` , `count_star` AS `calls…"
+                    - generic [ref=f122e660]: "8975389084840373785"
+                  - cell [ref=f122e661]:
+                    - img "execution time per interval · 19 points" [ref=f122e662]
+                  - cell "2%" [ref=f122e666]
+                  - cell "14.2 ms" [ref=f122e670]
+                  - cell "19" [ref=f122e671]
+                  - cell "747 µs" [ref=f122e672]
+                  - cell "1,809" [ref=f122e673]
+                  - cell "99.0%" [ref=f122e674]
+                  - cell "·" [ref=f122e675]
+                  - cell "·" [ref=f122e676]
+                  - cell [ref=f122e677]:
+                    - link "plan →" [ref=f122e678]:
+                      - /url: /instances/6323/queries/8975389084840373785
+                - row [ref=f122e679] [cursor=pointer]:
+                  - 'cell "SELECT COALESCE ( `nullif` ( SYSTEM_USER , ? ) , ? ) AS `usr` , COUNT ( * ) AS `sesiones` FROM `information_schema` . `processlist` GROUP BY ? ORDER BY ? DESC L… 5099472364264355568" [ref=f122e680]':
+                    - generic [ref=f122e681]: "SELECT COALESCE ( `nullif` ( SYSTEM_USER , ? ) , ? ) AS `usr` , COUNT ( * ) AS `sesiones` FROM `information_schema` . `processlist` GROUP BY ? ORDER BY ? DESC L…"
+                    - generic [ref=f122e682]: "5099472364264355568"
+                  - cell [ref=f122e683]:
+                    - img "execution time per interval · 17 points" [ref=f122e684]
+                  - cell "1%" [ref=f122e688]
+                  - cell "9.5 ms" [ref=f122e692]
+                  - cell "20" [ref=f122e693]
+                  - cell "477 µs" [ref=f122e694]
+                  - cell "20" [ref=f122e695]
+                  - cell "66.7%" [ref=f122e696]
+                  - cell "20" [ref=f122e697]
+                  - cell "·" [ref=f122e698]
+                  - cell [ref=f122e699]:
+                    - link "plan →" [ref=f122e700]:
+                      - /url: /instances/6323/queries/5099472364264355568
+                - row [ref=f122e701] [cursor=pointer]:
+                  - 'cell "SELECT COALESCE ( MAX ( TIMESTAMPDIFF ( SQL_TSI_SECOND , `trx_wait_started` , NOW ( ) ) ) , ? ) AS `max_blocked_seconds` , COALESCE ( COUNT ( * ) , ? ) AS `wait… -784540828376101766" [ref=f122e702]':
+                    - generic [ref=f122e703]: "SELECT COALESCE ( MAX ( TIMESTAMPDIFF ( SQL_TSI_SECOND , `trx_wait_started` , NOW ( ) ) ) , ? ) AS `max_blocked_seconds` , COALESCE ( COUNT ( * ) , ? ) AS `wait…"
+                    - generic [ref=f122e704]: "-784540828376101766"
+                  - cell [ref=f122e705]:
+                    - img "execution time per interval · 19 points" [ref=f122e706]
+                  - cell "1%" [ref=f122e710]
+                  - cell "8.3 ms" [ref=f122e714]
+                  - cell "114" [ref=f122e715]
+                  - cell "73 µs" [ref=f122e716]
+                  - cell "114" [ref=f122e717]
+                  - cell "0.0%" [ref=f122e718]
+                  - cell "·" [ref=f122e719]
+                  - cell "·" [ref=f122e720]
+                  - cell [ref=f122e721]:
+                    - link "plan →" [ref=f122e722]:
+                      - /url: /instances/6323/queries/-784540828376101766
+                - row [ref=f122e723] [cursor=pointer]:
+                  - 'cell "SELECT `t` . `table_schema` AS `db` , `t` . `table_name` AS `tabla` , `t` . `data_length` + `t` . `index_length` AS `bytes` , `t` . `table_rows` AS `filas` FROM… 8165456930998927468" [ref=f122e724]':
+                    - generic [ref=f122e725]: "SELECT `t` . `table_schema` AS `db` , `t` . `table_name` AS `tabla` , `t` . `data_length` + `t` . `index_length` AS `bytes` , `t` . `table_rows` AS `filas` FROM…"
+                    - generic [ref=f122e726]: "8165456930998927468"
+                  - cell [ref=f122e727]:
+                    - img "execution time per interval · 3 points" [ref=f122e728]
+                  - cell "1%" [ref=f122e732]
+                  - cell "7.7 ms" [ref=f122e736]
+                  - cell "3" [ref=f122e737]
+                  - cell "2.6 ms" [ref=f122e738]
+                  - cell "0" [ref=f122e739]
+                  - cell "98.8%" [ref=f122e740]
+                  - cell "39" [ref=f122e741]
+                  - cell "·" [ref=f122e742]
+                  - cell [ref=f122e743]:
+                    - link "plan →" [ref=f122e744]:
+                      - /url: /instances/6323/queries/8165456930998927468
+                - row [ref=f122e745] [cursor=pointer]:
+                  - 'cell "SELECT `start_time` , `user_host` , `query_time` , `rows_sent` , `rows_examined` , `db` , LEFT ( CONVERT ( `sql_text` USING `utf8mb4` ) , ? ) AS `sql_text` FROM… -4341232585482930693" [ref=f122e746]':
+                    - generic [ref=f122e747]: "SELECT `start_time` , `user_host` , `query_time` , `rows_sent` , `rows_examined` , `db` , LEFT ( CONVERT ( `sql_text` USING `utf8mb4` ) , ? ) AS `sql_text` FROM…"
+                    - generic [ref=f122e748]: "-4341232585482930693"
+                  - cell [ref=f122e749]:
+                    - img "execution time per interval · 14 points" [ref=f122e750]
+                  - cell "1%" [ref=f122e754]
+                  - cell "5.5 ms" [ref=f122e758]
+                  - cell "14" [ref=f122e759]
+                  - cell "392 µs" [ref=f122e760]
+                  - cell "0" [ref=f122e761]
+                  - cell "66.7%" [ref=f122e762]
+                  - cell "14" [ref=f122e763]
+                  - cell "·" [ref=f122e764]
+                  - cell [ref=f122e765]:
+                    - link "plan →" [ref=f122e766]:
+                      - /url: /instances/6323/queries/-4341232585482930693
+                - row [ref=f122e767] [cursor=pointer]:
+                  - 'cell "SELECT `start_time` , `user_host` , `db` , `query_time` , `rows_sent` , `rows_examined` , LEFT ( `sql_text` , ? ) AS `sql_text` FROM `mysql` . `slow_log` WHERE … 8255849585321807897" [ref=f122e768]':
+                    - generic [ref=f122e769]: "SELECT `start_time` , `user_host` , `db` , `query_time` , `rows_sent` , `rows_examined` , LEFT ( `sql_text` , ? ) AS `sql_text` FROM `mysql` . `slow_log` WHERE …"
+                    - generic [ref=f122e770]: "8255849585321807897"
+                  - cell [ref=f122e771]:
+                    - img "execution time per interval · 14 points" [ref=f122e772]
+                  - cell "1%" [ref=f122e776]
+                  - cell "4.6 ms" [ref=f122e780]
+                  - cell "14" [ref=f122e781]
+                  - cell "325 µs" [ref=f122e782]
+                  - cell "0" [ref=f122e783]
+                  - cell "66.7%" [ref=f122e784]
+                  - cell "14" [ref=f122e785]
+                  - cell "·" [ref=f122e786]
+                  - cell [ref=f122e787]:
+                    - link "plan →" [ref=f122e788]:
+                      - /url: /instances/6323/queries/8255849585321807897
+                - row [ref=f122e789] [cursor=pointer]:
+                  - 'cell "SELECT `object_schema` AS `db` , `object_name` AS `tabla` , `count_fetch` + `count_insert` + `count_update` + `count_delete` AS `ops` , ( `sum_timer_fetch` + `s… -1962225901905106584" [ref=f122e790]':
+                    - generic [ref=f122e791]: "SELECT `object_schema` AS `db` , `object_name` AS `tabla` , `count_fetch` + `count_insert` + `count_update` + `count_delete` AS `ops` , ( `sum_timer_fetch` + `s…"
+                    - generic [ref=f122e792]: "-1962225901905106584"
+                  - cell [ref=f122e793]:
+                    - img "execution time per interval · 17 points" [ref=f122e794]
+                  - cell "1%" [ref=f122e798]
+                  - cell "3.7 ms" [ref=f122e802]
+                  - cell "20" [ref=f122e803]
+                  - cell "183 µs" [ref=f122e804]
+                  - cell "52" [ref=f122e805]
+                  - cell "78.3%" [ref=f122e806]
+                  - cell "·" [ref=f122e807]
+                  - cell "·" [ref=f122e808]
+                  - cell [ref=f122e809]:
+                    - link "plan →" [ref=f122e810]:
+                      - /url: /instances/6323/queries/-1962225901905106584
+                - row [ref=f122e811] [cursor=pointer]:
+                  - 'cell "SELECT `event_name` , `count_star` , `sum_timer_wait` / ? AS `wait_ms` FROM `performance_schema` . `events_stages_summary_global_by_event_name` WHERE `sum_timer… 1821966021302436371" [ref=f122e812]':
+                    - generic [ref=f122e813]: "SELECT `event_name` , `count_star` , `sum_timer_wait` / ? AS `wait_ms` FROM `performance_schema` . `events_stages_summary_global_by_event_name` WHERE `sum_timer…"
+                    - generic [ref=f122e814]: "1821966021302436371"
+                  - cell [ref=f122e815]:
+                    - img "execution time per interval · 17 points" [ref=f122e816]
+                  - cell "0%" [ref=f122e820]
+                  - cell "2.7 ms" [ref=f122e824]
+                  - cell "20" [ref=f122e825]
+                  - cell "135 µs" [ref=f122e826]
+                  - cell "20" [ref=f122e827]
+                  - cell "99.4%" [ref=f122e828]
+                  - cell "·" [ref=f122e829]
+                  - cell "·" [ref=f122e830]
+                  - cell [ref=f122e831]:
+                    - link "plan →" [ref=f122e832]:
+                      - /url: /instances/6323/queries/1821966021302436371
+                - row [ref=f122e833] [cursor=pointer]:
+                  - 'cell "SELECT `a` . `table_schema` AS `db` , `a` . `table_name` AS `tabla` , `a` . `index_name` AS `redundant_index` , `b` . `index_name` AS `covering_index` , `a` . `… 8733327417745863369" [ref=f122e834]':
+                    - generic [ref=f122e835]: "SELECT `a` . `table_schema` AS `db` , `a` . `table_name` AS `tabla` , `a` . `index_name` AS `redundant_index` , `b` . `index_name` AS `covering_index` , `a` . `…"
+                    - generic [ref=f122e836]: "8733327417745863369"
+                  - cell [ref=f122e837]:
+                    - img "execution time per interval · 3 points" [ref=f122e838]
+                  - cell "0%" [ref=f122e842]
+                  - cell "2.7 ms" [ref=f122e846]
+                  - cell "3" [ref=f122e847]
+                  - cell "885 µs" [ref=f122e848]
+                  - cell "0" [ref=f122e849]
+                  - cell "96.2%" [ref=f122e850]
+                  - cell "6" [ref=f122e851]
+                  - cell "·" [ref=f122e852]
+                  - cell [ref=f122e853]:
+                    - link "plan →" [ref=f122e854]:
+                      - /url: /instances/6323/queries/8733327417745863369
+                - row [ref=f122e855] [cursor=pointer]:
+                  - 'cell "SELECT CONSTRAINT_SCHEMA AS `from_schema` , TABLE_NAME AS `from_table` , `referenced_table_schema` AS `to_schema` , `referenced_table_name` AS `to_table` FROM `… -5677326405480061197" [ref=f122e856]':
+                    - generic [ref=f122e857]: "SELECT CONSTRAINT_SCHEMA AS `from_schema` , TABLE_NAME AS `from_table` , `referenced_table_schema` AS `to_schema` , `referenced_table_name` AS `to_table` FROM `…"
+                    - generic [ref=f122e858]: "-5677326405480061197"
+                  - cell "·" [ref=f122e859]
+                  - cell "0%" [ref=f122e860]
+                  - cell "2.5 ms" [ref=f122e864]
+                  - cell "1" [ref=f122e865]
+                  - cell "2.5 ms" [ref=f122e866]
+                  - cell "0" [ref=f122e867]
+                  - cell "98.6%" [ref=f122e868]
+                  - cell "13" [ref=f122e869]
+                  - cell "·" [ref=f122e870]
+                  - cell [ref=f122e871]:
+                    - link "plan →" [ref=f122e872]:
+                      - /url: /instances/6323/queries/-5677326405480061197
+                - row [ref=f122e873] [cursor=pointer]:
+                  - 'cell "SHOW ENGINE `innodb` STATUS 7351529033484605758" [ref=f122e874]':
+                    - generic [ref=f122e875]: "SHOW ENGINE `innodb` STATUS"
+                    - generic [ref=f122e876]: "7351529033484605758"
+                  - cell [ref=f122e877]:
+                    - img "execution time per interval · 18 points" [ref=f122e878]
+                  - cell "0%" [ref=f122e882]
+                  - cell "2.4 ms" [ref=f122e886]
+                  - cell "18" [ref=f122e887]
+                  - cell "133 µs" [ref=f122e888]
+                  - cell "0" [ref=f122e889]
+                  - cell "—" [ref=f122e890]
+                  - cell "·" [ref=f122e891]
+                  - cell "·" [ref=f122e892]
+                  - cell "utility" [ref=f122e893]
+                - row [ref=f122e894] [cursor=pointer]:
+                  - 'cell "SELECT `table_schema` AS `db` , TABLE_NAME AS `tabla` , `data_length` + `index_length` AS `bytes` , `data_free` AS `libre` FROM `information_schema` . `tables` … 1143740876717111339" [ref=f122e895]':
+                    - generic [ref=f122e896]: "SELECT `table_schema` AS `db` , TABLE_NAME AS `tabla` , `data_length` + `index_length` AS `bytes` , `data_free` AS `libre` FROM `information_schema` . `tables` …"
+                    - generic [ref=f122e897]: "1143740876717111339"
+                  - cell [ref=f122e898]:
+                    - img "execution time per interval · 3 points" [ref=f122e899]
+                  - cell "0%" [ref=f122e903]
+                  - cell "1.7 ms" [ref=f122e907]
+                  - cell "6" [ref=f122e908]
+                  - cell "276 µs" [ref=f122e909]
+                  - cell "0" [ref=f122e910]
+                  - cell "62.5%" [ref=f122e911]
+                  - cell "·" [ref=f122e912]
+                  - cell "·" [ref=f122e913]
+                  - cell [ref=f122e914]:
+                    - link "plan →" [ref=f122e915]:
+                      - /url: /instances/6323/queries/1143740876717111339
+                - row [ref=f122e916] [cursor=pointer]:
+                  - 'cell "SELECT `table_schema` AS `db` , SUM ( `data_length` + `index_length` ) AS `bytes` , SUM ( `data_free` ) AS `free_bytes` , SUM ( `index_length` ) AS `index_bytes… -342111604965733296" [ref=f122e917]':
+                    - generic [ref=f122e918]: "SELECT `table_schema` AS `db` , SUM ( `data_length` + `index_length` ) AS `bytes` , SUM ( `data_free` ) AS `free_bytes` , SUM ( `index_length` ) AS `index_bytes…"
+                    - generic [ref=f122e919]: "-342111604965733296"
+                  - cell [ref=f122e920]:
+                    - img "execution time per interval · 3 points" [ref=f122e921]
+                  - cell "0%" [ref=f122e925]
+                  - cell "1.6 ms" [ref=f122e929]
+                  - cell "3" [ref=f122e930]
+                  - cell "545 µs" [ref=f122e931]
+                  - cell "3" [ref=f122e932]
+                  - cell "75.0%" [ref=f122e933]
+                  - cell "·" [ref=f122e934]
+                  - cell "·" [ref=f122e935]
+                  - cell [ref=f122e936]:
+                    - link "plan →" [ref=f122e937]:
+                      - /url: /instances/6323/queries/-342111604965733296
+  - alert [ref=f122e938]
+  - generic [aria-hidden] [ref=f122e939]: "0.25"

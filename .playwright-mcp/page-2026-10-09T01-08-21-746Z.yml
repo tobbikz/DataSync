@@ -1,0 +1,1060 @@
+- generic [active] [ref=f84e1]:
+  - generic [ref=f84e2]:
+    - banner [ref=f84e3]:
+      - generic [ref=f84e5]:
+        - generic [ref=f84e6]:
+          - button "Open menu" [ref=f84e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f84e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f84e15]:
+              - generic [ref=f84e16]: Búho
+              - generic [ref=f84e17]: v1.6.0
+          - navigation "Product space" [ref=f84e18]:
+            - link "Databases" [ref=f84e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f84e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f84e21]:
+          - button "Admin" [ref=f84e23] [cursor=pointer]
+          - generic [ref=f84e26]:
+            - generic [aria-hidden] [ref=f84e28]: T
+            - button "Sign out" [ref=f84e30] [cursor=pointer]
+      - navigation "Sections" [ref=f84e31]:
+        - link "Add database" [ref=f84e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f84e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f84e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f84e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f84e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f84e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f84e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f84e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f84e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f84e41]:
+      - complementary [ref=f84e43]:
+        - generic [ref=f84e44]: Instances
+        - navigation [ref=f84e45]:
+          - generic [ref=f84e46]:
+            - generic [ref=f84e47]: untagged
+            - link "mssql-lab 0" [ref=f84e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f84e50]: mssql-lab
+              - generic [ref=f84e51]: "0"
+            - link "oracle-lab 39" [ref=f84e52] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f84e54]: oracle-lab
+              - generic [ref=f84e55]: "39"
+            - link "maria-1 49" [ref=f84e56] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f84e58]: maria-1
+              - generic [ref=f84e59]: "49"
+          - generic [ref=f84e60]:
+            - generic [ref=f84e61]: prod
+            - link "brain 99" [ref=f84e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f84e64]: brain
+              - generic [ref=f84e65]: "99"
+      - button "Close navigation"
+      - main [ref=f84e66]:
+        - generic [ref=f84e67]:
+          - generic [ref=f84e68]:
+            - link "Fleet" [ref=f84e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f84e71]:
+              - generic [ref=f84e72]: /
+              - generic [ref=f84e73]: mssql-lab
+          - generic [ref=f84e74]:
+            - button "Pause auto-refresh" [ref=f84e75] [cursor=pointer]
+            - button "Refresh now" [ref=f84e79] [cursor=pointer]
+        - generic [ref=f84e83]:
+          - generic [ref=f84e84]:
+            - generic [ref=f84e85]:
+              - heading "mssql-lab" [level=1] [ref=f84e86]
+              - paragraph [ref=f84e87]: 127.0.0.1:1433/tienda
+              - generic [ref=f84e88]:
+                - generic [ref=f84e89]: LAB
+                - generic [ref=f84e90]: SQL Server
+                - generic [ref=f84e91]: seen 9s ago
+            - generic [ref=f84e92]:
+              - link "15m" [ref=f84e93] [cursor=pointer]:
+                - /url: /instances/6324?w=15m
+              - link "1h" [ref=f84e94] [cursor=pointer]:
+                - /url: /instances/6324?w=1h
+              - link "6h" [ref=f84e95] [cursor=pointer]:
+                - /url: /instances/6324?w=6h
+              - link "24h" [ref=f84e96] [cursor=pointer]:
+                - /url: /instances/6324?w=24h
+              - link "7d" [ref=f84e97] [cursor=pointer]:
+                - /url: /instances/6324?w=7d
+          - navigation "Instance sections" [ref=f84e98]:
+            - group "On-call" [ref=f84e99]:
+              - link "Overview" [ref=f84e101] [cursor=pointer]:
+                - /url: /instances/6324
+              - link "Analysis" [ref=f84e102] [cursor=pointer]:
+                - /url: /instances/6324/analysis
+              - link "Sessions" [ref=f84e103] [cursor=pointer]:
+                - /url: /instances/6324/sessions
+              - link "Locks" [ref=f84e104] [cursor=pointer]:
+                - /url: /instances/6324/locks
+              - link "Replication" [ref=f84e105] [cursor=pointer]:
+                - /url: /instances/6324/replication
+              - link "Log" [ref=f84e106] [cursor=pointer]:
+                - /url: /instances/6324/logs
+            - group "Workload" [ref=f84e107]:
+              - link "Queries" [ref=f84e109] [cursor=pointer]:
+                - /url: /instances/6324/queries
+              - link "Procedures" [ref=f84e110] [cursor=pointer]:
+                - /url: /instances/6324/procedures
+              - link "Indexes" [ref=f84e111] [cursor=pointer]:
+                - /url: /instances/6324/indexes
+            - group "Model" [ref=f84e112]:
+              - link "Flow" [ref=f84e114] [cursor=pointer]:
+                - /url: /instances/6324/flow
+              - link "ORM" [ref=f84e115] [cursor=pointer]:
+                - /url: /instances/6324/orm
+            - group "Storage" [ref=f84e116]:
+              - link "Maintenance" [ref=f84e118] [cursor=pointer]:
+                - /url: /instances/6324/vacuum
+              - link "Capacity" [ref=f84e119] [cursor=pointer]:
+                - /url: /instances/6324/capacity
+              - link "Host" [ref=f84e120] [cursor=pointer]:
+                - /url: /instances/6324/host
+              - link "Backups" [ref=f84e121] [cursor=pointer]:
+                - /url: /instances/6324/backups
+              - link "Inventory" [ref=f84e122] [cursor=pointer]:
+                - /url: /instances/6324/inventory
+          - generic [ref=f84e123]:
+            - generic [ref=f84e124]:
+              - generic [ref=f84e125]: Ops pulse
+              - generic [ref=f84e126]: on-call at a glance
+            - generic [ref=f84e127]:
+              - generic "Age of last collector sample for this instance" [ref=f84e128]: Fresh · 9s ago
+              - link "No blockers" [ref=f84e129] [cursor=pointer]:
+                - /url: /instances/6324/locks
+              - link "Full · No backup" [ref=f84e130] [cursor=pointer]:
+                - /url: /instances/6324/backups
+              - link "No disk projection" [ref=f84e131] [cursor=pointer]:
+                - /url: /instances/6324/capacity
+              - link "Connections 0%" [ref=f84e132] [cursor=pointer]:
+                - /url: /instances/6324/sessions
+              - link "Config pending apply" [ref=f84e133] [cursor=pointer]:
+                - /url: /instances/6324/inventory
+              - link "Live queries →" [ref=f84e134] [cursor=pointer]:
+                - /url: /instances/6324/queries?vista=live
+              - link "Blame picture ↓" [ref=f84e135] [cursor=pointer]:
+                - /url: "#dba-shield"
+          - generic [ref=f84e136]:
+            - generic [ref=f84e137]:
+              - generic [ref=f84e138]: Blame picture · recovery chain broken
+              - generic [ref=f84e139]: DBA shield · not always the database
+            - generic [ref=f84e140]:
+              - generic "Who owns the next action" [ref=f84e142]: Page · DBA — recovery chain or config/jobs
+              - paragraph [ref=f84e143]: Full · No backup. Live traffic may look fine — restore would fail. Not a performance incident, but highest DBA risk.
+              - generic [ref=f84e144]:
+                - link "Recovery 0/100" [ref=f84e145] [cursor=pointer]:
+                  - /url: /instances/6324/backups
+                - link "No active locks" [ref=f84e146] [cursor=pointer]:
+                  - /url: /instances/6324/locks
+                - link "Host↔DB calm" [ref=f84e147] [cursor=pointer]:
+                  - /url: /instances/6324/host
+                - link "Noisy 66% DB time" [ref=f84e148] [cursor=pointer]:
+                  - /url: /instances/6324/queries/5959307731552683386
+                - link "1 change signal(s)" [ref=f84e149] [cursor=pointer]:
+                  - /url: /instances/6324/inventory
+              - generic [ref=f84e150]:
+                - generic [ref=f84e151]:
+                  - generic [ref=f84e152]: Lock story
+                  - generic [ref=f84e153]: No active lock episodes in the last sampling window.
+                - generic [ref=f84e154]:
+                  - generic [ref=f84e155]: Host ↔ DB I/O
+                  - generic [ref=f84e156]:
+                    - generic [ref=f84e157]: No host/DB I/O correlation yet.
+                    - generic [ref=f84e158]:
+                      - generic [ref=f84e159]: iowait n/a
+                      - generic [ref=f84e160]: DB I/O share n/a
+                    - link "Host detail →" [ref=f84e161] [cursor=pointer]:
+                      - /url: /instances/6324/host
+                - generic [ref=f84e162]:
+                  - generic [ref=f84e163]: Recovery readiness
+                  - generic [ref=f84e164]:
+                    - generic [ref=f84e165]: Recovery 0/100
+                    - generic [ref=f84e167]: Full · No backup
+                    - link "Backups / RPO →" [ref=f84e168] [cursor=pointer]:
+                      - /url: /instances/6324/backups
+                - generic [ref=f84e169]:
+                  - generic [ref=f84e170]: Change radar
+                  - list [ref=f84e171]:
+                    - listitem [ref=f84e172]:
+                      - link "1 setting(s) have a configured value different from the one in use (min server memory (MB)…" [ref=f84e173] [cursor=pointer]:
+                        - /url: /instances/6324/inventory
+              - generic [ref=f84e174]:
+                - generic [ref=f84e175]:
+                  - generic [ref=f84e176]: Query budget · noisy neighbor
+                  - generic [ref=f84e177]: 66% of DB time
+                - generic [ref=f84e178]: Top statement is 66% of DB time (10 calls) as ?
+                - generic [ref=f84e179]: SELECT target_data FROM sys.dm_xe_session_targets xet WITH(nolock) JOIN sys.dm_xe_sessions xes WITH(nolock) ON xes.address = xet.event_session_address WHERE xes.name = 'telemetry_xevents' AND xet.targ…
+                - link "Inspect statement →" [ref=f84e180] [cursor=pointer]:
+                  - /url: /instances/6324/queries/5959307731552683386
+              - generic [ref=f84e181]:
+                - generic [ref=f84e182]:
+                  - generic [ref=f84e183]: War-room brief (paste to Slack / bridge)
+                  - button "Copy" [ref=f84e184] [cursor=pointer]
+                - generic [ref=f84e185]: "Búho blame picture · mssql-lab Blame picture · recovery chain broken Who to page: Page · DBA — recovery chain or config/jobs Full · No backup. Live traffic may look fine — restore would fail. Not a performance incident, but highest DBA risk. Recovery: Recovery 0/100 — Full · No backup Host↔DB: No host/DB I/O correlation yet. Noisy neighbor: Top statement is 66% of DB time (10 calls) as ? SQL: SELECT target_data FROM sys.dm_xe_session_targets xet WITH(nolock) JOIN sys.dm_xe_sessions xes WITH(nolock) ON xes.address = xet.event_session_address WHERE xes.name = 'telemetry_xevents' AND xet.targ… Change: 1 setting(s) have a configured value different from the one in use (min server memory (MB)… Console: /instances/6324#dba-shield"
+          - generic [ref=f84e187]:
+            - generic [ref=f84e188]:
+              - generic [ref=f84e189]: System CPU and memory
+              - generic [ref=f84e190]: window 1h · raw samples · SQL Server process CPU vs all cores · host RAM from dm_os_sys_memory (no SSH)
+            - generic [ref=f84e193]:
+              - list [ref=f84e195]:
+                - listitem [ref=f84e196]:
+                  - img "Buffer / target % legend icon" [ref=f84e197]
+                  - text: Buffer / target %
+                - listitem [ref=f84e198]:
+                  - img "Host RAM % legend icon" [ref=f84e199]
+                  - text: Host RAM %
+                - listitem [ref=f84e200]:
+                  - img "SQL CPU % legend icon" [ref=f84e201]
+                  - text: SQL CPU %
+                - listitem [ref=f84e202]:
+                  - img "SQL process % legend icon" [ref=f84e203]
+                  - text: SQL process %
+              - application [ref=f84e204]:
+                - generic [ref=f84e225]:
+                  - generic [ref=f84e226]:
+                    - generic [ref=f84e227]: 18:08
+                    - generic [ref=f84e229]: 18:17
+                    - generic [ref=f84e231]: 18:23
+                    - generic [ref=f84e233]: 18:29
+                    - generic [ref=f84e235]: 18:35
+                    - generic [ref=f84e237]: 18:42
+                    - generic [ref=f84e239]: 18:49
+                    - generic [ref=f84e241]: 18:55
+                    - generic [ref=f84e243]: 19:01
+                    - generic [ref=f84e245]: 19:08
+                  - generic [ref=f84e247]:
+                    - generic [ref=f84e248]: 0.0%
+                    - generic [ref=f84e250]: 25.0%
+                    - generic [ref=f84e252]: 50.0%
+                    - generic [ref=f84e254]: 75.0%
+                    - generic [ref=f84e256]: 100.0%
+          - generic [ref=f84e258]:
+            - generic [ref=f84e259]:
+              - generic [ref=f84e260]: Connections
+              - generic [ref=f84e261]: "2"
+            - generic [ref=f84e262]:
+              - generic [ref=f84e263]: Saturation
+              - generic [ref=f84e264]: 0.0%
+              - generic [ref=f84e265]: of configured maximum
+            - generic [ref=f84e266]:
+              - generic [ref=f84e267]: SQL CPU
+              - generic [ref=f84e268]: 0.1%
+              - generic [ref=f84e269]: process vs all cores
+            - generic [ref=f84e270]:
+              - generic [ref=f84e271]: Batch /s
+              - generic [ref=f84e272]: 2.3/s
+              - generic [ref=f84e273]: Batch Requests/sec
+            - generic [ref=f84e274]:
+              - generic [ref=f84e275]: Transactions /s
+              - generic [ref=f84e276]: 0.1/s
+              - generic [ref=f84e277]: Transactions/sec · all DBs
+          - generic [ref=f84e278]:
+            - generic [ref=f84e279]:
+              - generic [ref=f84e280]: Blocked sessions
+              - generic [ref=f84e281]: "0"
+            - generic [ref=f84e282]:
+              - generic [ref=f84e283]: Oldest transaction
+              - generic [ref=f84e284]: 0s
+              - generic [ref=f84e285]: open right now
+            - generic [ref=f84e286]:
+              - generic [ref=f84e287]: Host memory
+              - generic [ref=f84e288]: 63.7%
+              - generic [ref=f84e289]: SQL process 16.9% of RAM
+            - generic [ref=f84e290]:
+              - generic [ref=f84e291]: Page life
+              - generic [ref=f84e292]: 1h 12m
+              - generic [ref=f84e293]: page survival in buffer
+            - generic [ref=f84e294]:
+              - generic [ref=f84e295]: Wait time
+              - generic [ref=f84e296]: 0s
+              - generic [ref=f84e297]: max lock wait now
+          - generic [ref=f84e298]:
+            - generic [ref=f84e299]:
+              - generic [ref=f84e300]: Peak conn util
+              - generic [ref=f84e301]: 0.0%
+              - generic [ref=f84e302]: max in window
+            - generic [ref=f84e303]:
+              - generic [ref=f84e304]: Peak batch/s
+              - generic [ref=f84e305]: 8.1/s
+              - generic [ref=f84e306]: max Batch Requests/sec
+            - generic [ref=f84e307]:
+              - generic [ref=f84e308]: Peak transactions/s
+              - generic [ref=f84e309]: 4.4/s
+              - generic [ref=f84e310]: max Transactions/sec
+            - generic [ref=f84e311]:
+              - generic [ref=f84e312]: Cache hit
+              - generic [ref=f84e313]: 100.00%
+              - generic [ref=f84e314]: buffer pool
+            - generic [ref=f84e315]:
+              - generic [ref=f84e316]: Workers / queue
+              - generic [ref=f84e317]: "52"
+              - generic [ref=f84e318]: runnable queue 0
+          - generic [ref=f84e319]:
+            - generic [ref=f84e320]:
+              - generic [ref=f84e321]:
+                - generic [ref=f84e322]: Batch requests /s
+                - generic [ref=f84e323]: window 1h · raw samples · Batch Requests/sec
+              - application [ref=f84e327]:
+                - generic [ref=f84e344]:
+                  - generic [ref=f84e345]:
+                    - generic [ref=f84e346]: 18:17
+                    - generic [ref=f84e348]: 18:23
+                    - generic [ref=f84e350]: 18:29
+                    - generic [ref=f84e352]: 18:35
+                    - generic [ref=f84e354]: 18:42
+                    - generic [ref=f84e356]: 18:49
+                    - generic [ref=f84e358]: 18:56
+                    - generic [ref=f84e360]: 19:02
+                    - generic [ref=f84e362]: 19:08
+                  - generic [ref=f84e364]:
+                    - generic [ref=f84e365]: 0.00/s
+                    - generic [ref=f84e367]: 3.00/s
+                    - generic [ref=f84e369]: 6.00/s
+                    - generic [ref=f84e371]: 9.00/s
+                    - generic [ref=f84e373]: 12/s
+            - generic [ref=f84e375]:
+              - generic [ref=f84e376]:
+                - generic [ref=f84e377]: Transactions /s
+                - generic [ref=f84e378]: window 1h · raw samples · Transactions/sec + write tx
+              - generic [ref=f84e381]:
+                - list [ref=f84e383]:
+                  - listitem [ref=f84e384]:
+                    - img "Transactions/s legend icon" [ref=f84e385]
+                    - text: Transactions/s
+                  - listitem [ref=f84e386]:
+                    - img "Write tx/s legend icon" [ref=f84e387]
+                    - text: Write tx/s
+                - application [ref=f84e388]:
+                  - generic [ref=f84e409]:
+                    - generic [ref=f84e410]:
+                      - generic [ref=f84e411]: 18:17
+                      - generic [ref=f84e413]: 18:23
+                      - generic [ref=f84e415]: 18:29
+                      - generic [ref=f84e417]: 18:35
+                      - generic [ref=f84e419]: 18:42
+                      - generic [ref=f84e421]: 18:49
+                      - generic [ref=f84e423]: 18:56
+                      - generic [ref=f84e425]: 19:02
+                      - generic [ref=f84e427]: 19:08
+                    - generic [ref=f84e429]:
+                      - generic [ref=f84e430]: 0.00/s
+                      - generic [ref=f84e432]: 2.00/s
+                      - generic [ref=f84e434]: 4.00/s
+                      - generic [ref=f84e436]: 6.00/s
+                      - generic [ref=f84e438]: 8.00/s
+          - generic [ref=f84e441]:
+            - generic [ref=f84e442]:
+              - generic [ref=f84e443]: Wait time
+              - generic [ref=f84e444]: window 1h · raw samples · sum wait_time on dm_exec_requests (ms)
+            - application [ref=f84e448]:
+              - generic [ref=f84e459]:
+                - generic [ref=f84e460]:
+                  - generic [ref=f84e461]: 18:08
+                  - generic [ref=f84e463]: 18:17
+                  - generic [ref=f84e465]: 18:23
+                  - generic [ref=f84e467]: 18:29
+                  - generic [ref=f84e469]: 18:35
+                  - generic [ref=f84e471]: 18:42
+                  - generic [ref=f84e473]: 18:49
+                  - generic [ref=f84e475]: 18:55
+                  - generic [ref=f84e477]: 19:01
+                  - generic [ref=f84e479]: 19:08
+                - generic [ref=f84e481]:
+                  - generic [ref=f84e482]: 0.0 ms
+                  - generic [ref=f84e484]: 1.0 ms
+                  - generic [ref=f84e486]: 2.0 ms
+                  - generic [ref=f84e488]: 3.0 ms
+                  - generic [ref=f84e490]: 4.0 ms
+          - generic [ref=f84e492]:
+            - generic [ref=f84e493]:
+              - generic [ref=f84e494]:
+                - generic [ref=f84e495]: Connections
+                - generic [ref=f84e496]: window 1h · raw samples
+              - generic [ref=f84e499]:
+                - list [ref=f84e501]:
+                  - listitem [ref=f84e502]:
+                    - img "Active legend icon" [ref=f84e503]
+                    - text: Active
+                  - listitem [ref=f84e504]:
+                    - img "Total legend icon" [ref=f84e505]
+                    - text: Total
+                - application [ref=f84e506]:
+                  - generic [ref=f84e521]:
+                    - generic [ref=f84e522]:
+                      - generic [ref=f84e523]: 18:08
+                      - generic [ref=f84e525]: 18:17
+                      - generic [ref=f84e527]: 18:23
+                      - generic [ref=f84e529]: 18:29
+                      - generic [ref=f84e531]: 18:35
+                      - generic [ref=f84e533]: 18:42
+                      - generic [ref=f84e535]: 18:49
+                      - generic [ref=f84e537]: 18:55
+                      - generic [ref=f84e539]: 19:01
+                      - generic [ref=f84e541]: 19:08
+                    - generic [ref=f84e543]:
+                      - generic [ref=f84e544]: "0"
+                      - generic [ref=f84e546]: "0.5"
+                      - generic [ref=f84e548]: "1"
+                      - generic [ref=f84e550]: "1.5"
+                      - generic [ref=f84e552]: "2"
+            - generic [ref=f84e554]:
+              - generic [ref=f84e555]:
+                - generic [ref=f84e556]: Active sessions by wait class
+                - generic [ref=f84e557]: window 1h · raw samples · CPU = running, not waiting
+              - application [ref=f84e561]:
+                - generic [ref=f84e572]:
+                  - generic [ref=f84e573]:
+                    - generic [ref=f84e574]: 18:08
+                    - generic [ref=f84e576]: 18:17
+                    - generic [ref=f84e578]: 18:23
+                    - generic [ref=f84e580]: 18:29
+                    - generic [ref=f84e582]: 18:35
+                    - generic [ref=f84e584]: 18:42
+                    - generic [ref=f84e586]: 18:49
+                    - generic [ref=f84e588]: 18:55
+                    - generic [ref=f84e590]: 19:01
+                    - generic [ref=f84e592]: 19:08
+                  - generic [ref=f84e594]:
+                    - generic [ref=f84e595]: "0"
+                    - generic [ref=f84e597]: "0.25"
+                    - generic [ref=f84e599]: "0.5"
+                    - generic [ref=f84e601]: "0.75"
+                    - generic [ref=f84e603]: "1"
+          - generic [ref=f84e606]:
+            - generic [ref=f84e607]:
+              - generic [ref=f84e608]: DML throughput (rows per second)
+              - generic [ref=f84e609]: window 1h · raw samples
+            - generic [ref=f84e612]:
+              - list [ref=f84e614]:
+                - listitem [ref=f84e615]:
+                  - img "Delete legend icon" [ref=f84e616]
+                  - text: Delete
+                - listitem [ref=f84e617]:
+                  - img "Insert legend icon" [ref=f84e618]
+                  - text: Insert
+                - listitem [ref=f84e619]:
+                  - img "Update legend icon" [ref=f84e620]
+                  - text: Update
+              - application [ref=f84e621]:
+                - generic [ref=f84e643]:
+                  - generic [ref=f84e644]:
+                    - generic [ref=f84e645]: 18:17
+                    - generic [ref=f84e647]: 18:23
+                    - generic [ref=f84e649]: 18:29
+                    - generic [ref=f84e651]: 18:35
+                    - generic [ref=f84e653]: 18:42
+                    - generic [ref=f84e655]: 18:49
+                    - generic [ref=f84e657]: 18:56
+                    - generic [ref=f84e659]: 19:02
+                    - generic [ref=f84e661]: 19:08
+                  - generic [ref=f84e663]:
+                    - generic [ref=f84e664]: 0.00/s
+                    - generic [ref=f84e666]: 2.00/s
+                    - generic [ref=f84e668]: 4.00/s
+                    - generic [ref=f84e670]: 6.00/s
+                    - generic [ref=f84e672]: 8.00/s
+          - generic [ref=f84e674]:
+            - generic [ref=f84e675]:
+              - generic [ref=f84e676]:
+                - generic [ref=f84e677]: Blocked sessions
+                - generic [ref=f84e678]: window 1h · raw samples
+              - application [ref=f84e682]:
+                - generic [ref=f84e693]:
+                  - generic [ref=f84e694]:
+                    - generic [ref=f84e695]: 18:08
+                    - generic [ref=f84e697]: 18:17
+                    - generic [ref=f84e699]: 18:23
+                    - generic [ref=f84e701]: 18:29
+                    - generic [ref=f84e703]: 18:35
+                    - generic [ref=f84e705]: 18:42
+                    - generic [ref=f84e707]: 18:49
+                    - generic [ref=f84e709]: 18:55
+                    - generic [ref=f84e711]: 19:01
+                    - generic [ref=f84e713]: 19:08
+                  - generic [ref=f84e715]:
+                    - generic [ref=f84e716]: "0"
+                    - generic [ref=f84e718]: "1"
+                    - generic [ref=f84e720]: "2"
+                    - generic [ref=f84e722]: "3"
+                    - generic [ref=f84e724]: "4"
+            - generic [ref=f84e726]:
+              - generic [ref=f84e727]:
+                - generic [ref=f84e728]: Worker pool
+                - generic [ref=f84e729]: window 1h · raw samples · VISIBLE ONLINE schedulers
+              - generic [ref=f84e732]:
+                - list [ref=f84e734]:
+                  - listitem [ref=f84e735]:
+                    - img "Active legend icon" [ref=f84e736]
+                    - text: Active
+                  - listitem [ref=f84e737]:
+                    - img "Current legend icon" [ref=f84e738]
+                    - text: Current
+                  - listitem [ref=f84e739]:
+                    - img "Work queue legend icon" [ref=f84e740]
+                    - text: Work queue
+                - application [ref=f84e741]:
+                  - generic [ref=f84e759]:
+                    - generic [ref=f84e760]:
+                      - generic [ref=f84e761]: 18:08
+                      - generic [ref=f84e763]: 18:17
+                      - generic [ref=f84e765]: 18:23
+                      - generic [ref=f84e767]: 18:29
+                      - generic [ref=f84e769]: 18:35
+                      - generic [ref=f84e771]: 18:42
+                      - generic [ref=f84e773]: 18:49
+                      - generic [ref=f84e775]: 18:55
+                      - generic [ref=f84e777]: 19:01
+                      - generic [ref=f84e779]: 19:08
+                    - generic [ref=f84e781]:
+                      - generic [ref=f84e782]: "0"
+                      - generic [ref=f84e784]: "40"
+                      - generic [ref=f84e786]: "80"
+                      - generic [ref=f84e788]: "120"
+                      - generic [ref=f84e790]: "160"
+            - generic [ref=f84e792]:
+              - generic [ref=f84e793]:
+                - generic [ref=f84e794]: Page life & grants
+                - generic [ref=f84e795]: window 1h · raw samples
+              - generic [ref=f84e798]:
+                - list [ref=f84e800]:
+                  - listitem [ref=f84e801]:
+                    - img "Grants pending legend icon" [ref=f84e802]
+                    - text: Grants pending
+                  - listitem [ref=f84e803]:
+                    - img "Page life (s) legend icon" [ref=f84e804]
+                    - text: Page life (s)
+                - application [ref=f84e805]:
+                  - generic [ref=f84e820]:
+                    - generic [ref=f84e821]:
+                      - generic [ref=f84e822]: 18:08
+                      - generic [ref=f84e824]: 18:17
+                      - generic [ref=f84e826]: 18:23
+                      - generic [ref=f84e828]: 18:29
+                      - generic [ref=f84e830]: 18:35
+                      - generic [ref=f84e832]: 18:42
+                      - generic [ref=f84e834]: 18:49
+                      - generic [ref=f84e836]: 18:55
+                      - generic [ref=f84e838]: 19:01
+                      - generic [ref=f84e840]: 19:08
+                    - generic [ref=f84e842]:
+                      - generic [ref=f84e843]: "0"
+                      - generic [ref=f84e845]: 1,500
+                      - generic [ref=f84e847]: 3,000
+                      - generic [ref=f84e849]: 4,500
+                      - generic [ref=f84e851]: 6,000
+            - generic [ref=f84e853]:
+              - generic [ref=f84e854]:
+                - generic [ref=f84e855]: Page I/O /s
+                - generic [ref=f84e856]: window 1h · raw samples · buffer manager
+              - generic [ref=f84e859]:
+                - list [ref=f84e861]:
+                  - listitem [ref=f84e862]:
+                    - img "Lazy writes/s legend icon" [ref=f84e863]
+                    - text: Lazy writes/s
+                  - listitem [ref=f84e864]:
+                    - img "Page reads/s legend icon" [ref=f84e865]
+                    - text: Page reads/s
+                  - listitem [ref=f84e866]:
+                    - img "Page writes/s legend icon" [ref=f84e867]
+                    - text: Page writes/s
+                - application [ref=f84e868]:
+                  - generic [ref=f84e879]:
+                    - generic [ref=f84e880]:
+                      - generic [ref=f84e881]: 18:17
+                      - generic [ref=f84e883]: 18:23
+                      - generic [ref=f84e885]: 18:29
+                      - generic [ref=f84e887]: 18:35
+                      - generic [ref=f84e889]: 18:42
+                      - generic [ref=f84e891]: 18:49
+                      - generic [ref=f84e893]: 18:56
+                      - generic [ref=f84e895]: 19:02
+                      - generic [ref=f84e897]: 19:08
+                    - generic [ref=f84e899]:
+                      - generic [ref=f84e900]: 0.00/s
+                      - generic [ref=f84e902]: 1.00/s
+                      - generic [ref=f84e904]: 2.00/s
+                      - generic [ref=f84e906]: 3.00/s
+                      - generic [ref=f84e908]: 4.00/s
+            - generic [ref=f84e910]:
+              - generic [ref=f84e911]:
+                - generic [ref=f84e912]: Lock pressure /s
+                - generic [ref=f84e913]: window 1h · raw samples
+              - generic [ref=f84e916]:
+                - list [ref=f84e918]:
+                  - listitem [ref=f84e919]:
+                    - img "Deadlocks/s legend icon" [ref=f84e920]
+                    - text: Deadlocks/s
+                  - listitem [ref=f84e921]:
+                    - img "Lock waits/s legend icon" [ref=f84e922]
+                    - text: Lock waits/s
+                  - listitem [ref=f84e923]:
+                    - img "Timeouts/s legend icon" [ref=f84e924]
+                    - text: Timeouts/s
+                - application [ref=f84e925]:
+                  - generic [ref=f84e936]:
+                    - generic [ref=f84e937]:
+                      - generic [ref=f84e938]: 18:17
+                      - generic [ref=f84e940]: 18:23
+                      - generic [ref=f84e942]: 18:29
+                      - generic [ref=f84e944]: 18:35
+                      - generic [ref=f84e946]: 18:42
+                      - generic [ref=f84e948]: 18:49
+                      - generic [ref=f84e950]: 18:56
+                      - generic [ref=f84e952]: 19:02
+                      - generic [ref=f84e954]: 19:08
+                    - generic [ref=f84e956]:
+                      - generic [ref=f84e957]: 0.00/s
+                      - generic [ref=f84e959]: 1.00/s
+                      - generic [ref=f84e961]: 2.00/s
+                      - generic [ref=f84e963]: 3.00/s
+                      - generic [ref=f84e965]: 4.00/s
+            - generic [ref=f84e967]:
+              - generic [ref=f84e968]:
+                - generic [ref=f84e969]: Cache hit
+                - generic [ref=f84e970]: window 1h · raw samples · worst case
+              - application [ref=f84e974]:
+                - generic [ref=f84e990]:
+                  - generic [ref=f84e991]:
+                    - generic [ref=f84e992]: 18:08
+                    - generic [ref=f84e994]: 18:17
+                    - generic [ref=f84e996]: 18:23
+                    - generic [ref=f84e998]: 18:29
+                    - generic [ref=f84e1000]: 18:35
+                    - generic [ref=f84e1002]: 18:42
+                    - generic [ref=f84e1004]: 18:49
+                    - generic [ref=f84e1006]: 18:55
+                    - generic [ref=f84e1008]: 19:01
+                    - generic [ref=f84e1010]: 19:08
+                  - generic [ref=f84e1012]:
+                    - generic [ref=f84e1013]: 0.0%
+                    - generic [ref=f84e1015]: 25.0%
+                    - generic [ref=f84e1017]: 50.0%
+                    - generic [ref=f84e1019]: 75.0%
+                    - generic [ref=f84e1021]: 100.0%
+            - generic [ref=f84e1023]:
+              - generic [ref=f84e1024]:
+                - generic [ref=f84e1025]: SQL compilations /s
+                - generic [ref=f84e1026]: window 1h · raw samples
+              - generic [ref=f84e1029]:
+                - list [ref=f84e1031]:
+                  - listitem [ref=f84e1032]:
+                    - img "Compilations/s legend icon" [ref=f84e1033]
+                    - text: Compilations/s
+                  - listitem [ref=f84e1034]:
+                    - img "Recompiles/s legend icon" [ref=f84e1035]
+                    - text: Recompiles/s
+                - application [ref=f84e1036]:
+                  - generic [ref=f84e1054]:
+                    - generic [ref=f84e1055]:
+                      - generic [ref=f84e1056]: 18:17
+                      - generic [ref=f84e1058]: 18:23
+                      - generic [ref=f84e1060]: 18:29
+                      - generic [ref=f84e1062]: 18:35
+                      - generic [ref=f84e1064]: 18:42
+                      - generic [ref=f84e1066]: 18:49
+                      - generic [ref=f84e1068]: 18:56
+                      - generic [ref=f84e1070]: 19:02
+                      - generic [ref=f84e1072]: 19:08
+                    - generic [ref=f84e1074]:
+                      - generic [ref=f84e1075]: 0.00/s
+                      - generic [ref=f84e1077]: 2.00/s
+                      - generic [ref=f84e1079]: 4.00/s
+                      - generic [ref=f84e1081]: 6.00/s
+                      - generic [ref=f84e1083]: 8.00/s
+            - generic [ref=f84e1085]:
+              - generic [ref=f84e1086]:
+                - generic [ref=f84e1087]: Access methods /s
+                - generic [ref=f84e1088]: window 1h · raw samples · scans vs seeks
+              - generic [ref=f84e1091]:
+                - list [ref=f84e1093]:
+                  - listitem [ref=f84e1094]:
+                    - img "Full scans/s legend icon" [ref=f84e1095]
+                    - text: Full scans/s
+                  - listitem [ref=f84e1096]:
+                    - img "Index searches/s legend icon" [ref=f84e1097]
+                    - text: Index searches/s
+                  - listitem [ref=f84e1098]:
+                    - img "Page splits/s legend icon" [ref=f84e1099]
+                    - text: Page splits/s
+                - application [ref=f84e1100]:
+                  - generic [ref=f84e1121]:
+                    - generic [ref=f84e1122]:
+                      - generic [ref=f84e1123]: 18:17
+                      - generic [ref=f84e1125]: 18:23
+                      - generic [ref=f84e1127]: 18:29
+                      - generic [ref=f84e1129]: 18:35
+                      - generic [ref=f84e1131]: 18:42
+                      - generic [ref=f84e1133]: 18:49
+                      - generic [ref=f84e1135]: 18:56
+                      - generic [ref=f84e1137]: 19:02
+                      - generic [ref=f84e1139]: 19:08
+                    - generic [ref=f84e1141]:
+                      - generic [ref=f84e1142]: 0.00/s
+                      - generic [ref=f84e1144]: 65/s
+                      - generic [ref=f84e1146]: 130/s
+                      - generic [ref=f84e1148]: 195/s
+                      - generic [ref=f84e1150]: 260/s
+            - generic [ref=f84e1152]:
+              - generic [ref=f84e1153]:
+                - generic [ref=f84e1154]: Log / temp /s
+                - generic [ref=f84e1155]: window 1h · raw samples · log flush + temp tables
+              - generic [ref=f84e1158]:
+                - list [ref=f84e1160]:
+                  - listitem [ref=f84e1161]:
+                    - img "Log bytes flushed/s legend icon" [ref=f84e1162]
+                    - text: Log bytes flushed/s
+                  - listitem [ref=f84e1163]:
+                    - img "Log flush waits/s legend icon" [ref=f84e1164]
+                    - text: Log flush waits/s
+                  - listitem [ref=f84e1165]:
+                    - img "Temp tables/s legend icon" [ref=f84e1166]
+                    - text: Temp tables/s
+                - application [ref=f84e1167]:
+                  - generic [ref=f84e1188]:
+                    - generic [ref=f84e1189]:
+                      - generic [ref=f84e1190]: 18:17
+                      - generic [ref=f84e1192]: 18:23
+                      - generic [ref=f84e1194]: 18:29
+                      - generic [ref=f84e1196]: 18:35
+                      - generic [ref=f84e1198]: 18:42
+                      - generic [ref=f84e1200]: 18:49
+                      - generic [ref=f84e1202]: 18:56
+                      - generic [ref=f84e1204]: 19:02
+                      - generic [ref=f84e1206]: 19:08
+                    - generic [ref=f84e1208]:
+                      - generic [ref=f84e1209]: 0.00/s
+                      - generic [ref=f84e1211]: 2,000/s
+                      - generic [ref=f84e1213]: 4,000/s
+                      - generic [ref=f84e1215]: 6,000/s
+                      - generic [ref=f84e1217]: 8,000/s
+            - generic [ref=f84e1219]:
+              - generic [ref=f84e1220]:
+                - generic [ref=f84e1221]: Session state mix
+                - generic [ref=f84e1222]: window 1h · raw samples · dm_exec_sessions
+              - generic [ref=f84e1225]:
+                - list [ref=f84e1227]:
+                  - listitem [ref=f84e1228]:
+                    - img "Runnable legend icon" [ref=f84e1229]
+                    - text: Runnable
+                  - listitem [ref=f84e1230]:
+                    - img "Running legend icon" [ref=f84e1231]
+                    - text: Running
+                  - listitem [ref=f84e1232]:
+                    - img "Sleeping legend icon" [ref=f84e1233]
+                    - text: Sleeping
+                - application [ref=f84e1234]:
+                  - generic [ref=f84e1249]:
+                    - generic [ref=f84e1250]:
+                      - generic [ref=f84e1251]: 18:08
+                      - generic [ref=f84e1253]: 18:17
+                      - generic [ref=f84e1255]: 18:23
+                      - generic [ref=f84e1257]: 18:29
+                      - generic [ref=f84e1259]: 18:35
+                      - generic [ref=f84e1261]: 18:42
+                      - generic [ref=f84e1263]: 18:49
+                      - generic [ref=f84e1265]: 18:55
+                      - generic [ref=f84e1267]: 19:01
+                      - generic [ref=f84e1269]: 19:08
+                    - generic [ref=f84e1271]:
+                      - generic [ref=f84e1272]: "0"
+                      - generic [ref=f84e1274]: "0.25"
+                      - generic [ref=f84e1276]: "0.5"
+                      - generic [ref=f84e1278]: "0.75"
+                      - generic [ref=f84e1280]: "1"
+          - generic [ref=f84e1283]:
+            - generic [ref=f84e1284]:
+              - generic [ref=f84e1285]: Logins / logouts
+              - generic [ref=f84e1286]: window 1h · raw samples · General Statistics
+            - generic [ref=f84e1289]:
+              - list [ref=f84e1291]:
+                - listitem [ref=f84e1292]:
+                  - img "Logins/s legend icon" [ref=f84e1293]
+                  - text: Logins/s
+                - listitem [ref=f84e1294]:
+                  - img "Logouts/s legend icon" [ref=f84e1295]
+                  - text: Logouts/s
+              - application [ref=f84e1296]:
+                - generic [ref=f84e1318]:
+                  - generic [ref=f84e1319]:
+                    - generic [ref=f84e1320]: 18:17
+                    - generic [ref=f84e1322]: 18:23
+                    - generic [ref=f84e1324]: 18:29
+                    - generic [ref=f84e1326]: 18:35
+                    - generic [ref=f84e1328]: 18:42
+                    - generic [ref=f84e1330]: 18:49
+                    - generic [ref=f84e1332]: 18:56
+                    - generic [ref=f84e1334]: 19:02
+                    - generic [ref=f84e1336]: 19:08
+                  - generic [ref=f84e1338]:
+                    - generic [ref=f84e1339]: 0.00/s
+                    - generic [ref=f84e1341]: 0.07/s
+                    - generic [ref=f84e1343]: 0.14/s
+                    - generic [ref=f84e1345]: 0.21/s
+                    - generic [ref=f84e1347]: 0.28/s
+          - generic [ref=f84e1349]:
+            - generic [ref=f84e1350]:
+              - generic [ref=f84e1351]:
+                - generic [ref=f84e1352]: Findings
+                - generic [ref=f84e1353]:
+                  - generic [ref=f84e1354]: run 19:05:09
+                  - generic [ref=f84e1355]:
+                    - button "All 9" [ref=f84e1356] [cursor=pointer]
+                    - button "Critical 6" [ref=f84e1357] [cursor=pointer]
+                    - button "Warnings 2" [ref=f84e1358] [cursor=pointer]
+                    - button "Info 1" [ref=f84e1359] [cursor=pointer]
+              - generic [ref=f84e1360]:
+                - article [ref=f84e1361]:
+                  - generic [ref=f84e1362]: Critical
+                  - generic [ref=f84e1364]:
+                    - generic [ref=f84e1365]:
+                      - generic [ref=f84e1366]: Weekly backup coverage (FULL/DIFF/LOG)
+                      - generic [ref=f84e1367]: tienda
+                      - generic [ref=f84e1368]: mssql_backup_week_coverage
+                    - paragraph [ref=f84e1369]: "incomplete weekly backup coverage (FULL): missing FULL,DIFF,LOG (FULL/DIFF ≤7d, LOG ≤1d)."
+                    - paragraph [ref=f84e1370]: Align Agent (or maintenance plan) with FULL+DIFF at least weekly and LOG backups within 24 hours for FULL/BULK_LOGGED. SIMPLE only needs FULL+DIFF. last_full=never, last_diff=never, last_log=never.
+                - article [ref=f84e1371]:
+                  - generic [ref=f84e1372]: Critical
+                  - generic [ref=f84e1374]:
+                    - generic [ref=f84e1375]:
+                      - generic [ref=f84e1376]: Database options and backups
+                      - generic [ref=f84e1377]: tienda
+                      - generic [ref=f84e1378]: mssql_databases
+                    - paragraph [ref=f84e1379]: no full backup has ever been taken.
+                    - paragraph [ref=f84e1380]: Schedule a full backup. Without a backup, the only recovery option is to recreate the data by hand.
+                - article [ref=f84e1381]:
+                  - generic [ref=f84e1382]: Critical
+                  - generic [ref=f84e1384]:
+                    - generic [ref=f84e1385]:
+                      - generic [ref=f84e1386]: Database options and backups
+                      - generic [ref=f84e1387]: tienda
+                      - generic [ref=f84e1388]: mssql_databases
+                    - paragraph [ref=f84e1389]: "recovery model is FULL and it has never had a log backup: the log file grows without limit and cannot be truncated."
+                    - paragraph [ref=f84e1390]: "Two honest paths: if point-in-time recovery is needed, schedule log backups every 15 minutes; if not, switch the database to SIMPLE. Leaving it in FULL without log backups is the worst of both worlds."
+                - article [ref=f84e1391]:
+                  - generic [ref=f84e1392]: Critical
+                  - generic [ref=f84e1394]:
+                    - generic [ref=f84e1395]:
+                      - generic [ref=f84e1396]: Log backup chain failing
+                      - generic [ref=f84e1397]: tienda
+                      - generic [ref=f84e1398]: mssql_log_backup_chain
+                    - paragraph [ref=f84e1399]: FULL/BULK_LOGGED without any log backup (PITR chain broken).
+                    - paragraph [ref=f84e1400]: Schedule transaction log backups. Until then the log will grow and point-in-time restore is impossible.
+                - article [ref=f84e1401]:
+                  - generic [ref=f84e1402]: Critical
+                  - generic [ref=f84e1404]:
+                    - generic [ref=f84e1405]:
+                      - generic [ref=f84e1406]: Incoherent memory configuration
+                      - generic [ref=f84e1407]: max server memory
+                      - generic [ref=f84e1408]: mssql_memory_config
+                    - paragraph [ref=f84e1409]: uncapped with 24.4 GB RAM.
+                    - paragraph [ref=f84e1410]: Cap max server memory to ~20913 MB so the OS can breathe.
+                - article [ref=f84e1411]:
+                  - generic [ref=f84e1412]: Critical
+                  - generic [ref=f84e1414]:
+                    - generic [ref=f84e1415]:
+                      - generic [ref=f84e1416]: Server configuration
+                      - generic [ref=f84e1417]: max server memory
+                      - generic [ref=f84e1418]: mssql_server_config
+                    - paragraph [ref=f84e1419]: "'max server memory' is uncapped with 24.4 GB of physical RAM."
+                    - paragraph [ref=f84e1420]: Set it to 20913 MB to leave memory for the OS. Uncapped, the engine grows until the system starts paging; on Linux the usual end is the kernel killing the process.
+                - article [ref=f84e1421]:
+                  - generic [ref=f84e1422]: Warning
+                  - generic [ref=f84e1424]:
+                    - generic [ref=f84e1425]:
+                      - generic [ref=f84e1426]: Server configuration
+                      - generic [ref=f84e1427]: cost threshold for parallelism
+                      - generic [ref=f84e1428]: mssql_server_config
+                    - paragraph [ref=f84e1429]: parallelism cost threshold is 5, the default since 1998.
+                    - paragraph [ref=f84e1430]: Raise it to 50 and observe. At 5, cheap queries parallelize unnecessarily and create CXPACKET waits that look like a CPU problem. Change with sp_configure without restart.
+                - article [ref=f84e1431]:
+                  - generic [ref=f84e1432]: Warning
+                  - generic [ref=f84e1434]:
+                    - generic [ref=f84e1435]:
+                      - generic [ref=f84e1436]: Server configuration
+                      - generic [ref=f84e1437]: max degree of parallelism
+                      - generic [ref=f84e1438]: mssql_server_config
+                    - paragraph [ref=f84e1439]: "MAXDOP is 0 (unlimited) with 24 cores: a single query can take them all."
+                    - paragraph [ref=f84e1440]: "Set it to 8: Microsoft's recommendation is cores per NUMA node, capped at 8. Change with sp_configure without restart."
+                - article [ref=f84e1441]:
+                  - generic [ref=f84e1442]: Info
+                  - generic [ref=f84e1444]:
+                    - generic [ref=f84e1445]:
+                      - generic [ref=f84e1446]: Server configuration
+                      - generic [ref=f84e1447]: optimize for ad hoc workloads
+                      - generic [ref=f84e1448]: mssql_server_config
+                    - paragraph [ref=f84e1449]: "optimize for ad hoc workloads is off: plans for one-off queries fill the cache."
+                    - paragraph [ref=f84e1450]: Enable it if the application sends unparameterized SQL. It stores only a plan stub the first time, and the full plan when the query repeats.
+            - generic [ref=f84e1451]:
+              - generic [ref=f84e1452]:
+                - generic [ref=f84e1453]: What sessions are waiting on
+                - generic [ref=f84e1454]: wait type of the active request
+              - table [ref=f84e1455]:
+                - rowgroup [ref=f84e1460]:
+                  - row [ref=f84e1461]:
+                    - cell "CPU CPU" [ref=f84e1462]:
+                      - generic "CPU" [ref=f84e1463]
+                      - generic [ref=f84e1464]: CPU
+                    - cell [ref=f84e1465]
+                    - cell "1" [ref=f84e1468]
+            - generic [ref=f84e1469]:
+              - generic [ref=f84e1470]: Largest tables
+              - table [ref=f84e1472]:
+                - rowgroup [ref=f84e1477]:
+                  - row [ref=f84e1478]:
+                    - cell "dbo.pedidos indexes 72.0 kB" [ref=f84e1479]:
+                      - generic "dbo.pedidos" [ref=f84e1480]
+                      - generic [ref=f84e1481]: indexes 72.0 kB
+                    - cell [ref=f84e1482]
+                    - cell "144 kB" [ref=f84e1485]
+                  - row [ref=f84e1486]:
+                    - cell "dbo.buho_traffic" [ref=f84e1487]
+                    - cell [ref=f84e1489]
+                    - cell "72.0 kB" [ref=f84e1492]
+            - generic [ref=f84e1493]:
+              - generic [ref=f84e1494]:
+                - generic [ref=f84e1495]: Connections by user
+                - generic [ref=f84e1496]: last 60m of session snapshots
+              - table [ref=f84e1497]:
+                - rowgroup [ref=f84e1502]:
+                  - row [ref=f84e1503]:
+                    - cell "NT AUTHORITY\\SYSTEM" [ref=f84e1504]
+                    - cell [ref=f84e1506]
+                    - cell "1" [ref=f84e1509]
+            - generic [ref=f84e1510]:
+              - generic [ref=f84e1511]:
+                - generic [ref=f84e1512]: Waits by application
+                - generic [ref=f84e1513]: from session_samples · sub = wait type
+              - table [ref=f84e1514]:
+                - rowgroup [ref=f84e1519]:
+                  - row [ref=f84e1520]:
+                    - cell "SQLServerCEIP Other" [ref=f84e1521]:
+                      - generic "SQLServerCEIP" [ref=f84e1522]
+                      - generic [ref=f84e1523]: Other
+                    - cell [ref=f84e1524]
+                    - cell "1" [ref=f84e1527]
+            - generic [ref=f84e1528]:
+              - generic [ref=f84e1529]:
+                - generic [ref=f84e1530]: Resource Governor · active requests
+                - generic [ref=f84e1531]: dm_resource_governor_workload_groups
+              - table [ref=f84e1532]:
+                - rowgroup [ref=f84e1537]:
+                  - row [ref=f84e1538]:
+                    - cell "default" [ref=f84e1539]
+                    - cell [ref=f84e1541]
+                    - cell "1" [ref=f84e1544]
+                  - row [ref=f84e1545]:
+                    - cell "internal" [ref=f84e1546]
+                    - cell [ref=f84e1548]
+                    - cell "0" [ref=f84e1551]
+            - generic [ref=f84e1552]:
+              - generic [ref=f84e1553]:
+                - generic [ref=f84e1554]: Disk latency by file
+                - generic [ref=f84e1555]: the bar is reads; writes are under each row
+              - table [ref=f84e1556]:
+                - rowgroup [ref=f84e1561]:
+                  - row [ref=f84e1562]:
+                    - cell "model · datos escritura 0.8 ms" [ref=f84e1563]:
+                      - generic "model · datos" [ref=f84e1564]
+                      - generic [ref=f84e1565]: escritura 0.8 ms
+                    - cell [ref=f84e1566]
+                    - cell "6.4 ms" [ref=f84e1569]
+                  - row [ref=f84e1570]:
+                    - cell "msdb · log escritura 0.2 ms" [ref=f84e1571]:
+                      - generic "msdb · log" [ref=f84e1572]
+                      - generic [ref=f84e1573]: escritura 0.2 ms
+                    - cell [ref=f84e1574]
+                    - cell "3.0 ms" [ref=f84e1577]
+                  - row [ref=f84e1578]:
+                    - cell "master · datos escritura 1.1 ms" [ref=f84e1579]:
+                      - generic "master · datos" [ref=f84e1580]
+                      - generic [ref=f84e1581]: escritura 1.1 ms
+                    - cell [ref=f84e1582]
+                    - cell "1.4 ms" [ref=f84e1585]
+                  - row [ref=f84e1586]:
+                    - cell "tienda · datos escritura 0.6 ms" [ref=f84e1587]:
+                      - generic "tienda · datos" [ref=f84e1588]
+                      - generic [ref=f84e1589]: escritura 0.6 ms
+                    - cell [ref=f84e1590]
+                    - cell "1.3 ms" [ref=f84e1593]
+                  - row [ref=f84e1594]:
+                    - cell "msdb · datos escritura 1.5 ms" [ref=f84e1595]:
+                      - generic "msdb · datos" [ref=f84e1596]
+                      - generic [ref=f84e1597]: escritura 1.5 ms
+                    - cell [ref=f84e1598]
+                    - cell "1.3 ms" [ref=f84e1601]
+                  - row [ref=f84e1602]:
+                    - cell "tempdb · log escritura 6.2 ms" [ref=f84e1603]:
+                      - generic "tempdb · log" [ref=f84e1604]
+                      - generic [ref=f84e1605]: escritura 6.2 ms
+                    - cell [ref=f84e1606]
+                    - cell "1.3 ms" [ref=f84e1609]
+                  - row [ref=f84e1610]:
+                    - cell "tienda · log escritura 1.9 ms" [ref=f84e1611]:
+                      - generic "tienda · log" [ref=f84e1612]
+                      - generic [ref=f84e1613]: escritura 1.9 ms
+                    - cell [ref=f84e1614]
+                    - cell "1.1 ms" [ref=f84e1617]
+                  - row [ref=f84e1618]:
+                    - cell "model · log escritura 0.7 ms" [ref=f84e1619]:
+                      - generic "model · log" [ref=f84e1620]
+                      - generic [ref=f84e1621]: escritura 0.7 ms
+                    - cell [ref=f84e1622]
+                    - cell "0.7 ms" [ref=f84e1625]
+          - generic [ref=f84e1626]:
+            - generic [ref=f84e1627]:
+              - heading "Collector events" [level=2] [ref=f84e1628]
+              - link "see the engine log →" [ref=f84e1629] [cursor=pointer]:
+                - /url: /instances/6324/logs
+            - table [ref=f84e1630]:
+              - rowgroup [ref=f84e1631]:
+                - row [ref=f84e1632]:
+                  - cell "6:55:37 PM" [ref=f84e1633]
+                  - cell "security:coverage" [ref=f84e1634]
+                  - 'cell "1 check(s) could not run (insufficient privileges): mssql_force_encryption" [ref=f84e1636]'
+                - row [ref=f84e1637]:
+                  - cell "6:55:37 PM" [ref=f84e1638]
+                  - cell "security:cifrado" [ref=f84e1639]
+                  - cell "Hay conexiones sin cifrar ahora mismo" [ref=f84e1641]
+                - row [ref=f84e1642]:
+                  - cell "6:55:37 PM" [ref=f84e1643]
+                  - cell "security:autenticacion" [ref=f84e1644]
+                  - cell "La cuenta sa está habilitada" [ref=f84e1646]
+                - row [ref=f84e1647]:
+                  - cell "6:55:37 PM" [ref=f84e1648]
+                  - cell "security:privilegios" [ref=f84e1649]
+                  - cell "Los administradores del sistema son sysadmin" [ref=f84e1651]
+                - row [ref=f84e1652]:
+                  - cell "6:55:35 PM" [ref=f84e1653]
+                  - cell "inventory:licensing" [ref=f84e1654]
+                  - 'cell "Developer Edition (64-bit) edition: Developer: Enterprise features, free license, but production use is prohibited. Real workloads on this edition are a compliance violation." [ref=f84e1656]'
+                - row [ref=f84e1657]:
+                  - cell "6:55:35 PM" [ref=f84e1658]
+                  - cell "inventory:backups" [ref=f84e1659]
+                  - 'cell "FULL recovery model but no log backup for: model, tienda. The transaction log cannot truncate and will grow until the disk fills." [ref=f84e1661]'
+                - row [ref=f84e1662]:
+                  - cell "6:55:35 PM" [ref=f84e1663]
+                  - cell "inventory:backups" [ref=f84e1664]
+                  - 'cell "No full backup recorded for: master, model, msdb, tienda. If the server is lost, those databases are gone with it." [ref=f84e1666]'
+                - row [ref=f84e1667]:
+                  - cell "6:55:35 PM" [ref=f84e1668]
+                  - cell "inventory:settings" [ref=f84e1669]
+                  - 'cell "1 setting(s) have a configured value different from the one in use (min server memory (MB)): run RECONFIGURE or restart the service." [ref=f84e1671]'
+  - alert [ref=f84e1672]
+  - generic [aria-hidden] [ref=f84e1673]: 0.07/s

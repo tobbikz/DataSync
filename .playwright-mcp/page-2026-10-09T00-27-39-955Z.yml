@@ -1,0 +1,346 @@
+- generic [active] [ref=f15e1]:
+  - generic [ref=f15e2]:
+    - banner [ref=f15e3]:
+      - generic [ref=f15e5]:
+        - generic [ref=f15e6]:
+          - button "Open menu" [ref=f15e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f15e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f15e15]:
+              - generic [ref=f15e16]: Búho
+              - generic [ref=f15e17]: v1.6.0
+          - navigation "Product space" [ref=f15e18]:
+            - link "Databases" [ref=f15e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f15e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f15e21]:
+          - button "Admin" [ref=f15e23] [cursor=pointer]
+          - generic [ref=f15e26]:
+            - generic [aria-hidden] [ref=f15e28]: T
+            - button "Sign out" [ref=f15e30] [cursor=pointer]
+      - navigation "Sections" [ref=f15e31]:
+        - link "Add database" [ref=f15e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f15e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f15e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f15e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f15e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f15e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f15e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f15e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f15e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f15e41]:
+      - complementary [ref=f15e43]:
+        - generic [ref=f15e44]: Instances
+        - navigation [ref=f15e45]:
+          - generic [ref=f15e46]:
+            - generic [ref=f15e47]: untagged
+            - link "mssql-lab 0" [ref=f15e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f15e50]: mssql-lab
+              - generic [ref=f15e51]: "0"
+            - link "maria-1 49" [ref=f15e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f15e54]: maria-1
+              - generic [ref=f15e55]: "49"
+            - link "oracle-lab 71" [ref=f15e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f15e58]: oracle-lab
+              - generic [ref=f15e59]: "71"
+          - generic [ref=f15e60]:
+            - generic [ref=f15e61]: prod
+            - link "brain 99" [ref=f15e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f15e64]: brain
+              - generic [ref=f15e65]: "99"
+      - button "Close navigation"
+      - main [ref=f15e66]:
+        - generic [ref=f15e67]:
+          - generic [ref=f15e68]:
+            - link "Fleet" [ref=f15e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f15e71]:
+              - generic [ref=f15e72]: /
+              - link "oracle-lab" [ref=f15e73] [cursor=pointer]:
+                - /url: /instances/6338
+            - generic [ref=f15e74]:
+              - generic [ref=f15e75]: /
+              - generic [ref=f15e76]: Slow queries
+          - generic [ref=f15e77]:
+            - button "Pause auto-refresh" [ref=f15e78] [cursor=pointer]
+            - button "Refresh now" [ref=f15e82] [cursor=pointer]
+        - generic [ref=f15e86]:
+          - generic [ref=f15e87]:
+            - generic [ref=f15e88]:
+              - heading "Slow queries" [level=1] [ref=f15e89]
+              - paragraph [ref=f15e90]: Oracle · v$sql avg ≥1s · ≥1 s · last 6h
+            - generic [ref=f15e91]:
+              - link "1h" [ref=f15e92] [cursor=pointer]:
+                - /url: /instances/6338/slow-queries?w=1h
+              - link "6h" [ref=f15e93] [cursor=pointer]:
+                - /url: /instances/6338/slow-queries?w=6h
+              - link "24h" [ref=f15e94] [cursor=pointer]:
+                - /url: /instances/6338/slow-queries?w=24h
+          - navigation "Instance sections" [ref=f15e95]:
+            - group "On-call" [ref=f15e96]:
+              - link "Overview" [ref=f15e98] [cursor=pointer]:
+                - /url: /instances/6338
+              - link "Analysis" [ref=f15e99] [cursor=pointer]:
+                - /url: /instances/6338/analysis
+              - link "Sessions" [ref=f15e100] [cursor=pointer]:
+                - /url: /instances/6338/sessions
+              - link "Locks" [ref=f15e101] [cursor=pointer]:
+                - /url: /instances/6338/locks
+              - link "Replication" [ref=f15e102] [cursor=pointer]:
+                - /url: /instances/6338/replication
+              - link "Log" [ref=f15e103] [cursor=pointer]:
+                - /url: /instances/6338/logs
+            - group "Workload" [ref=f15e104]:
+              - link "Queries" [ref=f15e106] [cursor=pointer]:
+                - /url: /instances/6338/queries
+              - link "Slow queries" [ref=f15e107] [cursor=pointer]:
+                - /url: /instances/6338/slow-queries
+              - link "Indexes" [ref=f15e108] [cursor=pointer]:
+                - /url: /instances/6338/indexes
+            - group "Model" [ref=f15e109]:
+              - link "Flow" [ref=f15e111] [cursor=pointer]:
+                - /url: /instances/6338/flow
+              - link "ORM" [ref=f15e112] [cursor=pointer]:
+                - /url: /instances/6338/orm
+            - group "Storage" [ref=f15e113]:
+              - link "Capacity" [ref=f15e115] [cursor=pointer]:
+                - /url: /instances/6338/capacity
+              - link "Host" [ref=f15e116] [cursor=pointer]:
+                - /url: /instances/6338/host
+              - link "Backups" [ref=f15e117] [cursor=pointer]:
+                - /url: /instances/6338/backups
+              - link "Inventory" [ref=f15e118] [cursor=pointer]:
+                - /url: /instances/6338/inventory
+          - generic [ref=f15e119]:
+            - generic [ref=f15e120]:
+              - generic [ref=f15e121]: Distinct slow SQL
+              - generic [ref=f15e122]: "3"
+              - generic [ref=f15e123]: in 6h
+            - generic [ref=f15e124]:
+              - generic [ref=f15e125]: Events
+              - generic [ref=f15e126]: "24"
+              - generic [ref=f15e127]: captured completions / peaks
+            - generic [ref=f15e128]:
+              - generic [ref=f15e129]: Worst duration
+              - generic [ref=f15e130]: 2s
+            - generic [ref=f15e131]:
+              - generic [ref=f15e132]: Sources
+              - generic [ref=f15e133]: digest:24
+              - generic [ref=f15e134]: digest · slow_log · processlist
+          - generic [ref=f15e135]:
+            - generic [ref=f15e136]:
+              - generic [ref=f15e137]:
+                - generic [ref=f15e138]: Top slow by max duration
+                - generic [ref=f15e139]: statement_slow_events
+              - table [ref=f15e140]:
+                - rowgroup [ref=f15e145]:
+                  - row [ref=f15e146]:
+                    - cell "select c.owner as from_schema, c.table_name as from_table, … BUHO · digest" [ref=f15e147]:
+                      - generic "select c.owner as from_schema, c.table_name as from_table, …" [ref=f15e148]
+                      - generic [ref=f15e149]: BUHO · digest
+                    - cell [ref=f15e150]
+                    - cell "2.73 s" [ref=f15e153]
+                  - row [ref=f15e154]:
+                    - cell "select * from ( select t.owner as sch, t.table_name as tbl, n… BUHO · digest" [ref=f15e155]:
+                      - generic "select * from ( select t.owner as sch, t.table_name as tbl, n…" [ref=f15e156]
+                      - generic [ref=f15e157]: BUHO · digest
+                    - cell [ref=f15e158]
+                    - cell "1.28 s" [ref=f15e161]
+                  - row [ref=f15e162]:
+                    - cell "select * from ( select t.owner as sch, t.table_name as tbl, nvl(t.… BUHO · digest" [ref=f15e163]:
+                      - generic "select * from ( select t.owner as sch, t.table_name as tbl, nvl(t.…" [ref=f15e164]
+                      - generic [ref=f15e165]: BUHO · digest
+                    - cell [ref=f15e166]
+                    - cell "1.20 s" [ref=f15e169]
+            - generic [ref=f15e170]:
+              - generic [ref=f15e171]:
+                - generic [ref=f15e172]: Slow queries /s & digests
+                - generic [ref=f15e173]: 6h · SLOW_QUERIES + digest count
+              - generic [ref=f15e176]:
+                - list [ref=f15e178]:
+                  - listitem [ref=f15e179]:
+                    - img "Slow digests legend icon" [ref=f15e180]
+                    - text: Slow digests
+                  - listitem [ref=f15e181]:
+                    - img "Slow/s legend icon" [ref=f15e182]
+                    - text: Slow/s
+                - application [ref=f15e183]:
+                  - generic [ref=f15e198]:
+                    - generic [ref=f15e199]:
+                      - generic [ref=f15e200]: 18:00
+                      - generic [ref=f15e202]: 18:05
+                      - generic [ref=f15e204]: 18:10
+                      - generic [ref=f15e206]: 18:15
+                      - generic [ref=f15e208]: 18:20
+                      - generic [ref=f15e210]: 18:25
+                    - generic [ref=f15e212]:
+                      - generic [ref=f15e213]: "0"
+                      - generic [ref=f15e215]: "0.5"
+                      - generic [ref=f15e217]: "1"
+                      - generic [ref=f15e219]: "1.5"
+                      - generic [ref=f15e221]: "2"
+          - generic [ref=f15e223]:
+            - generic [ref=f15e224]: Top slow statements
+            - table [ref=f15e226]:
+              - rowgroup [ref=f15e227]:
+                - row [ref=f15e228]:
+                  - columnheader "Query" [ref=f15e229]
+                  - columnheader "Database" [ref=f15e230]
+                  - columnheader "Sources" [ref=f15e231]
+                  - columnheader "Events" [ref=f15e232]
+                  - columnheader "Max" [ref=f15e233]
+                  - columnheader "Avg" [ref=f15e234]
+              - rowgroup [ref=f15e235]:
+                - row [ref=f15e236]:
+                  - cell [ref=f15e237]:
+                    - link "select c.owner as from_schema, c.table_name as from_table, r.owner as to_schema, r.table_name as to_table from al…" [ref=f15e238] [cursor=pointer]:
+                      - /url: /instances/6338/queries/7017539295423037068
+                  - cell "BUHO" [ref=f15e239]
+                  - cell "digest" [ref=f15e240]
+                  - cell "4" [ref=f15e241]
+                  - cell "2.731 s" [ref=f15e242]
+                  - cell "1.936 s" [ref=f15e243]
+                - row [ref=f15e244]:
+                  - cell [ref=f15e245]:
+                    - link "select * from ( select t.owner as sch, t.table_name as tbl, nvl(t.num_rows, 0) as num_rows from all_tables t where t.owner not in ( …" [ref=f15e246] [cursor=pointer]:
+                      - /url: /instances/6338/queries/6531935047755951222
+                  - cell "BUHO" [ref=f15e247]
+                  - cell "digest" [ref=f15e248]
+                  - cell "9" [ref=f15e249]
+                  - cell "1.284 s" [ref=f15e250]
+                  - cell "1.284 s" [ref=f15e251]
+                - row [ref=f15e252]:
+                  - cell [ref=f15e253]:
+                    - link "select * from ( select t.owner as sch, t.table_name as tbl, nvl(t.num_rows, 0) as num_rows from all_tables t where t.owner not in ('SYS','S…" [ref=f15e254] [cursor=pointer]:
+                      - /url: /instances/6338/queries/7204750109323991659
+                  - cell "BUHO" [ref=f15e255]
+                  - cell "digest" [ref=f15e256]
+                  - cell "11" [ref=f15e257]
+                  - cell "1.204 s" [ref=f15e258]
+                  - cell "1.204 s" [ref=f15e259]
+          - generic [ref=f15e260]:
+            - generic [ref=f15e261]:
+              - generic [ref=f15e262]: Slow events · 24
+              - generic [ref=f15e263]: duration ≥ 1s
+            - table [ref=f15e264]:
+              - rowgroup [ref=f15e265]:
+                - row [ref=f15e266]:
+                  - columnheader "When" [ref=f15e267]
+                  - columnheader "Source" [ref=f15e268]
+                  - columnheader "Query" [ref=f15e269]
+                  - columnheader "Database" [ref=f15e270]
+                  - columnheader "Duration" [ref=f15e271]
+                  - columnheader "Rows exam." [ref=f15e272]
+              - rowgroup [ref=f15e273]:
+                - row [ref=f15e274]:
+                  - cell "36s ago" [ref=f15e275]
+                  - cell "digest" [ref=f15e276]
+                  - cell [ref=f15e278]:
+                    - link "select * from ( select t.owner as sch, t.table_name as tbl, nvl(t.num_rows, 0) as num_rows from all_t…" [ref=f15e279] [cursor=pointer]:
+                      - /url: /instances/6338/queries/6531935047755951222
+                  - cell "BUHO" [ref=f15e280]
+                  - cell "1.284 s" [ref=f15e281]
+                  - cell "4,006" [ref=f15e282]
+                - row [ref=f15e283]:
+                  - cell "1m ago" [ref=f15e284]
+                  - cell "digest" [ref=f15e285]
+                  - cell [ref=f15e287]:
+                    - link "select * from ( select t.owner as sch, t.table_name as tbl, nvl(t.num_rows, 0) as num_rows from all_t…" [ref=f15e288] [cursor=pointer]:
+                      - /url: /instances/6338/queries/6531935047755951222
+                  - cell "BUHO" [ref=f15e289]
+                  - cell "1.284 s" [ref=f15e290]
+                  - cell "4,006" [ref=f15e291]
+                - row [ref=f15e292]:
+                  - cell "2m ago" [ref=f15e293]
+                  - cell "digest" [ref=f15e294]
+                  - cell [ref=f15e296]:
+                    - link "select * from ( select t.owner as sch, t.table_name as tbl, nvl(t.num_rows, 0) as num_rows from all_t…" [ref=f15e297] [cursor=pointer]:
+                      - /url: /instances/6338/queries/6531935047755951222
+                  - cell "BUHO" [ref=f15e298]
+                  - cell "1.284 s" [ref=f15e299]
+                  - cell "4,006" [ref=f15e300]
+                - row [ref=f15e301]:
+                  - cell "3m ago" [ref=f15e302]
+                  - cell "digest" [ref=f15e303]
+                  - cell [ref=f15e305]:
+                    - link "select * from ( select t.owner as sch, t.table_name as tbl, nvl(t.num_rows, 0) as num_rows from all_t…" [ref=f15e306] [cursor=pointer]:
+                      - /url: /instances/6338/queries/6531935047755951222
+                  - cell "BUHO" [ref=f15e307]
+                  - cell "1.284 s" [ref=f15e308]
+                  - cell "4,006" [ref=f15e309]
+                - row [ref=f15e310]:
+                  - cell "4m ago" [ref=f15e311]
+                  - cell "digest" [ref=f15e312]
+                  - cell [ref=f15e314]:
+                    - link "select * from ( select t.owner as sch, t.table_name as tbl, nvl(t.num_rows, 0) as num_rows from all_t…" [ref=f15e315] [cursor=pointer]:
+                      - /url: /instances/6338/queries/6531935047755951222
+                  - cell "BUHO" [ref=f15e316]
+                  - cell "1.284 s" [ref=f15e317]
+                  - cell "4,006" [ref=f15e318]
+                - row [ref=f15e319]:
+                  - cell "5m ago" [ref=f15e320]
+                  - cell "digest" [ref=f15e321]
+                  - cell [ref=f15e323]:
+                    - link "select * from ( select t.owner as sch, t.table_name as tbl, nvl(t.num_rows, 0) as num_rows from all_t…" [ref=f15e324] [cursor=pointer]:
+                      - /url: /instances/6338/queries/6531935047755951222
+                  - cell "BUHO" [ref=f15e325]
+                  - cell "1.284 s" [ref=f15e326]
+                  - cell "4,006" [ref=f15e327]
+                - row [ref=f15e328]:
+                  - cell "6m ago" [ref=f15e329]
+                  - cell "digest" [ref=f15e330]
+                  - cell [ref=f15e332]:
+                    - link "select * from ( select t.owner as sch, t.table_name as tbl, nvl(t.num_rows, 0) as num_rows from all_t…" [ref=f15e333] [cursor=pointer]:
+                      - /url: /instances/6338/queries/6531935047755951222
+                  - cell "BUHO" [ref=f15e334]
+                  - cell "1.284 s" [ref=f15e335]
+                  - cell "4,006" [ref=f15e336]
+                - row [ref=f15e337]:
+                  - cell "7m ago" [ref=f15e338]
+                  - cell "digest" [ref=f15e339]
+                  - cell [ref=f15e341]:
+                    - link "select * from ( select t.owner as sch, t.table_name as tbl, nvl(t.num_rows, 0) as num_rows from all_t…" [ref=f15e342] [cursor=pointer]:
+                      - /url: /instances/6338/queries/6531935047755951222
+                  - cell "BUHO" [ref=f15e343]
+                  - cell "1.284 s" [ref=f15e344]
+                  - cell "4,006" [ref=f15e345]
+                - row [ref=f15e346]:
+                  - cell "8m ago" [ref=f15e347]
+                  - cell "digest" [ref=f15e348]
+                  - cell [ref=f15e350]:
+                    - link "select * from ( select t.owner as sch, t.table_name as tbl, nvl(t.num_rows, 0) as num_rows from all_t…" [ref=f15e351] [cursor=pointer]:
+                      - /url: /instances/6338/queries/6531935047755951222
+                  - cell "BUHO" [ref=f15e352]
+                  - cell "1.284 s" [ref=f15e353]
+                  - cell "4,006" [ref=f15e354]
+                - row [ref=f15e355]:
+                  - cell "11m ago" [ref=f15e356]
+                  - cell "digest" [ref=f15e357]
+                  - cell [ref=f15e359]:
+                    - link "select * from ( select t.owner as sch, t.table_name as tbl, nvl(t.num_rows, 0) as num_rows from all_tables…" [ref=f15e360] [cursor=pointer]:
+                      - /url: /instances/6338/queries/7204750109323991659
+                  - cell "BUHO" [ref=f15e361]
+                  - cell "1.204 s" [ref=f15e362]
+                  - cell "19,429" [ref=f15e363]
+            - generic [ref=f15e364]:
+              - generic [ref=f15e365]: 1–10 of 24
+              - generic [ref=f15e366]:
+                - button "Prev" [disabled] [ref=f15e367]
+                - generic [ref=f15e368]: 1/3
+                - button "Next" [ref=f15e369] [cursor=pointer]
+  - alert [ref=f15e370]
+  - generic [aria-hidden] [ref=f15e371]: "0"

@@ -1,0 +1,277 @@
+- generic [active] [ref=f177e1]:
+  - generic [ref=f177e2]:
+    - banner [ref=f177e3]:
+      - generic [ref=f177e5]:
+        - generic [ref=f177e6]:
+          - button "Open menu" [ref=f177e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f177e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f177e15]:
+              - generic [ref=f177e16]: Búho
+              - generic [ref=f177e17]: v1.6.0
+          - navigation "Product space" [ref=f177e18]:
+            - link "Databases" [ref=f177e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f177e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f177e21]:
+          - button "Admin" [ref=f177e23] [cursor=pointer]
+          - generic [ref=f177e26]:
+            - generic [aria-hidden] [ref=f177e28]: T
+            - button "Sign out" [ref=f177e30] [cursor=pointer]
+      - navigation "Sections" [ref=f177e31]:
+        - link "Add database" [ref=f177e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f177e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f177e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f177e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f177e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f177e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f177e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f177e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f177e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f177e41]:
+      - complementary [ref=f177e43]:
+        - generic [ref=f177e44]: Instances
+        - navigation [ref=f177e45]:
+          - generic [ref=f177e46]:
+            - generic [ref=f177e47]: untagged
+            - link "mssql-lab 0" [ref=f177e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f177e50]: mssql-lab
+              - generic [ref=f177e51]: "0"
+            - link "maria-1 49" [ref=f177e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f177e54]: maria-1
+              - generic [ref=f177e55]: "49"
+            - link "oracle-lab 71" [ref=f177e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f177e58]: oracle-lab
+              - generic [ref=f177e59]: "71"
+          - generic [ref=f177e60]:
+            - generic [ref=f177e61]: prod
+            - link "brain 99" [ref=f177e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f177e64]: brain
+              - generic [ref=f177e65]: "99"
+      - button "Close navigation"
+      - main [ref=f177e66]:
+        - generic [ref=f177e67]:
+          - generic [ref=f177e68]:
+            - link "Fleet" [ref=f177e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f177e71]:
+              - generic [ref=f177e72]: /
+              - link "mssql-lab" [ref=f177e73] [cursor=pointer]:
+                - /url: /instances/6324
+            - generic [ref=f177e74]:
+              - generic [ref=f177e75]: /
+              - generic [ref=f177e76]: Log
+          - generic [ref=f177e77]:
+            - button "Pause auto-refresh" [ref=f177e78] [cursor=pointer]
+            - button "Refresh now" [ref=f177e82] [cursor=pointer]
+        - generic [ref=f177e86]:
+          - generic [ref=f177e88]:
+            - heading "Log · mssql-lab" [level=1] [ref=f177e89]
+            - paragraph [ref=f177e90]: "What no statistics view shows: the full report of each deadlock with the two queries that crossed, and the errors the application saw. Grouped by message, because a hundred errors from the same insert are one problem, not a hundred."
+          - navigation "Instance sections" [ref=f177e91]:
+            - group "On-call" [ref=f177e92]:
+              - link "Overview" [ref=f177e94] [cursor=pointer]:
+                - /url: /instances/6324
+              - link "Analysis" [ref=f177e95] [cursor=pointer]:
+                - /url: /instances/6324/analysis
+              - link "Sessions" [ref=f177e96] [cursor=pointer]:
+                - /url: /instances/6324/sessions
+              - link "Locks" [ref=f177e97] [cursor=pointer]:
+                - /url: /instances/6324/locks
+              - link "Replication" [ref=f177e98] [cursor=pointer]:
+                - /url: /instances/6324/replication
+              - link "Log" [ref=f177e99] [cursor=pointer]:
+                - /url: /instances/6324/logs
+            - group "Workload" [ref=f177e100]:
+              - link "Queries" [ref=f177e102] [cursor=pointer]:
+                - /url: /instances/6324/queries
+              - link "Procedures" [ref=f177e103] [cursor=pointer]:
+                - /url: /instances/6324/procedures
+              - link "Indexes" [ref=f177e104] [cursor=pointer]:
+                - /url: /instances/6324/indexes
+            - group "Model" [ref=f177e105]:
+              - link "Flow" [ref=f177e107] [cursor=pointer]:
+                - /url: /instances/6324/flow
+              - link "ORM" [ref=f177e108] [cursor=pointer]:
+                - /url: /instances/6324/orm
+            - group "Storage" [ref=f177e109]:
+              - link "Maintenance" [ref=f177e111] [cursor=pointer]:
+                - /url: /instances/6324/vacuum
+              - link "Capacity" [ref=f177e112] [cursor=pointer]:
+                - /url: /instances/6324/capacity
+              - link "Host" [ref=f177e113] [cursor=pointer]:
+                - /url: /instances/6324/host
+              - link "Backups" [ref=f177e114] [cursor=pointer]:
+                - /url: /instances/6324/backups
+              - link "Inventory" [ref=f177e115] [cursor=pointer]:
+                - /url: /instances/6324/inventory
+          - generic [ref=f177e116]:
+            - generic [ref=f177e117]:
+              - generic [ref=f177e118]: Fatales
+              - generic [ref=f177e119]: "0"
+              - generic [ref=f177e120]: session terminated by the server
+            - generic [ref=f177e121]:
+              - generic [ref=f177e122]: Errors
+              - generic [ref=f177e123]: "1"
+              - generic [ref=f177e124]: failures the application saw
+            - generic [ref=f177e125]:
+              - generic [ref=f177e126]: Deadlocks
+              - generic [ref=f177e127]: "0"
+              - generic [ref=f177e128]: none in the window
+            - generic [ref=f177e129]:
+              - generic [ref=f177e130]: Canceladas
+              - generic [ref=f177e131]: "0"
+              - generic [ref=f177e132]: by timeout or intervention
+            - generic [ref=f177e133]:
+              - generic [ref=f177e134]: Lock waits
+              - generic [ref=f177e135]: "0"
+              - generic [ref=f177e136]: requires log_lock_waits
+            - generic [ref=f177e137]:
+              - generic [ref=f177e138]: Entries read
+              - generic [ref=f177e139]: "222"
+              - generic [ref=f177e140]: errorlog y system_health
+          - generic [ref=f177e141]:
+            - generic [ref=f177e142]: Window
+            - link "6 h" [ref=f177e143] [cursor=pointer]:
+              - /url: /instances/6324/logs?window=6&tipo=todo
+            - link "24 h" [ref=f177e144] [cursor=pointer]:
+              - /url: /instances/6324/logs?window=24&tipo=todo
+            - link "3 d" [ref=f177e145] [cursor=pointer]:
+              - /url: /instances/6324/logs?window=72&tipo=todo
+            - link "7 d" [ref=f177e146] [cursor=pointer]:
+              - /url: /instances/6324/logs?window=168&tipo=todo
+            - generic [ref=f177e147]: Tipo
+            - link "Fallas" [ref=f177e148] [cursor=pointer]:
+              - /url: /instances/6324/logs?window=24&tipo=fallas
+            - link "Deadlocks and locks" [ref=f177e149] [cursor=pointer]:
+              - /url: /instances/6324/logs?window=24&tipo=deadlocks
+            - link "Connections" [ref=f177e150] [cursor=pointer]:
+              - /url: /instances/6324/logs?window=24&tipo=connections
+            - link "Mantenimiento" [ref=f177e151] [cursor=pointer]:
+              - /url: /instances/6324/logs?window=24&tipo=mantenimiento
+            - link "Todo" [ref=f177e152] [cursor=pointer]:
+              - /url: /instances/6324/logs?window=24&tipo=todo
+          - generic [ref=f177e153]:
+            - generic [ref=f177e154]:
+              - generic [ref=f177e155]: Failures over time
+              - generic [ref=f177e156]: window 24 h
+            - generic [ref=f177e159]:
+              - list [ref=f177e161]:
+                - listitem [ref=f177e162]:
+                  - img "Canceladas legend icon" [ref=f177e163]
+                  - text: Canceladas
+                - listitem [ref=f177e164]:
+                  - img "Deadlocks legend icon" [ref=f177e165]
+                  - text: Deadlocks
+                - listitem [ref=f177e166]:
+                  - img "Errors legend icon" [ref=f177e167]
+                  - text: Errors
+                - listitem [ref=f177e168]:
+                  - img "Fatales legend icon" [ref=f177e169]
+                  - text: Fatales
+              - application [ref=f177e170]:
+                - generic [ref=f177e185]:
+                  - generic [ref=f177e186]:
+                    - generic [ref=f177e187]: 19:45
+                    - generic [ref=f177e189]: 22:15
+                    - generic [ref=f177e191]: 00:45
+                    - generic [ref=f177e193]: 03:15
+                    - generic [ref=f177e195]: 05:45
+                    - generic [ref=f177e197]: 08:15
+                    - generic [ref=f177e199]: 10:45
+                    - generic [ref=f177e201]: 13:15
+                    - generic [ref=f177e203]: 15:45
+                    - generic [ref=f177e205]: 18:30
+                  - generic [ref=f177e207]:
+                    - generic [ref=f177e208]: "0"
+                    - generic [ref=f177e210]: "0.25"
+                    - generic [ref=f177e212]: "0.5"
+                    - generic [ref=f177e214]: "0.75"
+                    - generic [ref=f177e216]: "1"
+          - generic [ref=f177e218]:
+            - generic [ref=f177e219]:
+              - generic [ref=f177e220]: Todo agrupadas · 60
+              - generic [ref=f177e221]: most repeated first
+            - generic [ref=f177e222]:
+              - group [ref=f177e223]:
+                - generic "Other 126× Database 'msdb' running the upgrade step from version 956 to version 957. 38m ago" [ref=f177e224] [cursor=pointer]:
+                  - generic [ref=f177e225]: Other
+                  - generic [ref=f177e226]: 126×
+                  - generic [ref=f177e227]: Database 'msdb' running the upgrade step from version 956 to version 957.
+                  - generic [ref=f177e228]: 38m ago
+              - group [ref=f177e229]:
+                - 'generic "Other 8× [5]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0 38m ago" [ref=f177e230] [cursor=pointer]':
+                  - generic [ref=f177e231]: Other
+                  - generic [ref=f177e232]: 8×
+                  - generic [ref=f177e233]: "[5]. Feature Status: PVS: 0. CTR: 0. ConcurrentPFSUpdate: 1. ConcurrentGAMUpdate: 1. ConcurrentSGAMUpdate: 1, CleanupUnderUserTransaction: 0. TranLevelPVS: 0"
+                  - generic [ref=f177e234]: 38m ago
+              - group [ref=f177e235]:
+                - generic "Other 8× Starting up database 'tienda'. 38m ago" [ref=f177e236] [cursor=pointer]:
+                  - generic [ref=f177e237]: Other
+                  - generic [ref=f177e238]: 8×
+                  - generic [ref=f177e239]: Starting up database 'tienda'.
+                  - generic [ref=f177e240]: 38m ago
+              - group [ref=f177e241]:
+                - generic "Other 5× Converting database 'msdb' from version 927 to the current version 957. 38m ago" [ref=f177e242] [cursor=pointer]:
+                  - generic [ref=f177e243]: Other
+                  - generic [ref=f177e244]: 5×
+                  - generic [ref=f177e245]: Converting database 'msdb' from version 927 to the current version 957.
+                  - generic [ref=f177e246]: 38m ago
+              - group [ref=f177e247]:
+                - generic "Other 2× Using 'xplog70.dll' version '2022.160.4295' to execute extended stored procedure 'xp_msver'. This is an informational message only; no user action is required. 31m ago" [ref=f177e248] [cursor=pointer]:
+                  - generic [ref=f177e249]: Other
+                  - generic [ref=f177e250]: 2×
+                  - generic [ref=f177e251]: Using 'xplog70.dll' version '2022.160.4295' to execute extended stored procedure 'xp_msver'. This is an informational message only; no user action is required.
+                  - generic [ref=f177e252]: 31m ago
+              - group [ref=f177e253]:
+                - generic "Other 2× Attempting to load library 'xplog70.dll' into memory. This is an informational message only. No user action is required. 31m ago" [ref=f177e254] [cursor=pointer]:
+                  - generic [ref=f177e255]: Other
+                  - generic [ref=f177e256]: 2×
+                  - generic [ref=f177e257]: Attempting to load library 'xplog70.dll' into memory. This is an informational message only. No user action is required.
+                  - generic [ref=f177e258]: 31m ago
+              - group [ref=f177e259]:
+                - generic "Other 2× The tempdb database has 8 data file(s). 38m ago" [ref=f177e260] [cursor=pointer]:
+                  - generic [ref=f177e261]: Other
+                  - generic [ref=f177e262]: 2×
+                  - generic [ref=f177e263]: The tempdb database has 8 data file(s).
+                  - generic [ref=f177e264]: 38m ago
+              - group [ref=f177e265]:
+                - generic "Other 2× Server is listening on [ 127.0.0.1 <ipv4> 1431] accept sockets 1. 38m ago" [ref=f177e266] [cursor=pointer]:
+                  - generic [ref=f177e267]: Other
+                  - generic [ref=f177e268]: 2×
+                  - generic [ref=f177e269]: Server is listening on [ 127.0.0.1 <ipv4> 1431] accept sockets 1.
+                  - generic [ref=f177e270]: 38m ago
+              - group [ref=f177e271]:
+                - generic "Other 2× Server is listening on [ ::1 <ipv6> 1431] accept sockets 1. 38m ago" [ref=f177e272] [cursor=pointer]:
+                  - generic [ref=f177e273]: Other
+                  - generic [ref=f177e274]: 2×
+                  - generic [ref=f177e275]: Server is listening on [ ::1 <ipv6> 1431] accept sockets 1.
+                  - generic [ref=f177e276]: 38m ago
+              - group [ref=f177e277]:
+                - generic "Other 1× Using 'dbghelp.dll' version '4.0.5' 30m ago" [ref=f177e278] [cursor=pointer]:
+                  - generic [ref=f177e279]: Other
+                  - generic [ref=f177e280]: 1×
+                  - generic [ref=f177e281]: Using 'dbghelp.dll' version '4.0.5'
+                  - generic [ref=f177e282]: 30m ago
+            - generic [ref=f177e283]:
+              - generic [ref=f177e284]: 1–10 of 60
+              - generic [ref=f177e285]:
+                - button "Prev" [disabled] [ref=f177e286]
+                - generic [ref=f177e287]: 1/6
+                - button "Next" [ref=f177e288] [cursor=pointer]
+  - alert [ref=f177e289]
+  - generic [aria-hidden] [ref=f177e290]: "0"

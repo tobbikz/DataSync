@@ -1,0 +1,279 @@
+- generic [active] [ref=f27e1]:
+  - generic [ref=f27e2]:
+    - banner [ref=f27e3]:
+      - generic [ref=f27e5]:
+        - generic [ref=f27e6]:
+          - button "Open menu" [ref=f27e7] [cursor=pointer]
+          - link "Búho v1.6.1" [ref=f27e11] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f27e15]:
+              - generic [ref=f27e16]: Búho
+              - generic [ref=f27e17]: v1.6.1
+          - navigation "Product space" [ref=f27e18]:
+            - link "Databases" [ref=f27e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f27e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f27e21]:
+          - button "Admin" [ref=f27e23] [cursor=pointer]
+          - generic [ref=f27e26]:
+            - generic [aria-hidden] [ref=f27e28]: S
+            - button "Sign out" [ref=f27e30] [cursor=pointer]
+      - navigation "Sections" [ref=f27e31]:
+        - link "Services" [ref=f27e32] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f27e33] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f27e34] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f27e35] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f27e36] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f27e37] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=f27e38] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=f27e39] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f27e40]:
+      - complementary [ref=f27e42]:
+        - generic [ref=f27e43]: Observability
+        - navigation "Observability navigation" [ref=f27e44]:
+          - link "Services" [ref=f27e45] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f27e47] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f27e49] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f27e51] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f27e53] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f27e55] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=f27e57] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=f27e59] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f27e61]:
+            - generic [ref=f27e62]: Security
+            - link "Dashboards" [ref=f27e63] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=f27e65] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=f27e67] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=f27e69] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=f27e71] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=f27e73] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=f27e75]: Ops
+          - link "App alerts" [ref=f27e76] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f27e78] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f27e80] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "Probe RPO" [ref=f27e82] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f27e84]: Views
+          - link "Service map" [ref=f27e85] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=f27e87] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f27e89]: Services (probes)
+        - navigation [ref=f27e90]:
+          - link "buho-console 100" [ref=f27e91] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f27e93]: buho-console
+            - generic [ref=f27e94]: "100"
+          - link "httpbin-probe 100" [ref=f27e95] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=f27e97]: httpbin-probe
+            - generic [ref=f27e98]: "100"
+          - link "orders-api 100" [ref=f27e99] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f27e101]: orders-api
+            - generic [ref=f27e102]: "100"
+      - main [ref=f27e103]:
+        - generic [ref=f27e104]:
+          - generic [ref=f27e105]:
+            - generic [ref=f27e106]:
+              - paragraph [ref=f27e107]: Observability · Services
+              - heading "Services" [level=1] [ref=f27e108]
+              - paragraph [ref=f27e109]:
+                - text: Fleet health · APM + Probes · DBs in
+                - link "Databases" [ref=f27e110] [cursor=pointer]:
+                  - /url: /
+            - generic [ref=f27e111]:
+              - link "Add APM" [ref=f27e112] [cursor=pointer]:
+                - /url: /observability/apm/setup
+              - link "Add probe" [ref=f27e113] [cursor=pointer]:
+                - /url: /observability/synthetics
+          - generic [ref=f27e114]:
+            - generic [ref=f27e115]:
+              - generic [ref=f27e116]: Services
+              - generic [ref=f27e117]: "4"
+              - generic [ref=f27e118]: unified fleet
+            - generic [ref=f27e119]:
+              - generic [ref=f27e120]: With traces
+              - generic [ref=f27e121]: "3"
+              - generic [ref=f27e122]: OTLP · last 1h
+            - generic [ref=f27e123]:
+              - generic [ref=f27e124]: With probe
+              - generic [ref=f27e125]: "3"
+              - generic [ref=f27e126]: 3 with both
+            - generic [ref=f27e127]:
+              - generic [ref=f27e128]: Needs attention
+              - generic [ref=f27e129]: "1"
+              - generic [ref=f27e130]: errors / down / slow
+          - generic [ref=f27e131]:
+            - link "All4" [ref=f27e132] [cursor=pointer]:
+              - /url: /observability/services
+            - link "APM4" [ref=f27e133] [cursor=pointer]:
+              - /url: /observability/services?lens=apm
+            - link "PROBES3" [ref=f27e134] [cursor=pointer]:
+              - /url: /observability/services?lens=probes
+          - generic [ref=f27e135]:
+            - generic [ref=f27e136]:
+              - generic [ref=f27e137]: Services
+              - generic [ref=f27e138]:
+                - textbox "Search services" [ref=f27e140]:
+                  - /placeholder: Search services…
+                - combobox "Filter by status" [ref=f27e141] [cursor=pointer]:
+                  - 'option "Status: All" [selected]'
+                  - option "OK"
+                  - option "Degraded"
+                  - option "Down / failing"
+                - combobox "Filter by tag" [ref=f27e142] [cursor=pointer]:
+                  - 'option "Tag: All" [selected]'
+            - table [ref=f27e144]:
+              - rowgroup [ref=f27e145]:
+                - row [ref=f27e146]:
+                  - columnheader "Actions" [ref=f27e147]
+                  - columnheader "Service" [ref=f27e148]
+                  - columnheader "Status" [ref=f27e149]
+                  - columnheader "Tags" [ref=f27e150]
+                  - columnheader "Typical" [ref=f27e151]
+                  - columnheader "Worst" [ref=f27e152]
+                  - columnheader "Best" [ref=f27e153]
+                  - columnheader "Latency trend" [ref=f27e154]
+                  - columnheader "Health" [ref=f27e155]
+                  - columnheader "Volume" [ref=f27e156]
+                  - columnheader "Score" [ref=f27e157]
+              - rowgroup [ref=f27e158]:
+                - row [ref=f27e159]:
+                  - cell [ref=f27e160]:
+                    - button "Actions for buho-console" [ref=f27e162] [cursor=pointer]: ⋯
+                  - cell [ref=f27e163]:
+                    - generic [ref=f27e164]:
+                      - link "buho-console" [ref=f27e165] [cursor=pointer]:
+                        - /url: /observability/services/buho-console
+                      - link "Open Traces for buho-console" [ref=f27e166] [cursor=pointer]:
+                        - /url: /observability/services/buho-console?tab=traces
+                        - text: Traces
+                  - cell "up" [ref=f27e167]
+                  - cell [ref=f27e169]:
+                    - generic [ref=f27e171]:
+                      - textbox "Add tag to buho-console" [ref=f27e172]:
+                        - /placeholder: add tag
+                      - button "+" [disabled] [ref=f27e173]
+                  - cell "15ms" [ref=f27e174]
+                  - cell "116ms" [ref=f27e175]
+                  - cell "0.0ms" [ref=f27e176]
+                  - cell [ref=f27e177]:
+                    - img "buho-console latency (avg ms / 5m)" [ref=f27e178]
+                  - cell "5% errors" [ref=f27e182]
+                  - cell [ref=f27e184]:
+                    - link "6681 traces for buho-console" [ref=f27e185] [cursor=pointer]:
+                      - /url: /observability/services/buho-console?tab=traces
+                      - text: "6681"
+                      - generic [ref=f27e186]: traces
+                  - cell "95" [ref=f27e187]
+                - row [ref=f27e188]:
+                  - cell [ref=f27e189]:
+                    - button "Actions for httpbin-probe" [ref=f27e191] [cursor=pointer]: ⋯
+                  - cell [ref=f27e192]:
+                    - generic [ref=f27e193]:
+                      - link "httpbin-probe" [ref=f27e194] [cursor=pointer]:
+                        - /url: /observability/services/httpbin-probe
+                      - link "Open Traces for httpbin-probe" [ref=f27e195] [cursor=pointer]:
+                        - /url: /observability/services/httpbin-probe?tab=traces
+                        - text: Traces
+                  - cell "up" [ref=f27e196]
+                  - cell [ref=f27e198]:
+                    - generic [ref=f27e200]:
+                      - textbox "Add tag to httpbin-probe" [ref=f27e201]:
+                        - /placeholder: add tag
+                      - button "+" [disabled] [ref=f27e202]
+                  - cell "240ms" [ref=f27e203]
+                  - cell "420ms" [ref=f27e204]
+                  - cell "95ms" [ref=f27e205]
+                  - cell [ref=f27e206]:
+                    - img "httpbin-probe latency (avg ms / 5m)" [ref=f27e207]
+                  - cell "0.0% errors" [ref=f27e211]
+                  - cell [ref=f27e213]:
+                    - link "5 traces for httpbin-probe" [ref=f27e214] [cursor=pointer]:
+                      - /url: /observability/services/httpbin-probe?tab=traces
+                      - text: "5"
+                      - generic [ref=f27e215]: traces
+                  - cell "95" [ref=f27e216]
+                - row [ref=f27e217]:
+                  - cell [ref=f27e218]:
+                    - button "Actions for orders-api" [ref=f27e220] [cursor=pointer]: ⋯
+                  - cell [ref=f27e221]:
+                    - generic [ref=f27e222]:
+                      - link "orders-api" [ref=f27e223] [cursor=pointer]:
+                        - /url: /observability/services/orders-api
+                      - link "Open Traces for orders-api" [ref=f27e224] [cursor=pointer]:
+                        - /url: /observability/services/orders-api?tab=traces
+                        - text: Traces
+                  - cell "up" [ref=f27e225]
+                  - cell [ref=f27e227]:
+                    - generic [ref=f27e229]:
+                      - textbox "Add tag to orders-api" [ref=f27e230]:
+                        - /placeholder: add tag
+                      - button "+" [disabled] [ref=f27e231]
+                  - cell "0.0ms" [ref=f27e232]
+                  - cell "1.0ms" [ref=f27e233]
+                  - cell "0.0ms" [ref=f27e234]
+                  - cell [ref=f27e235]:
+                    - img "orders-api latency (avg ms / 5m)" [ref=f27e236]
+                  - cell "0.0% errors" [ref=f27e240]
+                  - cell [ref=f27e242]:
+                    - link "150 traces for orders-api" [ref=f27e243] [cursor=pointer]:
+                      - /url: /observability/services/orders-api?tab=traces
+                      - text: "150"
+                      - generic [ref=f27e244]: traces
+                  - cell "95" [ref=f27e245]
+                - row [ref=f27e246]:
+                  - cell [ref=f27e247]:
+                    - button "Actions for smoke-api-mv1ofop9" [ref=f27e249] [cursor=pointer]: ⋯
+                  - cell [ref=f27e250]:
+                    - generic [ref=f27e251]:
+                      - link "smoke-api-mv1ofop9" [ref=f27e252] [cursor=pointer]:
+                        - /url: /observability/services/smoke-api-mv1ofop9
+                      - link "Open Traces for smoke-api-mv1ofop9" [ref=f27e253] [cursor=pointer]:
+                        - /url: /observability/services/smoke-api-mv1ofop9?tab=traces
+                        - text: Traces
+                  - cell "ok" [ref=f27e254]
+                  - cell [ref=f27e256]:
+                    - generic [ref=f27e258]:
+                      - textbox "Add tag to smoke-api-mv1ofop9" [ref=f27e259]:
+                        - /placeholder: add tag
+                      - button "+" [disabled] [ref=f27e260]
+                  - cell "300ms" [ref=f27e261]
+                  - cell "418ms" [ref=f27e262]
+                  - cell "180ms" [ref=f27e263]
+                  - cell "·" [ref=f27e264]
+                  - cell "0.0% errors" [ref=f27e265]
+                  - cell [ref=f27e267]:
+                    - link "2 traces for smoke-api-mv1ofop9" [ref=f27e268] [cursor=pointer]:
+                      - /url: /observability/services/smoke-api-mv1ofop9?tab=traces
+                      - text: "2"
+                      - generic [ref=f27e269]: traces
+                  - cell "95" [ref=f27e270]
+  - alert [ref=f27e271]

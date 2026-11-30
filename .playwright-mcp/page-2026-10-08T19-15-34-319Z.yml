@@ -1,0 +1,154 @@
+- generic [active] [ref=f11e1]:
+  - generic [ref=f11e2]: Console without authentication · set BUHO_AUTH_SECRET before exposing it
+  - generic [ref=f11e3]:
+    - banner [ref=f11e4]:
+      - generic [ref=f11e6]:
+        - generic [ref=f11e7]:
+          - button "Open menu" [ref=f11e8] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f11e12] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f11e16]:
+              - generic [ref=f11e17]: Búho
+              - generic [ref=f11e18]: v1.6.0
+          - navigation "Product space" [ref=f11e19]:
+            - link "Databases" [ref=f11e20] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f11e21] [cursor=pointer]:
+              - /url: /observability/services
+        - button "Admin" [ref=f11e24] [cursor=pointer]
+      - navigation "Sections" [ref=f11e27]:
+        - link "Services" [ref=f11e28] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f11e29] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f11e30] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f11e31] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f11e32] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f11e33] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=f11e34] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=f11e35] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f11e36]:
+      - complementary [ref=f11e38]:
+        - generic [ref=f11e39]: Observability
+        - navigation "Observability navigation" [ref=f11e40]:
+          - link "Services" [ref=f11e41] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f11e43] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f11e45] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f11e47] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f11e49] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f11e51] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=f11e53] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=f11e55] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f11e57]:
+            - generic [ref=f11e58]: Security
+            - link "Dashboards" [ref=f11e59] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=f11e61] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=f11e63] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=f11e65] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=f11e67] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=f11e69] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=f11e71]: Ops
+          - link "App alerts" [ref=f11e72] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f11e74] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f11e76] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "RPO" [ref=f11e78] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f11e80]: Views
+          - link "Service map" [ref=f11e81] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=f11e83] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f11e85]: Services (probes)
+        - navigation [ref=f11e86]:
+          - link "orders-api 50" [ref=f11e87] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f11e89]: orders-api
+            - generic [ref=f11e90]: "50"
+          - link "buho-console 100" [ref=f11e91] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f11e93]: buho-console
+            - generic [ref=f11e94]: "100"
+          - link "httpbin-probe 100" [ref=f11e95] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=f11e97]: httpbin-probe
+            - generic [ref=f11e98]: "100"
+      - main [ref=f11e99]:
+        - generic [ref=f11e100]:
+          - generic [ref=f11e101]:
+            - generic [ref=f11e102]:
+              - paragraph [ref=f11e103]: Observability · Logs
+              - heading "Logs" [level=1] [ref=f11e104]
+              - paragraph [ref=f11e105]:
+                - text: Database engine logs from monitored instances · last 24h · not app/APM logs ·
+                - link "Databases → Events" [ref=f11e106] [cursor=pointer]:
+                  - /url: /events
+                - text: for acknowledgements
+            - link "Databases fleet" [ref=f11e108] [cursor=pointer]:
+              - /url: /
+          - generic [ref=f11e109]:
+            - generic [ref=f11e110]:
+              - generic [ref=f11e111]: Lines
+              - generic [ref=f11e112]: "0"
+              - generic [ref=f11e113]: recent sample
+            - generic [ref=f11e114]:
+              - generic [ref=f11e115]: Errors
+              - generic [ref=f11e116]: "0"
+              - generic [ref=f11e117]: error/fatal/critical
+            - generic [ref=f11e118]:
+              - generic [ref=f11e119]: Warnings
+              - generic [ref=f11e120]: "0"
+              - generic [ref=f11e121]: warn level
+            - generic [ref=f11e122]:
+              - generic [ref=f11e123]: Patterns
+              - generic [ref=f11e124]: "0"
+              - generic [ref=f11e125]: fingerprints
+          - generic [ref=f11e126]:
+            - generic [ref=f11e127]:
+              - generic [ref=f11e128]: Top patterns
+              - generic [ref=f11e129]: last 24h
+            - generic [ref=f11e131]:
+              - generic [ref=f11e132]:
+                - generic [ref=f11e133]:
+                  - generic [ref=f11e134]: Fleet log levels · last 24h
+                  - generic [ref=f11e135]: fatal / error / warning from engine logs
+                - generic [ref=f11e136]: No CRITICAL/ERROR/WARNING log events in this window.
+              - generic [ref=f11e137]:
+                - generic [ref=f11e138]:
+                  - generic [ref=f11e139]: Top log patterns · last 24h
+                  - generic [ref=f11e140]: grouped by fingerprint across the fleet
+                - generic [ref=f11e141]: No matching log patterns.
+          - generic [ref=f11e143]:
+            - generic [ref=f11e144]: No database log lines in the last 24h
+            - generic [ref=f11e145]:
+              - text: This page shows
+              - strong [ref=f11e146]: engine logs
+              - text: (Postgres / MariaDB / MSSQL / …) that the collector scraped into buho.log_events — not HTTP probe output and not OTLP/APM. Empty usually means the collector is not reading log files for your instances yet, or nothing was emitted in the window. Ack stays in Databases → Events.
+            - generic [ref=f11e147]:
+              - link "Open Databases" [ref=f11e148] [cursor=pointer]:
+                - /url: /
+              - link "Databases → Events" [ref=f11e149] [cursor=pointer]:
+                - /url: /events
+  - button "Open Next.js Dev Tools" [ref=f11e155] [cursor=pointer]

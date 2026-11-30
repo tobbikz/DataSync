@@ -1,0 +1,47 @@
+- generic [active] [ref=f3e1]:
+  - banner [ref=f3e2]:
+    - link "SCHEMALENS" [ref=f3e3] [cursor=pointer]:
+      - /url: /
+    - navigation "Primary" [ref=f3e4]:
+      - button "Overview" [ref=f3e5] [cursor=pointer]
+      - button "Catalog" [ref=f3e6] [cursor=pointer]
+      - button "Topology" [ref=f3e7] [cursor=pointer]
+      - button "Changelog" [ref=f3e8] [cursor=pointer]
+      - button "History" [ref=f3e9] [cursor=pointer]
+      - button "Diff" [ref=f3e10] [cursor=pointer]
+      - button "Ops" [ref=f3e11] [cursor=pointer]
+    - generic [ref=f3e12]:
+      - generic [ref=f3e13]: Target
+      - generic [ref=f3e14]: DEV
+      - generic [ref=f3e15]: …
+    - generic [ref=f3e16]: v0.3.0
+  - generic [ref=f3e17]:
+    - generic [ref=f3e18]:
+      - generic [ref=f3e19]:
+        - heading "Change control" [level=1] [ref=f3e20]
+        - paragraph [ref=f3e21]: Promote schema safely · DEV → QA → STG → PROD · every changeSet needs rollback
+      - generic [ref=f3e22]:
+        - button "New change" [disabled] [ref=f3e23]
+        - button "Refresh" [disabled] [ref=f3e24]
+        - button "Validate" [disabled] [ref=f3e25]
+        - button "Dry-run" [disabled] [ref=f3e26]
+        - button "Update" [disabled] [ref=f3e27]
+        - button "Rollback 1" [disabled] [ref=f3e28]
+    - generic [ref=f3e29]:
+      - generic [ref=f3e30]:
+        - generic [ref=f3e31]: Total
+        - generic [ref=f3e32]: "0"
+        - generic [ref=f3e33]: changeSets in file
+      - generic [ref=f3e34]:
+        - generic [ref=f3e35]: Applied
+        - generic [ref=f3e36]: "0"
+        - generic [ref=f3e37]: on this target
+      - generic [ref=f3e38]:
+        - generic [ref=f3e39]: Pending
+        - generic [ref=f3e40]: "0"
+        - generic [ref=f3e41]: waiting update
+      - generic [ref=f3e42]:
+        - generic [ref=f3e43]: Blocked
+        - generic [ref=f3e44]: "0"
+        - generic [ref=f3e45]: gates / drift
+  - alert [ref=f3e46]

@@ -1,0 +1,146 @@
+- generic [active] [ref=f236e1]:
+  - generic [ref=f236e2]:
+    - banner [ref=f236e3]:
+      - generic [ref=f236e5]:
+        - generic [ref=f236e6]:
+          - button "Open menu" [ref=f236e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f236e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f236e15]:
+              - generic [ref=f236e16]: Búho
+              - generic [ref=f236e17]: v1.6.0
+          - navigation "Product space" [ref=f236e18]:
+            - link "Databases" [ref=f236e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f236e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f236e21]:
+          - button "Admin" [ref=f236e23] [cursor=pointer]
+          - generic [ref=f236e26]:
+            - generic [aria-hidden] [ref=f236e28]: T
+            - button "Sign out" [ref=f236e30] [cursor=pointer]
+      - navigation "Sections" [ref=f236e31]:
+        - link "Add database" [ref=f236e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f236e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f236e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f236e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f236e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f236e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f236e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f236e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f236e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f236e41]:
+      - complementary [ref=f236e43]:
+        - generic [ref=f236e44]: Instances
+        - navigation [ref=f236e45]:
+          - generic [ref=f236e46]:
+            - generic [ref=f236e47]: untagged
+            - link "mssql-lab 0" [ref=f236e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f236e50]: mssql-lab
+              - generic [ref=f236e51]: "0"
+            - link "maria-1 49" [ref=f236e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f236e54]: maria-1
+              - generic [ref=f236e55]: "49"
+            - link "oracle-lab 71" [ref=f236e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f236e58]: oracle-lab
+              - generic [ref=f236e59]: "71"
+          - generic [ref=f236e60]:
+            - generic [ref=f236e61]: prod
+            - link "brain 99" [ref=f236e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f236e64]: brain
+              - generic [ref=f236e65]: "99"
+      - button "Close navigation"
+      - main [ref=f236e66]:
+        - generic [ref=f236e67]:
+          - generic [ref=f236e68]:
+            - link "Fleet" [ref=f236e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f236e71]:
+              - generic [ref=f236e72]: /
+              - link "brain" [ref=f236e73] [cursor=pointer]:
+                - /url: /instances/6311
+            - generic [ref=f236e74]:
+              - generic [ref=f236e75]: /
+              - generic [ref=f236e76]: Queries
+          - generic [ref=f236e77]:
+            - button "Pause auto-refresh" [ref=f236e78] [cursor=pointer]
+            - button "Refresh now" [ref=f236e82] [cursor=pointer]
+        - generic [ref=f236e86]:
+          - generic [ref=f236e87]:
+            - generic [ref=f236e88]:
+              - heading "Queries · brain" [level=1] [ref=f236e89]
+              - paragraph [ref=f236e90]: Live sessions from the latest sample (every ~10s) — what is running right now, not a historical ranking.
+            - generic [ref=f236e91]:
+              - link "Top queries" [ref=f236e92] [cursor=pointer]:
+                - /url: /instances/6311/queries?w=1h&order=time
+              - link "Live" [ref=f236e93] [cursor=pointer]:
+                - /url: /instances/6311/queries?w=1h&order=time&vista=live
+          - navigation "Instance sections" [ref=f236e94]:
+            - group "On-call" [ref=f236e95]:
+              - link "Overview" [ref=f236e97] [cursor=pointer]:
+                - /url: /instances/6311
+              - link "Analysis" [ref=f236e98] [cursor=pointer]:
+                - /url: /instances/6311/analysis
+              - link "Sessions" [ref=f236e99] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+              - link "Locks" [ref=f236e100] [cursor=pointer]:
+                - /url: /instances/6311/locks
+              - link "Replication" [ref=f236e101] [cursor=pointer]:
+                - /url: /instances/6311/replication
+              - link "Log" [ref=f236e102] [cursor=pointer]:
+                - /url: /instances/6311/logs
+            - group "Workload" [ref=f236e103]:
+              - link "Queries" [ref=f236e105] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - link "Indexes" [ref=f236e106] [cursor=pointer]:
+                - /url: /instances/6311/indexes
+            - group "Model" [ref=f236e107]:
+              - link "Flow" [ref=f236e109] [cursor=pointer]:
+                - /url: /instances/6311/flow
+              - link "ORM" [ref=f236e110] [cursor=pointer]:
+                - /url: /instances/6311/orm
+            - group "Storage" [ref=f236e111]:
+              - link "Vacuum" [ref=f236e113] [cursor=pointer]:
+                - /url: /instances/6311/vacuum
+              - link "Capacity" [ref=f236e114] [cursor=pointer]:
+                - /url: /instances/6311/capacity
+              - link "Host" [ref=f236e115] [cursor=pointer]:
+                - /url: /instances/6311/host
+              - link "Backups" [ref=f236e116] [cursor=pointer]:
+                - /url: /instances/6311/backups
+              - link "Extensions" [ref=f236e117] [cursor=pointer]:
+                - /url: /instances/6311/extensions
+              - link "Inventory" [ref=f236e118] [cursor=pointer]:
+                - /url: /instances/6311/inventory
+          - generic [ref=f236e119]:
+            - generic [ref=f236e120]:
+              - generic [ref=f236e121]: Live queries · 10/8/2026, 6:41:21 PM
+              - generic [ref=f236e122]:
+                - generic [ref=f236e123]: 0 session(s) · poll 5s
+                - button "⏸" [ref=f236e124] [cursor=pointer]
+                - button "↻" [ref=f236e125] [cursor=pointer]
+            - generic [ref=f236e126]:
+              - generic [ref=f236e127]:
+                - text: No active sessions in the latest sample. The collector reads pg_stat_activity every ~10s — this view refreshes automatically. Also see
+                - link "Sessions" [ref=f236e128] [cursor=pointer]:
+                  - /url: /instances/6311/sessions
+                - text: .
+              - paragraph [ref=f236e129]:
+                - text: Auto-refresh every 5s while this tab is open. Hover a wait tag for what it means. For wait profiles over time, use
+                - link "Sessions" [ref=f236e130] [cursor=pointer]:
+                  - /url: /instances/6311/sessions
+                - text: .
+  - alert [ref=f236e131]

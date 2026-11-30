@@ -1,0 +1,29 @@
+- generic [ref=f105e2]:
+  - navigation [ref=f105e3]:
+    - generic [ref=f105e4]:
+      - generic [ref=f105e5]:
+        - link [ref=f105e8] [cursor=pointer]:
+          - /url: /
+          - img "Apache Superset" [ref=f105e10]
+        - menu [ref=f105e11]:
+          - menuitem [ref=f105e12] [cursor=pointer]:
+            - button "Dashboards" [ref=f105e14]
+          - menuitem [ref=f105e15] [cursor=pointer]:
+            - button "Charts" [ref=f105e17]
+          - menuitem [ref=f105e18] [cursor=pointer]:
+            - button "Datasets" [ref=f105e20]
+          - menuitem "down SQL" [ref=f105e21] [cursor=pointer]:
+            - img "down" [ref=f105e22]
+            - generic [ref=f105e25]: SQL
+      - menu [ref=f105e28]:
+        - menuitem [ref=f105e29] [cursor=pointer]:
+          - img "down" [ref=f105e30]
+          - img "plus" [ref=f105e34]
+        - menuitem [ref=f105e38] [cursor=pointer]:
+          - img "down" [ref=f105e39]
+          - img "format-painter" [ref=f105e43]
+        - menuitem "down Settings" [ref=f105e46] [cursor=pointer]:
+          - img "down" [ref=f105e47]
+          - generic [ref=f105e50]: Settings
+  - main [ref=f105e52]:
+    - status "Loading" [ref=f105e53]

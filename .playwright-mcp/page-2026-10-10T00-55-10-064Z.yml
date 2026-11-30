@@ -1,0 +1,135 @@
+- generic [active] [ref=f39e1]:
+  - generic [ref=f39e2]:
+    - banner [ref=f39e3]:
+      - generic [ref=f39e5]:
+        - generic [ref=f39e6]:
+          - button "Open menu" [ref=f39e7] [cursor=pointer]
+          - link "Búho v1.6.1" [ref=f39e11] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f39e15]:
+              - generic [ref=f39e16]: Búho
+              - generic [ref=f39e17]: v1.6.1
+          - navigation "Product space" [ref=f39e18]:
+            - link "Databases" [ref=f39e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f39e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f39e21]:
+          - button "Admin" [ref=f39e23] [cursor=pointer]
+          - generic [ref=f39e26]:
+            - generic [aria-hidden] [ref=f39e28]: S
+            - button "Sign out" [ref=f39e30] [cursor=pointer]
+      - navigation "Sections" [ref=f39e31]:
+        - link "Services" [ref=f39e32] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f39e33] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f39e34] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f39e35] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f39e36] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f39e37] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Probe metrics" [ref=f39e38] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "DB logs" [ref=f39e39] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f39e40]:
+      - complementary [ref=f39e42]:
+        - generic [ref=f39e43]: Observability
+        - navigation "Observability navigation" [ref=f39e44]:
+          - link "Services" [ref=f39e45] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f39e47] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f39e49] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f39e51] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f39e53] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f39e55] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Probe metrics" [ref=f39e57] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "DB logs" [ref=f39e59] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f39e61]:
+            - generic [ref=f39e62]: Security
+            - link "Dashboards" [ref=f39e63] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=f39e65] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=f39e67] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=f39e69] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=f39e71] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=f39e73] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=f39e75]: Ops
+          - link "App alerts" [ref=f39e76] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f39e78] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f39e80] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "Probe RPO" [ref=f39e82] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f39e84]: Views
+          - link "Service map" [ref=f39e85] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Geo map" [ref=f39e87] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f39e89]: Services (probes)
+        - navigation [ref=f39e90]:
+          - link "buho-console 50" [ref=f39e91] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f39e93]: buho-console
+            - generic [ref=f39e94]: "50"
+          - link "httpbin-probe 100" [ref=f39e95] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=f39e97]: httpbin-probe
+            - generic [ref=f39e98]: "100"
+          - link "orders-api 100" [ref=f39e99] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f39e101]: orders-api
+            - generic [ref=f39e102]: "100"
+      - main [ref=f39e103]:
+        - generic [ref=f39e104]:
+          - generic [ref=f39e105]:
+            - generic [ref=f39e106]:
+              - paragraph [ref=f39e107]: Observability · Observability
+              - heading "Hosts (Kibana Infra)" [level=1] [ref=f39e108]
+              - paragraph [ref=f39e109]: Not a separate Obs fleet — host metrics attach to database instances
+            - link "Services" [ref=f39e111] [cursor=pointer]:
+              - /url: /observability/services
+          - generic [ref=f39e112]:
+            - text: Coming from
+            - strong [ref=f39e113]: Kibana Infrastructure → Hosts
+            - text: "? Búho splits that differently:"
+            - strong [ref=f39e114]: Probes + APM
+            - text: are the Observability fleet;
+            - strong [ref=f39e115]: host OS metrics
+            - text: for a database live next to that instance under Databases (Host tab). There is no Elastic Agent inventory here.
+          - generic [ref=f39e117]:
+            - generic [ref=f39e118]: No Kibana-style host inventory
+            - generic [ref=f39e119]:
+              - text: Use
+              - strong [ref=f39e120]: Services
+              - text: for app/probe health,
+              - strong [ref=f39e121]: Probe metrics
+              - text: for HTTP/TLS series, and
+              - strong [ref=f39e122]: Databases → Host
+              - text: when you need CPU / memory / disk on the DB machine (requires hostMetrics on the collector target).
+            - generic [ref=f39e123]:
+              - link "Services (APM + Probes)" [ref=f39e124] [cursor=pointer]:
+                - /url: /observability/services
+              - link "Databases fleet → open instance → Host" [ref=f39e125] [cursor=pointer]:
+                - /url: /
+              - link "Add probe" [ref=f39e126] [cursor=pointer]:
+                - /url: /observability/synthetics
+  - alert [ref=f39e127]

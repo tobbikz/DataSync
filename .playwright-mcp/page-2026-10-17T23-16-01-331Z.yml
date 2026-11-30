@@ -1,0 +1,11 @@
+- generic [active] [ref=f4e1]:
+  - generic:
+    - link "← Comparar" [ref=f4e3] [cursor=pointer]:
+      - /url: ./index.html
+    - generic:
+      - strong: Verdant Hollow
+      - text: Opción A · 2D Smooth
+    - generic:
+      - generic: "[Sistema] Look suave — sin pixel art."
+      - generic: "[Guardia] El bosque al este está inquieto…"
+    - generic: WASD para caminarMisma zona que la opción B

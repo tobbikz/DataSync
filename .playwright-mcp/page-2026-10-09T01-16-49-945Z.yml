@@ -1,0 +1,178 @@
+- generic [active] [ref=f90e1]:
+  - generic [ref=f90e2]:
+    - banner [ref=f90e3]:
+      - generic [ref=f90e5]:
+        - generic [ref=f90e6]:
+          - button "Open menu" [ref=f90e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f90e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f90e15]:
+              - generic [ref=f90e16]: Búho
+              - generic [ref=f90e17]: v1.6.0
+          - navigation "Product space" [ref=f90e18]:
+            - link "Databases" [ref=f90e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f90e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f90e21]:
+          - button "Admin" [ref=f90e23] [cursor=pointer]
+          - generic [ref=f90e26]:
+            - generic [aria-hidden] [ref=f90e28]: T
+            - button "Sign out" [ref=f90e30] [cursor=pointer]
+      - navigation "Sections" [ref=f90e31]:
+        - link "Add database" [ref=f90e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f90e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f90e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f90e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f90e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f90e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f90e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f90e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f90e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f90e41]:
+      - complementary [ref=f90e43]:
+        - generic [ref=f90e44]: Instances
+        - navigation [ref=f90e45]:
+          - generic [ref=f90e46]:
+            - generic [ref=f90e47]: untagged
+            - link "mssql-lab 0" [ref=f90e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f90e50]: mssql-lab
+              - generic [ref=f90e51]: "0"
+            - link "oracle-lab 39" [ref=f90e52] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f90e54]: oracle-lab
+              - generic [ref=f90e55]: "39"
+            - link "maria-1 49" [ref=f90e56] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f90e58]: maria-1
+              - generic [ref=f90e59]: "49"
+          - generic [ref=f90e60]:
+            - generic [ref=f90e61]: prod
+            - link "brain 99" [ref=f90e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f90e64]: brain
+              - generic [ref=f90e65]: "99"
+      - button "Close navigation"
+      - main [ref=f90e66]:
+        - generic [ref=f90e67]:
+          - generic [ref=f90e68]:
+            - link "Fleet" [ref=f90e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f90e71]:
+              - generic [ref=f90e72]: /
+              - link "brain" [ref=f90e73] [cursor=pointer]:
+                - /url: /instances/6311
+            - generic [ref=f90e74]:
+              - generic [ref=f90e75]: /
+              - generic [ref=f90e76]: Blame
+          - generic [ref=f90e77]:
+            - button "Pause auto-refresh" [ref=f90e78] [cursor=pointer]
+            - button "Refresh now" [ref=f90e82] [cursor=pointer]
+        - generic [ref=f90e86]:
+          - generic [ref=f90e87]:
+            - generic [ref=f90e88]:
+              - heading "Blame picture" [level=1] [ref=f90e89]
+              - paragraph [ref=f90e90]: Who to page when something looks wrong — locks/app, host I/O, HA, recovery, config, or a noisy query. Not shown on Overview on purpose so routine health checks stay calm.
+            - generic [ref=f90e91]: PostgreSQL
+          - navigation "Instance sections" [ref=f90e92]:
+            - group "On-call" [ref=f90e93]:
+              - link "Overview" [ref=f90e95] [cursor=pointer]:
+                - /url: /instances/6311
+              - link "Analysis" [ref=f90e96] [cursor=pointer]:
+                - /url: /instances/6311/analysis
+              - link "Sessions" [ref=f90e97] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+              - link "Locks" [ref=f90e98] [cursor=pointer]:
+                - /url: /instances/6311/locks
+              - link "Replication" [ref=f90e99] [cursor=pointer]:
+                - /url: /instances/6311/replication
+              - link "Log" [ref=f90e100] [cursor=pointer]:
+                - /url: /instances/6311/logs
+              - link "Blame" [ref=f90e101] [cursor=pointer]:
+                - /url: /instances/6311/blame
+            - group "Workload" [ref=f90e102]:
+              - link "Queries" [ref=f90e104] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - link "Indexes" [ref=f90e105] [cursor=pointer]:
+                - /url: /instances/6311/indexes
+            - group "Model" [ref=f90e106]:
+              - link "Flow" [ref=f90e108] [cursor=pointer]:
+                - /url: /instances/6311/flow
+              - link "ORM" [ref=f90e109] [cursor=pointer]:
+                - /url: /instances/6311/orm
+            - group "Storage" [ref=f90e110]:
+              - link "Vacuum" [ref=f90e112] [cursor=pointer]:
+                - /url: /instances/6311/vacuum
+              - link "Capacity" [ref=f90e113] [cursor=pointer]:
+                - /url: /instances/6311/capacity
+              - link "Host" [ref=f90e114] [cursor=pointer]:
+                - /url: /instances/6311/host
+              - link "Backups" [ref=f90e115] [cursor=pointer]:
+                - /url: /instances/6311/backups
+              - link "Extensions" [ref=f90e116] [cursor=pointer]:
+                - /url: /instances/6311/extensions
+              - link "Inventory" [ref=f90e117] [cursor=pointer]:
+                - /url: /instances/6311/inventory
+          - generic [ref=f90e118]:
+            - generic [ref=f90e119]:
+              - generic [ref=f90e120]: Blame picture · recovery chain broken
+              - generic [ref=f90e121]: DBA shield · not always the database
+            - generic [ref=f90e122]:
+              - generic "Who owns the next action" [ref=f90e124]: Page · DBA — recovery chain or config/jobs
+              - paragraph [ref=f90e125]: WAL archive · Archive off. Live traffic may look fine — restore would fail. Not a performance incident, but highest DBA risk.
+              - generic [ref=f90e126]:
+                - link "Recovery 0/100" [ref=f90e127] [cursor=pointer]:
+                  - /url: /instances/6311/backups
+                - link "No active locks" [ref=f90e128] [cursor=pointer]:
+                  - /url: /instances/6311/locks
+                - link "Host↔DB calm" [ref=f90e129] [cursor=pointer]:
+                  - /url: /instances/6311/host
+                - link "Noisy 98% DB time" [ref=f90e130] [cursor=pointer]:
+                  - /url: /instances/6311/queries/-8886085649470066503
+              - generic [ref=f90e131]:
+                - generic [ref=f90e132]:
+                  - generic [ref=f90e133]: Lock story
+                  - generic [ref=f90e134]: No active lock episodes in the last sampling window.
+                - generic [ref=f90e135]:
+                  - generic [ref=f90e136]: Host ↔ DB I/O
+                  - generic [ref=f90e137]:
+                    - generic [ref=f90e138]: DB I/O waits 45% while host iowait is only 2% — more likely buffer/cache or query shape than raw disk.
+                    - generic [ref=f90e139]:
+                      - generic [ref=f90e140]: iowait 2%
+                      - generic [ref=f90e141]: DB I/O share 45%
+                    - link "Host detail →" [ref=f90e142] [cursor=pointer]:
+                      - /url: /instances/6311/host
+                - generic [ref=f90e143]:
+                  - generic [ref=f90e144]: Recovery readiness
+                  - generic [ref=f90e145]:
+                    - generic [ref=f90e146]: Recovery 0/100
+                    - generic [ref=f90e148]: WAL archive · Archive off
+                    - link "Backups / RPO →" [ref=f90e149] [cursor=pointer]:
+                      - /url: /instances/6311/backups
+                - generic [ref=f90e150]:
+                  - generic [ref=f90e151]: Change radar
+                  - generic [ref=f90e152]: No pending settings or failed/disabled jobs in inventory.
+              - generic [ref=f90e153]:
+                - generic [ref=f90e154]:
+                  - generic [ref=f90e155]: Query budget · noisy neighbor
+                  - generic [ref=f90e156]: 98% of DB time
+                - generic [ref=f90e157]: Top statement is 98% of DB time (1 calls) as tomy.berrios
+                - generic [ref=f90e158]: select pg_sleep($1)
+                - link "Inspect statement →" [ref=f90e159] [cursor=pointer]:
+                  - /url: /instances/6311/queries/-8886085649470066503
+              - generic [ref=f90e160]:
+                - generic [ref=f90e161]:
+                  - generic [ref=f90e162]: War-room brief (paste to Slack / bridge)
+                  - button "Copy" [ref=f90e163] [cursor=pointer]
+                - generic [ref=f90e164]: "Búho blame picture · brain Blame picture · recovery chain broken Who to page: Page · DBA — recovery chain or config/jobs WAL archive · Archive off. Live traffic may look fine — restore would fail. Not a performance incident, but highest DBA risk. Recovery: Recovery 0/100 — WAL archive · Archive off Host↔DB: DB I/O waits 45% while host iowait is only 2% — more likely buffer/cache or query shape than raw disk. Noisy neighbor: Top statement is 98% of DB time (1 calls) as tomy.berrios SQL: select pg_sleep($1) Console: /instances/6311/blame"
+  - alert [ref=f90e165]

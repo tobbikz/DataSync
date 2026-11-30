@@ -1,0 +1,141 @@
+- generic [active] [ref=f33e1]:
+  - generic [ref=f33e2]: Console without authentication · set BUHO_AUTH_SECRET before exposing it
+  - generic [ref=f33e3]:
+    - banner [ref=f33e4]:
+      - generic [ref=f33e6]:
+        - generic [ref=f33e7]:
+          - button "Open menu" [ref=f33e8] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f33e12] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f33e16]:
+              - generic [ref=f33e17]: Búho
+              - generic [ref=f33e18]: v1.6.0
+          - navigation "Product space" [ref=f33e19]:
+            - link "Databases" [ref=f33e20] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f33e21] [cursor=pointer]:
+              - /url: /observability/services
+        - button "Admin" [ref=f33e24] [cursor=pointer]
+      - navigation "Sections" [ref=f33e27]:
+        - link "Services" [ref=f33e28] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f33e29] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f33e30] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f33e31] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f33e32] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f33e33] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=f33e34] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=f33e35] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f33e36]:
+      - complementary [ref=f33e38]:
+        - generic [ref=f33e39]: Observability
+        - navigation "Observability navigation" [ref=f33e40]:
+          - link "Services" [ref=f33e41] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f33e43] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f33e45] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f33e47] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f33e49] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f33e51] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=f33e53] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=f33e55] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f33e57]:
+            - generic [ref=f33e58]: Security
+            - link "Dashboards" [ref=f33e59] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=f33e61] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=f33e63] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=f33e65] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=f33e67] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=f33e69] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=f33e71]: Ops
+          - link "App alerts" [ref=f33e72] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f33e74] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f33e76] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "RPO" [ref=f33e78] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f33e80]: Views
+          - link "Service map" [ref=f33e81] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=f33e83] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f33e85]: Services (probes)
+        - navigation [ref=f33e86]:
+          - link "orders-api 50" [ref=f33e87] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f33e89]: orders-api
+            - generic [ref=f33e90]: "50"
+          - link "Buho 99" [ref=f33e91] [cursor=pointer]:
+            - /url: /observability/services/Buho?tab=uptime
+            - generic [ref=f33e93]: Buho
+            - generic [ref=f33e94]: "99"
+          - link "buho-console 100" [ref=f33e95] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f33e97]: buho-console
+            - generic [ref=f33e98]: "100"
+          - link "httpbin-probe 100" [ref=f33e99] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=f33e101]: httpbin-probe
+            - generic [ref=f33e102]: "100"
+      - main [ref=f33e103]:
+        - generic [ref=f33e104]:
+          - generic [ref=f33e105]:
+            - generic [ref=f33e106]:
+              - paragraph [ref=f33e107]: Observability · APM
+              - heading "4776dafe8a5111a922d29a92e2b09c9f" [level=1] [ref=f33e108]
+              - paragraph [ref=f33e109]:
+                - text: Waterfall · 3 spans · 23:39:34 · 1 ms ·
+                - link "DB locks (datalake-local)" [ref=f33e110] [cursor=pointer]:
+                  - /url: /instances/3369/locks
+            - link "Traces" [ref=f33e112] [cursor=pointer]:
+              - /url: /observability/apm/traces
+          - generic [ref=f33e113]:
+            - generic [ref=f33e114]:
+              - generic [ref=f33e115]: Waterfall
+              - generic "Span color legend" [ref=f33e116]:
+                - generic [ref=f33e117]: App / HTTP
+                - generic [ref=f33e119]: SQL / DB
+                - generic [ref=f33e121]: Error
+            - generic [ref=f33e123]:
+              - generic [ref=f33e124]:
+                - generic [ref=f33e125]:
+                  - generic [ref=f33e126]: orders-api
+                  - generic [ref=f33e127]: GET /
+                  - generic [ref=f33e128]: 0 ms
+                  - generic [ref=f33e129]: GET 200
+                - generic "0.2 ms" [ref=f33e131]
+              - generic [ref=f33e132]:
+                - generic [ref=f33e133]:
+                  - generic [ref=f33e134]: orders-api
+                  - generic [ref=f33e135]: processing
+                  - generic [ref=f33e136]: 0 ms
+                - generic "0.1 ms" [ref=f33e138]
+              - generic [ref=f33e139]:
+                - generic [ref=f33e140]:
+                  - generic [ref=f33e141]: orders-api
+                  - generic [ref=f33e142]: in queue
+                  - generic [ref=f33e143]: 0 ms
+                - generic "0.0 ms" [ref=f33e145]
+  - button "Open Next.js Dev Tools" [ref=f33e151] [cursor=pointer]

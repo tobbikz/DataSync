@@ -1,0 +1,54 @@
+- generic [active] [ref=f10e1]:
+  - banner [ref=f10e2]:
+    - link "SCHEMALENS" [ref=f10e3] [cursor=pointer]:
+      - /url: /
+    - navigation "Primary" [ref=f10e5]:
+      - button "Overview" [ref=f10e6] [cursor=pointer]
+      - button "Catalog" [ref=f10e7] [cursor=pointer]
+      - button "Topology" [ref=f10e8] [cursor=pointer]
+      - button "Changelog" [ref=f10e9] [cursor=pointer]
+      - button "History" [ref=f10e10] [cursor=pointer]
+      - button "Diff" [ref=f10e11] [cursor=pointer]
+    - generic [ref=f10e12]:
+      - generic [ref=f10e13]: Target
+      - generic [ref=f10e14]: DEV
+      - generic: …
+    - generic "Lab dual-control — author ≠ approver" [ref=f10e15]:
+      - generic [ref=f10e16]: You
+      - combobox [disabled] [ref=f10e17] [cursor=pointer]:
+        - option "DEV author · author.dev" [selected]
+        - option "QA approver · approver.qa"
+        - option "Admin · admin.ops"
+      - generic [ref=f10e18]: author
+    - generic [ref=f10e19]: v0.3.0
+  - generic [ref=f10e20]:
+    - generic [ref=f10e21]:
+      - generic [ref=f10e22]:
+        - paragraph [ref=f10e23]: SchemaLens / Change control
+        - heading "Promote schema safely" [level=1] [ref=f10e24]
+        - paragraph [ref=f10e25]: DEV → QA → STG → PROD · every changeSet needs rollback · dual-control approve
+      - generic [ref=f10e26]:
+        - button "New change" [disabled] [ref=f10e27]
+        - button "Refresh" [disabled] [ref=f10e28]
+        - button "Validate" [disabled] [ref=f10e29]
+        - button "Dry-run" [disabled] [ref=f10e30]
+        - button "Update" [disabled] [ref=f10e31]
+        - button "Rollback 1" [disabled] [ref=f10e32]
+    - generic [ref=f10e33]:
+      - generic [ref=f10e34]:
+        - generic [ref=f10e35]: Total
+        - generic [ref=f10e36]: "0"
+        - generic [ref=f10e37]: changeSets in file
+      - generic [ref=f10e38]:
+        - generic [ref=f10e39]: Applied
+        - generic [ref=f10e40]: "0"
+        - generic [ref=f10e41]: on this target
+      - generic [ref=f10e42]:
+        - generic [ref=f10e43]: Pending
+        - generic [ref=f10e44]: "0"
+        - generic [ref=f10e45]: waiting update
+      - generic [ref=f10e46]:
+        - generic [ref=f10e47]: Blocked
+        - generic [ref=f10e48]: "0"
+        - generic [ref=f10e49]: gates / drift
+  - alert [ref=f10e50]

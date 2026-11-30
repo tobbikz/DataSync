@@ -1,0 +1,166 @@
+- generic [active] [ref=f158e1]:
+  - generic [ref=f158e2]:
+    - banner [ref=f158e3]:
+      - generic [ref=f158e5]:
+        - generic [ref=f158e6]:
+          - button "Open menu" [ref=f158e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f158e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f158e15]:
+              - generic [ref=f158e16]: Búho
+              - generic [ref=f158e17]: v1.6.0
+          - navigation "Product space" [ref=f158e18]:
+            - link "Databases" [ref=f158e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f158e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f158e21]:
+          - button "Admin" [ref=f158e23] [cursor=pointer]
+          - generic [ref=f158e26]:
+            - generic [aria-hidden] [ref=f158e28]: T
+            - button "Sign out" [ref=f158e30] [cursor=pointer]
+      - navigation "Sections" [ref=f158e31]:
+        - link "Add database" [ref=f158e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f158e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f158e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f158e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f158e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f158e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f158e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f158e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f158e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f158e41]:
+      - complementary [ref=f158e43]:
+        - generic [ref=f158e44]: Instances
+        - navigation [ref=f158e45]:
+          - generic [ref=f158e46]:
+            - generic [ref=f158e47]: untagged
+            - link "mssql-lab 0" [ref=f158e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f158e50]: mssql-lab
+              - generic [ref=f158e51]: "0"
+            - link "maria-1 49" [ref=f158e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f158e54]: maria-1
+              - generic [ref=f158e55]: "49"
+            - link "oracle-lab 71" [ref=f158e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f158e58]: oracle-lab
+              - generic [ref=f158e59]: "71"
+          - generic [ref=f158e60]:
+            - generic [ref=f158e61]: prod
+            - link "brain 99" [ref=f158e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f158e64]: brain
+              - generic [ref=f158e65]: "99"
+      - button "Close navigation"
+      - main [ref=f158e66]:
+        - generic [ref=f158e67]:
+          - generic [ref=f158e68]:
+            - link "Fleet" [ref=f158e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f158e71]:
+              - generic [ref=f158e72]: /
+              - link "mssql-lab" [ref=f158e73] [cursor=pointer]:
+                - /url: /instances/6324
+            - generic [ref=f158e74]:
+              - generic [ref=f158e75]: /
+              - generic [ref=f158e76]: Replication
+          - generic [ref=f158e77]:
+            - button "Pause auto-refresh" [ref=f158e78] [cursor=pointer]
+            - button "Refresh now" [ref=f158e82] [cursor=pointer]
+        - generic [ref=f158e86]:
+          - generic [ref=f158e87]:
+            - generic [ref=f158e88]:
+              - heading "Replication & HA" [level=1] [ref=f158e89]
+              - paragraph [ref=f158e90]: SQL Server · inventory snapshot · read 15m ago
+            - link "Fleet replication" [ref=f158e91] [cursor=pointer]:
+              - /url: /estate/replication
+          - navigation "Instance sections" [ref=f158e92]:
+            - group "On-call" [ref=f158e93]:
+              - link "Overview" [ref=f158e95] [cursor=pointer]:
+                - /url: /instances/6324
+              - link "Analysis" [ref=f158e96] [cursor=pointer]:
+                - /url: /instances/6324/analysis
+              - link "Sessions" [ref=f158e97] [cursor=pointer]:
+                - /url: /instances/6324/sessions
+              - link "Locks" [ref=f158e98] [cursor=pointer]:
+                - /url: /instances/6324/locks
+              - link "Replication" [ref=f158e99] [cursor=pointer]:
+                - /url: /instances/6324/replication
+              - link "Log" [ref=f158e100] [cursor=pointer]:
+                - /url: /instances/6324/logs
+            - group "Workload" [ref=f158e101]:
+              - link "Queries" [ref=f158e103] [cursor=pointer]:
+                - /url: /instances/6324/queries
+              - link "Procedures" [ref=f158e104] [cursor=pointer]:
+                - /url: /instances/6324/procedures
+              - link "Indexes" [ref=f158e105] [cursor=pointer]:
+                - /url: /instances/6324/indexes
+            - group "Model" [ref=f158e106]:
+              - link "Flow" [ref=f158e108] [cursor=pointer]:
+                - /url: /instances/6324/flow
+              - link "ORM" [ref=f158e109] [cursor=pointer]:
+                - /url: /instances/6324/orm
+            - group "Storage" [ref=f158e110]:
+              - link "Maintenance" [ref=f158e112] [cursor=pointer]:
+                - /url: /instances/6324/vacuum
+              - link "Capacity" [ref=f158e113] [cursor=pointer]:
+                - /url: /instances/6324/capacity
+              - link "Host" [ref=f158e114] [cursor=pointer]:
+                - /url: /instances/6324/host
+              - link "Backups" [ref=f158e115] [cursor=pointer]:
+                - /url: /instances/6324/backups
+              - link "Inventory" [ref=f158e116] [cursor=pointer]:
+                - /url: /instances/6324/inventory
+          - generic [ref=f158e117]:
+            - generic [ref=f158e118]:
+              - generic [ref=f158e119]: Live peers
+              - generic [ref=f158e120]: "0"
+              - generic [ref=f158e121]: replicas, AG members, log shipping, mirroring
+            - generic [ref=f158e122]:
+              - generic [ref=f158e123]: HA posture
+              - generic [ref=f158e124]: Always On OFF
+              - generic [ref=f158e125]: SERVERPROPERTY(IsHadrEnabled)
+            - generic [ref=f158e126]:
+              - generic [ref=f158e127]: Worst lag
+              - generic [ref=f158e128]: —
+          - generic [ref=f158e129]:
+            - generic [ref=f158e130]: What this means
+            - generic [ref=f158e133]:
+              - generic [ref=f158e134]: mssql-lab · SQL Server
+              - generic [ref=f158e135]: Always On Availability Groups are disabled on this instance (IsHadrEnabled=0). Búho still checks database mirroring, log shipping, and transactional replication below.
+          - generic [ref=f158e136]:
+            - generic [ref=f158e137]: Topology from the engine
+            - table [ref=f158e140]:
+              - rowgroup [ref=f158e141]:
+                - row [ref=f158e142]:
+                  - columnheader "Role" [ref=f158e143]
+                  - columnheader "Peer" [ref=f158e144]
+                  - columnheader "State" [ref=f158e145]
+                  - columnheader "Lag" [ref=f158e146]
+                  - columnheader "Detail" [ref=f158e147]
+              - rowgroup [ref=f158e148]:
+                - row [ref=f158e149]:
+                  - cell "availability_group" [ref=f158e150]
+                  - cell "·" [ref=f158e151]
+                  - cell "Always On DISABLED" [ref=f158e152]
+                  - cell "·" [ref=f158e154]
+                  - cell "kind=hadr_posture note=SERVERPROPERTY(IsHadrEnabled)=0. Enable Always On Availability Groups on Windows Server / failover cluster, or use log shipping / transactional replication below. edition=Developer Edition (64-bit) is_hadr_enabled=false" [ref=f158e155]
+                - row [ref=f158e156]:
+                  - cell "primary" [ref=f158e157]
+                  - cell "·" [ref=f158e158]
+                  - cell "no HA mechanism configured (no AG…" [ref=f158e159]:
+                    - generic "no HA mechanism configured (no AG, mirroring, log shipping, or txn replication)" [ref=f158e160]: no HA mechanism configured (no AG…
+                  - cell "·" [ref=f158e161]
+                  - cell "kind=ha_summary is_hadr_enabled=false" [ref=f158e162]
+  - alert [ref=f158e163]

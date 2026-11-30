@@ -1,0 +1,307 @@
+- generic [ref=e1]:
+  - banner [ref=e2]:
+    - link "SCHEMALENS" [ref=e3] [cursor=pointer]:
+      - /url: /
+    - navigation "Primary" [ref=e4]:
+      - button "Overview" [ref=e5] [cursor=pointer]
+      - button "Catalog" [active] [ref=e6] [cursor=pointer]
+      - button "Topology" [ref=e7] [cursor=pointer]
+      - button "ORM" [ref=e8] [cursor=pointer]
+      - button "Changelog" [ref=e9] [cursor=pointer]
+      - button "History" [ref=e10] [cursor=pointer]
+      - button "Diff" [ref=e11] [cursor=pointer]
+      - button "Ops" [ref=e12] [cursor=pointer]
+    - generic [ref=e13]:
+      - generic [ref=e14]: Target
+      - generic [ref=e15]: DEV
+      - generic "127.0.0.1:55433/schemalens" [ref=e47]
+    - generic [ref=e17]: v0.3.0
+  - generic [ref=e18]:
+    - generic [ref=e19]:
+      - generic [ref=e20]:
+        - heading "Change control" [level=1] [ref=e21]
+        - paragraph [ref=e22]: Promote schema safely · DEV → QA → STG → PROD · every changeSet needs rollback
+      - generic [ref=e23]:
+        - button "Refresh" [ref=e24] [cursor=pointer]
+        - button "Validate" [ref=e25] [cursor=pointer]
+        - button "Dry-run" [ref=e26] [cursor=pointer]
+        - button "Update" [disabled] [ref=e27]
+        - button "Rollback 1" [ref=e28] [cursor=pointer]
+    - region "Promotion pipeline" [ref=e48]:
+      - generic [ref=e49]:
+        - generic [ref=e50]: Promotion pipeline
+        - generic [ref=e51]: Each dot = environment · green applied · amber pending · red blocked · ring = this console target
+      - list [ref=e52]:
+        - listitem [ref=e53]:
+          - button "DEV applied" [ref=e54] [cursor=pointer]:
+            - generic [ref=e56]: DEV
+            - generic [ref=e57]: applied
+        - listitem [ref=e58]:
+          - button "QA 5 await approval" [ref=e60] [cursor=pointer]:
+            - generic [ref=e62]: QA
+            - generic [ref=e63]: 5 await approval
+        - listitem [ref=e64]:
+          - button "STG 5 await approval" [ref=e66] [cursor=pointer]:
+            - generic [ref=e68]: STG
+            - generic [ref=e69]: 5 await approval
+        - listitem [ref=e70]:
+          - button "PROD 5 await approval" [ref=e72] [cursor=pointer]:
+            - generic [ref=e74]: PROD
+            - generic [ref=e75]: 5 await approval
+    - generic [ref=e29]:
+      - generic [ref=e30]:
+        - generic [ref=e31]: Total
+        - generic [ref=e32]: "6"
+        - generic [ref=e33]: changeSets in file
+      - generic [ref=e34]:
+        - generic [ref=e35]: Applied
+        - generic [ref=e36]: "6"
+        - generic [ref=e37]: on this target
+      - generic [ref=e38]:
+        - generic [ref=e39]: Pending
+        - generic [ref=e40]: "0"
+        - generic [ref=e41]: waiting update
+      - generic [ref=e42]:
+        - generic [ref=e43]: Blocked
+        - generic [ref=e44]: "0"
+        - generic [ref=e45]: gates / drift
+    - generic [ref=e76]:
+      - generic [ref=e77]:
+        - generic [ref=e78]:
+          - text: Environments
+          - generic "Liquibase contexts — which envs a changeSet is allowed to run in" [ref=e79]: "?"
+        - generic [ref=e80]:
+          - button "All" [ref=e81] [cursor=pointer]
+          - button "DEV" [ref=e82] [cursor=pointer]
+          - button "QA" [ref=e83] [cursor=pointer]
+          - button "STG" [ref=e84] [cursor=pointer]
+          - button "PROD" [ref=e85] [cursor=pointer]
+        - paragraph [ref=e86]:
+          - text: Filters which changeSets count as pending here. Console target is
+          - strong [ref=e87]: DEV
+          - text: (set SCHEMALENS_ENV).
+      - generic [ref=e88]:
+        - generic [ref=e89]:
+          - text: Labels
+          - generic "Optional tags on changeSets (e.g. core, demo) — not environments" [ref=e90]: "?"
+        - generic [ref=e91]:
+          - button "Any" [ref=e92] [cursor=pointer]
+          - button "core" [ref=e93] [cursor=pointer]
+          - button "demo" [ref=e94] [cursor=pointer]
+          - button "extra" [ref=e95] [cursor=pointer]
+      - generic [ref=e96]:
+        - generic [ref=e97]: Changelog lock
+        - generic [ref=e98]: FREE
+        - generic [ref=e99]: tag release-1
+    - generic [ref=e306]:
+      - generic [ref=e307]:
+        - generic [ref=e308]: Catalog — DDL source of truth
+        - button "Rescan" [ref=e309] [cursor=pointer]
+      - generic [ref=e310]:
+        - paragraph [ref=e311]:
+          - text: Source of truth from live DB
+          - strong [ref=e312]: schemalens
+          - text: "· captured 10/10/2026, 2:06:29 PM — this is why we seed / baseline: know every schema object before promoting change."
+        - generic [ref=e313]:
+          - generic [ref=e314]:
+            - generic [ref=e315]: Schemas
+            - generic [ref=e316]: "2"
+          - generic [ref=e317]:
+            - generic [ref=e318]: Tables
+            - generic [ref=e319]: "5"
+          - generic [ref=e320]:
+            - generic [ref=e321]: Views
+            - generic [ref=e322]: "0"
+          - generic [ref=e323]:
+            - generic [ref=e324]: Columns
+            - generic [ref=e325]: "21"
+          - generic [ref=e326]:
+            - generic [ref=e327]: Indexes
+            - generic [ref=e328]: "6"
+          - generic [ref=e329]:
+            - generic [ref=e330]: FKs
+            - generic [ref=e331]: "0"
+          - generic [ref=e332]:
+            - generic [ref=e333]: Sequences
+            - generic [ref=e334]: "1"
+          - generic [ref=e335]:
+            - generic [ref=e336]: Routines
+            - generic [ref=e337]: "0"
+        - generic [ref=e338]: Schemas
+        - table [ref=e339]:
+          - rowgroup [ref=e340]:
+            - row [ref=e341]:
+              - columnheader "Name" [ref=e342]
+              - columnheader "Owner" [ref=e343]
+          - rowgroup [ref=e344]:
+            - row [ref=e345]:
+              - cell "public" [ref=e346]
+              - cell "pg_database_owner" [ref=e347]
+            - row [ref=e348]:
+              - cell "schemalens" [ref=e349]
+              - cell "schemalens" [ref=e350]
+        - generic [ref=e351]: Tables / views
+        - table [ref=e352]:
+          - rowgroup [ref=e353]:
+            - row [ref=e354]:
+              - columnheader "Object" [ref=e355]
+              - columnheader "Kind" [ref=e356]
+              - columnheader "~Rows" [ref=e357]
+          - rowgroup [ref=e358]:
+            - row [ref=e359]:
+              - cell "schemalens.app_meta" [ref=e360]
+              - cell "table" [ref=e361]
+              - cell "-1" [ref=e363]
+            - row [ref=e364]:
+              - cell "schemalens.databasechangelog" [ref=e365]
+              - cell "table" [ref=e366]
+              - cell "-1" [ref=e368]
+            - row [ref=e369]:
+              - cell "schemalens.databasechangeloglock" [ref=e370]
+              - cell "table" [ref=e371]
+              - cell "-1" [ref=e373]
+            - row [ref=e374]:
+              - cell "schemalens.extra_table" [ref=e375]
+              - cell "table" [ref=e376]
+              - cell "-1" [ref=e378]
+            - row [ref=e379]:
+              - cell "schemalens.flyway_sample" [ref=e380]
+              - cell "table" [ref=e381]
+              - cell "-1" [ref=e383]
+        - generic [ref=e384]: Columns
+        - table [ref=e385]:
+          - rowgroup [ref=e386]:
+            - row [ref=e387]:
+              - columnheader "Table" [ref=e388]
+              - columnheader "Column" [ref=e389]
+              - columnheader "Type" [ref=e390]
+              - columnheader "Null" [ref=e391]
+              - columnheader "PK" [ref=e392]
+          - rowgroup [ref=e393]:
+            - row [ref=e394]:
+              - cell "schemalens.app_meta" [ref=e395]
+              - cell "key" [ref=e396]
+              - cell "text" [ref=e397]
+              - cell "NO" [ref=e398]
+              - cell "●" [ref=e399]
+            - row [ref=e400]:
+              - cell "schemalens.app_meta" [ref=e401]
+              - cell "value" [ref=e402]
+              - cell "text" [ref=e403]
+              - cell "NO" [ref=e404]
+              - cell [ref=e405]
+            - row [ref=e406]:
+              - cell "schemalens.app_meta" [ref=e407]
+              - cell "updated_at" [ref=e408]
+              - cell "timestamptz" [ref=e409]
+              - cell "NO" [ref=e410]
+              - cell [ref=e411]
+            - row [ref=e412]:
+              - cell "schemalens.databasechangelog" [ref=e413]
+              - cell "ord" [ref=e414]
+              - cell "int8" [ref=e415]
+              - cell "NO" [ref=e416]
+              - cell "●" [ref=e417]
+            - row [ref=e418]:
+              - cell "schemalens.databasechangelog" [ref=e419]
+              - cell "id" [ref=e420]
+              - cell "text" [ref=e421]
+              - cell "NO" [ref=e422]
+              - cell [ref=e423]
+            - row [ref=e424]:
+              - cell "schemalens.databasechangelog" [ref=e425]
+              - cell "author" [ref=e426]
+              - cell "text" [ref=e427]
+              - cell "NO" [ref=e428]
+              - cell [ref=e429]
+            - row [ref=e430]:
+              - cell "schemalens.databasechangelog" [ref=e431]
+              - cell "filename" [ref=e432]
+              - cell "text" [ref=e433]
+              - cell "NO" [ref=e434]
+              - cell [ref=e435]
+            - row [ref=e436]:
+              - cell "schemalens.databasechangelog" [ref=e437]
+              - cell "checksum" [ref=e438]
+              - cell "text" [ref=e439]
+              - cell "NO" [ref=e440]
+              - cell [ref=e441]
+            - row [ref=e442]:
+              - cell "schemalens.databasechangelog" [ref=e443]
+              - cell "date_executed" [ref=e444]
+              - cell "timestamptz" [ref=e445]
+              - cell "NO" [ref=e446]
+              - cell [ref=e447]
+            - row [ref=e448]:
+              - cell "schemalens.databasechangelog" [ref=e449]
+              - cell "success" [ref=e450]
+              - cell "bool" [ref=e451]
+              - cell "NO" [ref=e452]
+              - cell [ref=e453]
+            - row [ref=e454]:
+              - cell "schemalens.databasechangelog" [ref=e455]
+              - cell "description" [ref=e456]
+              - cell "text" [ref=e457]
+              - cell "YES" [ref=e458]
+              - cell [ref=e459]
+            - row [ref=e460]:
+              - cell "schemalens.databasechangelog" [ref=e461]
+              - cell "tag" [ref=e462]
+              - cell "text" [ref=e463]
+              - cell "YES" [ref=e464]
+              - cell [ref=e465]
+            - row [ref=e466]:
+              - cell "schemalens.databasechangelog" [ref=e467]
+              - cell "contexts" [ref=e468]
+              - cell "text" [ref=e469]
+              - cell "YES" [ref=e470]
+              - cell [ref=e471]
+            - row [ref=e472]:
+              - cell "schemalens.databasechangelog" [ref=e473]
+              - cell "labels" [ref=e474]
+              - cell "text" [ref=e475]
+              - cell "YES" [ref=e476]
+              - cell [ref=e477]
+            - row [ref=e478]:
+              - cell "schemalens.databasechangeloglock" [ref=e479]
+              - cell "id" [ref=e480]
+              - cell "int4" [ref=e481]
+              - cell "NO" [ref=e482]
+              - cell "●" [ref=e483]
+            - row [ref=e484]:
+              - cell "schemalens.databasechangeloglock" [ref=e485]
+              - cell "locked" [ref=e486]
+              - cell "bool" [ref=e487]
+              - cell "NO" [ref=e488]
+              - cell [ref=e489]
+            - row [ref=e490]:
+              - cell "schemalens.databasechangeloglock" [ref=e491]
+              - cell "lockgranted" [ref=e492]
+              - cell "timestamptz" [ref=e493]
+              - cell "YES" [ref=e494]
+              - cell [ref=e495]
+            - row [ref=e496]:
+              - cell "schemalens.databasechangeloglock" [ref=e497]
+              - cell "lockedby" [ref=e498]
+              - cell "text" [ref=e499]
+              - cell "YES" [ref=e500]
+              - cell [ref=e501]
+            - row [ref=e502]:
+              - cell "schemalens.extra_table" [ref=e503]
+              - cell "id" [ref=e504]
+              - cell "int4" [ref=e505]
+              - cell "NO" [ref=e506]
+              - cell "●" [ref=e507]
+            - row [ref=e508]:
+              - cell "schemalens.flyway_sample" [ref=e509]
+              - cell "id" [ref=e510]
+              - cell "int4" [ref=e511]
+              - cell "NO" [ref=e512]
+              - cell "●" [ref=e513]
+            - row [ref=e514]:
+              - cell "schemalens.flyway_sample" [ref=e515]
+              - cell "note" [ref=e516]
+              - cell "text" [ref=e517]
+              - cell "NO" [ref=e518]
+              - cell [ref=e519]
+  - alert [ref=e46]

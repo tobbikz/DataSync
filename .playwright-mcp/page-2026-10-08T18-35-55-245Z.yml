@@ -1,0 +1,423 @@
+- generic [active] [ref=f3e1]:
+  - generic [ref=f3e2]: Console without authentication · set BUHO_AUTH_SECRET before exposing it
+  - generic [ref=f3e3]:
+    - banner [ref=f3e4]:
+      - generic [ref=f3e6]:
+        - generic [ref=f3e7]:
+          - button "Open menu" [ref=f3e8] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f3e12] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f3e16]:
+              - generic [ref=f3e17]: Búho
+              - generic [ref=f3e18]: v1.6.0
+          - navigation "Product space" [ref=f3e19]:
+            - link "Databases" [ref=f3e20] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f3e21] [cursor=pointer]:
+              - /url: /observability/services
+        - button "Admin" [ref=f3e24] [cursor=pointer]
+      - navigation "Sections" [ref=f3e27]:
+        - link "Services" [ref=f3e28] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f3e29] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f3e30] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f3e31] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f3e32] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f3e33] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=f3e34] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=f3e35] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f3e36]:
+      - complementary [ref=f3e38]:
+        - generic [ref=f3e39]: Observability
+        - navigation "Observability navigation" [ref=f3e40]:
+          - link "Services" [ref=f3e41] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f3e43] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f3e45] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f3e47] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f3e49] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f3e51] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=f3e53] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=f3e55] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f3e57]:
+            - generic [ref=f3e58]: Security
+            - link "Dashboards" [ref=f3e59] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=f3e61] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=f3e63] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=f3e65] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=f3e67] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=f3e69] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=f3e71]: Ops
+          - link "App alerts" [ref=f3e72] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f3e74] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f3e76] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "RPO" [ref=f3e78] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f3e80]: Views
+          - link "Service map" [ref=f3e81] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=f3e83] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f3e85]: Services (probes)
+        - navigation [ref=f3e86]:
+          - link "orders-api 50" [ref=f3e87] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f3e89]: orders-api
+            - generic [ref=f3e90]: "50"
+          - link "buho-console 100" [ref=f3e91] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f3e93]: buho-console
+            - generic [ref=f3e94]: "100"
+          - link "httpbin-probe 100" [ref=f3e95] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=f3e97]: httpbin-probe
+            - generic [ref=f3e98]: "100"
+      - main [ref=f3e99]:
+        - generic [ref=f3e100]:
+          - generic [ref=f3e102]:
+            - paragraph [ref=f3e103]: Observability · Services
+            - heading "buho-console" [level=1] [ref=f3e104]
+            - paragraph [ref=f3e105]:
+              - text: 954 traces · last 1h · 127.0.0.1:3100 ·
+              - link "All services" [ref=f3e106] [cursor=pointer]:
+                - /url: /observability/services
+          - generic [ref=f3e107]:
+            - link "Overview" [ref=f3e108] [cursor=pointer]:
+              - /url: /observability/services/buho-console
+            - link "Probes" [ref=f3e109] [cursor=pointer]:
+              - /url: /observability/services/buho-console?tab=uptime
+            - link "Traces" [ref=f3e110] [cursor=pointer]:
+              - /url: /observability/services/buho-console?tab=traces
+            - link "Depends on" [ref=f3e111] [cursor=pointer]:
+              - /url: /observability/services/buho-console?tab=depends
+          - generic [ref=f3e112]:
+            - generic [ref=f3e113]:
+              - generic [ref=f3e114]:
+                - generic [ref=f3e115]: Depends on
+                - generic [ref=f3e116]:
+                  - text: declared dependency ·
+                  - link "open DB for locks / queries" [ref=f3e117] [cursor=pointer]:
+                    - /url: /instances/3369
+              - generic [ref=f3e119]:
+                - generic [ref=f3e126]:
+                  - generic [ref=f3e127]: HTTP
+                  - generic [ref=f3e128]: buho-console
+                - generic [ref=f3e131]: depends on
+                - link "PostgreSQL datalake-local 127.0.0.1:5435" [ref=f3e133] [cursor=pointer]:
+                  - /url: /instances/3369
+                  - generic [ref=f3e138]:
+                    - generic [ref=f3e139]: PostgreSQL
+                    - generic [ref=f3e140]: datalake-local
+                    - generic [ref=f3e141]: 127.0.0.1:5435
+            - generic [ref=f3e142]:
+              - generic [ref=f3e143]:
+                - generic [ref=f3e144]: Availability
+                - generic [ref=f3e145]: Up
+              - generic [ref=f3e146]:
+                - generic [ref=f3e147]: HTTP latency
+                - generic [ref=f3e148]: 1,542 ms
+              - generic [ref=f3e149]:
+                - generic [ref=f3e150]: HTTP status
+                - generic [ref=f3e151]: "200"
+              - generic [ref=f3e152]:
+                - generic [ref=f3e153]: Paths
+                - generic [ref=f3e154]: "31"
+            - generic [ref=f3e155]:
+              - generic [ref=f3e156]:
+                - generic [ref=f3e157]: Probed paths
+                - generic [ref=f3e158]: 31 paths · HTTP probes (not APM traces)
+                - link "Open traces" [ref=f3e159] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+              - generic [ref=f3e160]:
+                - link "200 / tendencia 896 ms" [ref=f3e161] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e164]:
+                    - generic [ref=f3e165]: "200"
+                    - generic [ref=f3e166]: /
+                    - generic "Latency trend" [ref=f3e167]:
+                      - img "tendencia" [ref=f3e168]
+                    - generic [ref=f3e172]: 896 ms
+                - link "200 /admin/alerts tendencia 855 ms" [ref=f3e173] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e176]:
+                    - generic [ref=f3e177]: "200"
+                    - generic [ref=f3e178]: /admin/alerts
+                    - generic "Latency trend" [ref=f3e179]:
+                      - img "tendencia" [ref=f3e180]
+                    - generic [ref=f3e184]: 855 ms
+                - link "200 /admin/audit tendencia 540 ms" [ref=f3e185] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e188]:
+                    - generic [ref=f3e189]: "200"
+                    - generic [ref=f3e190]: /admin/audit
+                    - generic "Latency trend" [ref=f3e191]:
+                      - img "tendencia" [ref=f3e192]
+                    - generic [ref=f3e196]: 540 ms
+                - link "200 /admin/discovery tendencia 621 ms" [ref=f3e197] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e200]:
+                    - generic [ref=f3e201]: "200"
+                    - generic [ref=f3e202]: /admin/discovery
+                    - generic "Latency trend" [ref=f3e203]:
+                      - img "tendencia" [ref=f3e204]
+                    - generic [ref=f3e208]: 621 ms
+                - link "200 /admin/instances tendencia 663 ms" [ref=f3e209] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e212]:
+                    - generic [ref=f3e213]: "200"
+                    - generic [ref=f3e214]: /admin/instances
+                    - generic "Latency trend" [ref=f3e215]:
+                      - img "tendencia" [ref=f3e216]
+                    - generic [ref=f3e220]: 663 ms
+                - link "200 /admin/retention tendencia 661 ms" [ref=f3e221] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e224]:
+                    - generic [ref=f3e225]: "200"
+                    - generic [ref=f3e226]: /admin/retention
+                    - generic "Latency trend" [ref=f3e227]:
+                      - img "tendencia" [ref=f3e228]
+                    - generic [ref=f3e232]: 661 ms
+                - link "200 /admin/users tendencia 779 ms" [ref=f3e233] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e236]:
+                    - generic [ref=f3e237]: "200"
+                    - generic [ref=f3e238]: /admin/users
+                    - generic "Latency trend" [ref=f3e239]:
+                      - img "tendencia" [ref=f3e240]
+                    - generic [ref=f3e244]: 779 ms
+                - link "200 /alerts tendencia 899 ms" [ref=f3e245] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e248]:
+                    - generic [ref=f3e249]: "200"
+                    - generic [ref=f3e250]: /alerts
+                    - generic "Latency trend" [ref=f3e251]:
+                      - img "tendencia" [ref=f3e252]
+                    - generic [ref=f3e256]: 899 ms
+                - link "200 /api/admin/get-started-status tendencia 405 ms" [ref=f3e257] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e260]:
+                    - generic [ref=f3e261]: "200"
+                    - generic [ref=f3e262]: /api/admin/get-started-status
+                    - generic "Latency trend" [ref=f3e263]:
+                      - img "tendencia" [ref=f3e264]
+                    - generic [ref=f3e268]: 405 ms
+                - link "200 /api/flow-live tendencia 411 ms" [ref=f3e269] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e272]:
+                    - generic [ref=f3e273]: "200"
+                    - generic [ref=f3e274]: /api/flow-live
+                    - generic "Latency trend" [ref=f3e275]:
+                      - img "tendencia" [ref=f3e276]
+                    - generic [ref=f3e280]: 411 ms
+                - link "200 /checks tendencia 898 ms" [ref=f3e281] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e284]:
+                    - generic [ref=f3e285]: "200"
+                    - generic [ref=f3e286]: /checks
+                    - generic "Latency trend" [ref=f3e287]:
+                      - img "tendencia" [ref=f3e288]
+                    - generic [ref=f3e292]: 898 ms
+                - link "200 /cluster tendencia 990 ms" [ref=f3e293] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e296]:
+                    - generic [ref=f3e297]: "200"
+                    - generic [ref=f3e298]: /cluster
+                    - generic "Latency trend" [ref=f3e299]:
+                      - img "tendencia" [ref=f3e300]
+                    - generic [ref=f3e304]: 990 ms
+                - link "200 /cluster/growth tendencia 515 ms" [ref=f3e305] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e308]:
+                    - generic [ref=f3e309]: "200"
+                    - generic [ref=f3e310]: /cluster/growth
+                    - generic "Latency trend" [ref=f3e311]:
+                      - img "tendencia" [ref=f3e312]
+                    - generic [ref=f3e316]: 515 ms
+                - link "200 /cluster/ha tendencia 516 ms" [ref=f3e317] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e320]:
+                    - generic [ref=f3e321]: "200"
+                    - generic [ref=f3e322]: /cluster/ha
+                    - generic "Latency trend" [ref=f3e323]:
+                      - img "tendencia" [ref=f3e324]
+                    - generic [ref=f3e328]: 516 ms
+                - link "200 /endpoints tendencia 1075 ms" [ref=f3e329] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e332]:
+                    - generic [ref=f3e333]: "200"
+                    - generic [ref=f3e334]: /endpoints
+                    - generic "Latency trend" [ref=f3e335]:
+                      - img "tendencia" [ref=f3e336]
+                    - generic [ref=f3e340]: 1075 ms
+                - link "200 /estate tendencia 900 ms" [ref=f3e341] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e344]:
+                    - generic [ref=f3e345]: "200"
+                    - generic [ref=f3e346]: /estate
+                    - generic "Latency trend" [ref=f3e347]:
+                      - img "tendencia" [ref=f3e348]
+                    - generic [ref=f3e352]: 900 ms
+                - link "200 /estate/configuration tendencia 511 ms" [ref=f3e353] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e356]:
+                    - generic [ref=f3e357]: "200"
+                    - generic [ref=f3e358]: /estate/configuration
+                    - generic "Latency trend" [ref=f3e359]:
+                      - img "tendencia" [ref=f3e360]
+                    - generic [ref=f3e364]: 511 ms
+                - link "200 /estate/disk tendencia 511 ms" [ref=f3e365] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e368]:
+                    - generic [ref=f3e369]: "200"
+                    - generic [ref=f3e370]: /estate/disk
+                    - generic "Latency trend" [ref=f3e371]:
+                      - img "tendencia" [ref=f3e372]
+                    - generic [ref=f3e376]: 511 ms
+                - link "200 /estate/jobs tendencia 509 ms" [ref=f3e377] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e380]:
+                    - generic [ref=f3e381]: "200"
+                    - generic [ref=f3e382]: /estate/jobs
+                    - generic "Latency trend" [ref=f3e383]:
+                      - img "tendencia" [ref=f3e384]
+                    - generic [ref=f3e388]: 509 ms
+                - link "200 /estate/licensing tendencia 509 ms" [ref=f3e389] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e392]:
+                    - generic [ref=f3e393]: "200"
+                    - generic [ref=f3e394]: /estate/licensing
+                    - generic "Latency trend" [ref=f3e395]:
+                      - img "tendencia" [ref=f3e396]
+                    - generic [ref=f3e400]: 509 ms
+                - link "200 /estate/replication tendencia 509 ms" [ref=f3e401] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e404]:
+                    - generic [ref=f3e405]: "200"
+                    - generic [ref=f3e406]: /estate/replication
+                    - generic "Latency trend" [ref=f3e407]:
+                      - img "tendencia" [ref=f3e408]
+                    - generic [ref=f3e412]: 509 ms
+                - link "200 /estate/versions tendencia 900 ms" [ref=f3e413] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e416]:
+                    - generic [ref=f3e417]: "200"
+                    - generic [ref=f3e418]: /estate/versions
+                    - generic "Latency trend" [ref=f3e419]:
+                      - img "tendencia" [ref=f3e420]
+                    - generic [ref=f3e424]: 900 ms
+                - link "200 /events tendencia 897 ms" [ref=f3e425] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e428]:
+                    - generic [ref=f3e429]: "200"
+                    - generic [ref=f3e430]: /events
+                    - generic "Latency trend" [ref=f3e431]:
+                      - img "tendencia" [ref=f3e432]
+                    - generic [ref=f3e436]: 897 ms
+                - link "200 /flow tendencia 923 ms" [ref=f3e437] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e440]:
+                    - generic [ref=f3e441]: "200"
+                    - generic [ref=f3e442]: /flow
+                    - generic "Latency trend" [ref=f3e443]:
+                      - img "tendencia" [ref=f3e444]
+                    - generic [ref=f3e448]: 923 ms
+                - link "200 /get-started tendencia 471 ms" [ref=f3e449] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e452]:
+                    - generic [ref=f3e453]: "200"
+                    - generic [ref=f3e454]: /get-started
+                    - generic "Latency trend" [ref=f3e455]:
+                      - img "tendencia" [ref=f3e456]
+                    - generic [ref=f3e460]: 471 ms
+                - link "200 /login tendencia 443 ms" [ref=f3e461] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e464]:
+                    - generic [ref=f3e465]: "200"
+                    - generic [ref=f3e466]: /login
+                    - generic "Latency trend" [ref=f3e467]:
+                      - img "tendencia" [ref=f3e468]
+                    - generic [ref=f3e472]: 443 ms
+                - link "200 /report tendencia 922 ms" [ref=f3e473] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e476]:
+                    - generic [ref=f3e477]: "200"
+                    - generic [ref=f3e478]: /report
+                    - generic "Latency trend" [ref=f3e479]:
+                      - img "tendencia" [ref=f3e480]
+                    - generic [ref=f3e484]: 922 ms
+                - link "200 /security tendencia 1006 ms" [ref=f3e485] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e488]:
+                    - generic [ref=f3e489]: "200"
+                    - generic [ref=f3e490]: /security
+                    - generic "Latency trend" [ref=f3e491]:
+                      - img "tendencia" [ref=f3e492]
+                    - generic [ref=f3e496]: 1006 ms
+                - link "200 /security/accounts tendencia 1134 ms" [ref=f3e497] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e500]:
+                    - generic [ref=f3e501]: "200"
+                    - generic [ref=f3e502]: /security/accounts
+                    - generic "Latency trend" [ref=f3e503]:
+                      - img "tendencia" [ref=f3e504]
+                    - generic [ref=f3e508]: 1134 ms
+                - link "200 /security/coverage tendencia 1103 ms" [ref=f3e509] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e512]:
+                    - generic [ref=f3e513]: "200"
+                    - generic [ref=f3e514]: /security/coverage
+                    - generic "Latency trend" [ref=f3e515]:
+                      - img "tendencia" [ref=f3e516]
+                    - generic [ref=f3e520]: 1103 ms
+                - link "200 /traces tendencia 1542 ms" [ref=f3e521] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+                  - generic [ref=f3e524]:
+                    - generic [ref=f3e525]: "200"
+                    - generic [ref=f3e526]: /traces
+                    - generic "Latency trend" [ref=f3e527]:
+                      - img "tendencia" [ref=f3e528]
+                    - generic [ref=f3e532]: 1542 ms
+            - generic [ref=f3e534]:
+              - generic [ref=f3e535]: HTTP latency
+              - generic [ref=f3e536]: 1h
+            - generic [ref=f3e540]:
+              - generic [ref=f3e541]: Availability
+              - generic [ref=f3e542]: 1h
+            - generic [ref=f3e545]:
+              - generic [ref=f3e546]:
+                - generic [ref=f3e547]: Checks
+                - generic [ref=f3e548]: "1"
+              - generic [ref=f3e550]:
+                - generic [ref=f3e551]: info
+                - generic [ref=f3e552]: Endpoint slow
+            - paragraph [ref=f3e553]:
+              - text: Probes = external HTTP checks. Traces = in-app OTLP waterfalls. Same service, different signals.
+              - link "Service overview" [ref=f3e554] [cursor=pointer]:
+                - /url: /observability/services/buho-console
+              - text: ·
+              - link "All services" [ref=f3e555] [cursor=pointer]:
+                - /url: /observability/services
+  - button "Open Next.js Dev Tools" [ref=f3e561] [cursor=pointer]

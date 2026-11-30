@@ -1,0 +1,759 @@
+- generic [active] [ref=f137e1]:
+  - generic [ref=f137e2]:
+    - banner [ref=f137e3]:
+      - generic [ref=f137e5]:
+        - generic [ref=f137e6]:
+          - button "Open menu" [ref=f137e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f137e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f137e15]:
+              - generic [ref=f137e16]: Búho
+              - generic [ref=f137e17]: v1.6.0
+          - navigation "Product space" [ref=f137e18]:
+            - link "Databases" [ref=f137e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f137e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f137e21]:
+          - button "Admin" [ref=f137e23] [cursor=pointer]
+          - generic [ref=f137e26]:
+            - generic [aria-hidden] [ref=f137e28]: T
+            - button "Sign out" [ref=f137e30] [cursor=pointer]
+      - navigation "Sections" [ref=f137e31]:
+        - link "Add database" [ref=f137e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f137e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f137e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f137e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f137e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f137e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f137e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f137e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f137e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f137e41]:
+      - complementary [ref=f137e43]:
+        - generic [ref=f137e44]: Instances
+        - navigation [ref=f137e45]:
+          - generic [ref=f137e46]:
+            - generic [ref=f137e47]: untagged
+            - link "mssql-lab 0" [ref=f137e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f137e50]: mssql-lab
+              - generic [ref=f137e51]: "0"
+            - link "maria-1 49" [ref=f137e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f137e54]: maria-1
+              - generic [ref=f137e55]: "49"
+            - link "oracle-lab 71" [ref=f137e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f137e58]: oracle-lab
+              - generic [ref=f137e59]: "71"
+          - generic [ref=f137e60]:
+            - generic [ref=f137e61]: prod
+            - link "brain 99" [ref=f137e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f137e64]: brain
+              - generic [ref=f137e65]: "99"
+      - button "Close navigation"
+      - main [ref=f137e66]:
+        - generic [ref=f137e67]:
+          - generic [ref=f137e68]:
+            - link "Fleet" [ref=f137e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f137e71]:
+              - generic [ref=f137e72]: /
+              - link "brain" [ref=f137e73] [cursor=pointer]:
+                - /url: /instances/6311
+            - generic [ref=f137e74]:
+              - generic [ref=f137e75]: /
+              - generic [ref=f137e76]: Indexes
+          - generic [ref=f137e77]:
+            - button "Pause auto-refresh" [ref=f137e78] [cursor=pointer]
+            - button "Refresh now" [ref=f137e82] [cursor=pointer]
+        - generic [ref=f137e86]:
+          - generic [ref=f137e88]:
+            - heading "Indexes · brain" [level=1] [ref=f137e89]
+            - paragraph [ref=f137e90]:
+              - text: Inventory is what exists on the server (size, scans, overlap). Suggestions come only from
+              - link "Queries" [ref=f137e91] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - text: with
+              - strong [ref=f137e92]: Executed with ANALYZE
+              - text: — hypotheses, not DDL Búho will run.
+          - navigation "Instance sections" [ref=f137e93]:
+            - group "On-call" [ref=f137e94]:
+              - link "Overview" [ref=f137e96] [cursor=pointer]:
+                - /url: /instances/6311
+              - link "Analysis" [ref=f137e97] [cursor=pointer]:
+                - /url: /instances/6311/analysis
+              - link "Sessions" [ref=f137e98] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+              - link "Locks" [ref=f137e99] [cursor=pointer]:
+                - /url: /instances/6311/locks
+              - link "Replication" [ref=f137e100] [cursor=pointer]:
+                - /url: /instances/6311/replication
+              - link "Log" [ref=f137e101] [cursor=pointer]:
+                - /url: /instances/6311/logs
+            - group "Workload" [ref=f137e102]:
+              - link "Queries" [ref=f137e104] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - link "Indexes" [ref=f137e105] [cursor=pointer]:
+                - /url: /instances/6311/indexes
+            - group "Model" [ref=f137e106]:
+              - link "Flow" [ref=f137e108] [cursor=pointer]:
+                - /url: /instances/6311/flow
+              - link "ORM" [ref=f137e109] [cursor=pointer]:
+                - /url: /instances/6311/orm
+            - group "Storage" [ref=f137e110]:
+              - link "Vacuum" [ref=f137e112] [cursor=pointer]:
+                - /url: /instances/6311/vacuum
+              - link "Capacity" [ref=f137e113] [cursor=pointer]:
+                - /url: /instances/6311/capacity
+              - link "Host" [ref=f137e114] [cursor=pointer]:
+                - /url: /instances/6311/host
+              - link "Backups" [ref=f137e115] [cursor=pointer]:
+                - /url: /instances/6311/backups
+              - link "Extensions" [ref=f137e116] [cursor=pointer]:
+                - /url: /instances/6311/extensions
+              - link "Inventory" [ref=f137e117] [cursor=pointer]:
+                - /url: /instances/6311/inventory
+          - generic [ref=f137e118]:
+            - generic [ref=f137e119]:
+              - generic [ref=f137e120]: Indexes
+              - generic [ref=f137e121]: "87"
+              - generic [ref=f137e122]: total size 33.9 MB · 1m ago
+            - generic [ref=f137e123]:
+              - generic [ref=f137e124]: Unused
+              - generic [ref=f137e125]: "0"
+              - generic [ref=f137e126]: large secondary indexes with zero scans
+            - generic [ref=f137e127]:
+              - generic [ref=f137e128]: Redundant
+              - generic [ref=f137e129]: "4"
+              - generic [ref=f137e130]: left prefix of another index on the same table
+            - generic [ref=f137e131]:
+              - generic [ref=f137e132]: Invalid
+              - generic [ref=f137e133]: "0"
+              - generic [ref=f137e134]: failed CREATE INDEX CONCURRENTLY — rebuild or drop
+            - generic [ref=f137e135]:
+              - generic [ref=f137e136]: Suggestions
+              - generic [ref=f137e137]: "0"
+              - generic [ref=f137e138]: from 0 ANALYZE plan(s)
+          - generic [ref=f137e139]:
+            - generic [ref=f137e140]:
+              - generic [ref=f137e141]: Existing indexes
+              - generic [ref=f137e142]: keep, drop, or rebuild
+            - generic [ref=f137e143]: "This inventory comes from PostgreSQL itself: size, scan counters, flags, full definitions, and structural overlap with other indexes on the same table."
+          - generic [ref=f137e144]:
+            - generic [ref=f137e145]:
+              - generic [ref=f137e146]: Redundant indexes
+              - generic [ref=f137e147]: 4 flagged
+            - generic [ref=f137e148]:
+              - generic [ref=f137e149]:
+                - table [ref=f137e151]:
+                  - rowgroup [ref=f137e152]:
+                    - row [ref=f137e153]:
+                      - columnheader "Index" [ref=f137e154]
+                      - columnheader "Table" [ref=f137e155]
+                      - columnheader "Columns" [ref=f137e156]
+                      - columnheader "Size" [ref=f137e157]
+                      - columnheader "Scans" [ref=f137e158]
+                      - columnheader "Status" [ref=f137e159]
+                  - rowgroup [ref=f137e160]:
+                    - row [ref=f137e161] [cursor=pointer]:
+                      - cell "▸chunks_document_idx" [ref=f137e162]
+                      - cell "brain.chunks" [ref=f137e163]
+                      - cell "·" [ref=f137e164]
+                      - cell "56.0 kB" [ref=f137e165]
+                      - cell "50,946" [ref=f137e166]
+                      - cell "Redundant" [ref=f137e167]
+                    - row [ref=f137e169] [cursor=pointer]:
+                      - cell "▸mcp_tools_name_trgm" [ref=f137e170]
+                      - cell "brain.mcp_tools" [ref=f137e171]
+                      - cell "·" [ref=f137e172]
+                      - cell "24.0 kB" [ref=f137e173]
+                      - cell "0" [ref=f137e174]
+                      - cell "Redundant" [ref=f137e175]
+                    - row [ref=f137e177] [cursor=pointer]:
+                      - cell "▸mcp_tools_name_idx" [ref=f137e178]
+                      - cell "brain.mcp_tools" [ref=f137e179]
+                      - cell "·" [ref=f137e180]
+                      - cell "16.0 kB" [ref=f137e181]
+                      - cell "0" [ref=f137e182]
+                      - cell "Redundant" [ref=f137e183]
+                    - row [ref=f137e185] [cursor=pointer]:
+                      - cell "▸relations_from_idx" [ref=f137e186]
+                      - cell "brain.relations" [ref=f137e187]
+                      - cell "·" [ref=f137e188]
+                      - cell "16.0 kB" [ref=f137e189]
+                      - cell "81" [ref=f137e190]
+                      - cell "Redundant" [ref=f137e191]
+                - generic [ref=f137e193]:
+                  - generic [ref=f137e194]: Showing 1–4 of 4
+                  - generic [ref=f137e195]:
+                    - generic [ref=f137e196]:
+                      - text: Per page
+                      - combobox "Per page" [ref=f137e197] [cursor=pointer]:
+                        - option "25" [selected]
+                        - option "50"
+                        - option "100"
+                    - button "Prev" [disabled] [ref=f137e198]
+                    - generic [ref=f137e199]: 1 / 1
+                    - button "Next" [disabled] [ref=f137e200]
+              - paragraph [ref=f137e201]: Each row includes the current definition and, when Búho can prove it, the larger index that already covers the same left prefix.
+          - generic [ref=f137e202]:
+            - generic [ref=f137e203]: Index footprint by schema
+            - table [ref=f137e207]:
+              - rowgroup [ref=f137e208]:
+                - row [ref=f137e209]:
+                  - columnheader "Schema" [ref=f137e210]
+                  - columnheader "Indexes" [ref=f137e211]
+                  - columnheader "Flagged" [ref=f137e212]
+                  - columnheader "Total size" [ref=f137e213]
+              - rowgroup [ref=f137e214]:
+                - row [ref=f137e215]:
+                  - cell "brain" [ref=f137e216]
+                  - cell "87" [ref=f137e217]
+                  - cell "4" [ref=f137e218]
+                  - cell "33.9 MB" [ref=f137e219]
+          - generic [ref=f137e220]:
+            - generic [ref=f137e221]:
+              - generic [ref=f137e222]: Largest index footprints by table
+              - generic [ref=f137e223]: top 12
+            - table [ref=f137e226]:
+              - rowgroup [ref=f137e227]:
+                - row [ref=f137e228]:
+                  - columnheader "Table" [ref=f137e229]
+                  - columnheader "Indexes" [ref=f137e230]
+                  - columnheader "Flagged" [ref=f137e231]
+                  - columnheader "Total size" [ref=f137e232]
+                  - columnheader "Total scans" [ref=f137e233]
+              - rowgroup [ref=f137e234]:
+                - row [ref=f137e235]:
+                  - cell "brain.chunks" [ref=f137e236]
+                  - cell "7" [ref=f137e237]
+                  - cell "1" [ref=f137e238]
+                  - cell "20.6 MB" [ref=f137e239]
+                  - cell "54,012" [ref=f137e240]
+                - row [ref=f137e241]:
+                  - cell "brain.documents" [ref=f137e242]
+                  - cell "12" [ref=f137e243]
+                  - cell "0" [ref=f137e244]
+                  - cell "11.1 MB" [ref=f137e245]
+                  - cell "81,883" [ref=f137e246]
+                - row [ref=f137e247]:
+                  - cell "brain.runs" [ref=f137e248]
+                  - cell "3" [ref=f137e249]
+                  - cell "0" [ref=f137e250]
+                  - cell "416 kB" [ref=f137e251]
+                  - cell "2" [ref=f137e252]
+                - row [ref=f137e253]:
+                  - cell "brain.entities" [ref=f137e254]
+                  - cell "5" [ref=f137e255]
+                  - cell "0" [ref=f137e256]
+                  - cell "288 kB" [ref=f137e257]
+                  - cell "2,755" [ref=f137e258]
+                - row [ref=f137e259]:
+                  - cell "brain.queries" [ref=f137e260]
+                  - cell "2" [ref=f137e261]
+                  - cell "0" [ref=f137e262]
+                  - cell "224 kB" [ref=f137e263]
+                  - cell "149" [ref=f137e264]
+                - row [ref=f137e265]:
+                  - cell "brain.links" [ref=f137e266]
+                  - cell "4" [ref=f137e267]
+                  - cell "0" [ref=f137e268]
+                  - cell "216 kB" [ref=f137e269]
+                  - cell "30,344" [ref=f137e270]
+                - row [ref=f137e271]:
+                  - cell "brain.mcp_tools" [ref=f137e272]
+                  - cell "6" [ref=f137e273]
+                  - cell "2" [ref=f137e274]
+                  - cell "136 kB" [ref=f137e275]
+                  - cell "8" [ref=f137e276]
+                - row [ref=f137e277]:
+                  - cell "brain.relations" [ref=f137e278]
+                  - cell "5" [ref=f137e279]
+                  - cell "1" [ref=f137e280]
+                  - cell "120 kB" [ref=f137e281]
+                  - cell "990" [ref=f137e282]
+                - row [ref=f137e283]:
+                  - cell "brain.agent_roles" [ref=f137e284]
+                  - cell "3" [ref=f137e285]
+                  - cell "0" [ref=f137e286]
+                  - cell "104 kB" [ref=f137e287]
+                  - cell "314" [ref=f137e288]
+                - row [ref=f137e289]:
+                  - cell "brain.tasks" [ref=f137e290]
+                  - cell "4" [ref=f137e291]
+                  - cell "0" [ref=f137e292]
+                  - cell "88.0 kB" [ref=f137e293]
+                  - cell "60,590" [ref=f137e294]
+                - row [ref=f137e295]:
+                  - cell "brain.rules" [ref=f137e296]
+                  - cell "3" [ref=f137e297]
+                  - cell "0" [ref=f137e298]
+                  - cell "48.0 kB" [ref=f137e299]
+                  - cell "12" [ref=f137e300]
+                - row [ref=f137e301]:
+                  - cell "brain.events" [ref=f137e302]
+                  - cell "3" [ref=f137e303]
+                  - cell "0" [ref=f137e304]
+                  - cell "48.0 kB" [ref=f137e305]
+                  - cell "0" [ref=f137e306]
+          - generic [ref=f137e307]:
+            - generic [ref=f137e308]:
+              - generic [ref=f137e309]: All indexes
+              - generic [ref=f137e310]: as of 1m ago · size desc
+            - generic [ref=f137e311]:
+              - generic [ref=f137e312]:
+                - link "All statuses" [ref=f137e313] [cursor=pointer]:
+                  - /url: /instances/6311/indexes?sort=size&dir=desc
+                - link "Redundant" [ref=f137e314] [cursor=pointer]:
+                  - /url: /instances/6311/indexes?filter=redundant&sort=size&dir=desc
+                - link "Unused" [ref=f137e315] [cursor=pointer]:
+                  - /url: /instances/6311/indexes?filter=unused&sort=size&dir=desc
+                - link "Invalid" [ref=f137e316] [cursor=pointer]:
+                  - /url: /instances/6311/indexes?filter=invalid&sort=size&dir=desc
+                - link "Healthy" [ref=f137e317] [cursor=pointer]:
+                  - /url: /instances/6311/indexes?filter=ok&sort=size&dir=desc
+              - generic [ref=f137e318]:
+                - link "All schemas" [ref=f137e319] [cursor=pointer]:
+                  - /url: /instances/6311/indexes?sort=size&dir=desc
+                - link "brain (87)" [ref=f137e320] [cursor=pointer]:
+                  - /url: /instances/6311/indexes?schema=brain&sort=size&dir=desc
+              - generic [ref=f137e321]:
+                - generic [ref=f137e322]: Sort
+                - link "Size ↓" [ref=f137e323] [cursor=pointer]:
+                  - /url: /instances/6311/indexes?sort=size&dir=asc
+                - link "Scans" [ref=f137e324] [cursor=pointer]:
+                  - /url: /instances/6311/indexes?sort=scans&dir=desc
+                - link "Index" [ref=f137e325] [cursor=pointer]:
+                  - /url: /instances/6311/indexes?sort=name&dir=desc
+                - link "Table" [ref=f137e326] [cursor=pointer]:
+                  - /url: /instances/6311/indexes?sort=table&dir=desc
+              - generic [ref=f137e327]:
+                - textbox "Search index / table / definition…" [ref=f137e328]
+                - button "Search" [ref=f137e329] [cursor=pointer]
+              - paragraph [ref=f137e330]: Showing 87 of 87 index row(s).
+              - paragraph [ref=f137e331]: Filtered to 87 row(s) by search.
+              - generic [ref=f137e332]:
+                - table [ref=f137e334]:
+                  - rowgroup [ref=f137e335]:
+                    - row [ref=f137e336]:
+                      - columnheader "Index" [ref=f137e337]
+                      - columnheader "Table" [ref=f137e338]
+                      - columnheader "Columns" [ref=f137e339]
+                      - columnheader "Size" [ref=f137e340]
+                      - columnheader "Scans" [ref=f137e341]
+                      - columnheader "Status" [ref=f137e342]
+                  - rowgroup [ref=f137e343]:
+                    - row [ref=f137e344] [cursor=pointer]:
+                      - cell "▸chunks_text_trgm" [ref=f137e345]
+                      - cell "brain.chunks" [ref=f137e346]
+                      - cell "·" [ref=f137e347]
+                      - cell "6.6 MB" [ref=f137e348]
+                      - cell "0" [ref=f137e349]
+                      - cell "Healthy" [ref=f137e350]
+                    - row [ref=f137e352] [cursor=pointer]:
+                      - cell "▸chunks_embedding_hnsw" [ref=f137e353]
+                      - cell "brain.chunks" [ref=f137e354]
+                      - cell "·" [ref=f137e355]
+                      - cell "5.7 MB" [ref=f137e356]
+                      - cell "0" [ref=f137e357]
+                      - cell "Healthy" [ref=f137e358]
+                    - row [ref=f137e360] [cursor=pointer]:
+                      - cell "▸documents_tsv_title" [ref=f137e361]
+                      - cell "brain.documents" [ref=f137e362]
+                      - cell "·" [ref=f137e363]
+                      - cell "4.4 MB" [ref=f137e364]
+                      - cell "0" [ref=f137e365]
+                      - cell "Healthy" [ref=f137e366]
+                    - row [ref=f137e368] [cursor=pointer]:
+                      - cell "▸chunks_tsv_idx" [ref=f137e369]
+                      - cell "brain.chunks" [ref=f137e370]
+                      - cell "·" [ref=f137e371]
+                      - cell "4.3 MB" [ref=f137e372]
+                      - cell "10" [ref=f137e373]
+                      - cell "Healthy" [ref=f137e374]
+                    - row [ref=f137e376] [cursor=pointer]:
+                      - cell "▸documents_tsv_en_idx" [ref=f137e377]
+                      - cell "brain.documents" [ref=f137e378]
+                      - cell "·" [ref=f137e379]
+                      - cell "3.9 MB" [ref=f137e380]
+                      - cell "0" [ref=f137e381]
+                      - cell "Healthy" [ref=f137e382]
+                    - row [ref=f137e384] [cursor=pointer]:
+                      - cell "▸chunks_tsv_en_idx" [ref=f137e385]
+                      - cell "brain.chunks" [ref=f137e386]
+                      - cell "·" [ref=f137e387]
+                      - cell "3.9 MB" [ref=f137e388]
+                      - cell "9" [ref=f137e389]
+                      - cell "Healthy" [ref=f137e390]
+                    - row [ref=f137e392] [cursor=pointer]:
+                      - cell "▸documents_path_trgm" [ref=f137e393]
+                      - cell "brain.documents" [ref=f137e394]
+                      - cell "·" [ref=f137e395]
+                      - cell "1.1 MB" [ref=f137e396]
+                      - cell "33" [ref=f137e397]
+                      - cell "Healthy" [ref=f137e398]
+                    - row [ref=f137e400] [cursor=pointer]:
+                      - cell "▸documents_frontmatter_gin" [ref=f137e401]
+                      - cell "brain.documents" [ref=f137e402]
+                      - cell "·" [ref=f137e403]
+                      - cell "704 kB" [ref=f137e404]
+                      - cell "0" [ref=f137e405]
+                      - cell "Healthy" [ref=f137e406]
+                    - row [ref=f137e408] [cursor=pointer]:
+                      - cell "▸documents_title_trgm" [ref=f137e409]
+                      - cell "brain.documents" [ref=f137e410]
+                      - cell "·" [ref=f137e411]
+                      - cell "608 kB" [ref=f137e412]
+                      - cell "30" [ref=f137e413]
+                      - cell "Healthy" [ref=f137e414]
+                    - row [ref=f137e416] [cursor=pointer]:
+                      - cell "▸entities_title_trgm" [ref=f137e417]
+                      - cell "brain.entities" [ref=f137e418]
+                      - cell "·" [ref=f137e419]
+                      - cell "200 kB" [ref=f137e420]
+                      - cell "0" [ref=f137e421]
+                      - cell "Healthy" [ref=f137e422]
+                    - row [ref=f137e424] [cursor=pointer]:
+                      - cell "▸runs_kind_idx" [ref=f137e425]
+                      - cell "brain.runs" [ref=f137e426]
+                      - cell "·" [ref=f137e427]
+                      - cell "184 kB" [ref=f137e428]
+                      - cell "0" [ref=f137e429]
+                      - cell "Healthy" [ref=f137e430]
+                    - row [ref=f137e432] [cursor=pointer]:
+                      - cell "▸runs_at_idx" [ref=f137e433]
+                      - cell "brain.runs" [ref=f137e434]
+                      - cell "·" [ref=f137e435]
+                      - cell "144 kB" [ref=f137e436]
+                      - cell "2" [ref=f137e437]
+                      - cell "Healthy" [ref=f137e438]
+                    - row [ref=f137e440] [cursor=pointer]:
+                      - cell "▸queries_at_idx" [ref=f137e441]
+                      - cell "brain.queries" [ref=f137e442]
+                      - cell "·" [ref=f137e443]
+                      - cell "136 kB" [ref=f137e444]
+                      - cell "149" [ref=f137e445]
+                      - cell "Healthy" [ref=f137e446]
+                    - row [ref=f137e448] [cursor=pointer]:
+                      - cell "▸chunks_document_id_ordinal_key" [ref=f137e449]
+                      - cell "brain.chunks" [ref=f137e450]
+                      - cell "·" [ref=f137e451]
+                      - cell "104 kB" [ref=f137e452]
+                      - cell "0" [ref=f137e453]
+                      - cell "Healthy" [ref=f137e454]
+                    - row [ref=f137e456] [cursor=pointer]:
+                      - cell "▸documents_tags_gin" [ref=f137e457]
+                      - cell "brain.documents" [ref=f137e458]
+                      - cell "·" [ref=f137e459]
+                      - cell "96.0 kB" [ref=f137e460]
+                      - cell "0" [ref=f137e461]
+                      - cell "Healthy" [ref=f137e462]
+                    - row [ref=f137e464] [cursor=pointer]:
+                      - cell "▸chunks_pkey" [ref=f137e465]
+                      - cell "brain.chunks" [ref=f137e466]
+                      - cell "·" [ref=f137e467]
+                      - cell "96.0 kB" [ref=f137e468]
+                      - cell "3,047" [ref=f137e469]
+                      - cell "Healthy" [ref=f137e470]
+                    - row [ref=f137e472] [cursor=pointer]:
+                      - cell "▸runs_pkey" [ref=f137e473]
+                      - cell "brain.runs" [ref=f137e474]
+                      - cell "·" [ref=f137e475]
+                      - cell "88.0 kB" [ref=f137e476]
+                      - cell "0" [ref=f137e477]
+                      - cell "Healthy" [ref=f137e478]
+                    - row [ref=f137e480] [cursor=pointer]:
+                      - cell "▸documents_source_id_path_key" [ref=f137e481]
+                      - cell "brain.documents" [ref=f137e482]
+                      - cell "·" [ref=f137e483]
+                      - cell "88.0 kB" [ref=f137e484]
+                      - cell "30,295" [ref=f137e485]
+                      - cell "Healthy" [ref=f137e486]
+                    - row [ref=f137e488] [cursor=pointer]:
+                      - cell "▸queries_pkey" [ref=f137e489]
+                      - cell "brain.queries" [ref=f137e490]
+                      - cell "·" [ref=f137e491]
+                      - cell "88.0 kB" [ref=f137e492]
+                      - cell "0" [ref=f137e493]
+                      - cell "Healthy" [ref=f137e494]
+                    - row [ref=f137e496] [cursor=pointer]:
+                      - cell "▸agent_roles_title_trgm" [ref=f137e497]
+                      - cell "brain.agent_roles" [ref=f137e498]
+                      - cell "·" [ref=f137e499]
+                      - cell "72.0 kB" [ref=f137e500]
+                      - cell "0" [ref=f137e501]
+                      - cell "Healthy" [ref=f137e502]
+                    - row [ref=f137e504] [cursor=pointer]:
+                      - cell "▸links_target_title_idx" [ref=f137e505]
+                      - cell "brain.links" [ref=f137e506]
+                      - cell "·" [ref=f137e507]
+                      - cell "64.0 kB" [ref=f137e508]
+                      - cell "0" [ref=f137e509]
+                      - cell "Healthy" [ref=f137e510]
+                    - row [ref=f137e512] [cursor=pointer]:
+                      - cell "▸links_pkey" [ref=f137e513]
+                      - cell "brain.links" [ref=f137e514]
+                      - cell "·" [ref=f137e515]
+                      - cell "64.0 kB" [ref=f137e516]
+                      - cell "0" [ref=f137e517]
+                      - cell "Healthy" [ref=f137e518]
+                    - row [ref=f137e520] [cursor=pointer]:
+                      - cell "▸documents_wiki_title_idx" [ref=f137e521]
+                      - cell "brain.documents" [ref=f137e522]
+                      - cell "·" [ref=f137e523]
+                      - cell "56.0 kB" [ref=f137e524]
+                      - cell "0" [ref=f137e525]
+                      - cell "Healthy" [ref=f137e526]
+                    - row [ref=f137e528] [cursor=pointer]:
+                      - cell "▸chunks_document_idx" [ref=f137e529]
+                      - cell "brain.chunks" [ref=f137e530]
+                      - cell "·" [ref=f137e531]
+                      - cell "56.0 kB" [ref=f137e532]
+                      - cell "50,946" [ref=f137e533]
+                      - cell "Redundant" [ref=f137e534]
+                    - row [ref=f137e536] [cursor=pointer]:
+                      - cell "▸links_from_idx" [ref=f137e537]
+                      - cell "brain.links" [ref=f137e538]
+                      - cell "·" [ref=f137e539]
+                      - cell "48.0 kB" [ref=f137e540]
+                      - cell "30,276" [ref=f137e541]
+                      - cell "Healthy" [ref=f137e542]
+                    - row [ref=f137e544] [cursor=pointer]:
+                      - cell "▸tag_dict_pkey" [ref=f137e545]
+                      - cell "brain.tag_dict" [ref=f137e546]
+                      - cell "·" [ref=f137e547]
+                      - cell "40.0 kB" [ref=f137e548]
+                      - cell "0" [ref=f137e549]
+                      - cell "Healthy" [ref=f137e550]
+                    - row [ref=f137e552] [cursor=pointer]:
+                      - cell "▸documents_kind_idx" [ref=f137e553]
+                      - cell "brain.documents" [ref=f137e554]
+                      - cell "·" [ref=f137e555]
+                      - cell "40.0 kB" [ref=f137e556]
+                      - cell "963" [ref=f137e557]
+                      - cell "Healthy" [ref=f137e558]
+                    - row [ref=f137e560] [cursor=pointer]:
+                      - cell "▸documents_pkey" [ref=f137e561]
+                      - cell "brain.documents" [ref=f137e562]
+                      - cell "·" [ref=f137e563]
+                      - cell "40.0 kB" [ref=f137e564]
+                      - cell "45,795" [ref=f137e565]
+                      - cell "Healthy" [ref=f137e566]
+                    - row [ref=f137e568] [cursor=pointer]:
+                      - cell "▸relations_from_id_to_id_rel_type_key" [ref=f137e569]
+                      - cell "brain.relations" [ref=f137e570]
+                      - cell "·" [ref=f137e571]
+                      - cell "40.0 kB" [ref=f137e572]
+                      - cell "828" [ref=f137e573]
+                      - cell "Healthy" [ref=f137e574]
+                    - row [ref=f137e576] [cursor=pointer]:
+                      - cell "▸tasks_project_id_external_id_key" [ref=f137e577]
+                      - cell "brain.tasks" [ref=f137e578]
+                      - cell "·" [ref=f137e579]
+                      - cell "40.0 kB" [ref=f137e580]
+                      - cell "32,490" [ref=f137e581]
+                      - cell "Healthy" [ref=f137e582]
+                    - row [ref=f137e584] [cursor=pointer]:
+                      - cell "▸mcp_tools_summary_trgm" [ref=f137e585]
+                      - cell "brain.mcp_tools" [ref=f137e586]
+                      - cell "·" [ref=f137e587]
+                      - cell "40.0 kB" [ref=f137e588]
+                      - cell "0" [ref=f137e589]
+                      - cell "Healthy" [ref=f137e590]
+                    - row [ref=f137e592] [cursor=pointer]:
+                      - cell "▸entities_slug_key" [ref=f137e593]
+                      - cell "brain.entities" [ref=f137e594]
+                      - cell "·" [ref=f137e595]
+                      - cell "40.0 kB" [ref=f137e596]
+                      - cell "1,880" [ref=f137e597]
+                      - cell "Healthy" [ref=f137e598]
+                    - row [ref=f137e600] [cursor=pointer]:
+                      - cell "▸links_to_idx" [ref=f137e601]
+                      - cell "brain.links" [ref=f137e602]
+                      - cell "·" [ref=f137e603]
+                      - cell "40.0 kB" [ref=f137e604]
+                      - cell "68" [ref=f137e605]
+                      - cell "Healthy" [ref=f137e606]
+                    - row [ref=f137e608] [cursor=pointer]:
+                      - cell "▸documents_space_idx" [ref=f137e609]
+                      - cell "brain.documents" [ref=f137e610]
+                      - cell "·" [ref=f137e611]
+                      - cell "32.0 kB" [ref=f137e612]
+                      - cell "164" [ref=f137e613]
+                      - cell "Healthy" [ref=f137e614]
+                    - row [ref=f137e616] [cursor=pointer]:
+                      - cell "▸relations_pkey" [ref=f137e617]
+                      - cell "brain.relations" [ref=f137e618]
+                      - cell "·" [ref=f137e619]
+                      - cell "32.0 kB" [ref=f137e620]
+                      - cell "0" [ref=f137e621]
+                      - cell "Healthy" [ref=f137e622]
+                    - row [ref=f137e624] [cursor=pointer]:
+                      - cell "▸documents_project_idx" [ref=f137e625]
+                      - cell "brain.documents" [ref=f137e626]
+                      - cell "·" [ref=f137e627]
+                      - cell "32.0 kB" [ref=f137e628]
+                      - cell "4,603" [ref=f137e629]
+                      - cell "Healthy" [ref=f137e630]
+                    - row [ref=f137e632] [cursor=pointer]:
+                      - cell "▸mcp_tools_name_trgm" [ref=f137e633]
+                      - cell "brain.mcp_tools" [ref=f137e634]
+                      - cell "·" [ref=f137e635]
+                      - cell "24.0 kB" [ref=f137e636]
+                      - cell "0" [ref=f137e637]
+                      - cell "Redundant" [ref=f137e638]
+                    - row [ref=f137e640] [cursor=pointer]:
+                      - cell "▸mcp_tools_tsv" [ref=f137e641]
+                      - cell "brain.mcp_tools" [ref=f137e642]
+                      - cell "·" [ref=f137e643]
+                      - cell "24.0 kB" [ref=f137e644]
+                      - cell "0" [ref=f137e645]
+                      - cell "Healthy" [ref=f137e646]
+                    - row [ref=f137e648] [cursor=pointer]:
+                      - cell "▸rules_one_active_slug" [ref=f137e649]
+                      - cell "brain.rules" [ref=f137e650]
+                      - cell "·" [ref=f137e651]
+                      - cell "16.0 kB" [ref=f137e652]
+                      - cell "1" [ref=f137e653]
+                      - cell "Healthy" [ref=f137e654]
+                    - row [ref=f137e656] [cursor=pointer]:
+                      - cell "▸tasks_project_status_idx" [ref=f137e657]
+                      - cell "brain.tasks" [ref=f137e658]
+                      - cell "·" [ref=f137e659]
+                      - cell "16.0 kB" [ref=f137e660]
+                      - cell "137" [ref=f137e661]
+                      - cell "Healthy" [ref=f137e662]
+                    - row [ref=f137e664] [cursor=pointer]:
+                      - cell "▸mcp_tools_name_idx" [ref=f137e665]
+                      - cell "brain.mcp_tools" [ref=f137e666]
+                      - cell "·" [ref=f137e667]
+                      - cell "16.0 kB" [ref=f137e668]
+                      - cell "0" [ref=f137e669]
+                      - cell "Redundant" [ref=f137e670]
+                    - row [ref=f137e672] [cursor=pointer]:
+                      - cell "▸eval_gold_pkey" [ref=f137e673]
+                      - cell "brain.eval_gold" [ref=f137e674]
+                      - cell "·" [ref=f137e675]
+                      - cell "16.0 kB" [ref=f137e676]
+                      - cell "0" [ref=f137e677]
+                      - cell "Healthy" [ref=f137e678]
+                    - row [ref=f137e680] [cursor=pointer]:
+                      - cell "▸policies_slug_key" [ref=f137e681]
+                      - cell "brain.policies" [ref=f137e682]
+                      - cell "·" [ref=f137e683]
+                      - cell "16.0 kB" [ref=f137e684]
+                      - cell "5" [ref=f137e685]
+                      - cell "Healthy" [ref=f137e686]
+                    - row [ref=f137e688] [cursor=pointer]:
+                      - cell "▸playbooks_pkey" [ref=f137e689]
+                      - cell "brain.agent_playbooks" [ref=f137e690]
+                      - cell "·" [ref=f137e691]
+                      - cell "16.0 kB" [ref=f137e692]
+                      - cell "0" [ref=f137e693]
+                      - cell "Healthy" [ref=f137e694]
+                    - row [ref=f137e696] [cursor=pointer]:
+                      - cell "▸relations_from_idx" [ref=f137e697]
+                      - cell "brain.relations" [ref=f137e698]
+                      - cell "·" [ref=f137e699]
+                      - cell "16.0 kB" [ref=f137e700]
+                      - cell "81" [ref=f137e701]
+                      - cell "Redundant" [ref=f137e702]
+                    - row [ref=f137e704] [cursor=pointer]:
+                      - cell "▸relations_to_idx" [ref=f137e705]
+                      - cell "brain.relations" [ref=f137e706]
+                      - cell "·" [ref=f137e707]
+                      - cell "16.0 kB" [ref=f137e708]
+                      - cell "81" [ref=f137e709]
+                      - cell "Healthy" [ref=f137e710]
+                    - row [ref=f137e712] [cursor=pointer]:
+                      - cell "▸relations_type_idx" [ref=f137e713]
+                      - cell "brain.relations" [ref=f137e714]
+                      - cell "·" [ref=f137e715]
+                      - cell "16.0 kB" [ref=f137e716]
+                      - cell "0" [ref=f137e717]
+                      - cell "Healthy" [ref=f137e718]
+                    - row [ref=f137e720] [cursor=pointer]:
+                      - cell "▸eval_agent_gold_pkey" [ref=f137e721]
+                      - cell "brain.eval_agent_gold" [ref=f137e722]
+                      - cell "·" [ref=f137e723]
+                      - cell "16.0 kB" [ref=f137e724]
+                      - cell "0" [ref=f137e725]
+                      - cell "Healthy" [ref=f137e726]
+                    - row [ref=f137e728] [cursor=pointer]:
+                      - cell "▸tasks_role_idx" [ref=f137e729]
+                      - cell "brain.tasks" [ref=f137e730]
+                      - cell "·" [ref=f137e731]
+                      - cell "16.0 kB" [ref=f137e732]
+                      - cell "0" [ref=f137e733]
+                      - cell "Healthy" [ref=f137e734]
+                    - row [ref=f137e736] [cursor=pointer]:
+                      - cell "▸playbooks_slug_key" [ref=f137e737]
+                      - cell "brain.agent_playbooks" [ref=f137e738]
+                      - cell "·" [ref=f137e739]
+                      - cell "16.0 kB" [ref=f137e740]
+                      - cell "10" [ref=f137e741]
+                      - cell "Healthy" [ref=f137e742]
+                - generic [ref=f137e744]:
+                  - generic [ref=f137e745]: Showing 1–50 of 87
+                  - generic [ref=f137e746]:
+                    - generic [ref=f137e747]:
+                      - text: Per page
+                      - combobox "Per page" [ref=f137e748] [cursor=pointer]:
+                        - option "25"
+                        - option "50" [selected]
+                        - option "100"
+                    - button "Prev" [disabled] [ref=f137e749]
+                    - generic [ref=f137e750]: 1 / 2
+                    - button "Next" [ref=f137e751] [cursor=pointer]
+          - generic [ref=f137e752]:
+            - generic [ref=f137e753]:
+              - generic [ref=f137e754]: Missing indexes (suggestions only)
+              - generic [ref=f137e755]: no plans yet
+            - generic [ref=f137e756]:
+              - generic [ref=f137e757]:
+                - generic [ref=f137e758]:
+                  - generic [ref=f137e759]: Rows discarded
+                  - generic [ref=f137e760]: "0"
+                  - generic [ref=f137e761]: read then thrown away in evidence nodes
+                - generic [ref=f137e762]:
+                  - generic [ref=f137e763]: Time in those nodes
+                  - generic [ref=f137e764]: 0s
+                  - generic [ref=f137e765]: observed — not promised savings
+                - generic [ref=f137e766]:
+                  - generic [ref=f137e767]: Plans analyzed
+                  - generic [ref=f137e768]: "0"
+                  - generic [ref=f137e769]: none yet
+                - generic [ref=f137e770]:
+                  - generic [ref=f137e771]: Suggestions
+                  - generic [ref=f137e772]: "0"
+                  - generic [ref=f137e773]: never auto-applied
+              - paragraph [ref=f137e774]:
+                - strong [ref=f137e775]: Búho never creates or drops indexes.
+                - text: "Each card is a hypothesis: what looked wasteful in an `ANALYZE` plan, a candidate DDL for you to review, and caveats before you run anything. Inventory above is about what already exists; this section is about possible additions."
+              - generic [ref=f137e776]:
+                - paragraph [ref=f137e777]: This section does not guess from pg_stat alone. It needs plans executed with ANALYZE so each filter reports how many rows it discarded. Estimated plans can be wrong by orders of magnitude.
+                - paragraph [ref=f137e778]:
+                  - text: "To populate it: open"
+                  - link "Queries" [ref=f137e779] [cursor=pointer]:
+                    - /url: /instances/6311/queries
+                  - text: ", pick expensive read-only statements, and request"
+                  - strong [ref=f137e780]: Executed with ANALYZE
+                  - text: . They always run inside a rolled-back transaction.
+          - generic [ref=f137e781]:
+            - generic [ref=f137e782]:
+              - generic [ref=f137e783]: Check findings
+              - generic [ref=f137e784]: last 24h
+            - paragraph [ref=f137e786]: Automated checks have not reported index issues in the last day. The inventory above is refreshed every vacuum cycle and may flag objects before checks run.
+  - alert [ref=f137e787]

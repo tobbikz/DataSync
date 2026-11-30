@@ -1,0 +1,368 @@
+- generic [active] [ref=f46e1]:
+  - generic [ref=f46e2]:
+    - banner [ref=f46e3]:
+      - generic [ref=f46e5]:
+        - generic [ref=f46e6]:
+          - button "Open menu" [ref=f46e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f46e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f46e15]:
+              - generic [ref=f46e16]: Búho
+              - generic [ref=f46e17]: v1.6.0
+          - navigation "Product space" [ref=f46e18]:
+            - link "Databases" [ref=f46e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f46e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f46e21]:
+          - button "Admin" [ref=f46e23] [cursor=pointer]
+          - generic [ref=f46e26]:
+            - generic [aria-hidden] [ref=f46e28]: T
+            - button "Sign out" [ref=f46e30] [cursor=pointer]
+      - navigation "Sections" [ref=f46e31]:
+        - link "Add database" [ref=f46e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f46e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f46e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f46e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f46e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f46e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f46e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f46e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f46e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f46e41]:
+      - complementary [ref=f46e43]:
+        - generic [ref=f46e44]: Instances
+        - navigation [ref=f46e45]:
+          - generic [ref=f46e46]:
+            - generic [ref=f46e47]: untagged
+            - link "maria-3 8" [ref=f46e48] [cursor=pointer]:
+              - /url: /instances/3144
+              - generic [ref=f46e50]: maria-3
+              - generic [ref=f46e51]: "8"
+            - link "maria-4 8" [ref=f46e52] [cursor=pointer]:
+              - /url: /instances/3145
+              - generic [ref=f46e54]: maria-4
+              - generic [ref=f46e55]: "8"
+            - link "maria-1 14" [ref=f46e56] [cursor=pointer]:
+              - /url: /instances/3142
+              - generic [ref=f46e58]: maria-1
+              - generic [ref=f46e59]: "14"
+            - link "maria-2 14" [ref=f46e60] [cursor=pointer]:
+              - /url: /instances/3143
+              - generic [ref=f46e62]: maria-2
+              - generic [ref=f46e63]: "14"
+            - link "elasticsearch-lab 54" [ref=f46e64] [cursor=pointer]:
+              - /url: /instances/3305
+              - generic [ref=f46e66]: elasticsearch-lab
+              - generic [ref=f46e67]: "54"
+            - link "redis-lab 54" [ref=f46e68] [cursor=pointer]:
+              - /url: /instances/3270
+              - generic [ref=f46e70]: redis-lab
+              - generic [ref=f46e71]: "54"
+            - link "mongo-lab 60" [ref=f46e72] [cursor=pointer]:
+              - /url: /instances/3250
+              - generic [ref=f46e74]: mongo-lab
+              - generic [ref=f46e75]: "60"
+          - generic [ref=f46e76]:
+            - generic [ref=f46e77]: lab
+            - link "datalake-local 55" [ref=f46e78] [cursor=pointer]:
+              - /url: /instances/6245
+              - generic [ref=f46e80]: datalake-local
+              - generic [ref=f46e81]: "55"
+            - link "standby-prueba 93" [ref=f46e82] [cursor=pointer]:
+              - /url: /instances/6246
+              - generic [ref=f46e84]: standby-prueba
+              - generic [ref=f46e85]: "93"
+      - button "Close navigation"
+      - main [ref=f46e86]:
+        - generic [ref=f46e87]:
+          - generic [ref=f46e88]:
+            - link "Fleet" [ref=f46e90] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f46e91]:
+              - generic [ref=f46e92]: /
+              - generic [ref=f46e93]: standby-prueba
+          - generic [ref=f46e94]:
+            - button "Pause auto-refresh" [ref=f46e95] [cursor=pointer]
+            - button "Refresh now" [ref=f46e99] [cursor=pointer]
+        - generic [ref=f46e103]:
+          - generic [ref=f46e104]:
+            - generic [ref=f46e105]:
+              - heading "standby-prueba" [level=1] [ref=f46e106]
+              - paragraph [ref=f46e107]: 127.0.0.1:5434/datalake
+              - generic [ref=f46e108]:
+                - generic [ref=f46e109]: LAB
+                - generic [ref=f46e110]: PG 18.6
+                - generic [ref=f46e111]: standby
+                - generic [ref=f46e112]: pg_monitor
+                - generic [ref=f46e113]: stat_statements
+                - generic [ref=f46e114]: track_io_timing
+                - generic [ref=f46e115]: seen 36s ago
+              - generic [ref=f46e116]:
+                - generic [ref=f46e117]: Standby lens
+                - link "Replication" [ref=f46e118] [cursor=pointer]:
+                  - /url: /instances/6246/replication
+                - link "Analysis" [ref=f46e119] [cursor=pointer]:
+                  - /url: /instances/6246/analysis
+                - link "Sessions" [ref=f46e120] [cursor=pointer]:
+                  - /url: /instances/6246/sessions
+                - link "Host" [ref=f46e121] [cursor=pointer]:
+                  - /url: /instances/6246/host
+            - generic [ref=f46e122]:
+              - link "15m" [ref=f46e123] [cursor=pointer]:
+                - /url: /instances/6246?w=15m
+              - link "1h" [ref=f46e124] [cursor=pointer]:
+                - /url: /instances/6246?w=1h
+              - link "6h" [ref=f46e125] [cursor=pointer]:
+                - /url: /instances/6246?w=6h
+              - link "24h" [ref=f46e126] [cursor=pointer]:
+                - /url: /instances/6246?w=24h
+              - link "7d" [ref=f46e127] [cursor=pointer]:
+                - /url: /instances/6246?w=7d
+          - navigation "Instance sections" [ref=f46e128]:
+            - group "On-call" [ref=f46e129]:
+              - link "Overview" [ref=f46e130] [cursor=pointer]:
+                - /url: /instances/6246
+              - link "Analysis" [ref=f46e131] [cursor=pointer]:
+                - /url: /instances/6246/analysis
+              - link "Sessions" [ref=f46e132] [cursor=pointer]:
+                - /url: /instances/6246/sessions
+              - link "Locks" [ref=f46e133] [cursor=pointer]:
+                - /url: /instances/6246/locks
+              - link "Replication" [ref=f46e134] [cursor=pointer]:
+                - /url: /instances/6246/replication
+              - link "Log" [ref=f46e135] [cursor=pointer]:
+                - /url: /instances/6246/logs
+            - group "Workload" [ref=f46e136]:
+              - link "Queries" [ref=f46e137] [cursor=pointer]:
+                - /url: /instances/6246/queries
+              - link "Indexes" [ref=f46e138] [cursor=pointer]:
+                - /url: /instances/6246/indexes
+              - link "Flow" [ref=f46e139] [cursor=pointer]:
+                - /url: /instances/6246/flow
+              - link "ORM" [ref=f46e140] [cursor=pointer]:
+                - /url: /instances/6246/orm
+              - link "Topology" [ref=f46e141] [cursor=pointer]:
+                - /url: /instances/6246/topology
+            - group "Storage" [ref=f46e142]:
+              - link "Vacuum" [ref=f46e143] [cursor=pointer]:
+                - /url: /instances/6246/vacuum
+              - link "Capacity" [ref=f46e144] [cursor=pointer]:
+                - /url: /instances/6246/capacity
+              - link "Host" [ref=f46e145] [cursor=pointer]:
+                - /url: /instances/6246/host
+              - link "Backups" [ref=f46e146] [cursor=pointer]:
+                - /url: /instances/6246/backups
+              - link "Extensions" [ref=f46e147] [cursor=pointer]:
+                - /url: /instances/6246/extensions
+              - link "Inventory" [ref=f46e148] [cursor=pointer]:
+                - /url: /instances/6246/inventory
+          - generic [ref=f46e151]:
+            - generic [ref=f46e152]: Host CPU and memory
+            - generic [ref=f46e153]: 24 cores · 8.7 GB available · detail on Host tab
+          - generic [ref=f46e156]:
+            - generic [ref=f46e157]:
+              - generic [ref=f46e158]: Health score
+              - generic [ref=f46e159]: 93/100
+              - generic [ref=f46e160]: 0 crit · 1 warn · 47s ago
+            - generic [ref=f46e161]:
+              - generic [ref=f46e162]: Connections
+              - generic [ref=f46e163]: 2%
+              - generic [ref=f46e164]: 2 of 100
+            - generic [ref=f46e165]:
+              - generic [ref=f46e166]: DML throughput
+              - generic [ref=f46e167]: 0/s
+              - generic [ref=f46e168]: insert + update + delete tuples
+            - generic [ref=f46e169]:
+              - generic [ref=f46e170]: Commits/s
+              - generic [ref=f46e171]: "4.9"
+              - generic [ref=f46e172]: from transaction counters
+            - generic [ref=f46e173]:
+              - generic [ref=f46e174]: Cache hit
+              - generic [ref=f46e175]: 100.00%
+              - generic [ref=f46e176]: worst database
+          - generic [ref=f46e177]:
+            - generic [ref=f46e178]:
+              - generic [ref=f46e179]: Wait time
+              - generic [ref=f46e180]: 0s
+              - generic [ref=f46e181]: max lock wait now
+            - generic [ref=f46e182]:
+              - generic [ref=f46e183]: Blocked sessions
+              - generic [ref=f46e184]: "0"
+            - generic [ref=f46e185]:
+              - generic [ref=f46e186]: XID age
+              - generic [ref=f46e187]: 0.0%
+              - generic [ref=f46e188]: of autovacuum_freeze_max_age
+            - generic [ref=f46e189]:
+              - generic [ref=f46e190]: Dead tuples
+              - generic [ref=f46e191]: —
+              - generic [ref=f46e192]: worst table
+            - generic [ref=f46e193]:
+              - generic [ref=f46e194]: Uptime
+              - generic [ref=f46e195]: 1h 49m
+          - generic [ref=f46e196]:
+            - generic [ref=f46e197]:
+              - generic [ref=f46e198]: Peak conn util (1h)
+              - generic [ref=f46e199]: 2%
+              - generic [ref=f46e200]: max connections_used_pct in window
+            - generic [ref=f46e201]:
+              - generic [ref=f46e202]: Peak DML/s (1h)
+              - generic [ref=f46e203]: 0/s
+              - generic [ref=f46e204]: max insert+update+delete rate
+            - generic [ref=f46e205]:
+              - generic [ref=f46e206]: Peak commits/s (1h)
+              - generic [ref=f46e207]: 5.6/s
+              - generic [ref=f46e208]: max commit rate in window
+            - generic [ref=f46e209]:
+              - generic [ref=f46e210]: Peak temp bytes/s (1h)
+              - generic [ref=f46e211]: 0 B/s
+              - generic [ref=f46e212]: spill to disk — short work_mem symptom
+            - generic [ref=f46e213]:
+              - generic [ref=f46e214]: Peak temp files/s (1h)
+              - generic [ref=f46e215]: 0/s
+              - generic [ref=f46e216]: temp file creation rate
+          - generic [ref=f46e217]:
+            - generic [ref=f46e218]: This window looks manageable.
+            - generic [ref=f46e220]:
+              - text: "In the last 1 h there were 2 session samples, averaging 1.0 busy session(s) at a time. The heaviest wait was CPU: 100 % of session time. not waiting: actively computing. If it dominates, the bottleneck is CPU or a missing index. 100 % of time was useful work (CPU): if it hurts, the bottleneck is compute or a missing index, not wait."
+              - link "Ver sessions" [ref=f46e221] [cursor=pointer]:
+                - /url: /instances/6246/sessions
+          - generic [ref=f46e222]:
+            - generic [ref=f46e224]:
+              - generic [ref=f46e225]: Connections
+              - generic [ref=f46e226]: window 1h · raw samples
+            - generic [ref=f46e230]:
+              - generic [ref=f46e231]: Transactions per second
+              - generic [ref=f46e232]: window 1h · raw samples
+          - generic [ref=f46e237]:
+            - generic [ref=f46e238]: DML throughput (tuples per second)
+            - generic [ref=f46e239]: window 1h · raw samples
+          - generic [ref=f46e244]:
+            - generic [ref=f46e245]: I/O per second
+            - generic [ref=f46e246]: window 1h · raw samples
+          - generic [ref=f46e249]:
+            - generic [ref=f46e251]:
+              - generic [ref=f46e252]: WAL generated per second
+              - generic [ref=f46e253]: window 1h · raw samples
+            - generic [ref=f46e257]:
+              - generic [ref=f46e258]: Blocked sessions
+              - generic [ref=f46e259]: window 1h · raw samples
+            - generic [ref=f46e263]:
+              - generic [ref=f46e264]: Active sessions by wait class
+              - generic [ref=f46e265]: CPU = running, not waiting
+            - generic [ref=f46e269]:
+              - generic [ref=f46e270]: Cache hit
+              - generic [ref=f46e271]: "effective memory: shared_buffers + OS cache"
+            - generic [ref=f46e275]:
+              - generic [ref=f46e276]: Checkpoints
+              - generic [ref=f46e277]: window 1h · raw samples · timed vs requested
+            - generic [ref=f46e281]:
+              - generic [ref=f46e282]: Spill to temporary files
+              - generic [ref=f46e283]: symptom of short work_mem — bytes and file creation rate
+          - generic [ref=f46e286]:
+            - generic [ref=f46e287]:
+              - generic [ref=f46e288]: Findings
+              - generic [ref=f46e289]:
+                - generic [ref=f46e290]: run 16:42:41
+                - generic [ref=f46e291]:
+                  - button "All 3" [ref=f46e292] [cursor=pointer]
+                  - button "Critical 0" [ref=f46e293] [cursor=pointer]
+                  - button "Warnings 1" [ref=f46e294] [cursor=pointer]
+                  - button "Info 2" [ref=f46e295] [cursor=pointer]
+            - generic [ref=f46e296]:
+              - article [ref=f46e297]:
+                - generic [ref=f46e298]: Warning
+                - generic [ref=f46e300]:
+                  - generic [ref=f46e301]:
+                    - generic [ref=f46e302]: Redundant prefix indexes
+                    - generic [ref=f46e303]: buho_demo.orders.orders_status_idx
+                    - generic [ref=f46e304]: redundant_index_prefix
+                  - paragraph [ref=f46e305]: "10.2 MB recoverable: its columns are already the left prefix of orders_status_created_idx, which can serve the same lookups."
+                  - paragraph [ref=f46e306]: Confirm that no query explicitly depends on the index (pg_stat_user_indexes.idx_scan) and then DROP INDEX CONCURRENTLY. Besides space, you save write work on every INSERT and UPDATE.
+              - article [ref=f46e307]:
+                - generic [ref=f46e308]: Info
+                - generic [ref=f46e310]:
+                  - generic [ref=f46e311]:
+                    - generic [ref=f46e312]: Unused indexes
+                    - generic [ref=f46e313]: buho_demo.orders.orders_status_created_idx
+                    - generic [ref=f46e314]: unused_indexes
+                  - paragraph [ref=f46e315]: 11.6 MB with no scans recorded.
+                  - paragraph [ref=f46e316]: "Review before dropping: counters reset with pg_stat_reset and it may be an index used by infrequent processes (month-end closes, reports) or by replicas."
+              - article [ref=f46e317]:
+                - generic [ref=f46e318]: Info
+                - generic [ref=f46e320]:
+                  - generic [ref=f46e321]:
+                    - generic [ref=f46e322]: Unused indexes
+                    - generic [ref=f46e323]: buho_demo.orders.orders_unused_region_only_idx
+                    - generic [ref=f46e324]: unused_indexes
+                  - paragraph [ref=f46e325]: 11.3 MB with no scans recorded.
+                  - paragraph [ref=f46e326]: "Review before dropping: counters reset with pg_stat_reset and it may be an index used by infrequent processes (month-end closes, reports) or by replicas."
+          - generic [ref=f46e327]:
+            - generic [ref=f46e328]:
+              - generic [ref=f46e329]:
+                - generic [ref=f46e330]: Wait events
+                - generic [ref=f46e331]: active sessions
+              - table [ref=f46e332]:
+                - rowgroup [ref=f46e337]:
+                  - row [ref=f46e338]:
+                    - cell "CPU CPU" [ref=f46e339]:
+                      - generic "CPU" [ref=f46e340]
+                      - generic [ref=f46e341]: CPU
+                    - cell [ref=f46e342]
+                    - cell "1" [ref=f46e345]
+            - generic [ref=f46e346]:
+              - generic [ref=f46e347]:
+                - generic [ref=f46e348]: Largest tables
+                - generic [ref=f46e349]: total size
+              - table [ref=f46e350]:
+                - rowgroup [ref=f46e355]:
+                  - row [ref=f46e356]:
+                    - cell "buho_demo.orders indexes 41.7 MB" [ref=f46e357]:
+                      - generic "buho_demo.orders" [ref=f46e358]
+                      - generic [ref=f46e359]: indexes 41.7 MB
+                    - cell [ref=f46e360]
+                    - cell "98.1 MB" [ref=f46e363]
+            - generic [ref=f46e364]:
+              - generic [ref=f46e365]:
+                - generic [ref=f46e366]: Dead tuples
+                - generic [ref=f46e367]: top by count
+              - generic [ref=f46e368]: No tables with dead tuples.
+          - generic [ref=f46e369]:
+            - generic [ref=f46e370]:
+              - generic [ref=f46e371]: Out of range
+              - generic [ref=f46e372]: own baseline
+            - generic [ref=f46e373]: "Baseline forming: 41 metrics with 1 observation(s) per hour. At least 5 are needed for a band to mean anything."
+          - generic [ref=f46e374]:
+            - generic [ref=f46e375]:
+              - generic [ref=f46e376]:
+                - generic [ref=f46e377]: Replication
+                - generic [ref=f46e378]: 0 slots
+              - generic [ref=f46e379]: No replication slots.
+            - generic [ref=f46e380]:
+              - generic [ref=f46e381]:
+                - generic [ref=f46e382]: Collector events
+                - generic [ref=f46e383]: this instance
+              - table [ref=f46e384]:
+                - rowgroup [ref=f46e385]:
+                  - row [ref=f46e386]:
+                    - cell "16:42:43" [ref=f46e387]
+                    - cell "info" [ref=f46e388]
+                    - 'cell "2 check(s) could not run (insufficient privileges): pg_hba, pg_password_hashes" [ref=f46e390]'
+                  - row [ref=f46e391]:
+                    - cell "16:42:43" [ref=f46e392]
+                    - cell "warn" [ref=f46e393]
+                    - cell "TLS disabled" [ref=f46e395]
+                  - row [ref=f46e396]:
+                    - cell "16:42:42" [ref=f46e397]
+                    - cell "error" [ref=f46e398]
+                    - 'cell "archive_mode is off: WAL is not archived, so point-in-time recovery is impossible. After a crash, everything since the last full backup is lost." [ref=f46e400]'
+  - button "Open Next.js Dev Tools" [ref=f46e406] [cursor=pointer]

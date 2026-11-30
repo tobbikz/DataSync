@@ -1,0 +1,15 @@
+- generic [ref=f88e1]:
+  - button "Open Next.js Dev Tools" [ref=f88e19] [cursor=pointer]
+  - alert [ref=f88e23]
+  - generic [ref=f88e24]:
+    - generic [ref=f88e25]:
+      - generic [ref=f88e26]: Búho
+      - generic [ref=f88e27]: v0.1
+    - generic [ref=f88e29]:
+      - generic [ref=f88e30]: Username
+      - textbox [active] [ref=f88e31]
+      - generic [ref=f88e32]: Password
+      - textbox [ref=f88e33]
+      - paragraph [ref=f88e34]: Incorrect username or password.
+      - button "Sign in" [ref=f88e35] [cursor=pointer]
+    - paragraph [ref=f88e36]: "The session lasts 12 hours. Búho is not meant to expose this console to the internet: put it behind an internal network or a TLS proxy."

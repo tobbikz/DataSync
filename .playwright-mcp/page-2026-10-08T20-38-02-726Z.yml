@@ -1,0 +1,483 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]: Console without authentication · set BUHO_AUTH_SECRET before exposing it
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e6]:
+        - generic [ref=e7]:
+          - button "Open menu" [ref=e8] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=e12] [cursor=pointer]:
+            - /url: /
+            - generic [ref=e16]:
+              - generic [ref=e17]: Búho
+              - generic [ref=e18]: v1.6.0
+          - navigation "Product space" [ref=e19]:
+            - link "Databases" [ref=e20] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=e21] [cursor=pointer]:
+              - /url: /observability/services
+        - button "Admin" [ref=e24] [cursor=pointer]
+      - navigation "Sections" [ref=e27]:
+        - link "Add database" [ref=e28] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=e29] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=e30] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=e31] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=e32] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=e33] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=e34] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=e35] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=e36] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=e37]:
+      - complementary [ref=e39]:
+        - generic [ref=e40]: Instances
+        - navigation [ref=e41]:
+          - generic [ref=e42]:
+            - generic [ref=e43]: untagged
+            - link "maria-2 0" [ref=e44] [cursor=pointer]:
+              - /url: /instances/3143
+              - generic [ref=e46]: maria-2
+              - generic [ref=e47]: "0"
+            - link "maria-3 1" [ref=e48] [cursor=pointer]:
+              - /url: /instances/3144
+              - generic [ref=e50]: maria-3
+              - generic [ref=e51]: "1"
+            - link "oracle-lab 19" [ref=e52] [cursor=pointer]:
+              - /url: /instances/3274
+              - generic [ref=e54]: oracle-lab
+              - generic [ref=e55]: "19"
+            - link "maria-1 40" [ref=e56] [cursor=pointer]:
+              - /url: /instances/3142
+              - generic [ref=e58]: maria-1
+              - generic [ref=e59]: "40"
+            - link "redis-lab 54" [ref=e60] [cursor=pointer]:
+              - /url: /instances/3270
+              - generic [ref=e62]: redis-lab
+              - generic [ref=e63]: "54"
+            - link "elasticsearch-lab 68" [ref=e64] [cursor=pointer]:
+              - /url: /instances/3305
+              - generic [ref=e66]: elasticsearch-lab
+              - generic [ref=e67]: "68"
+            - link "maria-4 80" [ref=e68] [cursor=pointer]:
+              - /url: /instances/3145
+              - generic [ref=e70]: maria-4
+              - generic [ref=e71]: "80"
+            - link "cassandra-lab 100" [ref=e72] [cursor=pointer]:
+              - /url: /instances/3306
+              - generic [ref=e74]: cassandra-lab
+              - generic [ref=e75]: "100"
+            - link "mongo-lab 100" [ref=e76] [cursor=pointer]:
+              - /url: /instances/3250
+              - generic [ref=e78]: mongo-lab
+              - generic [ref=e79]: "100"
+          - generic [ref=e80]:
+            - generic [ref=e81]: lab
+            - link "datalake-local 55" [ref=e82] [cursor=pointer]:
+              - /url: /instances/3369
+              - generic [ref=e84]: datalake-local
+              - generic [ref=e85]: "55"
+            - link "standby-prueba 93" [ref=e86] [cursor=pointer]:
+              - /url: /instances/3370
+              - generic [ref=e88]: standby-prueba
+              - generic [ref=e89]: "93"
+      - button "Close navigation"
+      - main [ref=e90]:
+        - generic [ref=e91]:
+          - generic [ref=e92]: Fleet
+          - generic [ref=e95]:
+            - button "Pause auto-refresh" [ref=e96] [cursor=pointer]
+            - button "Refresh now" [ref=e100] [cursor=pointer]
+        - generic [ref=e104]:
+          - generic [ref=e105]:
+            - generic [ref=e106]:
+              - heading "Fleet overview" [level=1] [ref=e107]
+              - paragraph [ref=e108]: 11 monitored instances · store read at 14:38:02
+            - generic [ref=e109]:
+              - link "Add database" [ref=e110] [cursor=pointer]:
+                - /url: /admin/instances
+              - generic [ref=e111]:
+                - text: Group by
+                - combobox "Group by" [ref=e112]:
+                  - option "DC"
+                  - option "Grupo" [selected]
+                  - option "Ps"
+                  - option "Ring"
+                  - option "Environment"
+                  - option "Engine"
+                  - option "Host"
+                  - option "No grouping"
+          - generic [ref=e113]:
+            - generic [ref=e114]:
+              - generic [ref=e115]: Instances
+              - generic [ref=e116]: "11"
+              - generic [ref=e117]: 10 without recent data
+            - button "With critical 8 click to view" [ref=e118] [cursor=pointer]:
+              - generic [ref=e119]:
+                - generic [ref=e120]: With critical
+                - generic [ref=e121]: "8"
+                - generic [ref=e122]: click to view
+            - button "Open warnings 29 click to view" [ref=e123] [cursor=pointer]:
+              - generic [ref=e124]:
+                - generic [ref=e125]: Open warnings
+                - generic [ref=e126]: "29"
+                - generic [ref=e127]: click to view
+            - generic [ref=e128]:
+              - generic [ref=e129]: Worst score
+              - generic [ref=e130]: 0/100
+            - generic [ref=e131]:
+              - generic [ref=e132]: Wait time
+              - generic [ref=e133]: —
+              - generic [ref=e134]: no active lock waits
+          - group "Card density" [ref=e136]:
+            - generic [ref=e137]: Cards
+            - button "Compact" [ref=e138] [cursor=pointer]
+            - button "Medium" [pressed] [ref=e139] [cursor=pointer]
+            - button "Comfortable" [ref=e140] [cursor=pointer]
+          - generic [ref=e141]:
+            - generic [ref=e142]:
+              - generic [ref=e143]:
+                - link "untagged" [ref=e144] [cursor=pointer]:
+                  - /url: /?agrupar=grupo&filtro=grupo%3Auntagged
+                - generic [ref=e145]: 9 instances · 18 critical
+              - generic [ref=e146]:
+                - article [ref=e147]:
+                  - link "maria-2 0 /100 lab · MariaDB — CPU — MEM — TPT — CON — WAIT 15d ago" [ref=e148] [cursor=pointer]:
+                    - /url: /instances/3143
+                    - generic [ref=e150]:
+                      - generic [ref=e151]:
+                        - generic [ref=e153]: maria-2
+                        - generic [ref=e155]:
+                          - text: "0"
+                          - generic [ref=e156]: /100
+                      - generic [ref=e157]:
+                        - generic [ref=e158]: lab
+                        - generic [ref=e159]: ·
+                        - generic [ref=e160]: MariaDB
+                    - generic [ref=e161]:
+                      - generic "CPU" [ref=e162]: —
+                      - generic "Memory" [ref=e165]:
+                        - generic [ref=e166]: —
+                        - generic [ref=e167]: MEM
+                      - generic "Throughput" [ref=e168]:
+                        - generic [ref=e169]: —
+                        - generic [ref=e170]: TPT
+                      - generic "Connections" [ref=e171]:
+                        - generic [ref=e172]: —
+                        - generic [ref=e173]: CON
+                      - generic "Max lock wait" [ref=e174]:
+                        - generic [ref=e175]: —
+                        - generic [ref=e176]: WAIT
+                    - generic [ref=e177]: 15d ago
+                  - generic [ref=e179]:
+                    - button "4 critical" [ref=e180] [cursor=pointer]
+                    - button "10 warn" [ref=e181] [cursor=pointer]
+                - article [ref=e182]:
+                  - link "maria-3 1 /100 lab · MariaDB — CPU — MEM — TPT — CON — WAIT 15d ago" [ref=e183] [cursor=pointer]:
+                    - /url: /instances/3144
+                    - generic [ref=e185]:
+                      - generic [ref=e186]:
+                        - generic [ref=e188]: maria-3
+                        - generic [ref=e190]:
+                          - text: "1"
+                          - generic [ref=e191]: /100
+                      - generic [ref=e192]:
+                        - generic [ref=e193]: lab
+                        - generic [ref=e194]: ·
+                        - generic [ref=e195]: MariaDB
+                    - generic [ref=e196]:
+                      - generic "CPU" [ref=e197]: —
+                      - generic "Memory" [ref=e200]:
+                        - generic [ref=e201]: —
+                        - generic [ref=e202]: MEM
+                      - generic "Throughput" [ref=e203]:
+                        - generic [ref=e204]: —
+                        - generic [ref=e205]: TPT
+                      - generic "Connections" [ref=e206]:
+                        - generic [ref=e207]: —
+                        - generic [ref=e208]: CON
+                      - generic "Max lock wait" [ref=e209]:
+                        - generic [ref=e210]: —
+                        - generic [ref=e211]: WAIT
+                    - generic [ref=e212]: 15d ago
+                  - generic [ref=e214]:
+                    - button "3 critical" [ref=e215] [cursor=pointer]
+                    - button "11 warn" [ref=e216] [cursor=pointer]
+                - article [ref=e217]:
+                  - link "oracle-lab 19 /100 prod · Oracle — CPU — MEM — TPT — CON — WAIT 15d ago" [ref=e218] [cursor=pointer]:
+                    - /url: /instances/3274
+                    - generic [ref=e220]:
+                      - generic [ref=e221]:
+                        - generic [ref=e223]: oracle-lab
+                        - generic [ref=e225]:
+                          - text: "19"
+                          - generic [ref=e226]: /100
+                      - generic [ref=e227]:
+                        - generic [ref=e228]: prod
+                        - generic [ref=e229]: ·
+                        - generic [ref=e230]: Oracle
+                    - generic [ref=e231]:
+                      - generic "CPU" [ref=e232]: —
+                      - generic "Memory" [ref=e235]:
+                        - generic [ref=e236]: —
+                        - generic [ref=e237]: MEM
+                      - generic "Throughput" [ref=e238]:
+                        - generic [ref=e239]: —
+                        - generic [ref=e240]: TPT
+                      - generic "Connections" [ref=e241]:
+                        - generic [ref=e242]: —
+                        - generic [ref=e243]: CON
+                      - generic "Max lock wait" [ref=e244]:
+                        - generic [ref=e245]: —
+                        - generic [ref=e246]: WAIT
+                    - generic [ref=e247]: 15d ago
+                  - button "4 critical" [ref=e250] [cursor=pointer]
+                - article [ref=e251]:
+                  - link "maria-1 40 /100 lab · MariaDB — CPU — MEM — TPT — CON — WAIT 15d ago" [ref=e252] [cursor=pointer]:
+                    - /url: /instances/3142
+                    - generic [ref=e254]:
+                      - generic [ref=e255]:
+                        - generic [ref=e257]: maria-1
+                        - generic [ref=e259]:
+                          - text: "40"
+                          - generic [ref=e260]: /100
+                      - generic [ref=e261]:
+                        - generic [ref=e262]: lab
+                        - generic [ref=e263]: ·
+                        - generic [ref=e264]: MariaDB
+                    - generic [ref=e265]:
+                      - generic "CPU" [ref=e266]: —
+                      - generic "Memory" [ref=e269]:
+                        - generic [ref=e270]: —
+                        - generic [ref=e271]: MEM
+                      - generic "Throughput" [ref=e272]:
+                        - generic [ref=e273]: —
+                        - generic [ref=e274]: TPT
+                      - generic "Connections" [ref=e275]:
+                        - generic [ref=e276]: —
+                        - generic [ref=e277]: CON
+                      - generic "Max lock wait" [ref=e278]:
+                        - generic [ref=e279]: —
+                        - generic [ref=e280]: WAIT
+                    - generic [ref=e281]: 15d ago
+                  - button "3 critical" [ref=e284] [cursor=pointer]
+                - article [ref=e285]:
+                  - link "redis-lab 54 /100 prod · Redis — CPU — MEM — TPT — CON — WAIT 15d ago" [ref=e286] [cursor=pointer]:
+                    - /url: /instances/3270
+                    - generic [ref=e288]:
+                      - generic [ref=e289]:
+                        - generic [ref=e291]: redis-lab
+                        - generic [ref=e293]:
+                          - text: "54"
+                          - generic [ref=e294]: /100
+                      - generic [ref=e295]:
+                        - generic [ref=e296]: prod
+                        - generic [ref=e297]: ·
+                        - generic [ref=e298]: Redis
+                    - generic [ref=e299]:
+                      - generic "CPU" [ref=e300]: —
+                      - generic "Memory" [ref=e303]:
+                        - generic [ref=e304]: —
+                        - generic [ref=e305]: MEM
+                      - generic "Throughput" [ref=e306]:
+                        - generic [ref=e307]: —
+                        - generic [ref=e308]: TPT
+                      - generic "Connections" [ref=e309]:
+                        - generic [ref=e310]: —
+                        - generic [ref=e311]: CON
+                      - generic "Max lock wait" [ref=e312]:
+                        - generic [ref=e313]: —
+                        - generic [ref=e314]: WAIT
+                    - generic [ref=e315]: 15d ago
+                  - generic [ref=e317]:
+                    - button "2 critical" [ref=e318] [cursor=pointer]
+                    - button "1 warn" [ref=e319] [cursor=pointer]
+                - article [ref=e320]:
+                  - link "elasticsearch-lab 68 /100 prod · Elasticsearch 8% CPU 84% MEM — TPT 4 CON — WAIT 8s ago" [ref=e321] [cursor=pointer]:
+                    - /url: /instances/3305
+                    - generic [ref=e323]:
+                      - generic [ref=e324]:
+                        - generic [ref=e326]: elasticsearch-lab
+                        - generic [ref=e328]:
+                          - text: "68"
+                          - generic [ref=e329]: /100
+                      - generic [ref=e330]:
+                        - generic [ref=e331]: prod
+                        - generic [ref=e332]: ·
+                        - generic [ref=e333]: Elasticsearch
+                    - generic [ref=e334]:
+                      - generic "CPU" [ref=e335]: 8%
+                      - generic "Memory" [ref=e338]:
+                        - generic [ref=e339]: 84%
+                        - generic [ref=e340]: MEM
+                      - generic "Throughput" [ref=e341]:
+                        - generic [ref=e342]: —
+                        - generic [ref=e343]: TPT
+                      - generic "Connections" [ref=e344]:
+                        - generic [ref=e345]: "4"
+                        - generic [ref=e346]: CON
+                      - generic "Max lock wait" [ref=e347]:
+                        - generic [ref=e348]: —
+                        - generic [ref=e349]: WAIT
+                    - generic [ref=e350]: 8s ago
+                  - generic [ref=e352]:
+                    - button "1 critical" [ref=e353] [cursor=pointer]
+                    - button "2 warn" [ref=e354] [cursor=pointer]
+                - article [ref=e355]:
+                  - link "maria-4 80 /100 lab · MariaDB — CPU — MEM — TPT — CON — WAIT 15d ago" [ref=e356] [cursor=pointer]:
+                    - /url: /instances/3145
+                    - generic [ref=e358]:
+                      - generic [ref=e359]:
+                        - generic [ref=e361]: maria-4
+                        - generic [ref=e363]:
+                          - text: "80"
+                          - generic [ref=e364]: /100
+                      - generic [ref=e365]:
+                        - generic [ref=e366]: lab
+                        - generic [ref=e367]: ·
+                        - generic [ref=e368]: MariaDB
+                    - generic [ref=e369]:
+                      - generic "CPU" [ref=e370]: —
+                      - generic "Memory" [ref=e373]:
+                        - generic [ref=e374]: —
+                        - generic [ref=e375]: MEM
+                      - generic "Throughput" [ref=e376]:
+                        - generic [ref=e377]: —
+                        - generic [ref=e378]: TPT
+                      - generic "Connections" [ref=e379]:
+                        - generic [ref=e380]: —
+                        - generic [ref=e381]: CON
+                      - generic "Max lock wait" [ref=e382]:
+                        - generic [ref=e383]: —
+                        - generic [ref=e384]: WAIT
+                    - generic [ref=e385]: 15d ago
+                  - button "1 critical" [ref=e388] [cursor=pointer]
+                - article [ref=e389]:
+                  - link "cassandra-lab 100 /100 prod · Cassandra — CPU — MEM — TPT — CON — WAIT 15d ago" [ref=e390] [cursor=pointer]:
+                    - /url: /instances/3306
+                    - generic [ref=e392]:
+                      - generic [ref=e393]:
+                        - generic [ref=e395]: cassandra-lab
+                        - generic [ref=e397]:
+                          - text: "100"
+                          - generic [ref=e398]: /100
+                      - generic [ref=e399]:
+                        - generic [ref=e400]: prod
+                        - generic [ref=e401]: ·
+                        - generic [ref=e402]: Cassandra
+                    - generic [ref=e403]:
+                      - generic "CPU" [ref=e404]: —
+                      - generic "Memory" [ref=e407]:
+                        - generic [ref=e408]: —
+                        - generic [ref=e409]: MEM
+                      - generic "Throughput" [ref=e410]:
+                        - generic [ref=e411]: —
+                        - generic [ref=e412]: TPT
+                      - generic "Connections" [ref=e413]:
+                        - generic [ref=e414]: —
+                        - generic [ref=e415]: CON
+                      - generic "Max lock wait" [ref=e416]:
+                        - generic [ref=e417]: —
+                        - generic [ref=e418]: WAIT
+                    - generic [ref=e419]: 15d ago
+                - article [ref=e421]:
+                  - link "mongo-lab 100 /100 prod · MongoDB — CPU — MEM — TPT — CON — WAIT 15d ago" [ref=e422] [cursor=pointer]:
+                    - /url: /instances/3250
+                    - generic [ref=e424]:
+                      - generic [ref=e425]:
+                        - generic [ref=e427]: mongo-lab
+                        - generic [ref=e429]:
+                          - text: "100"
+                          - generic [ref=e430]: /100
+                      - generic [ref=e431]:
+                        - generic [ref=e432]: prod
+                        - generic [ref=e433]: ·
+                        - generic [ref=e434]: MongoDB
+                    - generic [ref=e435]:
+                      - generic "CPU" [ref=e436]: —
+                      - generic "Memory" [ref=e439]:
+                        - generic [ref=e440]: —
+                        - generic [ref=e441]: MEM
+                      - generic "Throughput" [ref=e442]:
+                        - generic [ref=e443]: —
+                        - generic [ref=e444]: TPT
+                      - generic "Connections" [ref=e445]:
+                        - generic [ref=e446]: —
+                        - generic [ref=e447]: CON
+                      - generic "Max lock wait" [ref=e448]:
+                        - generic [ref=e449]: —
+                        - generic [ref=e450]: WAIT
+                    - generic [ref=e451]: 15d ago
+            - generic [ref=e453]:
+              - generic [ref=e454]:
+                - link "lab" [ref=e455] [cursor=pointer]:
+                  - /url: /?agrupar=grupo&filtro=grupo%3Alab
+                - generic [ref=e456]: 2 instances · 1 critical
+              - generic [ref=e457]:
+                - article [ref=e458]:
+                  - link "datalake-local 55 /100 LAB · PostgreSQL — CPU — MEM — TPT — CON — WAIT 12d ago" [ref=e459] [cursor=pointer]:
+                    - /url: /instances/3369
+                    - generic [ref=e461]:
+                      - generic [ref=e462]:
+                        - generic [ref=e464]: datalake-local
+                        - generic [ref=e466]:
+                          - text: "55"
+                          - generic [ref=e467]: /100
+                      - generic [ref=e468]:
+                        - generic [ref=e469]: LAB
+                        - generic [ref=e470]: ·
+                        - generic [ref=e471]: PostgreSQL
+                    - generic [ref=e472]:
+                      - generic "CPU" [ref=e473]: —
+                      - generic "Memory" [ref=e476]:
+                        - generic [ref=e477]: —
+                        - generic [ref=e478]: MEM
+                      - generic "Throughput" [ref=e479]:
+                        - generic [ref=e480]: —
+                        - generic [ref=e481]: TPT
+                      - generic "Connections" [ref=e482]:
+                        - generic [ref=e483]: —
+                        - generic [ref=e484]: CON
+                      - generic "Max lock wait" [ref=e485]:
+                        - generic [ref=e486]: —
+                        - generic [ref=e487]: WAIT
+                    - generic [ref=e488]: 12d ago
+                  - generic [ref=e490]:
+                    - button "1 critical" [ref=e491] [cursor=pointer]
+                    - button "4 warn" [ref=e492] [cursor=pointer]
+                - article [ref=e493]:
+                  - link "standby-prueba 93 /100 LAB · PostgreSQL — CPU — MEM — TPT — CON — WAIT 12d ago" [ref=e494] [cursor=pointer]:
+                    - /url: /instances/3370
+                    - generic [ref=e496]:
+                      - generic [ref=e497]:
+                        - generic [ref=e499]: standby-prueba
+                        - generic [ref=e501]:
+                          - text: "93"
+                          - generic [ref=e502]: /100
+                      - generic [ref=e503]:
+                        - generic [ref=e504]: LAB
+                        - generic [ref=e505]: ·
+                        - generic [ref=e506]: PostgreSQL
+                    - generic [ref=e507]:
+                      - generic "CPU" [ref=e508]: —
+                      - generic "Memory" [ref=e511]:
+                        - generic [ref=e512]: —
+                        - generic [ref=e513]: MEM
+                      - generic "Throughput" [ref=e514]:
+                        - generic [ref=e515]: —
+                        - generic [ref=e516]: TPT
+                      - generic "Connections" [ref=e517]:
+                        - generic [ref=e518]: —
+                        - generic [ref=e519]: CON
+                      - generic "Max lock wait" [ref=e520]:
+                        - generic [ref=e521]: —
+                        - generic [ref=e522]: WAIT
+                    - generic [ref=e523]: 12d ago
+                  - button "1 warn" [ref=e526] [cursor=pointer]
+  - button "Open Next.js Dev Tools" [ref=e532] [cursor=pointer]

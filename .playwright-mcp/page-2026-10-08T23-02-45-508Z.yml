@@ -1,0 +1,137 @@
+- generic [active] [ref=f153e1]:
+  - generic [ref=f153e2]:
+    - banner [ref=f153e3]:
+      - generic [ref=f153e5]:
+        - generic [ref=f153e6]:
+          - button "Open menu" [ref=f153e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f153e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f153e15]:
+              - generic [ref=f153e16]: Búho
+              - generic [ref=f153e17]: v1.6.0
+          - navigation "Product space" [ref=f153e18]:
+            - link "Databases" [ref=f153e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f153e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f153e21]:
+          - button "Admin" [ref=f153e23] [cursor=pointer]
+          - generic [ref=f153e26]:
+            - generic [aria-hidden] [ref=f153e28]: T
+            - button "Sign out" [ref=f153e30] [cursor=pointer]
+      - navigation "Sections" [ref=f153e31]:
+        - link "Add database" [ref=f153e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f153e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f153e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f153e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f153e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f153e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f153e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f153e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f153e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f153e41]:
+      - complementary [ref=f153e43]:
+        - generic [ref=f153e44]: Instances
+        - navigation [ref=f153e45]:
+          - generic [ref=f153e46]:
+            - generic [ref=f153e47]: lab
+            - link "datalake-local 22" [ref=f153e48] [cursor=pointer]:
+              - /url: /instances/6245
+              - generic [ref=f153e50]: datalake-local
+              - generic [ref=f153e51]: "22"
+      - button "Close navigation"
+      - main [ref=f153e52]:
+        - generic [ref=f153e53]:
+          - generic [ref=f153e54]: Fleet
+          - generic [ref=f153e57]:
+            - button "Pause auto-refresh" [ref=f153e58] [cursor=pointer]
+            - button "Refresh now" [ref=f153e62] [cursor=pointer]
+        - generic [ref=f153e66]:
+          - generic [ref=f153e67]:
+            - generic [ref=f153e68]:
+              - heading "Fleet overview" [level=1] [ref=f153e69]
+              - paragraph [ref=f153e70]: 1 monitored instance · store read at 17:02:45
+            - generic [ref=f153e71]:
+              - link "Add database" [ref=f153e72] [cursor=pointer]:
+                - /url: /admin/instances
+              - generic [ref=f153e73]:
+                - text: Group by
+                - combobox "Group by" [ref=f153e74]:
+                  - option "Grupo" [selected]
+                  - option "Environment"
+                  - option "Engine"
+                  - option "Host"
+                  - option "No grouping"
+          - generic [ref=f153e75]:
+            - generic [ref=f153e76]:
+              - generic [ref=f153e77]: Instances
+              - generic [ref=f153e78]: "1"
+              - generic [ref=f153e79]: all reporting
+            - button "With critical 1 click to view" [ref=f153e80] [cursor=pointer]:
+              - generic [ref=f153e81]:
+                - generic [ref=f153e82]: With critical
+                - generic [ref=f153e83]: "1"
+                - generic [ref=f153e84]: click to view
+            - button "Open warnings 3 click to view" [ref=f153e85] [cursor=pointer]:
+              - generic [ref=f153e86]:
+                - generic [ref=f153e87]: Open warnings
+                - generic [ref=f153e88]: "3"
+                - generic [ref=f153e89]: click to view
+            - generic [ref=f153e90]:
+              - generic [ref=f153e91]: Worst score
+              - generic [ref=f153e92]: 22/100
+            - generic [ref=f153e93]:
+              - generic [ref=f153e94]: Wait time
+              - generic [ref=f153e95]: 0s
+              - generic [ref=f153e96]: no active lock waits
+          - group "Card density" [ref=f153e98]:
+            - generic [ref=f153e99]: Cards
+            - button "Compact" [ref=f153e100] [cursor=pointer]
+            - button "Medium" [pressed] [ref=f153e101] [cursor=pointer]
+            - button "Comfortable" [ref=f153e102] [cursor=pointer]
+          - generic [ref=f153e104]:
+            - generic [ref=f153e105]:
+              - link "lab" [ref=f153e106] [cursor=pointer]:
+                - /url: /?agrupar=grupo&filtro=grupo%3Alab
+              - generic [ref=f153e107]: 1 instance · 3 critical
+            - article [ref=f153e109]:
+              - link "datalake-local 22 /100 LAB · PostgreSQL 9% CPU 65% MEM 5.7/s TPT 2% CON 0s WAIT —" [ref=f153e110] [cursor=pointer]:
+                - /url: /instances/6245
+                - generic [ref=f153e112]:
+                  - generic [ref=f153e113]:
+                    - generic [ref=f153e115]: datalake-local
+                    - generic [ref=f153e117]:
+                      - text: "22"
+                      - generic [ref=f153e118]: /100
+                  - generic [ref=f153e119]:
+                    - generic [ref=f153e120]: LAB
+                    - generic [ref=f153e121]: ·
+                    - generic [ref=f153e122]: PostgreSQL
+                - generic [ref=f153e123]:
+                  - generic "CPU" [ref=f153e124]: 9%
+                  - generic "Memory" [ref=f153e127]:
+                    - generic [ref=f153e128]: 65%
+                    - generic [ref=f153e129]: MEM
+                  - generic "Commits per second" [ref=f153e130]:
+                    - generic [ref=f153e131]: 5.7/s
+                    - generic [ref=f153e132]: TPT
+                  - generic "Connections" [ref=f153e133]:
+                    - generic [ref=f153e134]: 2%
+                    - generic [ref=f153e135]: CON
+                  - generic "Max lock wait" [ref=f153e136]:
+                    - generic [ref=f153e137]: 0s
+                    - generic [ref=f153e138]: WAIT
+                - generic [ref=f153e139]: —
+              - generic [ref=f153e141]:
+                - button "3 critical" [ref=f153e142] [cursor=pointer]
+                - button "3 warn" [ref=f153e143] [cursor=pointer]
+  - button "Open Next.js Dev Tools" [ref=f153e149] [cursor=pointer]

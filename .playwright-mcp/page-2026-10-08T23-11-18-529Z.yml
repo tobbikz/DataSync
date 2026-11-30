@@ -1,0 +1,186 @@
+- generic [active] [ref=f157e1]:
+  - generic [ref=f157e2]:
+    - banner [ref=f157e3]:
+      - generic [ref=f157e5]:
+        - generic [ref=f157e6]:
+          - button "Open menu" [ref=f157e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f157e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f157e15]:
+              - generic [ref=f157e16]: Búho
+              - generic [ref=f157e17]: v1.6.0
+          - navigation "Product space" [ref=f157e18]:
+            - link "Databases" [ref=f157e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f157e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f157e21]:
+          - button "Databases" [ref=f157e23] [cursor=pointer]
+          - generic [ref=f157e26]:
+            - generic [aria-hidden] [ref=f157e28]: T
+            - button "Sign out" [ref=f157e30] [cursor=pointer]
+      - navigation "Sections" [ref=f157e31]:
+        - link "Add database" [ref=f157e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f157e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f157e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f157e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f157e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f157e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f157e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f157e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f157e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f157e41]:
+      - complementary [ref=f157e43]:
+        - generic [ref=f157e44]: Instances
+        - navigation [ref=f157e45]:
+          - generic [ref=f157e46]:
+            - generic [ref=f157e47]: lab
+            - link "datalake-local 99" [ref=f157e48] [cursor=pointer]:
+              - /url: /instances/6245
+              - generic [ref=f157e50]: datalake-local
+              - generic [ref=f157e51]: "99"
+      - button "Close navigation"
+      - main [ref=f157e52]:
+        - generic [ref=f157e53]:
+          - generic [ref=f157e54]:
+            - link "Fleet" [ref=f157e56] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f157e57]:
+              - generic [ref=f157e58]: /
+              - generic [ref=f157e59]: Admin
+          - generic [ref=f157e60]:
+            - button "Pause auto-refresh" [ref=f157e61] [cursor=pointer]
+            - button "Refresh now" [ref=f157e65] [cursor=pointer]
+        - generic [ref=f157e69]:
+          - generic [ref=f157e70]:
+            - generic [ref=f157e71]:
+              - heading "Admin" [level=1] [ref=f157e72]
+              - paragraph [ref=f157e73]: Network database discovery, console accounts, data retention, alerting, and databases added from the UI. Everything here is written to the audit log with the user who did it.
+            - generic [ref=f157e74]: tomy · admin
+          - navigation [ref=f157e75]:
+            - link "Databases" [ref=f157e76] [cursor=pointer]:
+              - /url: /admin/instances
+            - link "Alerts" [ref=f157e77] [cursor=pointer]:
+              - /url: /admin/alerts
+            - link "Discovery" [ref=f157e78] [cursor=pointer]:
+              - /url: /admin/discovery
+            - link "Users" [ref=f157e79] [cursor=pointer]:
+              - /url: /admin/users
+            - link "Retention" [ref=f157e80] [cursor=pointer]:
+              - /url: /admin/retention
+            - link "Audit log" [ref=f157e81] [cursor=pointer]:
+              - /url: /admin/audit
+          - generic [ref=f157e82]:
+            - generic [ref=f157e83]:
+              - generic [ref=f157e84]: Add database to monitor
+              - generic [ref=f157e86]:
+                - paragraph [ref=f157e87]: Saves the connection in the store. Targets here are merged with config.json (the file wins if the same alias already exists there). Credentials stay on-prem in the store, same trust model as the config file.
+                - generic [ref=f157e88]:
+                  - generic [ref=f157e89]:
+                    - text: Alias
+                    - textbox "Alias" [ref=f157e90]:
+                      - /placeholder: orders-prod
+                  - generic [ref=f157e91]:
+                    - text: Engine
+                    - combobox "Engine" [ref=f157e92] [cursor=pointer]:
+                      - option "PostgreSQL" [selected]
+                      - option "MariaDB / MySQL"
+                      - option "SQL Server"
+                      - option "MongoDB"
+                      - option "Redis"
+                      - option "Oracle"
+                      - option "Cassandra"
+                      - option "Elasticsearch"
+                  - generic [ref=f157e93]:
+                    - text: Environment
+                    - textbox "Environment" [ref=f157e94]:
+                      - /placeholder: PROD
+                      - text: PROD
+                  - generic [ref=f157e95]:
+                    - text: Host
+                    - textbox "Host" [ref=f157e96]:
+                      - /placeholder: 10.0.0.10
+                  - generic [ref=f157e97]:
+                    - text: Port
+                    - spinbutton "Port" [ref=f157e98]
+                  - generic [ref=f157e99]:
+                    - text: Database
+                    - textbox "Database" [ref=f157e100]:
+                      - /placeholder: postgres / master / admin
+                  - generic [ref=f157e101]:
+                    - text: Username
+                    - textbox "Username" [ref=f157e102]:
+                      - /placeholder: buho_monitor
+                  - generic [ref=f157e103]:
+                    - text: Password
+                    - textbox "Password" [ref=f157e104]
+                  - generic [ref=f157e105]:
+                    - text: Tag key (optional)
+                    - textbox "Tag key (optional)" [ref=f157e106]:
+                      - /placeholder: TEAM
+                  - generic [ref=f157e107]:
+                    - text: Tag value
+                    - textbox "Tag value" [ref=f157e108]:
+                      - /placeholder: data
+                  - generic [ref=f157e109]:
+                    - checkbox "Use TLS / SSL" [ref=f157e110]
+                    - text: Use TLS / SSL
+                  - generic [ref=f157e111]:
+                    - checkbox "Monitor every connectable database on this PostgreSQL host (one Búho target per database). Licensing is still one server = host+port. Uncheck to monitor only the database named above." [checked] [ref=f157e112]
+                    - generic [ref=f157e113]:
+                      - text: Monitor
+                      - strong [ref=f157e114]: every connectable database
+                      - text: on this PostgreSQL host (one Búho target per database). Licensing is still one server = host+port. Uncheck to monitor only the database named above.
+                  - generic [ref=f157e115]:
+                    - paragraph [ref=f157e116]: Host metrics (CPU / memory)
+                    - paragraph [ref=f157e117]: The engine does not expose host CPU or RAM. Búho reads /proc locally or over SSH (agentless, read-only).
+                    - generic [ref=f157e118]:
+                      - generic [ref=f157e119]:
+                        - text: Source
+                        - combobox "Source" [ref=f157e120] [cursor=pointer]:
+                          - option "Disabled"
+                          - option "Local (/proc on this host)" [selected]
+                          - option "SSH (remote host)"
+                      - generic [ref=f157e121]:
+                        - text: Data directory
+                        - textbox "Data directory" [ref=f157e122]:
+                          - /placeholder: /var/lib/postgresql/data
+                          - text: /var/lib/postgresql/data
+                  - generic [ref=f157e123]:
+                    - button "Test connections" [ref=f157e124] [cursor=pointer]
+                    - button "Add database" [ref=f157e125] [cursor=pointer]
+            - generic [ref=f157e126]:
+              - generic [ref=f157e127]:
+                - generic [ref=f157e128]: Console targets (1)
+                - link "back to fleet" [ref=f157e129] [cursor=pointer]:
+                  - /url: /
+              - table [ref=f157e131]:
+                - rowgroup [ref=f157e132]:
+                  - row [ref=f157e133]:
+                    - columnheader "Alias" [ref=f157e134]
+                    - columnheader "Engine" [ref=f157e135]
+                    - columnheader "Endpoint" [ref=f157e136]
+                    - columnheader "User" [ref=f157e137]
+                    - columnheader "Status" [ref=f157e138]
+                    - columnheader "Actions" [ref=f157e139]
+                - rowgroup [ref=f157e140]:
+                  - row [ref=f157e141]:
+                    - cell "datalake-local" [ref=f157e142]
+                    - cell "postgres" [ref=f157e143]
+                    - cell "127.0.0.1:5435/datalake" [ref=f157e144]
+                    - cell "buho_monitor" [ref=f157e145]
+                    - cell "enabled" [ref=f157e146]
+                    - cell [ref=f157e148]:
+                      - generic [ref=f157e149]:
+                        - button "disable" [ref=f157e151]
+                        - button "remove" [ref=f157e153]
+  - button "Open Next.js Dev Tools" [ref=f157e159] [cursor=pointer]

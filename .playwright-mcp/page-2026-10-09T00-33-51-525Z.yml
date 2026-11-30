@@ -1,0 +1,189 @@
+- generic [active] [ref=f166e1]:
+  - generic [ref=f166e2]:
+    - banner [ref=f166e3]:
+      - generic [ref=f166e5]:
+        - generic [ref=f166e6]:
+          - button "Open menu" [ref=f166e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f166e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f166e15]:
+              - generic [ref=f166e16]: Búho
+              - generic [ref=f166e17]: v1.6.0
+          - navigation "Product space" [ref=f166e18]:
+            - link "Databases" [ref=f166e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f166e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f166e21]:
+          - button "Admin" [ref=f166e23] [cursor=pointer]
+          - generic [ref=f166e26]:
+            - generic [aria-hidden] [ref=f166e28]: T
+            - button "Sign out" [ref=f166e30] [cursor=pointer]
+      - navigation "Sections" [ref=f166e31]:
+        - link "Add database" [ref=f166e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f166e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f166e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f166e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f166e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f166e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f166e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f166e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f166e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f166e41]:
+      - complementary [ref=f166e43]:
+        - generic [ref=f166e44]: Instances
+        - navigation [ref=f166e45]:
+          - generic [ref=f166e46]:
+            - generic [ref=f166e47]: untagged
+            - link "mssql-lab 0" [ref=f166e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f166e50]: mssql-lab
+              - generic [ref=f166e51]: "0"
+            - link "maria-1 49" [ref=f166e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f166e54]: maria-1
+              - generic [ref=f166e55]: "49"
+            - link "oracle-lab 71" [ref=f166e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f166e58]: oracle-lab
+              - generic [ref=f166e59]: "71"
+          - generic [ref=f166e60]:
+            - generic [ref=f166e61]: prod
+            - link "brain 99" [ref=f166e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f166e64]: brain
+              - generic [ref=f166e65]: "99"
+      - button "Close navigation"
+      - main [ref=f166e66]:
+        - generic [ref=f166e67]:
+          - generic [ref=f166e68]:
+            - link "Fleet" [ref=f166e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f166e71]:
+              - generic [ref=f166e72]: /
+              - link "mssql-lab" [ref=f166e73] [cursor=pointer]:
+                - /url: /instances/6324
+            - generic [ref=f166e74]:
+              - generic [ref=f166e75]: /
+              - generic [ref=f166e76]: Procedures
+          - generic [ref=f166e77]:
+            - button "Pause auto-refresh" [ref=f166e78] [cursor=pointer]
+            - button "Refresh now" [ref=f166e82] [cursor=pointer]
+        - generic [ref=f166e86]:
+          - generic [ref=f166e87]:
+            - generic [ref=f166e88]:
+              - heading "Stored procedures" [level=1] [ref=f166e89]
+              - paragraph [ref=f166e90]: SQL Server · dm_exec_procedure_stats · last 6h
+            - generic [ref=f166e91]:
+              - link "1h" [ref=f166e92] [cursor=pointer]:
+                - /url: /instances/6324/procedures?w=1h
+              - link "6h" [ref=f166e93] [cursor=pointer]:
+                - /url: /instances/6324/procedures?w=6h
+              - link "24h" [ref=f166e94] [cursor=pointer]:
+                - /url: /instances/6324/procedures?w=24h
+          - navigation "Instance sections" [ref=f166e95]:
+            - group "On-call" [ref=f166e96]:
+              - link "Overview" [ref=f166e98] [cursor=pointer]:
+                - /url: /instances/6324
+              - link "Analysis" [ref=f166e99] [cursor=pointer]:
+                - /url: /instances/6324/analysis
+              - link "Sessions" [ref=f166e100] [cursor=pointer]:
+                - /url: /instances/6324/sessions
+              - link "Locks" [ref=f166e101] [cursor=pointer]:
+                - /url: /instances/6324/locks
+              - link "Replication" [ref=f166e102] [cursor=pointer]:
+                - /url: /instances/6324/replication
+              - link "Log" [ref=f166e103] [cursor=pointer]:
+                - /url: /instances/6324/logs
+            - group "Workload" [ref=f166e104]:
+              - link "Queries" [ref=f166e106] [cursor=pointer]:
+                - /url: /instances/6324/queries
+              - link "Procedures" [ref=f166e107] [cursor=pointer]:
+                - /url: /instances/6324/procedures
+              - link "Indexes" [ref=f166e108] [cursor=pointer]:
+                - /url: /instances/6324/indexes
+            - group "Model" [ref=f166e109]:
+              - link "Flow" [ref=f166e111] [cursor=pointer]:
+                - /url: /instances/6324/flow
+              - link "ORM" [ref=f166e112] [cursor=pointer]:
+                - /url: /instances/6324/orm
+            - group "Storage" [ref=f166e113]:
+              - link "Maintenance" [ref=f166e115] [cursor=pointer]:
+                - /url: /instances/6324/vacuum
+              - link "Capacity" [ref=f166e116] [cursor=pointer]:
+                - /url: /instances/6324/capacity
+              - link "Host" [ref=f166e117] [cursor=pointer]:
+                - /url: /instances/6324/host
+              - link "Backups" [ref=f166e118] [cursor=pointer]:
+                - /url: /instances/6324/backups
+              - link "Inventory" [ref=f166e119] [cursor=pointer]:
+                - /url: /instances/6324/inventory
+          - generic [ref=f166e120]:
+            - generic [ref=f166e121]:
+              - generic [ref=f166e122]: SPs with activity
+              - generic [ref=f166e123]: "0"
+            - generic [ref=f166e124]:
+              - generic [ref=f166e125]: Executions
+              - generic [ref=f166e126]: "0"
+              - generic [ref=f166e127]: in 6h
+            - generic [ref=f166e128]:
+              - generic [ref=f166e129]: Total time
+              - generic [ref=f166e130]: 0s
+            - generic [ref=f166e131]:
+              - generic [ref=f166e132]: Slow events
+              - generic [ref=f166e133]: "0"
+              - generic [ref=f166e134]: last elapsed ≥ 1s
+          - generic [ref=f166e135]:
+            - generic [ref=f166e136]:
+              - generic [ref=f166e137]:
+                - generic [ref=f166e138]: Top SPs by elapsed time
+                - generic [ref=f166e139]: delta of dm_exec_procedure_stats
+              - generic [ref=f166e140]: No procedure activity yet — call SPs or wait for the collector cycle.
+            - generic [ref=f166e141]:
+              - generic [ref=f166e142]:
+                - generic [ref=f166e143]: Resource pool activity
+                - generic [ref=f166e144]: 6h · dm_resource_governor_resource_pools
+              - generic [ref=f166e147]:
+                - list [ref=f166e149]:
+                  - listitem [ref=f166e150]:
+                    - img "default legend icon" [ref=f166e151]
+                    - text: default
+                  - listitem [ref=f166e152]:
+                    - img "internal legend icon" [ref=f166e153]
+                    - text: internal
+                - application [ref=f166e154]:
+                  - generic [ref=f166e165]:
+                    - generic [ref=f166e166]:
+                      - generic [ref=f166e167]: 17:55
+                      - generic [ref=f166e169]: 18:00
+                      - generic [ref=f166e171]: 18:05
+                      - generic [ref=f166e173]: 18:10
+                      - generic [ref=f166e175]: 18:15
+                      - generic [ref=f166e177]: 18:20
+                      - generic [ref=f166e179]: 18:25
+                      - generic [ref=f166e181]: 18:30
+                    - generic [ref=f166e183]:
+                      - generic [ref=f166e184]: "0"
+                      - generic [ref=f166e186]: "1"
+                      - generic [ref=f166e188]: "2"
+                      - generic [ref=f166e190]: "3"
+                      - generic [ref=f166e192]: "4"
+          - generic [ref=f166e194]:
+            - generic [ref=f166e195]: Top procedures
+            - generic [ref=f166e197]: No procedure deltas in this window.
+          - generic [ref=f166e198]:
+            - generic [ref=f166e199]:
+              - generic [ref=f166e200]: Slow SP events
+              - generic [ref=f166e201]: last_elapsed ≥ 1s
+            - generic [ref=f166e202]: No slow procedure completions captured.
+  - alert [ref=f166e203]
+  - generic [aria-hidden] [ref=f166e204]: "0"

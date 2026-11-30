@@ -1,0 +1,552 @@
+- generic [active] [ref=f90e1]:
+  - generic [ref=f90e2]:
+    - banner [ref=f90e3]:
+      - generic [ref=f90e5]:
+        - generic [ref=f90e6]:
+          - button "Open menu" [ref=f90e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f90e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f90e15]:
+              - generic [ref=f90e16]: Búho
+              - generic [ref=f90e17]: v1.6.0
+          - navigation "Product space" [ref=f90e18]:
+            - link "Databases" [ref=f90e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f90e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f90e21]:
+          - button "Admin" [ref=f90e23] [cursor=pointer]
+          - generic [ref=f90e26]:
+            - generic [aria-hidden] [ref=f90e28]: T
+            - button "Sign out" [ref=f90e30] [cursor=pointer]
+      - navigation "Sections" [ref=f90e31]:
+        - link "Add database" [ref=f90e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f90e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f90e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f90e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f90e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f90e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f90e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f90e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f90e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f90e41]:
+      - complementary [ref=f90e43]:
+        - generic [ref=f90e44]: Instances
+        - navigation [ref=f90e45]:
+          - generic [ref=f90e46]:
+            - generic [ref=f90e47]: untagged
+            - link "maria-3 8" [ref=f90e48] [cursor=pointer]:
+              - /url: /instances/3144
+              - generic [ref=f90e50]: maria-3
+              - generic [ref=f90e51]: "8"
+            - link "maria-4 8" [ref=f90e52] [cursor=pointer]:
+              - /url: /instances/3145
+              - generic [ref=f90e54]: maria-4
+              - generic [ref=f90e55]: "8"
+            - link "maria-1 28" [ref=f90e56] [cursor=pointer]:
+              - /url: /instances/3142
+              - generic [ref=f90e58]: maria-1
+              - generic [ref=f90e59]: "28"
+            - link "maria-2 28" [ref=f90e60] [cursor=pointer]:
+              - /url: /instances/3143
+              - generic [ref=f90e62]: maria-2
+              - generic [ref=f90e63]: "28"
+            - link "elasticsearch-lab 54" [ref=f90e64] [cursor=pointer]:
+              - /url: /instances/3305
+              - generic [ref=f90e66]: elasticsearch-lab
+              - generic [ref=f90e67]: "54"
+            - link "redis-lab 54" [ref=f90e68] [cursor=pointer]:
+              - /url: /instances/3270
+              - generic [ref=f90e70]: redis-lab
+              - generic [ref=f90e71]: "54"
+            - link "mongo-lab 60" [ref=f90e72] [cursor=pointer]:
+              - /url: /instances/3250
+              - generic [ref=f90e74]: mongo-lab
+              - generic [ref=f90e75]: "60"
+          - generic [ref=f90e76]:
+            - generic [ref=f90e77]: lab
+            - link "datalake-local 15" [ref=f90e78] [cursor=pointer]:
+              - /url: /instances/6245
+              - generic [ref=f90e80]: datalake-local
+              - generic [ref=f90e81]: "15"
+            - link "standby-prueba 53" [ref=f90e82] [cursor=pointer]:
+              - /url: /instances/6246
+              - generic [ref=f90e84]: standby-prueba
+              - generic [ref=f90e85]: "53"
+      - button "Close navigation"
+      - main [ref=f90e86]:
+        - generic [ref=f90e87]:
+          - generic [ref=f90e88]:
+            - link "Fleet" [ref=f90e90] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f90e91]:
+              - generic [ref=f90e92]: /
+              - generic [ref=f90e93]: mongo-lab
+          - generic [ref=f90e94]:
+            - button "Pause auto-refresh" [ref=f90e95] [cursor=pointer]
+            - button "Refresh now" [ref=f90e99] [cursor=pointer]
+        - generic [ref=f90e103]:
+          - generic [ref=f90e104]:
+            - generic [ref=f90e105]:
+              - heading "mongo-lab" [level=1] [ref=f90e106]
+              - paragraph [ref=f90e107]: 127.0.0.1:27018/tienda
+              - generic [ref=f90e108]:
+                - generic [ref=f90e109]: prod
+                - generic [ref=f90e110]: MongoDB
+                - generic [ref=f90e111]: seen 7s ago
+              - generic [ref=f90e112]:
+                - generic [ref=f90e113]: On-call
+                - link "Ops" [ref=f90e114] [cursor=pointer]:
+                  - /url: /instances/3250/sessions
+                - link "Locks" [ref=f90e115] [cursor=pointer]:
+                  - /url: /instances/3250/locks
+                - link "Replica set" [ref=f90e116] [cursor=pointer]:
+                  - /url: /instances/3250/replication
+                - link "Capacity" [ref=f90e117] [cursor=pointer]:
+                  - /url: /instances/3250/capacity
+                - link "Host" [ref=f90e118] [cursor=pointer]:
+                  - /url: /instances/3250/host
+            - generic [ref=f90e119]:
+              - link "15m" [ref=f90e120] [cursor=pointer]:
+                - /url: /instances/3250?w=15m
+              - link "1h" [ref=f90e121] [cursor=pointer]:
+                - /url: /instances/3250?w=1h
+              - link "6h" [ref=f90e122] [cursor=pointer]:
+                - /url: /instances/3250?w=6h
+              - link "24h" [ref=f90e123] [cursor=pointer]:
+                - /url: /instances/3250?w=24h
+              - link "7d" [ref=f90e124] [cursor=pointer]:
+                - /url: /instances/3250?w=7d
+          - navigation "Instance sections" [ref=f90e125]:
+            - group "On-call" [ref=f90e126]:
+              - link "Overview" [ref=f90e128] [cursor=pointer]:
+                - /url: /instances/3250
+              - link "Analysis" [ref=f90e129] [cursor=pointer]:
+                - /url: /instances/3250/analysis
+              - link "Sessions" [ref=f90e130] [cursor=pointer]:
+                - /url: /instances/3250/sessions
+              - link "Locks" [ref=f90e131] [cursor=pointer]:
+                - /url: /instances/3250/locks
+              - link "Replication" [ref=f90e132] [cursor=pointer]:
+                - /url: /instances/3250/replication
+            - group "Server" [ref=f90e133]:
+              - link "Capacity" [ref=f90e135] [cursor=pointer]:
+                - /url: /instances/3250/capacity
+              - link "Host" [ref=f90e136] [cursor=pointer]:
+                - /url: /instances/3250/host
+              - link "Backups" [ref=f90e137] [cursor=pointer]:
+                - /url: /instances/3250/backups
+              - link "Inventory" [ref=f90e138] [cursor=pointer]:
+                - /url: /instances/3250/inventory
+          - generic [ref=f90e139]:
+            - generic [ref=f90e140]: "MongoDB: serverStatus, dbStats, currentOp, top. Sessions / Locks sample active ops; Host needs hostMetrics. No SQL profiler (expensive) — slow ops appear when secs_running ≥ 1."
+            - generic [ref=f90e142]:
+              - generic [ref=f90e143]:
+                - generic [ref=f90e144]: Connections
+                - generic [ref=f90e145]: "3"
+              - generic [ref=f90e146]:
+                - generic [ref=f90e147]: Connection usage
+                - generic [ref=f90e148]: 0.7%
+              - generic [ref=f90e149]:
+                - generic [ref=f90e150]: Resident RAM
+                - generic [ref=f90e151]: 39 MB
+              - generic [ref=f90e152]:
+                - generic [ref=f90e153]: Cache WT hit
+                - generic [ref=f90e154]: 99.6%
+              - generic [ref=f90e155]:
+                - generic [ref=f90e156]: Data+index size
+                - generic [ref=f90e157]: 374 kB
+            - generic [ref=f90e158]:
+              - generic [ref=f90e159]:
+                - generic [ref=f90e160]: WT cache used
+                - generic [ref=f90e161]: 0.0%
+                - generic [ref=f90e162]: bytes in cache / max
+              - generic [ref=f90e163]:
+                - generic [ref=f90e164]: Read tickets
+                - generic [ref=f90e165]: —
+                - generic [ref=f90e166]: concurrentTransactions.read out/total
+              - generic [ref=f90e167]:
+                - generic [ref=f90e168]: Write tickets
+                - generic [ref=f90e169]: —
+                - generic [ref=f90e170]: concurrentTransactions.write out/total
+              - generic [ref=f90e171]:
+                - generic [ref=f90e172]: Global lock queue
+                - generic [ref=f90e173]: "0"
+              - generic [ref=f90e174]:
+                - generic [ref=f90e175]: Replica set
+                - generic [ref=f90e176]: standalone
+                - generic [ref=f90e177]: from replSetGetStatus
+            - generic [ref=f90e178]:
+              - generic [ref=f90e179]:
+                - generic [ref=f90e180]: Active ops
+                - generic [ref=f90e181]: "2"
+                - generic [ref=f90e182]: currentOp active
+              - generic [ref=f90e183]:
+                - generic [ref=f90e184]: Waiting on lock
+                - generic [ref=f90e185]: "0"
+              - generic [ref=f90e186]:
+                - generic [ref=f90e187]: Slow ops (≥1s)
+                - generic [ref=f90e188]: "1"
+              - generic [ref=f90e189]:
+                - generic [ref=f90e190]: Peak conn util
+                - generic [ref=f90e191]: 0.7%
+              - generic [ref=f90e192]:
+                - generic [ref=f90e193]: Peak query/s
+                - generic [ref=f90e194]: 0.0/s
+              - generic [ref=f90e195]:
+                - generic [ref=f90e196]: Peak WT cache
+                - generic [ref=f90e197]: 0.0%
+            - generic [ref=f90e198]:
+              - generic [ref=f90e199]:
+                - generic [ref=f90e200]:
+                  - generic [ref=f90e201]: Connections
+                  - generic [ref=f90e202]: window 1h · raw samples
+                - generic [ref=f90e205]:
+                  - list [ref=f90e207]:
+                    - listitem [ref=f90e208]:
+                      - img "Current legend icon" [ref=f90e209]
+                      - text: Current
+                    - listitem [ref=f90e210]:
+                      - img "Cursors legend icon" [ref=f90e211]
+                      - text: Cursors
+                  - application [ref=f90e212]:
+                    - generic [ref=f90e227]:
+                      - generic [ref=f90e228]:
+                        - generic [ref=f90e229]: 15:57
+                        - generic [ref=f90e231]: 16:02
+                        - generic [ref=f90e233]: 16:07
+                        - generic [ref=f90e235]: 16:12
+                        - generic [ref=f90e237]: 16:17
+                        - generic [ref=f90e239]: 16:22
+                        - generic [ref=f90e241]: 16:27
+                        - generic [ref=f90e243]: 16:32
+                        - generic [ref=f90e245]: 16:37
+                        - generic [ref=f90e247]: 16:55
+                      - generic [ref=f90e249]:
+                        - generic [ref=f90e250]: "0"
+                        - generic [ref=f90e252]: "0.75"
+                        - generic [ref=f90e254]: "1.5"
+                        - generic [ref=f90e256]: "2.3"
+                        - generic [ref=f90e258]: "3"
+              - generic [ref=f90e260]:
+                - generic [ref=f90e261]:
+                  - generic [ref=f90e262]: Operations per second
+                  - generic [ref=f90e263]: window 1h · raw samples
+                - generic [ref=f90e266]:
+                  - list [ref=f90e268]:
+                    - listitem [ref=f90e269]:
+                      - img "command legend icon" [ref=f90e270]
+                      - text: command
+                    - listitem [ref=f90e271]:
+                      - img "delete legend icon" [ref=f90e272]
+                      - text: delete
+                    - listitem [ref=f90e273]:
+                      - img "insert legend icon" [ref=f90e274]
+                      - text: insert
+                    - listitem [ref=f90e275]:
+                      - img "query legend icon" [ref=f90e276]
+                      - text: query
+                    - listitem [ref=f90e277]:
+                      - img "update legend icon" [ref=f90e278]
+                      - text: update
+                  - application [ref=f90e279]:
+                    - generic [ref=f90e300]:
+                      - generic [ref=f90e301]:
+                        - generic [ref=f90e302]: 15:57
+                        - generic [ref=f90e304]: 16:02
+                        - generic [ref=f90e306]: 16:07
+                        - generic [ref=f90e308]: 16:12
+                        - generic [ref=f90e310]: 16:17
+                        - generic [ref=f90e312]: 16:22
+                        - generic [ref=f90e314]: 16:27
+                        - generic [ref=f90e316]: 16:32
+                        - generic [ref=f90e318]: 16:37
+                        - generic [ref=f90e320]: 16:55
+                      - generic [ref=f90e322]:
+                        - generic [ref=f90e323]: 0.00/s
+                        - generic [ref=f90e325]: 0.55/s
+                        - generic [ref=f90e327]: 1.10/s
+                        - generic [ref=f90e329]: 1.65/s
+                        - generic [ref=f90e331]: 2.20/s
+              - generic [ref=f90e333]:
+                - generic [ref=f90e334]:
+                  - generic [ref=f90e335]: WiredTiger cache & tickets
+                  - generic [ref=f90e336]: window 1h · raw samples
+                - generic [ref=f90e339]:
+                  - list [ref=f90e341]:
+                    - listitem [ref=f90e342]:
+                      - img "cache used % legend icon" [ref=f90e343]
+                      - text: cache used %
+                    - listitem [ref=f90e344]:
+                      - img "read tickets % legend icon" [ref=f90e345]
+                      - text: read tickets %
+                    - listitem [ref=f90e346]:
+                      - img "write tickets % legend icon" [ref=f90e347]
+                      - text: write tickets %
+                  - application [ref=f90e348]:
+                    - generic [ref=f90e363]:
+                      - generic [ref=f90e364]:
+                        - generic [ref=f90e365]: 15:57
+                        - generic [ref=f90e367]: 16:02
+                        - generic [ref=f90e369]: 16:07
+                        - generic [ref=f90e371]: 16:12
+                        - generic [ref=f90e373]: 16:17
+                        - generic [ref=f90e375]: 16:22
+                        - generic [ref=f90e377]: 16:27
+                        - generic [ref=f90e379]: 16:32
+                        - generic [ref=f90e381]: 16:37
+                        - generic [ref=f90e383]: 16:55
+                      - generic [ref=f90e385]:
+                        - generic [ref=f90e386]: 0.0%
+                        - generic [ref=f90e388]: 0.0%
+                        - generic [ref=f90e390]: 0.0%
+                        - generic [ref=f90e392]: 0.0%
+                        - generic [ref=f90e394]: 0.0%
+              - generic [ref=f90e396]:
+                - generic [ref=f90e397]:
+                  - generic [ref=f90e398]: Network
+                  - generic [ref=f90e399]: window 1h · raw samples
+                - generic [ref=f90e402]:
+                  - list [ref=f90e404]:
+                    - listitem [ref=f90e405]:
+                      - img "in legend icon" [ref=f90e406]
+                      - text: in
+                    - listitem [ref=f90e407]:
+                      - img "out legend icon" [ref=f90e408]
+                      - text: out
+                  - application [ref=f90e409]:
+                    - generic [ref=f90e427]:
+                      - generic [ref=f90e428]:
+                        - generic [ref=f90e429]: 15:57
+                        - generic [ref=f90e431]: 16:02
+                        - generic [ref=f90e433]: 16:07
+                        - generic [ref=f90e435]: 16:12
+                        - generic [ref=f90e437]: 16:17
+                        - generic [ref=f90e439]: 16:22
+                        - generic [ref=f90e441]: 16:27
+                        - generic [ref=f90e443]: 16:32
+                        - generic [ref=f90e445]: 16:37
+                        - generic [ref=f90e447]: 16:55
+                      - generic [ref=f90e449]:
+                        - generic [ref=f90e450]: 0 B
+                        - generic [ref=f90e452]: 2.9 kB
+                        - generic [ref=f90e454]: 5.9 kB
+                        - generic [ref=f90e456]: 8.8 kB
+                        - generic [ref=f90e458]: 11.7 kB
+              - generic [ref=f90e460]:
+                - generic [ref=f90e461]:
+                  - generic [ref=f90e462]: Global lock queue
+                  - generic [ref=f90e463]: window 1h · raw samples
+                - generic [ref=f90e466]:
+                  - list [ref=f90e468]:
+                    - listitem [ref=f90e469]:
+                      - img "readers legend icon" [ref=f90e470]
+                      - text: readers
+                    - listitem [ref=f90e471]:
+                      - img "total legend icon" [ref=f90e472]
+                      - text: total
+                    - listitem [ref=f90e473]:
+                      - img "writers legend icon" [ref=f90e474]
+                      - text: writers
+                  - application [ref=f90e475]:
+                    - generic [ref=f90e486]:
+                      - generic [ref=f90e487]:
+                        - generic [ref=f90e488]: 15:57
+                        - generic [ref=f90e490]: 16:02
+                        - generic [ref=f90e492]: 16:07
+                        - generic [ref=f90e494]: 16:12
+                        - generic [ref=f90e496]: 16:17
+                        - generic [ref=f90e498]: 16:22
+                        - generic [ref=f90e500]: 16:27
+                        - generic [ref=f90e502]: 16:32
+                        - generic [ref=f90e504]: 16:37
+                        - generic [ref=f90e506]: 16:55
+                      - generic [ref=f90e508]:
+                        - generic [ref=f90e509]: "0"
+                        - generic [ref=f90e511]: "1"
+                        - generic [ref=f90e513]: "2"
+                        - generic [ref=f90e515]: "3"
+                        - generic [ref=f90e517]: "4"
+              - generic [ref=f90e519]:
+                - generic [ref=f90e520]:
+                  - generic [ref=f90e521]: Replica set lag
+                  - generic [ref=f90e522]: window 1h · raw samples
+                - generic [ref=f90e523]: No samples in the selected window.
+              - generic [ref=f90e524]:
+                - generic [ref=f90e525]:
+                  - generic [ref=f90e526]: Resident memory
+                  - generic [ref=f90e527]: window 1h · raw samples
+                - application [ref=f90e531]:
+                  - generic [ref=f90e546]:
+                    - generic [ref=f90e547]:
+                      - generic [ref=f90e548]: 15:57
+                      - generic [ref=f90e550]: 16:02
+                      - generic [ref=f90e552]: 16:07
+                      - generic [ref=f90e554]: 16:12
+                      - generic [ref=f90e556]: 16:17
+                      - generic [ref=f90e558]: 16:22
+                      - generic [ref=f90e560]: 16:27
+                      - generic [ref=f90e562]: 16:32
+                      - generic [ref=f90e564]: 16:37
+                      - generic [ref=f90e566]: 16:55
+                    - generic [ref=f90e568]:
+                      - generic [ref=f90e569]: "0"
+                      - generic [ref=f90e571]: "10"
+                      - generic [ref=f90e573]: "20"
+                      - generic [ref=f90e575]: "30"
+                      - generic [ref=f90e577]: "40"
+              - generic [ref=f90e579]:
+                - generic [ref=f90e580]:
+                  - generic [ref=f90e581]: Live operations (currentOp)
+                  - generic [ref=f90e582]: window 1h · raw samples · active / lock wait / slow ≥1s
+                - generic [ref=f90e585]:
+                  - list [ref=f90e587]:
+                    - listitem [ref=f90e588]:
+                      - img "active legend icon" [ref=f90e589]
+                      - text: active
+                    - listitem [ref=f90e590]:
+                      - img "slow ≥1s legend icon" [ref=f90e591]
+                      - text: slow ≥1s
+                    - listitem [ref=f90e592]:
+                      - img "waiting lock legend icon" [ref=f90e593]
+                      - text: waiting lock
+                  - application [ref=f90e594]:
+                    - generic [ref=f90e614]:
+                      - generic [ref=f90e615]:
+                        - generic [ref=f90e616]: 15:57
+                        - generic [ref=f90e618]: 16:02
+                        - generic [ref=f90e620]: 16:07
+                        - generic [ref=f90e622]: 16:12
+                        - generic [ref=f90e624]: 16:17
+                        - generic [ref=f90e626]: 16:22
+                        - generic [ref=f90e628]: 16:27
+                        - generic [ref=f90e630]: 16:32
+                        - generic [ref=f90e632]: 16:37
+                        - generic [ref=f90e634]: 16:55
+                      - generic [ref=f90e636]:
+                        - generic [ref=f90e637]: "0"
+                        - generic [ref=f90e639]: "0.5"
+                        - generic [ref=f90e641]: "1"
+                        - generic [ref=f90e643]: "1.5"
+                        - generic [ref=f90e645]: "2"
+              - generic [ref=f90e647]:
+                - generic [ref=f90e648]:
+                  - generic [ref=f90e649]: Document ops /s
+                  - generic [ref=f90e650]: window 1h · raw samples · metrics.document
+                - generic [ref=f90e653]:
+                  - list [ref=f90e655]:
+                    - listitem [ref=f90e656]:
+                      - img "deleted legend icon" [ref=f90e657]
+                      - text: deleted
+                    - listitem [ref=f90e658]:
+                      - img "inserted legend icon" [ref=f90e659]
+                      - text: inserted
+                    - listitem [ref=f90e660]:
+                      - img "updated legend icon" [ref=f90e661]
+                      - text: updated
+                  - application [ref=f90e662]:
+                    - generic [ref=f90e677]:
+                      - generic [ref=f90e678]:
+                        - generic [ref=f90e679]: 15:57
+                        - generic [ref=f90e681]: 16:02
+                        - generic [ref=f90e683]: 16:07
+                        - generic [ref=f90e685]: 16:12
+                        - generic [ref=f90e687]: 16:17
+                        - generic [ref=f90e689]: 16:22
+                        - generic [ref=f90e691]: 16:27
+                        - generic [ref=f90e693]: 16:32
+                        - generic [ref=f90e695]: 16:37
+                        - generic [ref=f90e697]: 16:55
+                      - generic [ref=f90e699]:
+                        - generic [ref=f90e700]: 0.00/s
+                        - generic [ref=f90e702]: 0.01/s
+                        - generic [ref=f90e704]: 0.01/s
+                        - generic [ref=f90e706]: 0.02/s
+                        - generic [ref=f90e708]: 0.02/s
+              - generic [ref=f90e710]:
+                - generic [ref=f90e711]:
+                  - generic [ref=f90e712]: Asserts /s
+                  - generic [ref=f90e713]: window 1h · raw samples · user + warning
+                - generic [ref=f90e716]:
+                  - list [ref=f90e718]:
+                    - listitem [ref=f90e719]:
+                      - img "user legend icon" [ref=f90e720]
+                      - text: user
+                    - listitem [ref=f90e721]:
+                      - img "warning legend icon" [ref=f90e722]
+                      - text: warning
+                  - application [ref=f90e723]:
+                    - generic [ref=f90e738]:
+                      - generic [ref=f90e739]:
+                        - generic [ref=f90e740]: 15:57
+                        - generic [ref=f90e742]: 16:02
+                        - generic [ref=f90e744]: 16:07
+                        - generic [ref=f90e746]: 16:12
+                        - generic [ref=f90e748]: 16:17
+                        - generic [ref=f90e750]: 16:22
+                        - generic [ref=f90e752]: 16:27
+                        - generic [ref=f90e754]: 16:32
+                        - generic [ref=f90e756]: 16:37
+                        - generic [ref=f90e758]: 16:55
+                      - generic [ref=f90e760]:
+                        - generic [ref=f90e761]: 0.00/s
+                        - generic [ref=f90e763]: 0.45/s
+                        - generic [ref=f90e765]: 0.90/s
+                        - generic [ref=f90e767]: 1.35/s
+                        - generic [ref=f90e769]: 1.80/s
+            - generic [ref=f90e771]:
+              - generic [ref=f90e772]:
+                - generic [ref=f90e773]: Hot namespaces (top)
+                - generic [ref=f90e774]: time/s
+              - list [ref=f90e776]:
+                - listitem [ref=f90e777]:
+                  - generic [ref=f90e778]: admin.$cmd.aggregate
+                  - generic [ref=f90e779]: "22"
+                - listitem [ref=f90e780]:
+                  - generic [ref=f90e781]: admin.atlascli
+                  - generic [ref=f90e782]: "11"
+                - listitem [ref=f90e783]:
+                  - generic [ref=f90e784]: tienda.pedidos
+                  - generic [ref=f90e785]: "0"
+                - listitem [ref=f90e786]:
+                  - generic [ref=f90e787]: tienda.productos
+                  - generic [ref=f90e788]: "0"
+                - listitem [ref=f90e789]:
+                  - generic [ref=f90e790]: local.system.replset
+                  - generic [ref=f90e791]: "0"
+                - listitem [ref=f90e792]:
+                  - generic [ref=f90e793]: config.system.sessions
+                  - generic [ref=f90e794]: "0"
+                - listitem [ref=f90e795]:
+                  - generic [ref=f90e796]: admin.system.users
+                  - generic [ref=f90e797]: "0"
+                - listitem [ref=f90e798]:
+                  - generic [ref=f90e799]: admin.system.version
+                  - generic [ref=f90e800]: "0"
+            - generic [ref=f90e801]:
+              - generic [ref=f90e802]: Databases by size
+              - list [ref=f90e805]:
+                - listitem [ref=f90e806]:
+                  - generic [ref=f90e807]: tienda
+                  - generic [ref=f90e808]: 228 kB
+                - listitem [ref=f90e809]:
+                  - generic [ref=f90e810]: config
+                  - generic [ref=f90e811]: 172 kB
+                - listitem [ref=f90e812]:
+                  - generic [ref=f90e813]: admin
+                  - generic [ref=f90e814]: 100 kB
+                - listitem [ref=f90e815]:
+                  - generic [ref=f90e816]: local
+                  - generic [ref=f90e817]: 76.0 kB
+  - button "Open Next.js Dev Tools" [ref=f90e823] [cursor=pointer]
+  - alert [ref=f90e827]
+  - generic [aria-hidden] [ref=f90e828]: 0.45/s

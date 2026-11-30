@@ -1,0 +1,190 @@
+- generic [active] [ref=f233e1]:
+  - generic [ref=f233e2]:
+    - banner [ref=f233e3]:
+      - generic [ref=f233e5]:
+        - generic [ref=f233e6]:
+          - button "Open menu" [ref=f233e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f233e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f233e15]:
+              - generic [ref=f233e16]: Búho
+              - generic [ref=f233e17]: v1.6.0
+          - navigation "Product space" [ref=f233e18]:
+            - link "Databases" [ref=f233e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f233e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f233e21]:
+          - button "Admin" [ref=f233e23] [cursor=pointer]
+          - generic [ref=f233e26]:
+            - generic [aria-hidden] [ref=f233e28]: T
+            - button "Sign out" [ref=f233e30] [cursor=pointer]
+      - navigation "Sections" [ref=f233e31]:
+        - link "Add database" [ref=f233e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f233e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f233e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f233e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f233e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f233e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f233e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f233e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f233e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f233e41]:
+      - complementary [ref=f233e43]:
+        - generic [ref=f233e44]: Instances
+        - navigation [ref=f233e45]:
+          - generic [ref=f233e46]:
+            - generic [ref=f233e47]: untagged
+            - link "mssql-lab 0" [ref=f233e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f233e50]: mssql-lab
+              - generic [ref=f233e51]: "0"
+            - link "maria-1 49" [ref=f233e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f233e54]: maria-1
+              - generic [ref=f233e55]: "49"
+            - link "oracle-lab 71" [ref=f233e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f233e58]: oracle-lab
+              - generic [ref=f233e59]: "71"
+          - generic [ref=f233e60]:
+            - generic [ref=f233e61]: prod
+            - link "brain 99" [ref=f233e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f233e64]: brain
+              - generic [ref=f233e65]: "99"
+      - button "Close navigation"
+      - main [ref=f233e66]:
+        - generic [ref=f233e67]:
+          - generic [ref=f233e68]:
+            - link "Fleet" [ref=f233e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f233e71]:
+              - generic [ref=f233e72]: /
+              - link "maria-1" [ref=f233e73] [cursor=pointer]:
+                - /url: /instances/6323
+            - generic [ref=f233e74]:
+              - generic [ref=f233e75]: /
+              - generic [ref=f233e76]: Slow queries
+          - generic [ref=f233e77]:
+            - button "Pause auto-refresh" [ref=f233e78] [cursor=pointer]
+            - button "Refresh now" [ref=f233e82] [cursor=pointer]
+        - generic [ref=f233e86]:
+          - generic [ref=f233e87]:
+            - generic [ref=f233e88]:
+              - heading "Slow queries" [level=1] [ref=f233e89]
+              - paragraph [ref=f233e90]: MariaDB · digests / slow_log / PROCESSLIST · ≥1 s · last 6h
+            - generic [ref=f233e91]:
+              - link "1h" [ref=f233e92] [cursor=pointer]:
+                - /url: /instances/6323/slow-queries?w=1h
+              - link "6h" [ref=f233e93] [cursor=pointer]:
+                - /url: /instances/6323/slow-queries?w=6h
+              - link "24h" [ref=f233e94] [cursor=pointer]:
+                - /url: /instances/6323/slow-queries?w=24h
+          - navigation "Instance sections" [ref=f233e95]:
+            - group "On-call" [ref=f233e96]:
+              - link "Overview" [ref=f233e98] [cursor=pointer]:
+                - /url: /instances/6323
+              - link "Analysis" [ref=f233e99] [cursor=pointer]:
+                - /url: /instances/6323/analysis
+              - link "Sessions" [ref=f233e100] [cursor=pointer]:
+                - /url: /instances/6323/sessions
+              - link "Locks" [ref=f233e101] [cursor=pointer]:
+                - /url: /instances/6323/locks
+              - link "Replication" [ref=f233e102] [cursor=pointer]:
+                - /url: /instances/6323/replication
+              - link "Log" [ref=f233e103] [cursor=pointer]:
+                - /url: /instances/6323/logs
+            - group "Workload" [ref=f233e104]:
+              - link "Queries" [ref=f233e106] [cursor=pointer]:
+                - /url: /instances/6323/queries
+              - link "Slow queries" [ref=f233e107] [cursor=pointer]:
+                - /url: /instances/6323/slow-queries
+              - link "Indexes" [ref=f233e108] [cursor=pointer]:
+                - /url: /instances/6323/indexes
+            - group "Model" [ref=f233e109]:
+              - link "Flow" [ref=f233e111] [cursor=pointer]:
+                - /url: /instances/6323/flow
+              - link "ORM" [ref=f233e112] [cursor=pointer]:
+                - /url: /instances/6323/orm
+            - group "Storage" [ref=f233e113]:
+              - link "Maintenance" [ref=f233e115] [cursor=pointer]:
+                - /url: /instances/6323/vacuum
+              - link "Capacity" [ref=f233e116] [cursor=pointer]:
+                - /url: /instances/6323/capacity
+              - link "Host" [ref=f233e117] [cursor=pointer]:
+                - /url: /instances/6323/host
+              - link "Backups" [ref=f233e118] [cursor=pointer]:
+                - /url: /instances/6323/backups
+              - link "Inventory" [ref=f233e119] [cursor=pointer]:
+                - /url: /instances/6323/inventory
+          - generic [ref=f233e120]:
+            - generic [ref=f233e121]:
+              - generic [ref=f233e122]: Distinct slow SQL
+              - generic [ref=f233e123]: "0"
+              - generic [ref=f233e124]: in 6h
+            - generic [ref=f233e125]:
+              - generic [ref=f233e126]: Events
+              - generic [ref=f233e127]: "0"
+              - generic [ref=f233e128]: captured completions / peaks
+            - generic [ref=f233e129]:
+              - generic [ref=f233e130]: Worst duration
+              - generic [ref=f233e131]: —
+            - generic [ref=f233e132]:
+              - generic [ref=f233e133]: Sources
+              - generic [ref=f233e134]: —
+              - generic [ref=f233e135]: digest · slow_log · processlist
+          - generic [ref=f233e136]:
+            - generic [ref=f233e137]:
+              - generic [ref=f233e138]:
+                - generic [ref=f233e139]: Top slow by max duration
+                - generic [ref=f233e140]: statement_slow_events
+              - generic [ref=f233e141]: No slow events yet — enable slow_query_log or wait for digests ≥1s.
+            - generic [ref=f233e142]:
+              - generic [ref=f233e143]:
+                - generic [ref=f233e144]: Slow queries /s & digests
+                - generic [ref=f233e145]: 6h · SLOW_QUERIES + digest count
+              - generic [ref=f233e148]:
+                - list [ref=f233e150]:
+                  - listitem [ref=f233e151]:
+                    - img "Slow digests legend icon" [ref=f233e152]
+                    - text: Slow digests
+                  - listitem [ref=f233e153]:
+                    - img "Slow/s legend icon" [ref=f233e154]
+                    - text: Slow/s
+                - application [ref=f233e155]:
+                  - generic [ref=f233e166]:
+                    - generic [ref=f233e167]:
+                      - generic [ref=f233e168]: 18:00
+                      - generic [ref=f233e170]: 18:05
+                      - generic [ref=f233e172]: 18:10
+                      - generic [ref=f233e174]: 18:15
+                      - generic [ref=f233e176]: 18:20
+                      - generic [ref=f233e178]: 18:25
+                      - generic [ref=f233e180]: 18:30
+                      - generic [ref=f233e182]: 18:35
+                    - generic [ref=f233e184]:
+                      - generic [ref=f233e185]: "0"
+                      - generic [ref=f233e187]: "0.25"
+                      - generic [ref=f233e189]: "0.5"
+                      - generic [ref=f233e191]: "0.75"
+                      - generic [ref=f233e193]: "1"
+          - generic [ref=f233e195]:
+            - generic [ref=f233e196]: Top slow statements
+            - generic [ref=f233e198]: No slow statement aggregates in this window.
+          - generic [ref=f233e199]:
+            - generic [ref=f233e200]:
+              - generic [ref=f233e201]: Slow events · 0
+              - generic [ref=f233e202]: duration ≥ 1s
+            - generic [ref=f233e203]: No slow events captured. With performance_schema, digests emit when max latency climbs past 1s. Without it, PROCESSLIST samples running statements ≥1s. With slow_query_log + log_output=TABLE, rows from mysql.slow_log appear here.
+  - alert [ref=f233e204]
+  - generic [aria-hidden] [ref=f233e205]: "0"

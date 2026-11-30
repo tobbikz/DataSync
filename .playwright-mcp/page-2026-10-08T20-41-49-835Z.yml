@@ -1,0 +1,337 @@
+- generic [active] [ref=f87e1]:
+  - generic [ref=f87e2]: Console without authentication · set BUHO_AUTH_SECRET before exposing it
+  - generic [ref=f87e3]:
+    - banner [ref=f87e4]:
+      - generic [ref=f87e6]:
+        - generic [ref=f87e7]:
+          - link "Búho v1.6.0" [ref=f87e8] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f87e12]:
+              - generic [ref=f87e13]: Búho
+              - generic [ref=f87e14]: v1.6.0
+          - navigation "Product space" [ref=f87e15]:
+            - link "Databases" [ref=f87e16] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f87e17] [cursor=pointer]:
+              - /url: /observability/services
+          - navigation "Main navigation" [ref=f87e18]:
+            - generic [ref=f87e19]:
+              - link "Add database" [ref=f87e20] [cursor=pointer]:
+                - /url: /admin/instances
+              - link "Overview" [ref=f87e21] [cursor=pointer]:
+                - /url: /
+              - link "Checks" [ref=f87e22] [cursor=pointer]:
+                - /url: /checks
+              - link "Alerts" [ref=f87e23] [cursor=pointer]:
+                - /url: /alerts
+              - link "Events" [ref=f87e24] [cursor=pointer]:
+                - /url: /events
+              - link "Flow" [ref=f87e25] [cursor=pointer]:
+                - /url: /flow
+              - link "Report" [ref=f87e26] [cursor=pointer]:
+                - /url: /report
+              - link "Estate" [ref=f87e27] [cursor=pointer]:
+                - /url: /estate
+              - link "Cluster" [ref=f87e28] [cursor=pointer]:
+                - /url: /cluster
+        - generic [ref=f87e29]:
+          - button "Databases" [ref=f87e31] [cursor=pointer]
+          - generic [ref=f87e34]: PG · MariaDB · MSSQL · Mongo
+    - generic [ref=f87e36]:
+      - complementary [ref=f87e38]:
+        - generic [ref=f87e39]: Instances
+        - navigation [ref=f87e40]:
+          - generic [ref=f87e41]:
+            - generic [ref=f87e42]: untagged
+            - link "maria-2 0" [ref=f87e43] [cursor=pointer]:
+              - /url: /instances/3143
+              - generic [ref=f87e45]: maria-2
+              - generic [ref=f87e46]: "0"
+            - link "maria-3 1" [ref=f87e47] [cursor=pointer]:
+              - /url: /instances/3144
+              - generic [ref=f87e49]: maria-3
+              - generic [ref=f87e50]: "1"
+            - link "oracle-lab 19" [ref=f87e51] [cursor=pointer]:
+              - /url: /instances/3274
+              - generic [ref=f87e53]: oracle-lab
+              - generic [ref=f87e54]: "19"
+            - link "maria-1 40" [ref=f87e55] [cursor=pointer]:
+              - /url: /instances/3142
+              - generic [ref=f87e57]: maria-1
+              - generic [ref=f87e58]: "40"
+            - link "redis-lab 54" [ref=f87e59] [cursor=pointer]:
+              - /url: /instances/3270
+              - generic [ref=f87e61]: redis-lab
+              - generic [ref=f87e62]: "54"
+            - link "elasticsearch-lab 68" [ref=f87e63] [cursor=pointer]:
+              - /url: /instances/3305
+              - generic [ref=f87e65]: elasticsearch-lab
+              - generic [ref=f87e66]: "68"
+            - link "maria-4 80" [ref=f87e67] [cursor=pointer]:
+              - /url: /instances/3145
+              - generic [ref=f87e69]: maria-4
+              - generic [ref=f87e70]: "80"
+            - link "cassandra-lab 100" [ref=f87e71] [cursor=pointer]:
+              - /url: /instances/3306
+              - generic [ref=f87e73]: cassandra-lab
+              - generic [ref=f87e74]: "100"
+            - link "mongo-lab 100" [ref=f87e75] [cursor=pointer]:
+              - /url: /instances/3250
+              - generic [ref=f87e77]: mongo-lab
+              - generic [ref=f87e78]: "100"
+          - generic [ref=f87e79]:
+            - generic [ref=f87e80]: lab
+            - link "datalake-local 55" [ref=f87e81] [cursor=pointer]:
+              - /url: /instances/3369
+              - generic [ref=f87e83]: datalake-local
+              - generic [ref=f87e84]: "55"
+            - link "standby-prueba 93" [ref=f87e85] [cursor=pointer]:
+              - /url: /instances/3370
+              - generic [ref=f87e87]: standby-prueba
+              - generic [ref=f87e88]: "93"
+      - main [ref=f87e89]:
+        - generic [ref=f87e90]:
+          - generic [ref=f87e91]:
+            - link "Fleet" [ref=f87e93] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f87e94]:
+              - generic [ref=f87e95]: /
+              - generic [ref=f87e96]: Admin
+          - generic [ref=f87e97]:
+            - button "Pause auto-refresh" [ref=f87e98] [cursor=pointer]
+            - button "Refresh now" [ref=f87e102] [cursor=pointer]
+        - generic [ref=f87e106]:
+          - generic [ref=f87e107]:
+            - generic [ref=f87e108]:
+              - heading "Admin" [level=1] [ref=f87e109]
+              - paragraph [ref=f87e110]: Network database discovery, console accounts, data retention, alerting, and databases added from the UI. Everything here is written to the audit log with the user who did it.
+            - generic [ref=f87e111]: no-auth · admin
+          - navigation [ref=f87e112]:
+            - link "Databases" [ref=f87e113] [cursor=pointer]:
+              - /url: /admin/instances
+            - link "Alerts" [ref=f87e114] [cursor=pointer]:
+              - /url: /admin/alerts
+            - link "Discovery" [ref=f87e115] [cursor=pointer]:
+              - /url: /admin/discovery
+            - link "Users" [ref=f87e116] [cursor=pointer]:
+              - /url: /admin/users
+            - link "Retention" [ref=f87e117] [cursor=pointer]:
+              - /url: /admin/retention
+            - link "Audit log" [ref=f87e118] [cursor=pointer]:
+              - /url: /admin/audit
+          - generic [ref=f87e119]:
+            - generic [ref=f87e120]:
+              - generic [ref=f87e121]: Add database to monitor
+              - generic [ref=f87e123]:
+                - paragraph [ref=f87e124]: Saves the connection in the store. Targets here are merged with config.json (the file wins if the same alias already exists there). Credentials stay on-prem in the store, same trust model as the config file.
+                - generic [ref=f87e125]:
+                  - generic [ref=f87e126]:
+                    - text: Alias
+                    - textbox "Alias" [ref=f87e127]:
+                      - /placeholder: orders-prod
+                  - generic [ref=f87e128]:
+                    - text: Engine
+                    - combobox "Engine" [ref=f87e129] [cursor=pointer]:
+                      - option "PostgreSQL" [selected]
+                      - option "MariaDB / MySQL"
+                      - option "SQL Server"
+                      - option "MongoDB"
+                      - option "Redis"
+                      - option "Oracle"
+                      - option "Cassandra"
+                      - option "Elasticsearch"
+                  - generic [ref=f87e130]:
+                    - text: Environment
+                    - textbox "Environment" [ref=f87e131]:
+                      - /placeholder: PROD
+                      - text: PROD
+                  - generic [ref=f87e132]:
+                    - text: Host
+                    - textbox "Host" [ref=f87e133]:
+                      - /placeholder: 10.0.0.10
+                  - generic [ref=f87e134]:
+                    - text: Port
+                    - spinbutton "Port" [ref=f87e135]
+                  - generic [ref=f87e136]:
+                    - text: Database
+                    - textbox "Database" [ref=f87e137]:
+                      - /placeholder: postgres / master / admin
+                  - generic [ref=f87e138]:
+                    - text: Username
+                    - textbox "Username" [ref=f87e139]:
+                      - /placeholder: buho_monitor
+                  - generic [ref=f87e140]:
+                    - text: Password
+                    - textbox "Password" [ref=f87e141]
+                  - generic [ref=f87e142]:
+                    - text: Tag key (optional)
+                    - textbox "Tag key (optional)" [ref=f87e143]:
+                      - /placeholder: TEAM
+                  - generic [ref=f87e144]:
+                    - text: Tag value
+                    - textbox "Tag value" [ref=f87e145]:
+                      - /placeholder: data
+                  - generic [ref=f87e146]:
+                    - checkbox "Use TLS / SSL" [ref=f87e147]
+                    - text: Use TLS / SSL
+                  - generic [ref=f87e148]:
+                    - checkbox "Monitor every connectable database on this PostgreSQL host (one Búho target per database). Licensing is still one server = host+port. Uncheck to monitor only the database named above." [checked] [ref=f87e149]
+                    - generic [ref=f87e150]:
+                      - text: Monitor
+                      - strong [ref=f87e151]: every connectable database
+                      - text: on this PostgreSQL host (one Búho target per database). Licensing is still one server = host+port. Uncheck to monitor only the database named above.
+                  - generic [ref=f87e152]:
+                    - paragraph [ref=f87e153]: Host metrics (CPU / memory)
+                    - paragraph [ref=f87e154]: The engine does not expose host CPU or RAM. Búho reads /proc locally or over SSH (agentless, read-only).
+                    - generic [ref=f87e155]:
+                      - generic [ref=f87e156]:
+                        - text: Source
+                        - combobox "Source" [ref=f87e157] [cursor=pointer]:
+                          - option "Disabled"
+                          - option "Local (/proc on this host)" [selected]
+                          - option "SSH (remote host)"
+                      - generic [ref=f87e158]:
+                        - text: Data directory
+                        - textbox "Data directory" [ref=f87e159]:
+                          - /placeholder: /var/lib/postgresql/data
+                          - text: /var/lib/postgresql/data
+                  - generic [ref=f87e160]:
+                    - button "Test connections" [ref=f87e161] [cursor=pointer]
+                    - button "Add database" [ref=f87e162] [cursor=pointer]
+            - generic [ref=f87e163]:
+              - generic [ref=f87e164]:
+                - generic [ref=f87e165]: Console targets (12)
+                - link "back to fleet" [ref=f87e166] [cursor=pointer]:
+                  - /url: /
+              - table [ref=f87e168]:
+                - rowgroup [ref=f87e169]:
+                  - row [ref=f87e170]:
+                    - columnheader "Alias" [ref=f87e171]
+                    - columnheader "Engine" [ref=f87e172]
+                    - columnheader "Endpoint" [ref=f87e173]
+                    - columnheader "User" [ref=f87e174]
+                    - columnheader "Status" [ref=f87e175]
+                    - columnheader "Actions" [ref=f87e176]
+                - rowgroup [ref=f87e177]:
+                  - row [ref=f87e178]:
+                    - cell "cassandra-lab" [ref=f87e179]
+                    - cell "cassandra" [ref=f87e180]
+                    - cell "cassandra-lab:9042/buho_lab" [ref=f87e181]
+                    - cell "cassandra" [ref=f87e182]
+                    - cell "enabled" [ref=f87e183]
+                    - cell [ref=f87e185]:
+                      - generic [ref=f87e186]:
+                        - button "disable" [ref=f87e188]
+                        - button "remove" [ref=f87e190]
+                  - row [ref=f87e191]:
+                    - cell "datalake-local" [ref=f87e192]
+                    - cell "postgres" [ref=f87e193]
+                    - cell "datalake-primary:5432/datalake" [ref=f87e194]
+                    - cell "buho_monitor" [ref=f87e195]
+                    - cell "enabled" [ref=f87e196]
+                    - cell [ref=f87e198]:
+                      - generic [ref=f87e199]:
+                        - button "disable" [ref=f87e201]
+                        - button "remove" [ref=f87e203]
+                  - row [ref=f87e204]:
+                    - cell "elasticsearch-lab" [ref=f87e205]
+                    - cell "elasticsearch" [ref=f87e206]
+                    - cell "127.0.0.1:9200" [ref=f87e207]
+                    - cell "elastic" [ref=f87e208]
+                    - cell "enabled" [ref=f87e209]
+                    - cell [ref=f87e211]:
+                      - generic [ref=f87e212]:
+                        - button "disable" [ref=f87e214]
+                        - button "remove" [ref=f87e216]
+                  - row [ref=f87e217]:
+                    - cell "maria-1" [ref=f87e218]
+                    - cell "mariadb" [ref=f87e219]
+                    - cell "maria-1:3306/tienda" [ref=f87e220]
+                    - cell "buho_monitor" [ref=f87e221]
+                    - cell "enabled" [ref=f87e222]
+                    - cell [ref=f87e224]:
+                      - generic [ref=f87e225]:
+                        - button "disable" [ref=f87e227]
+                        - button "remove" [ref=f87e229]
+                  - row [ref=f87e230]:
+                    - cell "maria-2" [ref=f87e231]
+                    - cell "mariadb" [ref=f87e232]
+                    - cell "maria-2:3306/tienda" [ref=f87e233]
+                    - cell "buho_monitor" [ref=f87e234]
+                    - cell "enabled" [ref=f87e235]
+                    - cell [ref=f87e237]:
+                      - generic [ref=f87e238]:
+                        - button "disable" [ref=f87e240]
+                        - button "remove" [ref=f87e242]
+                  - row [ref=f87e243]:
+                    - cell "maria-3" [ref=f87e244]
+                    - cell "mariadb" [ref=f87e245]
+                    - cell "maria-3:3306/tienda" [ref=f87e246]
+                    - cell "buho_monitor" [ref=f87e247]
+                    - cell "enabled" [ref=f87e248]
+                    - cell [ref=f87e250]:
+                      - generic [ref=f87e251]:
+                        - button "disable" [ref=f87e253]
+                        - button "remove" [ref=f87e255]
+                  - row [ref=f87e256]:
+                    - cell "maria-4" [ref=f87e257]
+                    - cell "mariadb" [ref=f87e258]
+                    - cell "maria-4:3306/tienda" [ref=f87e259]
+                    - cell "buho_monitor" [ref=f87e260]
+                    - cell "enabled" [ref=f87e261]
+                    - cell [ref=f87e263]:
+                      - generic [ref=f87e264]:
+                        - button "disable" [ref=f87e266]
+                        - button "remove" [ref=f87e268]
+                  - row [ref=f87e269]:
+                    - cell "mongo-lab" [ref=f87e270]
+                    - cell "mongodb" [ref=f87e271]
+                    - cell "mongo-lab:27017/tienda" [ref=f87e272]
+                    - cell "buho" [ref=f87e273]
+                    - cell "enabled" [ref=f87e274]
+                    - cell [ref=f87e276]:
+                      - generic [ref=f87e277]:
+                        - button "disable" [ref=f87e279]
+                        - button "remove" [ref=f87e281]
+                  - row [ref=f87e282]:
+                    - cell "oracle-lab" [ref=f87e283]
+                    - cell "oracle" [ref=f87e284]
+                    - cell "oracle-lab:1521/FREEPDB1" [ref=f87e285]
+                    - cell "buho" [ref=f87e286]
+                    - cell "enabled" [ref=f87e287]
+                    - cell [ref=f87e289]:
+                      - generic [ref=f87e290]:
+                        - button "disable" [ref=f87e292]
+                        - button "remove" [ref=f87e294]
+                  - row [ref=f87e295]:
+                    - cell "orders-api" [ref=f87e296]
+                    - cell "endpoint" [ref=f87e297]
+                    - cell "orders.lab:80" [ref=f87e298]
+                    - cell [ref=f87e299]
+                    - cell "enabled" [ref=f87e300]
+                    - cell [ref=f87e302]:
+                      - generic [ref=f87e303]:
+                        - button "disable" [ref=f87e305]
+                        - button "remove" [ref=f87e307]
+                  - row [ref=f87e308]:
+                    - cell "redis-lab" [ref=f87e309]
+                    - cell "redis" [ref=f87e310]
+                    - cell "redis-lab:6379/0" [ref=f87e311]
+                    - cell [ref=f87e312]
+                    - cell "enabled" [ref=f87e313]
+                    - cell [ref=f87e315]:
+                      - generic [ref=f87e316]:
+                        - button "disable" [ref=f87e318]
+                        - button "remove" [ref=f87e320]
+                  - row [ref=f87e321]:
+                    - cell "standby-prueba" [ref=f87e322]
+                    - cell "postgres" [ref=f87e323]
+                    - cell "datalake-standby:5432/datalake" [ref=f87e324]
+                    - cell "buho_monitor" [ref=f87e325]
+                    - cell "enabled" [ref=f87e326]
+                    - cell [ref=f87e328]:
+                      - generic [ref=f87e329]:
+                        - button "disable" [ref=f87e331]
+                        - button "remove" [ref=f87e333]
+  - button "Open Next.js Dev Tools" [ref=f87e339] [cursor=pointer]
+  - alert [ref=f87e343]

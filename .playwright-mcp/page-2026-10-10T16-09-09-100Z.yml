@@ -1,0 +1,82 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - link "SCHEMALENS" [ref=e3] [cursor=pointer]:
+      - /url: /
+    - generic [ref=e4]: Database change
+    - generic [ref=e5]: v0.2.0
+  - generic [ref=e6]:
+    - generic [ref=e7]:
+      - generic [ref=e8]:
+        - heading "Change control" [level=1] [ref=e9]
+        - paragraph [ref=e10]: Changelog as code · history · checksums · CI-ready — Liquibase-class
+      - generic [ref=e11]:
+        - button "Refresh" [ref=e12] [cursor=pointer]
+        - button "Validate" [ref=e13] [cursor=pointer]
+        - button "Dry-run" [ref=e14] [cursor=pointer]
+        - button "Update" [disabled] [ref=e15]
+        - button "Rollback 1" [ref=e16] [cursor=pointer]
+    - generic [ref=e96]: Validate OK — 3 changeSets
+    - generic [ref=e17]:
+      - generic [ref=e18]:
+        - strong [ref=e19]: Target
+        - text: 127.0.0.1:55433/schemalens
+      - generic [ref=e20]:
+        - strong [ref=e21]: History schema
+        - text: schemalens
+      - generic [ref=e22]:
+        - strong [ref=e23]: Changelog
+        - generic "/home/iks/Projects/schemalens/examples/demo/changelog.yaml" [ref=e24]: …/examples/demo/changelog.yaml
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+        - generic [ref=e27]: Total
+        - generic [ref=e28]: "3"
+        - generic [ref=e29]: changeSets in file
+      - generic [ref=e30]:
+        - generic [ref=e31]: Applied
+        - generic [ref=e32]: "3"
+        - generic [ref=e33]: in databasechangelog
+      - generic [ref=e34]:
+        - generic [ref=e35]: Pending
+        - generic [ref=e36]: "0"
+        - generic [ref=e37]: ready to update
+      - generic [ref=e38]:
+        - generic [ref=e39]: Drift
+        - generic [ref=e40]: "0"
+        - generic [ref=e41]: checksum mismatches
+    - generic [ref=e42]:
+      - button "Overview" [ref=e43] [cursor=pointer]
+      - button "Changelog" [ref=e44] [cursor=pointer]
+      - button "History" [ref=e45] [cursor=pointer]
+      - button "Diff" [ref=e46] [cursor=pointer]
+    - generic [ref=e59]:
+      - generic [ref=e60]:
+        - generic [ref=e61]: All changeSets
+        - table [ref=e64]:
+          - rowgroup [ref=e65]:
+            - row [ref=e66]:
+              - columnheader "ID" [ref=e67]
+              - columnheader "Author" [ref=e68]
+              - columnheader "Status" [ref=e69]
+              - columnheader "File" [ref=e70]
+          - rowgroup [ref=e71]:
+            - row [ref=e72] [cursor=pointer]:
+              - cell "001-app-meta" [ref=e73]
+              - cell "schemalens" [ref=e74]
+              - cell "APPLIED" [ref=e75]
+              - cell "sql/001_app_meta.sql" [ref=e77]
+            - row [ref=e78] [cursor=pointer]:
+              - cell "002-app-meta-seed" [ref=e79]
+              - cell "schemalens" [ref=e80]
+              - cell "APPLIED" [ref=e81]
+              - cell "sql/002_app_meta_seed.sql" [ref=e83]
+            - row [ref=e84] [cursor=pointer]:
+              - cell "003-drop-demo" [ref=e85]
+              - cell "schemalens" [ref=e86]
+              - cell "APPLIED DEST" [ref=e87]:
+                - generic [ref=e88]: APPLIED
+                - generic [ref=e89]: DEST
+              - cell "sql/003_drop_demo.sql" [ref=e90]
+      - generic [ref=e91]:
+        - generic [ref=e92]: Preview
+        - generic [ref=e94]: "-- Placeholder destructive changeSet (no-op safe object) CREATE TABLE IF NOT EXISTS _schemalens_demo_drop ( id int PRIMARY KEY ); DROP TABLE IF EXISTS _schemalens_demo_drop;"
+  - alert [ref=e58]

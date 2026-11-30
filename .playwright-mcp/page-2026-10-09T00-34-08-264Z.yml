@@ -1,0 +1,293 @@
+- generic [active] [ref=f175e1]:
+  - generic [ref=f175e2]:
+    - banner [ref=f175e3]:
+      - generic [ref=f175e5]:
+        - generic [ref=f175e6]:
+          - button "Open menu" [ref=f175e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f175e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f175e15]:
+              - generic [ref=f175e16]: Búho
+              - generic [ref=f175e17]: v1.6.0
+          - navigation "Product space" [ref=f175e18]:
+            - link "Databases" [ref=f175e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f175e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f175e21]:
+          - button "Admin" [ref=f175e23] [cursor=pointer]
+          - generic [ref=f175e26]:
+            - generic [aria-hidden] [ref=f175e28]: T
+            - button "Sign out" [ref=f175e30] [cursor=pointer]
+      - navigation "Sections" [ref=f175e31]:
+        - link "Add database" [ref=f175e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f175e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f175e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f175e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f175e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f175e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f175e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f175e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f175e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f175e41]:
+      - complementary [ref=f175e43]:
+        - generic [ref=f175e44]: Instances
+        - navigation [ref=f175e45]:
+          - generic [ref=f175e46]:
+            - generic [ref=f175e47]: untagged
+            - link "mssql-lab 0" [ref=f175e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f175e50]: mssql-lab
+              - generic [ref=f175e51]: "0"
+            - link "maria-1 49" [ref=f175e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f175e54]: maria-1
+              - generic [ref=f175e55]: "49"
+            - link "oracle-lab 71" [ref=f175e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f175e58]: oracle-lab
+              - generic [ref=f175e59]: "71"
+          - generic [ref=f175e60]:
+            - generic [ref=f175e61]: prod
+            - link "brain 99" [ref=f175e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f175e64]: brain
+              - generic [ref=f175e65]: "99"
+      - button "Close navigation"
+      - main [ref=f175e66]:
+        - generic [ref=f175e67]:
+          - generic [ref=f175e68]:
+            - link "Fleet" [ref=f175e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f175e71]:
+              - generic [ref=f175e72]: /
+              - link "mssql-lab" [ref=f175e73] [cursor=pointer]:
+                - /url: /instances/6324
+            - generic [ref=f175e74]:
+              - generic [ref=f175e75]: /
+              - generic [ref=f175e76]: Queries
+          - generic [ref=f175e77]:
+            - button "Pause auto-refresh" [ref=f175e78] [cursor=pointer]
+            - button "Refresh now" [ref=f175e82] [cursor=pointer]
+        - generic [ref=f175e86]:
+          - generic [ref=f175e87]:
+            - generic [ref=f175e88]:
+              - heading "Queries · mssql-lab" [level=1] [ref=f175e89]
+              - paragraph [ref=f175e90]: "Activity by normalized query, summed over intervals — not the cumulative counter since the last server reset: only what happened in the selected window."
+              - paragraph [ref=f175e91]:
+                - text: "Trail:"
+                - link "Indexes" [ref=f175e92] [cursor=pointer]:
+                  - /url: /instances/6324/indexes
+                - text: →
+                - link "Vacuum" [ref=f175e93] [cursor=pointer]:
+                  - /url: /instances/6324/vacuum
+                - text: · hot queries often need index coverage, then dead-tuple cleanup.
+            - generic [ref=f175e94]:
+              - link "Top queries" [ref=f175e95] [cursor=pointer]:
+                - /url: /instances/6324/queries?w=1h&order=time
+              - link "Live" [ref=f175e96] [cursor=pointer]:
+                - /url: /instances/6324/queries?w=1h&order=time&vista=live
+              - link "15m" [ref=f175e97] [cursor=pointer]:
+                - /url: /instances/6324/queries?w=15m&order=time
+              - link "1h" [ref=f175e98] [cursor=pointer]:
+                - /url: /instances/6324/queries?w=1h&order=time
+              - link "6h" [ref=f175e99] [cursor=pointer]:
+                - /url: /instances/6324/queries?w=6h&order=time
+              - link "24h" [ref=f175e100] [cursor=pointer]:
+                - /url: /instances/6324/queries?w=24h&order=time
+              - link "7d" [ref=f175e101] [cursor=pointer]:
+                - /url: /instances/6324/queries?w=7d&order=time
+          - navigation "Instance sections" [ref=f175e102]:
+            - group "On-call" [ref=f175e103]:
+              - link "Overview" [ref=f175e105] [cursor=pointer]:
+                - /url: /instances/6324
+              - link "Analysis" [ref=f175e106] [cursor=pointer]:
+                - /url: /instances/6324/analysis
+              - link "Sessions" [ref=f175e107] [cursor=pointer]:
+                - /url: /instances/6324/sessions
+              - link "Locks" [ref=f175e108] [cursor=pointer]:
+                - /url: /instances/6324/locks
+              - link "Replication" [ref=f175e109] [cursor=pointer]:
+                - /url: /instances/6324/replication
+              - link "Log" [ref=f175e110] [cursor=pointer]:
+                - /url: /instances/6324/logs
+            - group "Workload" [ref=f175e111]:
+              - link "Queries" [ref=f175e113] [cursor=pointer]:
+                - /url: /instances/6324/queries
+              - link "Procedures" [ref=f175e114] [cursor=pointer]:
+                - /url: /instances/6324/procedures
+              - link "Indexes" [ref=f175e115] [cursor=pointer]:
+                - /url: /instances/6324/indexes
+            - group "Model" [ref=f175e116]:
+              - link "Flow" [ref=f175e118] [cursor=pointer]:
+                - /url: /instances/6324/flow
+              - link "ORM" [ref=f175e119] [cursor=pointer]:
+                - /url: /instances/6324/orm
+            - group "Storage" [ref=f175e120]:
+              - link "Maintenance" [ref=f175e122] [cursor=pointer]:
+                - /url: /instances/6324/vacuum
+              - link "Capacity" [ref=f175e123] [cursor=pointer]:
+                - /url: /instances/6324/capacity
+              - link "Host" [ref=f175e124] [cursor=pointer]:
+                - /url: /instances/6324/host
+              - link "Backups" [ref=f175e125] [cursor=pointer]:
+                - /url: /instances/6324/backups
+              - link "Inventory" [ref=f175e126] [cursor=pointer]:
+                - /url: /instances/6324/inventory
+          - generic [ref=f175e127]:
+            - generic [ref=f175e128]:
+              - generic [ref=f175e129]: Distinct queries
+              - generic [ref=f175e130]: "4"
+              - generic [ref=f175e131]: window 1h
+            - generic [ref=f175e132]:
+              - generic [ref=f175e133]: Execution time
+              - generic [ref=f175e134]: 20 ms
+              - generic [ref=f175e135]: sum of top 25
+            - generic [ref=f175e136]:
+              - generic [ref=f175e137]: Calls
+              - generic [ref=f175e138]: "9"
+              - generic [ref=f175e139]: sum of top 25
+            - generic [ref=f175e140]:
+              - generic [ref=f175e141]: Peak DB time
+              - generic [ref=f175e142]: <0.01 sessions
+              - generic [ref=f175e143]: 1.00 = one fully busy session
+          - generic [ref=f175e144]:
+            - generic [ref=f175e145]:
+              - generic [ref=f175e146]:
+                - generic [ref=f175e147]: DB time (equivalent sessions)
+                - generic [ref=f175e148]: load approximation from SQL Server wait/worker activity
+              - application [ref=f175e152]:
+                - generic [ref=f175e167]:
+                  - generic [ref=f175e168]:
+                    - generic [ref=f175e169]: 18:07
+                    - generic [ref=f175e171]: 18:16
+                    - generic [ref=f175e173]: 18:19
+                    - generic [ref=f175e175]: 18:22
+                    - generic [ref=f175e177]: 18:27
+                    - generic [ref=f175e179]: 18:32
+                  - generic [ref=f175e181]:
+                    - generic [ref=f175e182]: "0"
+                    - generic [ref=f175e184]: "0.00003"
+                    - generic [ref=f175e186]: "0.00006"
+                    - generic [ref=f175e188]: "0.00009"
+                    - generic [ref=f175e190]: "0.00012"
+            - generic [ref=f175e192]:
+              - generic [ref=f175e193]:
+                - generic [ref=f175e194]: Calls per second
+                - generic [ref=f175e195]: window 1h
+              - application [ref=f175e199]:
+                - generic [ref=f175e214]:
+                  - generic [ref=f175e215]:
+                    - generic [ref=f175e216]: 18:07
+                    - generic [ref=f175e218]: 18:16
+                    - generic [ref=f175e220]: 18:19
+                    - generic [ref=f175e222]: 18:22
+                    - generic [ref=f175e224]: 18:27
+                    - generic [ref=f175e226]: 18:32
+                  - generic [ref=f175e228]:
+                    - generic [ref=f175e229]: 0.00/s
+                    - generic [ref=f175e231]: 0.02/s
+                    - generic [ref=f175e233]: 0.03/s
+                    - generic [ref=f175e235]: 0.05/s
+                    - generic [ref=f175e237]: 0.06/s
+          - generic [ref=f175e239]:
+            - generic [ref=f175e240]:
+              - generic [ref=f175e241]: Top queries
+              - generic [ref=f175e242]:
+                - generic [ref=f175e243]: sort by
+                - generic [ref=f175e244]:
+                  - link "Total time" [ref=f175e245] [cursor=pointer]:
+                    - /url: /instances/6324/queries?w=1h&order=time
+                  - link "Calls" [ref=f175e246] [cursor=pointer]:
+                    - /url: /instances/6324/queries?w=1h&order=calls
+                  - link "Mean" [ref=f175e247] [cursor=pointer]:
+                    - /url: /instances/6324/queries?w=1h&order=mean
+                  - link "Rows" [ref=f175e248] [cursor=pointer]:
+                    - /url: /instances/6324/queries?w=1h&order=rows
+                - link "without monitor queries" [ref=f175e249] [cursor=pointer]:
+                  - /url: /instances/6324/queries?w=1h&order=time&monitor=on
+            - table [ref=f175e251]:
+              - rowgroup [ref=f175e252]:
+                - row [ref=f175e253]:
+                  - columnheader "Query" [ref=f175e254]
+                  - columnheader "Tendencia" [ref=f175e255]
+                  - columnheader "% of time" [ref=f175e256]
+                  - columnheader "Tiempo total" [ref=f175e257]
+                  - columnheader "Calls" [ref=f175e258]
+                  - columnheader "Mean" [ref=f175e259]
+                  - columnheader "Rows" [ref=f175e260]
+                  - columnheader "Cache hit" [ref=f175e261]
+                  - columnheader "Temp" [ref=f175e262]
+                  - columnheader "WAL" [ref=f175e263]
+                  - columnheader [ref=f175e264]
+              - rowgroup [ref=f175e265]:
+                - row [ref=f175e266] [cursor=pointer]:
+                  - cell "SELECT target_data FROM sys.dm_xe_session_targets xet WITH(nolock) JOIN sys.dm_xe_sessions xes WITH(nolock) ON xes.address = xet.event_session_address WHERE xes… 5959307731552683386" [ref=f175e267]:
+                    - generic [ref=f175e268]: SELECT target_data FROM sys.dm_xe_session_targets xet WITH(nolock) JOIN sys.dm_xe_sessions xes WITH(nolock) ON xes.address = xet.event_session_address WHERE xes…
+                    - generic [ref=f175e269]: "5959307731552683386"
+                  - cell [ref=f175e270]:
+                    - img "execution time per interval · 4 points" [ref=f175e271]
+                  - cell "98%" [ref=f175e275]
+                  - cell "19.4 ms" [ref=f175e279]
+                  - cell "4" [ref=f175e280]
+                  - cell "4.9 ms" [ref=f175e281]
+                  - cell "4" [ref=f175e282]
+                  - cell "—" [ref=f175e283]
+                  - cell "·" [ref=f175e284]
+                  - cell "·" [ref=f175e285]
+                  - cell [ref=f175e286]
+                - row [ref=f175e287] [cursor=pointer]:
+                  - cell "insert into @intervals(interval_id) select runtime_stats_interval_id from sys.plan_persist_runtime_stats_interval with(nolock) where end_time >= @startTime 8422727320404486643" [ref=f175e288]:
+                    - generic [ref=f175e289]: insert into @intervals(interval_id) select runtime_stats_interval_id from sys.plan_persist_runtime_stats_interval with(nolock) where end_time >= @startTime
+                    - generic [ref=f175e290]: "8422727320404486643"
+                  - cell [ref=f175e291]:
+                    - img "execution time per interval · 2 points" [ref=f175e292]
+                  - cell "1%" [ref=f175e296]
+                  - cell "201 µs" [ref=f175e300]
+                  - cell "2" [ref=f175e301]
+                  - cell "101 µs" [ref=f175e302]
+                  - cell "4" [ref=f175e303]
+                  - cell "100.0%" [ref=f175e304]
+                  - cell "·" [ref=f175e305]
+                  - cell "·" [ref=f175e306]
+                  - cell [ref=f175e307]
+                - row [ref=f175e308] [cursor=pointer]:
+                  - cell "insert into @plansToCheck(plan_id) select @planId 6651234427279708361" [ref=f175e309]:
+                    - generic [ref=f175e310]: insert into @plansToCheck(plan_id) select @planId
+                    - generic [ref=f175e311]: "6651234427279708361"
+                  - cell [ref=f175e312]:
+                    - img "execution time per interval · 2 points" [ref=f175e313]
+                  - cell "1%" [ref=f175e317]
+                  - cell "122 µs" [ref=f175e321]
+                  - cell "2" [ref=f175e322]
+                  - cell "61 µs" [ref=f175e323]
+                  - cell "2" [ref=f175e324]
+                  - cell "100.0%" [ref=f175e325]
+                  - cell "·" [ref=f175e326]
+                  - cell "·" [ref=f175e327]
+                  - cell [ref=f175e328]
+                - row [ref=f175e329] [cursor=pointer]:
+                  - cell "select @sumCountExecutions = sum(case when (execution_type = 0 or @accountAbortedFlag = 1) then count_executions else 0 end), @sumCountAborted = sum(case when e… -8484925833539113821" [ref=f175e330]:
+                    - generic [ref=f175e331]: select @sumCountExecutions = sum(case when (execution_type = 0 or @accountAbortedFlag = 1) then count_executions else 0 end), @sumCountAborted = sum(case when e…
+                    - generic [ref=f175e332]: "-8484925833539113821"
+                  - cell "·" [ref=f175e333]
+                  - cell "0%" [ref=f175e334]
+                  - cell "68 µs" [ref=f175e338]
+                  - cell "1" [ref=f175e339]
+                  - cell "68 µs" [ref=f175e340]
+                  - cell "1" [ref=f175e341]
+                  - cell "100.0%" [ref=f175e342]
+                  - cell "·" [ref=f175e343]
+                  - cell "·" [ref=f175e344]
+                  - cell [ref=f175e345]
+  - alert [ref=f175e346]
+  - generic [aria-hidden] [ref=f175e347]: 0.00/s

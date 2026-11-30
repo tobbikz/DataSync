@@ -1,0 +1,782 @@
+- generic [active] [ref=f42e1]:
+  - generic [ref=f42e2]:
+    - banner [ref=f42e3]:
+      - generic [ref=f42e5]:
+        - generic [ref=f42e6]:
+          - button "Open menu" [ref=f42e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f42e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f42e15]:
+              - generic [ref=f42e16]: Búho
+              - generic [ref=f42e17]: v1.6.0
+          - navigation "Product space" [ref=f42e18]:
+            - link "Databases" [ref=f42e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f42e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f42e21]:
+          - button "Admin" [ref=f42e23] [cursor=pointer]
+          - generic [ref=f42e26]:
+            - generic [aria-hidden] [ref=f42e28]: T
+            - button "Sign out" [ref=f42e30] [cursor=pointer]
+      - navigation "Sections" [ref=f42e31]:
+        - link "Add database" [ref=f42e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f42e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f42e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f42e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f42e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f42e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f42e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f42e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f42e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f42e41]:
+      - complementary [ref=f42e43]:
+        - generic [ref=f42e44]: Instances
+        - navigation [ref=f42e45]:
+          - generic [ref=f42e46]:
+            - generic [ref=f42e47]: untagged
+            - link "mssql-lab 0" [ref=f42e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f42e50]: mssql-lab
+              - generic [ref=f42e51]: "0"
+            - link "maria-1 49" [ref=f42e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f42e54]: maria-1
+              - generic [ref=f42e55]: "49"
+            - link "oracle-lab 71" [ref=f42e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f42e58]: oracle-lab
+              - generic [ref=f42e59]: "71"
+          - generic [ref=f42e60]:
+            - generic [ref=f42e61]: prod
+            - link "brain 99" [ref=f42e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f42e64]: brain
+              - generic [ref=f42e65]: "99"
+      - button "Close navigation"
+      - main [ref=f42e66]:
+        - generic [ref=f42e67]:
+          - generic [ref=f42e68]:
+            - link "Fleet" [ref=f42e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f42e71]:
+              - generic [ref=f42e72]: /
+              - generic [ref=f42e73]: maria-1
+          - generic [ref=f42e74]:
+            - button "Pause auto-refresh" [ref=f42e75] [cursor=pointer]
+            - button "Refresh now" [ref=f42e79] [cursor=pointer]
+        - generic [ref=f42e83]:
+          - generic [ref=f42e84]:
+            - generic [ref=f42e85]:
+              - heading "maria-1" [level=1] [ref=f42e86]
+              - paragraph [ref=f42e87]: 127.0.0.1:3307/tienda
+              - generic [ref=f42e88]:
+                - generic [ref=f42e89]: LAB
+                - generic [ref=f42e90]: MariaDB
+                - generic [ref=f42e91]: perf_schema digests
+                - generic [ref=f42e92]: seen 3s ago
+              - generic [ref=f42e93]:
+                - generic [ref=f42e94]: On-call
+                - link "Queries" [ref=f42e95] [cursor=pointer]:
+                  - /url: /instances/6323/queries
+                - link "Slow" [ref=f42e96] [cursor=pointer]:
+                  - /url: /instances/6323/slow-queries
+                - link "Replication" [ref=f42e97] [cursor=pointer]:
+                  - /url: /instances/6323/replication
+                - link "Host" [ref=f42e98] [cursor=pointer]:
+                  - /url: /instances/6323/host
+            - generic [ref=f42e99]:
+              - link "15m" [ref=f42e100] [cursor=pointer]:
+                - /url: /instances/6323?w=15m
+              - link "1h" [ref=f42e101] [cursor=pointer]:
+                - /url: /instances/6323?w=1h
+              - link "6h" [ref=f42e102] [cursor=pointer]:
+                - /url: /instances/6323?w=6h
+              - link "24h" [ref=f42e103] [cursor=pointer]:
+                - /url: /instances/6323?w=24h
+              - link "7d" [ref=f42e104] [cursor=pointer]:
+                - /url: /instances/6323?w=7d
+          - navigation "Instance sections" [ref=f42e105]:
+            - group "On-call" [ref=f42e106]:
+              - link "Overview" [ref=f42e108] [cursor=pointer]:
+                - /url: /instances/6323
+              - link "Analysis" [ref=f42e109] [cursor=pointer]:
+                - /url: /instances/6323/analysis
+              - link "Sessions" [ref=f42e110] [cursor=pointer]:
+                - /url: /instances/6323/sessions
+              - link "Locks" [ref=f42e111] [cursor=pointer]:
+                - /url: /instances/6323/locks
+              - link "Replication" [ref=f42e112] [cursor=pointer]:
+                - /url: /instances/6323/replication
+              - link "Log" [ref=f42e113] [cursor=pointer]:
+                - /url: /instances/6323/logs
+            - group "Workload" [ref=f42e114]:
+              - link "Queries" [ref=f42e116] [cursor=pointer]:
+                - /url: /instances/6323/queries
+              - link "Slow queries" [ref=f42e117] [cursor=pointer]:
+                - /url: /instances/6323/slow-queries
+              - link "Indexes" [ref=f42e118] [cursor=pointer]:
+                - /url: /instances/6323/indexes
+            - group "Model" [ref=f42e119]:
+              - link "Flow" [ref=f42e121] [cursor=pointer]:
+                - /url: /instances/6323/flow
+              - link "ORM" [ref=f42e122] [cursor=pointer]:
+                - /url: /instances/6323/orm
+            - group "Storage" [ref=f42e123]:
+              - link "Maintenance" [ref=f42e125] [cursor=pointer]:
+                - /url: /instances/6323/vacuum
+              - link "Capacity" [ref=f42e126] [cursor=pointer]:
+                - /url: /instances/6323/capacity
+              - link "Host" [ref=f42e127] [cursor=pointer]:
+                - /url: /instances/6323/host
+              - link "Backups" [ref=f42e128] [cursor=pointer]:
+                - /url: /instances/6323/backups
+              - link "Inventory" [ref=f42e129] [cursor=pointer]:
+                - /url: /instances/6323/inventory
+          - generic [ref=f42e130]:
+            - generic [ref=f42e131]:
+              - generic [ref=f42e132]: Ops pulse
+              - generic [ref=f42e133]: on-call at a glance
+            - generic [ref=f42e134]:
+              - generic "Age of last collector sample for this instance" [ref=f42e135]: Fresh · 4s ago
+              - link "No blockers" [ref=f42e136] [cursor=pointer]:
+                - /url: /instances/6323/locks
+              - link "Binlog · Binlog on" [ref=f42e137] [cursor=pointer]:
+                - /url: /instances/6323/backups
+              - link "No disk projection" [ref=f42e138] [cursor=pointer]:
+                - /url: /instances/6323/capacity
+              - link "Connections 1%" [ref=f42e139] [cursor=pointer]:
+                - /url: /instances/6323/sessions
+              - link "Live queries →" [ref=f42e140] [cursor=pointer]:
+                - /url: /instances/6323/queries?vista=live
+          - generic [ref=f42e141]:
+            - generic [ref=f42e142]:
+              - generic [ref=f42e143]: Connections
+              - generic [ref=f42e144]: "1"
+            - generic [ref=f42e145]:
+              - generic [ref=f42e146]: Saturation
+              - generic [ref=f42e147]: 0.7%
+              - generic [ref=f42e148]: of configured maximum
+            - generic [ref=f42e149]:
+              - generic [ref=f42e150]: Cache hit
+              - generic [ref=f42e151]: 82.99%
+              - generic [ref=f42e152]: InnoDB buffer pool
+            - generic [ref=f42e153]:
+              - generic [ref=f42e154]: DML per second
+              - generic [ref=f42e155]: "0"
+              - generic [ref=f42e156]: insert + update + delete
+            - generic [ref=f42e157]:
+              - generic [ref=f42e158]: Wait time
+              - generic [ref=f42e159]: 0s
+              - generic [ref=f42e160]: max lock wait now
+          - generic [ref=f42e161]:
+            - generic [ref=f42e162]:
+              - generic [ref=f42e163]: Blocked sessions
+              - generic [ref=f42e164]: "0"
+            - generic [ref=f42e165]:
+              - generic [ref=f42e166]: Oldest transaction
+              - generic [ref=f42e167]: 0s
+              - generic [ref=f42e168]: open right now
+            - generic [ref=f42e169]:
+              - generic [ref=f42e170]: Dirty pages
+              - generic [ref=f42e171]: 0.5%
+              - generic [ref=f42e172]: of the buffer pool
+            - generic [ref=f42e173]:
+              - generic [ref=f42e174]: History list
+              - generic [ref=f42e175]: "0"
+              - generic [ref=f42e176]: InnoDB purge lag (undo)
+            - generic [ref=f42e177]:
+              - generic [ref=f42e178]: Threads running
+              - generic [ref=f42e179]: "2"
+              - generic [ref=f42e180]: executing right now
+          - generic [ref=f42e181]:
+            - generic [ref=f42e182]:
+              - generic [ref=f42e183]: Peak conn util
+              - generic [ref=f42e184]: 0.7%
+              - generic [ref=f42e185]: max in window
+            - generic [ref=f42e186]:
+              - generic [ref=f42e187]: Peak DML/s
+              - generic [ref=f42e188]: 0.0/s
+              - generic [ref=f42e189]: max insert+update+delete
+            - generic [ref=f42e190]:
+              - generic [ref=f42e191]: Peak queries/s
+              - generic [ref=f42e192]: 8.6/s
+              - generic [ref=f42e193]: QUESTIONS
+            - generic [ref=f42e194]:
+              - generic [ref=f42e195]: Free buffer pool
+              - generic [ref=f42e196]: 96.3%
+              - generic [ref=f42e197]: unused buffer pool pages
+            - generic [ref=f42e198]:
+              - generic [ref=f42e199]: Row lock waits/s
+              - generic [ref=f42e200]: "0"
+              - generic [ref=f42e201]: InnoDB row lock waits rate
+          - generic [ref=f42e202]:
+            - generic [ref=f42e203]:
+              - generic [ref=f42e204]:
+                - generic [ref=f42e205]: Queries /s
+                - generic [ref=f42e206]: window 1h · raw samples · QUESTIONS
+              - application [ref=f42e210]:
+                - generic [ref=f42e227]:
+                  - generic [ref=f42e228]:
+                    - generic [ref=f42e229]: 18:00
+                    - generic [ref=f42e231]: 18:07
+                    - generic [ref=f42e233]: 18:17
+                    - generic [ref=f42e235]: 18:22
+                    - generic [ref=f42e237]: 18:27
+                    - generic [ref=f42e239]: 18:32
+                    - generic [ref=f42e241]: 18:38
+                    - generic [ref=f42e243]: 18:43
+                    - generic [ref=f42e245]: 18:49
+                    - generic [ref=f42e247]: 18:56
+                  - generic [ref=f42e249]:
+                    - generic [ref=f42e250]: 0.00/s
+                    - generic [ref=f42e252]: 3.00/s
+                    - generic [ref=f42e254]: 6.00/s
+                    - generic [ref=f42e256]: 9.00/s
+                    - generic [ref=f42e258]: 12/s
+            - generic [ref=f42e260]:
+              - generic [ref=f42e261]:
+                - generic [ref=f42e262]: DML /s
+                - generic [ref=f42e263]: window 1h · raw samples
+              - generic [ref=f42e266]:
+                - list [ref=f42e268]:
+                  - listitem [ref=f42e269]:
+                    - img "Delete legend icon" [ref=f42e270]
+                    - text: Delete
+                  - listitem [ref=f42e271]:
+                    - img "Insert legend icon" [ref=f42e272]
+                    - text: Insert
+                  - listitem [ref=f42e273]:
+                    - img "Update legend icon" [ref=f42e274]
+                    - text: Update
+                - application [ref=f42e275]:
+                  - generic [ref=f42e292]:
+                    - generic [ref=f42e293]:
+                      - generic [ref=f42e294]: 18:00
+                      - generic [ref=f42e296]: 18:07
+                      - generic [ref=f42e298]: 18:17
+                      - generic [ref=f42e300]: 18:22
+                      - generic [ref=f42e302]: 18:27
+                      - generic [ref=f42e304]: 18:32
+                      - generic [ref=f42e306]: 18:38
+                      - generic [ref=f42e308]: 18:43
+                      - generic [ref=f42e310]: 18:49
+                      - generic [ref=f42e312]: 18:56
+                    - generic [ref=f42e314]:
+                      - generic [ref=f42e315]: 0.00/s
+                      - generic [ref=f42e317]: 0.00/s
+                      - generic [ref=f42e319]: 0.01/s
+                      - generic [ref=f42e321]: 0.01/s
+                      - generic [ref=f42e323]: 0.02/s
+          - generic [ref=f42e326]:
+            - generic [ref=f42e327]:
+              - generic [ref=f42e328]: Wait time
+              - generic [ref=f42e329]: window 1h · raw samples · PROCESSLIST time × sessions (ms) · idle replica/dump threads excluded
+            - application [ref=f42e333]:
+              - generic [ref=f42e344]:
+                - generic [ref=f42e345]:
+                  - generic [ref=f42e346]: 18:02
+                  - generic [ref=f42e348]: 18:09
+                  - generic [ref=f42e350]: 18:18
+                  - generic [ref=f42e352]: 18:24
+                  - generic [ref=f42e354]: 18:30
+                  - generic [ref=f42e356]: 18:36
+                  - generic [ref=f42e358]: 18:43
+                  - generic [ref=f42e360]: 18:50
+                  - generic [ref=f42e362]: 18:56
+                - generic [ref=f42e364]:
+                  - generic [ref=f42e365]: 0.0 ms
+                  - generic [ref=f42e367]: 1.0 ms
+                  - generic [ref=f42e369]: 2.0 ms
+                  - generic [ref=f42e371]: 3.0 ms
+                  - generic [ref=f42e373]: 4.0 ms
+          - generic [ref=f42e376]:
+            - generic [ref=f42e377]:
+              - generic [ref=f42e378]: Instrumented waits (performance_schema)
+              - generic [ref=f42e379]: window 1h · raw samples · events_waits_summary · IO / locks (cond noise filtered)
+            - generic [ref=f42e382]:
+              - list [ref=f42e384]:
+                - listitem [ref=f42e385]:
+                  - img "MAD legend icon" [ref=f42e386]
+                  - text: MAD
+                - listitem [ref=f42e387]:
+                  - img "MAI legend icon" [ref=f42e388]
+                  - text: MAI
+                - listitem [ref=f42e389]:
+                  - img "binlog legend icon" [ref=f42e390]
+                  - text: binlog
+                - listitem [ref=f42e391]:
+                  - img "data legend icon" [ref=f42e392]
+                  - text: data
+                - listitem [ref=f42e393]:
+                  - img "dbopt legend icon" [ref=f42e394]
+                  - text: dbopt
+                - listitem [ref=f42e395]:
+                  - img "innodb_data_file legend icon" [ref=f42e396]
+                  - text: innodb_data_file
+              - application [ref=f42e397]:
+                - generic [ref=f42e424]:
+                  - generic [ref=f42e425]:
+                    - generic [ref=f42e426]: 18:00
+                    - generic [ref=f42e428]: 18:07
+                    - generic [ref=f42e430]: 18:17
+                    - generic [ref=f42e432]: 18:22
+                    - generic [ref=f42e434]: 18:27
+                    - generic [ref=f42e436]: 18:32
+                    - generic [ref=f42e438]: 18:38
+                    - generic [ref=f42e440]: 18:43
+                    - generic [ref=f42e442]: 18:49
+                    - generic [ref=f42e444]: 18:56
+                  - generic [ref=f42e446]:
+                    - generic [ref=f42e447]: 0.00/s
+                    - generic [ref=f42e449]: 2.00/s
+                    - generic [ref=f42e451]: 4.00/s
+                    - generic [ref=f42e453]: 6.00/s
+                    - generic [ref=f42e455]: 8.00/s
+          - generic [ref=f42e457]:
+            - generic [ref=f42e458]:
+              - generic [ref=f42e459]:
+                - generic [ref=f42e460]: Connections
+                - generic [ref=f42e461]: window 1h · raw samples
+              - generic [ref=f42e464]:
+                - list [ref=f42e466]:
+                  - listitem [ref=f42e467]:
+                    - img "Active legend icon" [ref=f42e468]
+                    - text: Active
+                  - listitem [ref=f42e469]:
+                    - img "Total legend icon" [ref=f42e470]
+                    - text: Total
+                - application [ref=f42e471]:
+                  - generic [ref=f42e482]:
+                    - generic [ref=f42e483]:
+                      - generic [ref=f42e484]: 18:02
+                      - generic [ref=f42e486]: 18:09
+                      - generic [ref=f42e488]: 18:18
+                      - generic [ref=f42e490]: 18:24
+                      - generic [ref=f42e492]: 18:30
+                      - generic [ref=f42e494]: 18:36
+                      - generic [ref=f42e496]: 18:43
+                      - generic [ref=f42e498]: 18:50
+                      - generic [ref=f42e500]: 18:56
+                    - generic [ref=f42e502]:
+                      - generic [ref=f42e503]: "0"
+                      - generic [ref=f42e505]: "0.25"
+                      - generic [ref=f42e507]: "0.5"
+                      - generic [ref=f42e509]: "0.75"
+                      - generic [ref=f42e511]: "1"
+            - generic [ref=f42e513]:
+              - generic [ref=f42e514]:
+                - generic [ref=f42e515]: Aborted connects
+                - generic [ref=f42e516]: window 1h · raw samples · handshake / client drop
+              - generic [ref=f42e519]:
+                - list [ref=f42e521]:
+                  - listitem [ref=f42e522]:
+                    - img "aborted clients/s legend icon" [ref=f42e523]
+                    - text: aborted clients/s
+                  - listitem [ref=f42e524]:
+                    - img "aborted connects/s legend icon" [ref=f42e525]
+                    - text: aborted connects/s
+                - application [ref=f42e526]:
+                  - generic [ref=f42e537]:
+                    - generic [ref=f42e538]:
+                      - generic [ref=f42e539]: 18:00
+                      - generic [ref=f42e541]: 18:07
+                      - generic [ref=f42e543]: 18:17
+                      - generic [ref=f42e545]: 18:22
+                      - generic [ref=f42e547]: 18:27
+                      - generic [ref=f42e549]: 18:32
+                      - generic [ref=f42e551]: 18:38
+                      - generic [ref=f42e553]: 18:43
+                      - generic [ref=f42e555]: 18:49
+                      - generic [ref=f42e557]: 18:56
+                    - generic [ref=f42e559]:
+                      - generic [ref=f42e560]: "0"
+                      - generic [ref=f42e562]: "1"
+                      - generic [ref=f42e564]: "2"
+                      - generic [ref=f42e566]: "3"
+                      - generic [ref=f42e568]: "4"
+            - generic [ref=f42e570]:
+              - generic [ref=f42e571]:
+                - generic [ref=f42e572]: Slow queries /s
+                - generic [ref=f42e573]: window 1h · raw samples · SLOW_QUERIES counter + slow digests (≥500ms avg)
+              - generic [ref=f42e576]:
+                - list [ref=f42e578]:
+                  - listitem [ref=f42e579]:
+                    - img "slow digests legend icon" [ref=f42e580]
+                    - text: slow digests
+                  - listitem [ref=f42e581]:
+                    - img "slow/s legend icon" [ref=f42e582]
+                    - text: slow/s
+                - application [ref=f42e583]:
+                  - generic [ref=f42e600]:
+                    - generic [ref=f42e601]:
+                      - generic [ref=f42e602]: 18:02
+                      - generic [ref=f42e604]: 18:09
+                      - generic [ref=f42e606]: 18:18
+                      - generic [ref=f42e608]: 18:24
+                      - generic [ref=f42e610]: 18:30
+                      - generic [ref=f42e612]: 18:36
+                      - generic [ref=f42e614]: 18:43
+                      - generic [ref=f42e616]: 18:50
+                      - generic [ref=f42e618]: 18:56
+                    - generic [ref=f42e620]:
+                      - generic [ref=f42e621]: 0.00/s
+                      - generic [ref=f42e623]: 0.25/s
+                      - generic [ref=f42e625]: 0.50/s
+                      - generic [ref=f42e627]: 0.75/s
+                      - generic [ref=f42e629]: 1.00/s
+            - generic [ref=f42e631]:
+              - generic [ref=f42e632]:
+                - generic [ref=f42e633]: Cache hits
+                - generic [ref=f42e634]: window 1h · raw samples · buffer pool
+              - application [ref=f42e638]:
+                - generic [ref=f42e655]:
+                  - generic [ref=f42e656]:
+                    - generic [ref=f42e657]: 18:02
+                    - generic [ref=f42e659]: 18:09
+                    - generic [ref=f42e661]: 18:18
+                    - generic [ref=f42e663]: 18:24
+                    - generic [ref=f42e665]: 18:30
+                    - generic [ref=f42e667]: 18:36
+                    - generic [ref=f42e669]: 18:43
+                    - generic [ref=f42e671]: 18:50
+                    - generic [ref=f42e673]: 18:56
+                  - generic [ref=f42e675]:
+                    - generic [ref=f42e676]: 0.0%
+                    - generic [ref=f42e678]: 25.0%
+                    - generic [ref=f42e680]: 50.0%
+                    - generic [ref=f42e682]: 75.0%
+                    - generic [ref=f42e684]: 100.0%
+            - generic [ref=f42e686]:
+              - generic [ref=f42e687]:
+                - generic [ref=f42e688]: Blocked sessions
+                - generic [ref=f42e689]: window 1h · raw samples
+              - application [ref=f42e693]:
+                - generic [ref=f42e704]:
+                  - generic [ref=f42e705]:
+                    - generic [ref=f42e706]: 18:02
+                    - generic [ref=f42e708]: 18:09
+                    - generic [ref=f42e710]: 18:18
+                    - generic [ref=f42e712]: 18:24
+                    - generic [ref=f42e714]: 18:30
+                    - generic [ref=f42e716]: 18:36
+                    - generic [ref=f42e718]: 18:43
+                    - generic [ref=f42e720]: 18:50
+                    - generic [ref=f42e722]: 18:56
+                  - generic [ref=f42e724]:
+                    - generic [ref=f42e725]: "0"
+                    - generic [ref=f42e727]: "1"
+                    - generic [ref=f42e729]: "2"
+                    - generic [ref=f42e731]: "3"
+                    - generic [ref=f42e733]: "4"
+            - generic [ref=f42e735]:
+              - generic [ref=f42e736]:
+                - generic [ref=f42e737]: Buffer pool
+                - generic [ref=f42e738]: window 1h · raw samples
+              - generic [ref=f42e741]:
+                - list [ref=f42e743]:
+                  - listitem [ref=f42e744]:
+                    - img "Dirty % legend icon" [ref=f42e745]
+                    - text: Dirty %
+                  - listitem [ref=f42e746]:
+                    - img "Free % legend icon" [ref=f42e747]
+                    - text: Free %
+                - application [ref=f42e748]:
+                  - generic [ref=f42e769]:
+                    - generic [ref=f42e770]:
+                      - generic [ref=f42e771]: 18:02
+                      - generic [ref=f42e773]: 18:09
+                      - generic [ref=f42e775]: 18:18
+                      - generic [ref=f42e777]: 18:24
+                      - generic [ref=f42e779]: 18:30
+                      - generic [ref=f42e781]: 18:36
+                      - generic [ref=f42e783]: 18:43
+                      - generic [ref=f42e785]: 18:50
+                      - generic [ref=f42e787]: 18:56
+                    - generic [ref=f42e789]:
+                      - generic [ref=f42e790]: 0.0%
+                      - generic [ref=f42e792]: 25.0%
+                      - generic [ref=f42e794]: 50.0%
+                      - generic [ref=f42e796]: 75.0%
+                      - generic [ref=f42e798]: 100.0%
+            - generic [ref=f42e800]:
+              - generic [ref=f42e801]:
+                - generic [ref=f42e802]: History list length
+                - generic [ref=f42e803]: window 1h · raw samples · InnoDB undo purge lag
+              - generic [ref=f42e806]:
+                - list [ref=f42e808]:
+                  - listitem [ref=f42e809]:
+                    - img "history list legend icon" [ref=f42e810]
+                    - text: history list
+                  - listitem [ref=f42e811]:
+                    - img "threads running legend icon" [ref=f42e812]
+                    - text: threads running
+                - application [ref=f42e813]:
+                  - generic [ref=f42e824]:
+                    - generic [ref=f42e825]:
+                      - generic [ref=f42e826]: 18:02
+                      - generic [ref=f42e828]: 18:09
+                      - generic [ref=f42e830]: 18:18
+                      - generic [ref=f42e832]: 18:24
+                      - generic [ref=f42e834]: 18:30
+                      - generic [ref=f42e836]: 18:36
+                      - generic [ref=f42e838]: 18:43
+                      - generic [ref=f42e840]: 18:50
+                      - generic [ref=f42e842]: 18:56
+                    - generic [ref=f42e844]:
+                      - generic [ref=f42e845]: "0"
+                      - generic [ref=f42e847]: "0.5"
+                      - generic [ref=f42e849]: "1"
+                      - generic [ref=f42e851]: "1.5"
+                      - generic [ref=f42e853]: "2"
+            - generic [ref=f42e855]:
+              - generic [ref=f42e856]:
+                - generic [ref=f42e857]: Wait classes
+                - generic [ref=f42e858]: window 1h · raw samples · PROCESSLIST state
+              - application [ref=f42e862]:
+                - generic [ref=f42e873]:
+                  - generic [ref=f42e874]:
+                    - generic [ref=f42e875]: 18:02
+                    - generic [ref=f42e877]: 18:09
+                    - generic [ref=f42e879]: 18:18
+                    - generic [ref=f42e881]: 18:24
+                    - generic [ref=f42e883]: 18:30
+                    - generic [ref=f42e885]: 18:36
+                    - generic [ref=f42e887]: 18:43
+                    - generic [ref=f42e889]: 18:50
+                    - generic [ref=f42e891]: 18:56
+                  - generic [ref=f42e893]:
+                    - generic [ref=f42e894]: "0"
+                    - generic [ref=f42e896]: "0.25"
+                    - generic [ref=f42e898]: "0.5"
+                    - generic [ref=f42e900]: "0.75"
+                    - generic [ref=f42e902]: "1"
+            - generic [ref=f42e904]:
+              - generic [ref=f42e905]:
+                - generic [ref=f42e906]: Row lock waits /s
+                - generic [ref=f42e907]: window 1h · raw samples
+              - application [ref=f42e911]:
+                - generic [ref=f42e922]:
+                  - generic [ref=f42e923]:
+                    - generic [ref=f42e924]: 18:02
+                    - generic [ref=f42e926]: 18:09
+                    - generic [ref=f42e928]: 18:18
+                    - generic [ref=f42e930]: 18:24
+                    - generic [ref=f42e932]: 18:30
+                    - generic [ref=f42e934]: 18:36
+                    - generic [ref=f42e936]: 18:43
+                    - generic [ref=f42e938]: 18:50
+                    - generic [ref=f42e940]: 18:56
+                  - generic [ref=f42e942]:
+                    - generic [ref=f42e943]: 0.00/s
+                    - generic [ref=f42e945]: 1.00/s
+                    - generic [ref=f42e947]: 2.00/s
+                    - generic [ref=f42e949]: 3.00/s
+                    - generic [ref=f42e951]: 4.00/s
+          - generic [ref=f42e953]:
+            - generic [ref=f42e954]:
+              - generic [ref=f42e955]:
+                - generic [ref=f42e956]: Findings
+                - generic [ref=f42e957]:
+                  - generic [ref=f42e958]: run 18:55:37
+                  - generic [ref=f42e959]:
+                    - button "All 11" [ref=f42e960] [cursor=pointer]
+                    - button "Critical 1" [ref=f42e961] [cursor=pointer]
+                    - button "Warnings 9" [ref=f42e962] [cursor=pointer]
+                    - button "Info 1" [ref=f42e963] [cursor=pointer]
+              - generic [ref=f42e964]:
+                - article [ref=f42e965]:
+                  - generic [ref=f42e966]: Critical
+                  - generic [ref=f42e968]:
+                    - generic [ref=f42e969]:
+                      - generic [ref=f42e970]: Buffer cache hit low
+                      - generic [ref=f42e971]: db_cache_hit_pct
+                      - generic [ref=f42e972]: pack.cache_hit
+                    - paragraph [ref=f42e973]: "Buffer cache hit low: 82.8% (threshold 90.0%)."
+                    - paragraph [ref=f42e974]: Grow the buffer pool / shared_buffers, or fix queries that scan cold data repeatedly.
+                - article [ref=f42e975]:
+                  - generic [ref=f42e976]: Warning
+                  - generic [ref=f42e978]:
+                    - generic [ref=f42e979]:
+                      - generic [ref=f42e980]: Missing or weak timeouts
+                      - generic [ref=f42e981]: max_statement_time
+                      - generic [ref=f42e982]: mariadb_missing_timeouts
+                    - paragraph [ref=f42e983]: "max_statement_time = 0: a bad query can run forever."
+                    - paragraph [ref=f42e984]: Set a generous ceiling (e.g. 300s) globally; raise per session for batch jobs.
+                - article [ref=f42e985]:
+                  - generic [ref=f42e986]: Warning
+                  - generic [ref=f42e988]:
+                    - generic [ref=f42e989]:
+                      - generic [ref=f42e990]: Performance schema / statement consumers
+                      - generic [ref=f42e991]: mariadb_perf_schema_state
+                    - paragraph [ref=f42e992]: performance_schema is on but no events_statements* consumers are enabled.
+                    - paragraph [ref=f42e993]: UPDATE performance_schema.setup_consumers SET ENABLED='YES' WHERE NAME LIKE 'events_statements%';
+                - article [ref=f42e994]:
+                  - generic [ref=f42e995]: Warning
+                  - generic [ref=f42e997]:
+                    - generic [ref=f42e998]:
+                      - generic [ref=f42e999]: Unsafe durability settings
+                      - generic [ref=f42e1000]: sync_binlog
+                      - generic [ref=f42e1001]: mariadb_unsafe_durability
+                    - paragraph [ref=f42e1002]: "sync_binlog = 0 with binlog on: crash can desync replica."
+                    - paragraph [ref=f42e1003]: SET GLOBAL sync_binlog=1.
+                - article [ref=f42e1004]:
+                  - generic [ref=f42e1005]: Warning
+                  - generic [ref=f42e1007]:
+                    - generic [ref=f42e1008]:
+                      - generic [ref=f42e1009]: Weak password hashing
+                      - generic [ref=f42e1010]: buho_monitor@%
+                      - generic [ref=f42e1011]: mariadb_weak_password_hash
+                    - paragraph [ref=f42e1012]: auth plugin mysql_native_password (prefer caching_sha2_password / ed25519).
+                    - paragraph [ref=f42e1013]: ALTER USER … IDENTIFIED WITH caching_sha2_password BY '…'; then flush privileges.
+                - article [ref=f42e1014]:
+                  - generic [ref=f42e1015]: Warning
+                  - generic [ref=f42e1017]:
+                    - generic [ref=f42e1018]:
+                      - generic [ref=f42e1019]: Weak password hashing
+                      - generic [ref=f42e1020]: healthcheck@::1
+                      - generic [ref=f42e1021]: mariadb_weak_password_hash
+                    - paragraph [ref=f42e1022]: auth plugin mysql_native_password (prefer caching_sha2_password / ed25519).
+                    - paragraph [ref=f42e1023]: ALTER USER … IDENTIFIED WITH caching_sha2_password BY '…'; then flush privileges.
+                - article [ref=f42e1024]:
+                  - generic [ref=f42e1025]: Warning
+                  - generic [ref=f42e1027]:
+                    - generic [ref=f42e1028]:
+                      - generic [ref=f42e1029]: Weak password hashing
+                      - generic [ref=f42e1030]: healthcheck@127.0.0.1
+                      - generic [ref=f42e1031]: mariadb_weak_password_hash
+                    - paragraph [ref=f42e1032]: auth plugin mysql_native_password (prefer caching_sha2_password / ed25519).
+                    - paragraph [ref=f42e1033]: ALTER USER … IDENTIFIED WITH caching_sha2_password BY '…'; then flush privileges.
+                - article [ref=f42e1034]:
+                  - generic [ref=f42e1035]: Warning
+                  - generic [ref=f42e1037]:
+                    - generic [ref=f42e1038]:
+                      - generic [ref=f42e1039]: Weak password hashing
+                      - generic [ref=f42e1040]: healthcheck@localhost
+                      - generic [ref=f42e1041]: mariadb_weak_password_hash
+                    - paragraph [ref=f42e1042]: auth plugin mysql_native_password (prefer caching_sha2_password / ed25519).
+                    - paragraph [ref=f42e1043]: ALTER USER … IDENTIFIED WITH caching_sha2_password BY '…'; then flush privileges.
+                - article [ref=f42e1044]:
+                  - generic [ref=f42e1045]: Warning
+                  - generic [ref=f42e1047]:
+                    - generic [ref=f42e1048]:
+                      - generic [ref=f42e1049]: Weak password hashing
+                      - generic [ref=f42e1050]: root@%
+                      - generic [ref=f42e1051]: mariadb_weak_password_hash
+                    - paragraph [ref=f42e1052]: auth plugin mysql_native_password (prefer caching_sha2_password / ed25519).
+                    - paragraph [ref=f42e1053]: ALTER USER … IDENTIFIED WITH caching_sha2_password BY '…'; then flush privileges.
+                - article [ref=f42e1054]:
+                  - generic [ref=f42e1055]: Warning
+                  - generic [ref=f42e1057]:
+                    - generic [ref=f42e1058]:
+                      - generic [ref=f42e1059]: Weak password hashing
+                      - generic [ref=f42e1060]: root@localhost
+                      - generic [ref=f42e1061]: mariadb_weak_password_hash
+                    - paragraph [ref=f42e1062]: auth plugin mysql_native_password (prefer caching_sha2_password / ed25519).
+                    - paragraph [ref=f42e1063]: ALTER USER … IDENTIFIED WITH caching_sha2_password BY '…'; then flush privileges.
+              - generic [ref=f42e1064]:
+                - generic [ref=f42e1065]: 1–10 of 11
+                - generic [ref=f42e1066]:
+                  - button "Prev" [disabled] [ref=f42e1067]
+                  - generic [ref=f42e1068]: 1/2
+                  - button "Next" [ref=f42e1069] [cursor=pointer]
+            - generic [ref=f42e1070]:
+              - generic [ref=f42e1071]:
+                - generic [ref=f42e1072]: What sessions are waiting on
+                - generic [ref=f42e1073]: command state in processlist
+              - table [ref=f42e1074]:
+                - rowgroup [ref=f42e1079]:
+                  - row [ref=f42e1080]:
+                    - cell "Filling schema estado" [ref=f42e1081]:
+                      - generic "Filling schema" [ref=f42e1082]
+                      - generic [ref=f42e1083]: estado
+                    - cell [ref=f42e1084]
+                    - cell "1" [ref=f42e1087]
+            - generic [ref=f42e1088]:
+              - generic [ref=f42e1089]: Largest tables
+              - table [ref=f42e1091]:
+                - rowgroup [ref=f42e1096]:
+                  - row [ref=f42e1097]:
+                    - cell "tienda.pedidos indexes 32.0 kB" [ref=f42e1098]:
+                      - generic "tienda.pedidos" [ref=f42e1099]
+                      - generic [ref=f42e1100]: indexes 32.0 kB
+                    - cell [ref=f42e1101]
+                    - cell "48.0 kB" [ref=f42e1104]
+                  - row [ref=f42e1105]:
+                    - cell "tienda.buho_traffic" [ref=f42e1106]
+                    - cell [ref=f42e1108]
+                    - cell "16.0 kB" [ref=f42e1111]
+            - generic [ref=f42e1112]:
+              - generic [ref=f42e1113]:
+                - generic [ref=f42e1114]: Connections by user
+                - generic [ref=f42e1115]: last 60m of session snapshots
+              - generic [ref=f42e1116]: No session samples yet.
+            - generic [ref=f42e1117]:
+              - generic [ref=f42e1118]:
+                - generic [ref=f42e1119]: Waits by application
+                - generic [ref=f42e1120]: from session_samples · sub = wait type
+              - generic [ref=f42e1121]: No wait samples by app yet.
+            - generic [ref=f42e1122]:
+              - generic [ref=f42e1123]: Size by database
+              - table [ref=f42e1125]:
+                - rowgroup [ref=f42e1130]:
+                  - row [ref=f42e1131]:
+                    - cell "tienda" [ref=f42e1132]
+                    - cell [ref=f42e1134]
+                    - cell "64.0 kB" [ref=f42e1137]
+            - generic [ref=f42e1138]:
+              - generic [ref=f42e1139]:
+                - generic [ref=f42e1140]: Hot tables (performance_schema I/O)
+                - generic [ref=f42e1141]: table_io_waits_summary_by_table · ms/s
+              - table [ref=f42e1142]:
+                - rowgroup [ref=f42e1147]:
+                  - row [ref=f42e1148]:
+                    - cell "tienda.buho_traffic" [ref=f42e1149]
+                    - cell [ref=f42e1151]
+                    - cell "0.0 ms/s" [ref=f42e1153]
+                  - row [ref=f42e1154]:
+                    - cell "tienda.pedidos" [ref=f42e1155]
+                    - cell [ref=f42e1157]
+                    - cell "0.0 ms/s" [ref=f42e1159]
+                  - row [ref=f42e1160]:
+                    - cell "tienda.seq_1_to_50" [ref=f42e1161]
+                    - cell [ref=f42e1163]
+                    - cell "0.0 ms/s" [ref=f42e1165]
+          - generic [ref=f42e1166]:
+            - generic [ref=f42e1167]:
+              - heading "Collector events" [level=2] [ref=f42e1168]
+              - link "see the engine log →" [ref=f42e1169] [cursor=pointer]:
+                - /url: /instances/6323/logs
+            - table [ref=f42e1170]:
+              - rowgroup [ref=f42e1171]:
+                - row [ref=f42e1172]:
+                  - cell "6:55:37 PM" [ref=f42e1173]
+                  - cell "security:cifrado" [ref=f42e1174]
+                  - cell "TLS disponible pero no obligatorio" [ref=f42e1176]
+                - row [ref=f42e1177]:
+                  - cell "6:55:37 PM" [ref=f42e1178]
+                  - cell "security:autenticacion" [ref=f42e1179]
+                  - 'cell "Plugin de autenticación débil: mysql_native_password" [ref=f42e1181]'
+                - row [ref=f42e1182]:
+                  - cell "6:55:37 PM" [ref=f42e1183]
+                  - cell "security:privilegios" [ref=f42e1184]
+                  - cell "Cuenta con SUPER alcanzable desde cualquier host" [ref=f42e1186]
+                - row [ref=f42e1187]:
+                  - cell "5:54:43 PM" [ref=f42e1188]
+                  - cell "collector:mariadb_replica_status" [ref=f42e1189]
+                  - cell "Access denied; you need (at least one of) the SLAVE MONITOR privilege(s) for this operation" [ref=f42e1191]
+                - row [ref=f42e1192]:
+                  - cell "5:54:41 PM" [ref=f42e1193]
+                  - cell "inventory:replication" [ref=f42e1194]
+                  - 'cell "Could not read SHOW REPLICA STATUS: Access denied; you need (at least one of) the SLAVE MONITOR privilege(s) for this operation. Grant REPLICATION CLIENT to the monitor user." [ref=f42e1196]'
+  - alert [ref=f42e1197]
+  - generic [aria-hidden] [ref=f42e1198]: "1.5"

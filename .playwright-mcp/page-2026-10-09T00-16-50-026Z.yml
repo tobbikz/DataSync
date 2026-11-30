@@ -1,0 +1,145 @@
+- generic [ref=f9e2]:
+  - banner [ref=f9e3]:
+    - generic [ref=f9e5]:
+      - generic [ref=f9e6]:
+        - button "Open menu" [ref=f9e7] [cursor=pointer]
+        - link "Búho v1.6.0" [ref=f9e11] [cursor=pointer]:
+          - /url: /
+          - generic [ref=f9e15]:
+            - generic [ref=f9e16]: Búho
+            - generic [ref=f9e17]: v1.6.0
+        - navigation "Product space" [ref=f9e18]:
+          - link "Databases" [ref=f9e19] [cursor=pointer]:
+            - /url: /
+          - link "Observability" [ref=f9e20] [cursor=pointer]:
+            - /url: /observability/services
+      - generic [ref=f9e21]:
+        - button "Admin" [ref=f9e23] [cursor=pointer]
+        - generic [ref=f9e26]:
+          - generic [aria-hidden] [ref=f9e28]: T
+          - button "Sign out" [ref=f9e30] [cursor=pointer]
+    - navigation "Sections" [ref=f9e31]:
+      - link "Add database" [ref=f9e32] [cursor=pointer]:
+        - /url: /admin/instances
+      - link "Overview" [ref=f9e33] [cursor=pointer]:
+        - /url: /
+      - link "Checks" [ref=f9e34] [cursor=pointer]:
+        - /url: /checks
+      - link "Alerts" [ref=f9e35] [cursor=pointer]:
+        - /url: /alerts
+      - link "Events" [ref=f9e36] [cursor=pointer]:
+        - /url: /events
+      - link "Flow" [ref=f9e37] [cursor=pointer]:
+        - /url: /flow
+      - link "Report" [ref=f9e38] [cursor=pointer]:
+        - /url: /report
+      - link "Estate" [ref=f9e39] [cursor=pointer]:
+        - /url: /estate
+      - link "Cluster" [ref=f9e40] [cursor=pointer]:
+        - /url: /cluster
+  - generic [ref=f9e41]:
+    - complementary [ref=f9e43]:
+      - generic [ref=f9e44]: Instances
+      - navigation [ref=f9e45]:
+        - generic [ref=f9e46]:
+          - generic [ref=f9e47]: untagged
+          - link "mssql-lab 0" [ref=f9e48] [cursor=pointer]:
+            - /url: /instances/6324
+            - generic [ref=f9e50]: mssql-lab
+            - generic [ref=f9e51]: "0"
+          - link "maria-1 49" [ref=f9e52] [cursor=pointer]:
+            - /url: /instances/6323
+            - generic [ref=f9e54]: maria-1
+            - generic [ref=f9e55]: "49"
+          - link "oracle-lab 78" [ref=f9e56] [cursor=pointer]:
+            - /url: /instances/6338
+            - generic [ref=f9e58]: oracle-lab
+            - generic [ref=f9e59]: "78"
+        - generic [ref=f9e60]:
+          - generic [ref=f9e61]: prod
+          - link "brain 99" [ref=f9e62] [cursor=pointer]:
+            - /url: /instances/6311
+            - generic [ref=f9e64]: brain
+            - generic [ref=f9e65]: "99"
+    - button "Close navigation"
+    - main [ref=f9e66]:
+      - generic [ref=f9e67]:
+        - generic [ref=f9e68]:
+          - link "Fleet" [ref=f9e70] [cursor=pointer]:
+            - /url: /
+          - generic [ref=f9e71]:
+            - generic [ref=f9e72]: /
+            - link "mssql-lab" [ref=f9e73] [cursor=pointer]:
+              - /url: /instances/6324
+          - generic [ref=f9e74]:
+            - generic [ref=f9e75]: /
+            - generic [ref=f9e76]: Host
+        - generic [ref=f9e77]:
+          - button "Pause auto-refresh" [ref=f9e78] [cursor=pointer]
+          - button "Refresh now" [ref=f9e82] [cursor=pointer]
+      - generic [ref=f9e86]:
+        - generic [ref=f9e87]:
+          - generic [ref=f9e88]:
+            - heading "Host · mssql-lab" [level=1] [ref=f9e89]
+            - paragraph [ref=f9e90]: SQL Server process CPU and host RAM from DMVs (dm_os_sys_info / dm_os_sys_memory) — no SSH agent.
+          - generic [ref=f9e91]:
+            - link "15m" [ref=f9e92] [cursor=pointer]:
+              - /url: /instances/6324/host?w=15m
+            - link "1h" [ref=f9e93] [cursor=pointer]:
+              - /url: /instances/6324/host?w=1h
+            - link "6h" [ref=f9e94] [cursor=pointer]:
+              - /url: /instances/6324/host?w=6h
+            - link "24h" [ref=f9e95] [cursor=pointer]:
+              - /url: /instances/6324/host?w=24h
+            - link "7d" [ref=f9e96] [cursor=pointer]:
+              - /url: /instances/6324/host?w=7d
+        - navigation "Instance sections" [ref=f9e97]:
+          - group "On-call" [ref=f9e98]:
+            - link "Overview" [ref=f9e100] [cursor=pointer]:
+              - /url: /instances/6324
+            - link "Analysis" [ref=f9e101] [cursor=pointer]:
+              - /url: /instances/6324/analysis
+            - link "Sessions" [ref=f9e102] [cursor=pointer]:
+              - /url: /instances/6324/sessions
+            - link "Locks" [ref=f9e103] [cursor=pointer]:
+              - /url: /instances/6324/locks
+            - link "Replication" [ref=f9e104] [cursor=pointer]:
+              - /url: /instances/6324/replication
+            - link "Log" [ref=f9e105] [cursor=pointer]:
+              - /url: /instances/6324/logs
+          - group "Workload" [ref=f9e106]:
+            - link "Queries" [ref=f9e108] [cursor=pointer]:
+              - /url: /instances/6324/queries
+            - link "Procedures" [ref=f9e109] [cursor=pointer]:
+              - /url: /instances/6324/procedures
+            - link "Indexes" [ref=f9e110] [cursor=pointer]:
+              - /url: /instances/6324/indexes
+          - group "Model" [ref=f9e111]:
+            - link "Flow" [ref=f9e113] [cursor=pointer]:
+              - /url: /instances/6324/flow
+            - link "ORM" [ref=f9e114] [cursor=pointer]:
+              - /url: /instances/6324/orm
+          - group "Storage" [ref=f9e115]:
+            - link "Maintenance" [ref=f9e117] [cursor=pointer]:
+              - /url: /instances/6324/vacuum
+            - link "Capacity" [ref=f9e118] [cursor=pointer]:
+              - /url: /instances/6324/capacity
+            - link "Host" [ref=f9e119] [cursor=pointer]:
+              - /url: /instances/6324/host
+            - link "Backups" [ref=f9e120] [cursor=pointer]:
+              - /url: /instances/6324/backups
+            - link "Inventory" [ref=f9e121] [cursor=pointer]:
+              - /url: /instances/6324/inventory
+        - generic [ref=f9e122]:
+          - generic [ref=f9e124]:
+            - generic [ref=f9e125]: SQL Server CPU
+            - generic [ref=f9e126]: window 1h · raw samples · process vs all cores
+          - generic [ref=f9e130]:
+            - generic [ref=f9e131]: Memory
+            - generic [ref=f9e132]: window 1h · raw samples · host + process + buffer/target
+        - generic [ref=f9e137]:
+          - generic [ref=f9e138]: Session state mix
+          - generic [ref=f9e139]: window 1h · raw samples · dm_exec_sessions
+        - generic [ref=f9e144]:
+          - generic [ref=f9e145]: Worker pool
+          - generic [ref=f9e146]: window 1h · raw samples

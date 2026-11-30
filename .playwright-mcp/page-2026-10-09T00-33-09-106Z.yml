@@ -1,0 +1,200 @@
+- generic [active] [ref=f128e1]:
+  - generic [ref=f128e2]:
+    - banner [ref=f128e3]:
+      - generic [ref=f128e5]:
+        - generic [ref=f128e6]:
+          - button "Open menu" [ref=f128e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f128e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f128e15]:
+              - generic [ref=f128e16]: Búho
+              - generic [ref=f128e17]: v1.6.0
+          - navigation "Product space" [ref=f128e18]:
+            - link "Databases" [ref=f128e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f128e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f128e21]:
+          - button "Admin" [ref=f128e23] [cursor=pointer]
+          - generic [ref=f128e26]:
+            - generic [aria-hidden] [ref=f128e28]: T
+            - button "Sign out" [ref=f128e30] [cursor=pointer]
+      - navigation "Sections" [ref=f128e31]:
+        - link "Add database" [ref=f128e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f128e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f128e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f128e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f128e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f128e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f128e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f128e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f128e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f128e41]:
+      - complementary [ref=f128e43]:
+        - generic [ref=f128e44]: Instances
+        - navigation [ref=f128e45]:
+          - generic [ref=f128e46]:
+            - generic [ref=f128e47]: untagged
+            - link "mssql-lab 0" [ref=f128e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f128e50]: mssql-lab
+              - generic [ref=f128e51]: "0"
+            - link "maria-1 49" [ref=f128e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f128e54]: maria-1
+              - generic [ref=f128e55]: "49"
+            - link "oracle-lab 71" [ref=f128e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f128e58]: oracle-lab
+              - generic [ref=f128e59]: "71"
+          - generic [ref=f128e60]:
+            - generic [ref=f128e61]: prod
+            - link "brain 99" [ref=f128e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f128e64]: brain
+              - generic [ref=f128e65]: "99"
+      - button "Close navigation"
+      - main [ref=f128e66]:
+        - generic [ref=f128e67]:
+          - generic [ref=f128e68]:
+            - link "Fleet" [ref=f128e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f128e71]:
+              - generic [ref=f128e72]: /
+              - link "brain" [ref=f128e73] [cursor=pointer]:
+                - /url: /instances/6311
+            - generic [ref=f128e74]:
+              - generic [ref=f128e75]: /
+              - generic [ref=f128e76]: Capacity
+          - generic [ref=f128e77]:
+            - button "Pause auto-refresh" [ref=f128e78] [cursor=pointer]
+            - button "Refresh now" [ref=f128e82] [cursor=pointer]
+        - generic [ref=f128e86]:
+          - generic [ref=f128e87]:
+            - generic [ref=f128e88]:
+              - heading "Capacity · brain" [level=1] [ref=f128e89]
+              - paragraph [ref=f128e90]: Early warning for when disk, XID age, CPU, or RAM would hit a limit if today's trend continues.
+            - link "open series in Analysis" [ref=f128e91] [cursor=pointer]:
+              - /url: /instances/6311/analysis
+          - navigation "Instance sections" [ref=f128e92]:
+            - group "On-call" [ref=f128e93]:
+              - link "Overview" [ref=f128e95] [cursor=pointer]:
+                - /url: /instances/6311
+              - link "Analysis" [ref=f128e96] [cursor=pointer]:
+                - /url: /instances/6311/analysis
+              - link "Sessions" [ref=f128e97] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+              - link "Locks" [ref=f128e98] [cursor=pointer]:
+                - /url: /instances/6311/locks
+              - link "Replication" [ref=f128e99] [cursor=pointer]:
+                - /url: /instances/6311/replication
+              - link "Log" [ref=f128e100] [cursor=pointer]:
+                - /url: /instances/6311/logs
+            - group "Workload" [ref=f128e101]:
+              - link "Queries" [ref=f128e103] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - link "Indexes" [ref=f128e104] [cursor=pointer]:
+                - /url: /instances/6311/indexes
+            - group "Model" [ref=f128e105]:
+              - link "Flow" [ref=f128e107] [cursor=pointer]:
+                - /url: /instances/6311/flow
+              - link "ORM" [ref=f128e108] [cursor=pointer]:
+                - /url: /instances/6311/orm
+            - group "Storage" [ref=f128e109]:
+              - link "Vacuum" [ref=f128e111] [cursor=pointer]:
+                - /url: /instances/6311/vacuum
+              - link "Capacity" [ref=f128e112] [cursor=pointer]:
+                - /url: /instances/6311/capacity
+              - link "Host" [ref=f128e113] [cursor=pointer]:
+                - /url: /instances/6311/host
+              - link "Backups" [ref=f128e114] [cursor=pointer]:
+                - /url: /instances/6311/backups
+              - link "Extensions" [ref=f128e115] [cursor=pointer]:
+                - /url: /instances/6311/extensions
+              - link "Inventory" [ref=f128e116] [cursor=pointer]:
+                - /url: /instances/6311/inventory
+          - generic [ref=f128e117]:
+            - generic [ref=f128e118]:
+              - generic [ref=f128e119]: Disk (up to ×2 current size)
+              - generic [ref=f128e120]: —
+              - generic [ref=f128e121]: 126 MB · —
+            - generic [ref=f128e122]:
+              - generic [ref=f128e123]: XID age
+              - generic [ref=f128e124]: —
+              - generic [ref=f128e125]: 18.1% · —
+            - generic [ref=f128e126]:
+              - generic [ref=f128e127]: Host CPU
+              - generic [ref=f128e128]: —
+              - generic [ref=f128e129]: 11.2% · —
+            - generic [ref=f128e130]:
+              - generic [ref=f128e131]: Host RAM
+              - generic [ref=f128e132]: —
+              - generic [ref=f128e133]: 57.3% · —
+          - generic [ref=f128e134]:
+            - generic [ref=f128e135]:
+              - generic [ref=f128e136]:
+                - generic [ref=f128e137]: XID age
+                - generic [ref=f128e138]: R²=— · threshold 80%
+              - generic [ref=f128e139]: XID age is at 18.1% with no clear growth (R²=—).
+              - application [ref=f128e145]:
+                - generic [ref=f128e157]:
+                  - generic [ref=f128e158]: 00:00
+                  - generic [ref=f128e161]:
+                    - generic [ref=f128e162]: 0.0%
+                    - generic [ref=f128e164]: 5.0%
+                    - generic [ref=f128e166]: 10.0%
+                    - generic [ref=f128e168]: 15.0%
+                    - generic [ref=f128e170]: 20.0%
+            - generic [ref=f128e172]:
+              - generic [ref=f128e173]:
+                - generic [ref=f128e174]: Host CPU
+                - generic [ref=f128e175]: R²=— · threshold 85%
+              - generic [ref=f128e176]: Host CPU is at 11.2% with no clear growth (R²=—).
+              - application [ref=f128e182]:
+                - generic [ref=f128e194]:
+                  - generic [ref=f128e195]: 00:00
+                  - generic [ref=f128e198]:
+                    - generic [ref=f128e199]: 0.0%
+                    - generic [ref=f128e201]: 3.0%
+                    - generic [ref=f128e203]: 6.0%
+                    - generic [ref=f128e205]: 9.0%
+                    - generic [ref=f128e207]: 12.0%
+            - generic [ref=f128e209]:
+              - generic [ref=f128e210]:
+                - generic [ref=f128e211]: Host RAM
+                - generic [ref=f128e212]: R²=— · threshold 85%
+              - generic [ref=f128e213]: Host RAM is at 57.3% with no clear growth (R²=—).
+              - application [ref=f128e219]:
+                - generic [ref=f128e231]:
+                  - generic [ref=f128e232]: 00:00
+                  - generic [ref=f128e235]:
+                    - generic [ref=f128e236]: 0.0%
+                    - generic [ref=f128e238]: 15.0%
+                    - generic [ref=f128e240]: 30.0%
+                    - generic [ref=f128e242]: 45.0%
+                    - generic [ref=f128e244]: 60.0%
+          - generic [ref=f128e247]:
+            - generic [ref=f128e248]:
+              - generic [ref=f128e249]: Disk (up to ×2 current size)
+              - generic [ref=f128e250]: R²=— · threshold 253 MB
+            - generic [ref=f128e251]: Disk (up to ×2 current size) is at 126 MB with no clear growth (R²=—).
+            - application [ref=f128e257]:
+              - generic [ref=f128e269]:
+                - generic [ref=f128e270]: 00:00
+                - generic [ref=f128e273]:
+                  - generic [ref=f128e274]: 0 B
+                  - generic [ref=f128e276]: 33.4 MB
+                  - generic [ref=f128e278]: 66.8 MB
+                  - generic [ref=f128e280]: 100 MB
+                  - generic [ref=f128e282]: 134 MB
+  - alert [ref=f128e284]
+  - generic [aria-hidden] [ref=f128e285]: 0 B

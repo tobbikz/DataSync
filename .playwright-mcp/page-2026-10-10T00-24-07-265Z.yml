@@ -1,0 +1,343 @@
+- generic [active] [ref=f7e1]:
+  - generic [ref=f7e2]:
+    - banner [ref=f7e3]:
+      - generic [ref=f7e5]:
+        - generic [ref=f7e6]:
+          - button "Open menu" [ref=f7e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f7e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f7e15]:
+              - generic [ref=f7e16]: Búho
+              - generic [ref=f7e17]: v1.6.0
+          - navigation "Product space" [ref=f7e18]:
+            - link "Databases" [ref=f7e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f7e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f7e21]:
+          - button "Admin" [ref=f7e23] [cursor=pointer]
+          - generic [ref=f7e26]:
+            - generic [aria-hidden] [ref=f7e28]: S
+            - button "Sign out" [ref=f7e30] [cursor=pointer]
+      - navigation "Sections" [ref=f7e31]:
+        - link "Add database" [ref=f7e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f7e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f7e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f7e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f7e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f7e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f7e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f7e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f7e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f7e41]:
+      - complementary [ref=f7e43]:
+        - generic [ref=f7e44]: Instances
+        - navigation [ref=f7e45]:
+          - generic [ref=f7e46]:
+            - generic [ref=f7e47]: untagged
+            - link "mssql-lab 0" [ref=f7e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f7e50]: mssql-lab
+              - generic [ref=f7e51]: "0"
+            - link "oracle-lab 38" [ref=f7e52] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f7e54]: oracle-lab
+              - generic [ref=f7e55]: "38"
+            - link "maria-1 48" [ref=f7e56] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f7e58]: maria-1
+              - generic [ref=f7e59]: "48"
+          - generic [ref=f7e60]:
+            - generic [ref=f7e61]: prod
+            - link "brain 79" [ref=f7e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f7e64]: brain
+              - generic [ref=f7e65]: "79"
+      - button "Close navigation"
+      - main [ref=f7e66]:
+        - generic [ref=f7e67]:
+          - generic [ref=f7e68]:
+            - link "Fleet" [ref=f7e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f7e71]:
+              - generic [ref=f7e72]: /
+              - generic [ref=f7e73]: Checks
+          - generic [ref=f7e74]:
+            - button "Pause auto-refresh" [ref=f7e75] [cursor=pointer]
+            - button "Refresh now" [ref=f7e79] [cursor=pointer]
+        - generic [ref=f7e83]:
+          - generic [ref=f7e85]:
+            - heading "Fleet checks" [level=1] [ref=f7e86]
+            - paragraph [ref=f7e87]: All checks across every instance, grouped by problem type. Fix once at the platform level and clear findings on every server that shares the same misconfiguration.
+          - generic [ref=f7e88]:
+            - generic [ref=f7e89]:
+              - generic [ref=f7e90]: Critical
+              - generic [ref=f7e91]: "15"
+              - generic [ref=f7e92]: data loss or outage risk
+            - generic [ref=f7e93]:
+              - generic [ref=f7e94]: Warnings
+              - generic [ref=f7e95]: "15"
+              - generic [ref=f7e96]: should fix soon
+            - generic [ref=f7e97]:
+              - generic [ref=f7e98]: Info
+              - generic [ref=f7e99]: "15"
+              - generic [ref=f7e100]: informational only
+            - generic [ref=f7e101]:
+              - generic [ref=f7e102]: Instances affected
+              - generic [ref=f7e103]: 7 of 7
+              - generic [ref=f7e104]: 0 clean
+            - generic [ref=f7e105]:
+              - generic [ref=f7e106]: Worst score
+              - generic [ref=f7e107]: "0"
+            - generic [ref=f7e108]:
+              - generic [ref=f7e109]: Last run
+              - generic [ref=f7e110]: 3m ago
+              - generic [ref=f7e111]: every 5 min
+          - generic [ref=f7e112]:
+            - generic [ref=f7e113]: Highest leverage
+            - paragraph [ref=f7e114]: RPO exposure high (3 instances) · Endpoint down (2 instances) · TCP connect failed (2 instances). Platform fixes — not a single-server patch.
+          - generic [ref=f7e115]:
+            - navigation "Severity filter" [ref=f7e116]:
+              - link "Actionable" [ref=f7e117] [cursor=pointer]:
+                - /url: /checks?view=actionable
+              - link "Critical only" [ref=f7e118] [cursor=pointer]:
+                - /url: /checks?view=critical
+              - link "All" [ref=f7e119] [cursor=pointer]:
+                - /url: /checks?view=all
+            - generic [ref=f7e120]: 18 checks · severity, then reach
+          - generic [ref=f7e122]:
+            - group [ref=f7e123]:
+              - generic "Critical RPO exposure high pack.rpo_exposure 3 instances platform-wide" [ref=f7e124] [cursor=pointer]:
+                - generic [ref=f7e125]: Critical
+                - generic [ref=f7e126]:
+                  - generic [ref=f7e127]: RPO exposure high
+                  - generic [ref=f7e128]: pack.rpo_exposure
+                - generic [ref=f7e129]:
+                  - generic [ref=f7e130]: 3 instances
+                  - generic [ref=f7e131]: platform-wide
+            - group [ref=f7e133]:
+              - generic "Critical Endpoint down endpoint.down 2 instances platform-wide" [ref=f7e134] [cursor=pointer]:
+                - generic [ref=f7e135]: Critical
+                - generic [ref=f7e136]:
+                  - generic [ref=f7e137]: Endpoint down
+                  - generic [ref=f7e138]: endpoint.down
+                - generic [ref=f7e139]:
+                  - generic [ref=f7e140]: 2 instances
+                  - generic [ref=f7e141]: platform-wide
+            - group [ref=f7e143]:
+              - generic "Critical TCP connect failed endpoint.tcp 2 instances platform-wide" [ref=f7e144] [cursor=pointer]:
+                - generic [ref=f7e145]: Critical
+                - generic [ref=f7e146]:
+                  - generic [ref=f7e147]: TCP connect failed
+                  - generic [ref=f7e148]: endpoint.tcp
+                - generic [ref=f7e149]:
+                  - generic [ref=f7e150]: 2 instances
+                  - generic [ref=f7e151]: platform-wide
+            - group [ref=f7e153]:
+              - generic "Critical Server configuration mssql_server_config 1 instance · 3 findings" [ref=f7e154] [cursor=pointer]:
+                - generic [ref=f7e155]: Critical
+                - generic [ref=f7e156]:
+                  - generic [ref=f7e157]: Server configuration
+                  - generic [ref=f7e158]: mssql_server_config
+                - generic [ref=f7e159]: 1 instance · 3 findings
+            - group [ref=f7e162]:
+              - generic "Critical Database options and backups mssql_databases 1 instance · 2 findings" [ref=f7e163] [cursor=pointer]:
+                - generic [ref=f7e164]: Critical
+                - generic [ref=f7e165]:
+                  - generic [ref=f7e166]: Database options and backups
+                  - generic [ref=f7e167]: mssql_databases
+                - generic [ref=f7e168]: 1 instance · 2 findings
+            - group [ref=f7e171]:
+              - generic "Critical Weekly backup coverage (FULL/DIFF/LOG) mssql_backup_week_coverage 1 instance" [ref=f7e172] [cursor=pointer]:
+                - generic [ref=f7e173]: Critical
+                - generic [ref=f7e174]:
+                  - generic [ref=f7e175]: Weekly backup coverage (FULL/DIFF/LOG)
+                  - generic [ref=f7e176]: mssql_backup_week_coverage
+                - generic [ref=f7e177]: 1 instance
+            - group [ref=f7e180]:
+              - generic "Critical Log backup chain failing mssql_log_backup_chain 1 instance" [ref=f7e181] [cursor=pointer]:
+                - generic [ref=f7e182]: Critical
+                - generic [ref=f7e183]:
+                  - generic [ref=f7e184]: Log backup chain failing
+                  - generic [ref=f7e185]: mssql_log_backup_chain
+                - generic [ref=f7e186]: 1 instance
+            - group [ref=f7e189]:
+              - generic "Critical Incoherent memory configuration mssql_memory_config 1 instance" [ref=f7e190] [cursor=pointer]:
+                - generic [ref=f7e191]: Critical
+                - generic [ref=f7e192]:
+                  - generic [ref=f7e193]: Incoherent memory configuration
+                  - generic [ref=f7e194]: mssql_memory_config
+                - generic [ref=f7e195]: 1 instance
+            - group [ref=f7e198]:
+              - generic "Critical Undo tablespace pressure oracle_undo_tablespace 1 instance" [ref=f7e199] [cursor=pointer]:
+                - generic [ref=f7e200]: Critical
+                - generic [ref=f7e201]:
+                  - generic [ref=f7e202]: Undo tablespace pressure
+                  - generic [ref=f7e203]: oracle_undo_tablespace
+                - generic [ref=f7e204]: 1 instance
+            - group [ref=f7e207]:
+              - generic "Critical Buffer cache hit low pack.cache_hit 1 instance" [ref=f7e208] [cursor=pointer]:
+                - generic [ref=f7e209]: Critical
+                - generic [ref=f7e210]:
+                  - generic [ref=f7e211]: Buffer cache hit low
+                  - generic [ref=f7e212]: pack.cache_hit
+                - generic [ref=f7e213]: 1 instance
+            - group [ref=f7e216]:
+              - generic "Warning Weak password hashing mariadb_weak_password_hash 1 instance · 6 findings" [ref=f7e217] [cursor=pointer]:
+                - generic [ref=f7e218]: Warning
+                - generic [ref=f7e219]:
+                  - generic [ref=f7e220]: Weak password hashing
+                  - generic [ref=f7e221]: mariadb_weak_password_hash
+                - generic [ref=f7e222]: 1 instance · 6 findings
+            - group [ref=f7e225]:
+              - generic "Warning Missing or weak timeouts mariadb_missing_timeouts 1 instance" [ref=f7e226] [cursor=pointer]:
+                - generic [ref=f7e227]: Warning
+                - generic [ref=f7e228]:
+                  - generic [ref=f7e229]: Missing or weak timeouts
+                  - generic [ref=f7e230]: mariadb_missing_timeouts
+                - generic [ref=f7e231]: 1 instance
+            - group [ref=f7e234]:
+              - generic "Warning Performance schema / statement consumers mariadb_perf_schema_state 1 instance" [ref=f7e235] [cursor=pointer]:
+                - generic [ref=f7e236]: Warning
+                - generic [ref=f7e237]:
+                  - generic [ref=f7e238]: Performance schema / statement consumers
+                  - generic [ref=f7e239]: mariadb_perf_schema_state
+                - generic [ref=f7e240]: 1 instance
+            - group [ref=f7e243]:
+              - generic "Warning Unsafe durability settings mariadb_unsafe_durability 1 instance" [ref=f7e244] [cursor=pointer]:
+                - generic [ref=f7e245]: Warning
+                - generic [ref=f7e246]:
+                  - generic [ref=f7e247]: Unsafe durability settings
+                  - generic [ref=f7e248]: mariadb_unsafe_durability
+                - generic [ref=f7e249]: 1 instance
+            - group [ref=f7e252]:
+              - generic "Warning Transaction log reuse blocked mssql_log_reuse_pressure 1 instance" [ref=f7e253] [cursor=pointer]:
+                - generic [ref=f7e254]: Warning
+                - generic [ref=f7e255]:
+                  - generic [ref=f7e256]: Transaction log reuse blocked
+                  - generic [ref=f7e257]: mssql_log_reuse_pressure
+                - generic [ref=f7e258]: 1 instance
+            - group [ref=f7e261]:
+              - generic "Warning Archive log gap oracle_archivelog_gap 1 instance" [ref=f7e262] [cursor=pointer]:
+                - generic [ref=f7e263]: Warning
+                - generic [ref=f7e264]:
+                  - generic [ref=f7e265]: Archive log gap
+                  - generic [ref=f7e266]: oracle_archivelog_gap
+                - generic [ref=f7e267]: 1 instance
+            - group [ref=f7e270]:
+              - generic "Warning Tablespace free space oracle_tablespace 1 instance" [ref=f7e271] [cursor=pointer]:
+                - generic [ref=f7e272]: Warning
+                - generic [ref=f7e273]:
+                  - generic [ref=f7e274]: Tablespace free space
+                  - generic [ref=f7e275]: oracle_tablespace
+                - generic [ref=f7e276]: 1 instance
+            - group [ref=f7e279]:
+              - generic "Warning Weak password profiles oracle_weak_password_policy 1 instance" [ref=f7e280] [cursor=pointer]:
+                - generic [ref=f7e281]: Warning
+                - generic [ref=f7e282]:
+                  - generic [ref=f7e283]: Weak password profiles
+                  - generic [ref=f7e284]: oracle_weak_password_policy
+                - generic [ref=f7e285]: 1 instance
+          - generic [ref=f7e288]:
+            - generic [ref=f7e289]:
+              - generic [ref=f7e290]: Health score by instance
+              - generic [ref=f7e291]: worst first
+            - table [ref=f7e293]:
+              - rowgroup [ref=f7e294]:
+                - row [ref=f7e295]:
+                  - columnheader "Instance" [ref=f7e296]
+                  - columnheader "Group" [ref=f7e297]
+                  - columnheader "Environment" [ref=f7e298]
+                  - columnheader "Score" [ref=f7e299]
+                  - columnheader "Crit." [ref=f7e300]
+                  - columnheader "Warn." [ref=f7e301]
+                  - columnheader "Info" [ref=f7e302]
+                  - columnheader "Last run" [ref=f7e303]
+              - rowgroup [ref=f7e304]:
+                - row [ref=f7e305]:
+                  - cell [ref=f7e306]:
+                    - link "mssql-lab" [ref=f7e307] [cursor=pointer]:
+                      - /url: /instances/6324
+                  - cell "—" [ref=f7e308]
+                  - cell "LAB" [ref=f7e309]
+                  - cell "0" [ref=f7e310]
+                  - cell "7" [ref=f7e311]
+                  - cell "3" [ref=f7e313]
+                  - cell "2" [ref=f7e315]
+                  - cell "3m ago" [ref=f7e316]
+                - row [ref=f7e317]:
+                  - cell [ref=f7e318]:
+                    - link "oracle-lab" [ref=f7e319] [cursor=pointer]:
+                      - /url: /instances/6338
+                  - cell "—" [ref=f7e320]
+                  - cell "LAB" [ref=f7e321]
+                  - cell "38" [ref=f7e322]
+                  - cell "2" [ref=f7e323]
+                  - cell "3" [ref=f7e325]
+                  - cell "7" [ref=f7e327]
+                  - cell "3m ago" [ref=f7e328]
+                - row [ref=f7e329]:
+                  - cell [ref=f7e330]:
+                    - link "maria-1" [ref=f7e331] [cursor=pointer]:
+                      - /url: /instances/6323
+                  - cell "—" [ref=f7e332]
+                  - cell "LAB" [ref=f7e333]
+                  - cell "48" [ref=f7e334]
+                  - cell "1" [ref=f7e335]
+                  - cell "9" [ref=f7e337]
+                  - cell "2" [ref=f7e339]
+                  - cell "4m ago" [ref=f7e340]
+                - row [ref=f7e341]:
+                  - cell [ref=f7e342]:
+                    - link "brain" [ref=f7e343] [cursor=pointer]:
+                      - /url: /instances/6311
+                  - cell "prod" [ref=f7e344]
+                  - cell "PROD" [ref=f7e345]
+                  - cell "79" [ref=f7e346]
+                  - cell "1" [ref=f7e347]
+                  - cell "—" [ref=f7e349]
+                  - cell "3" [ref=f7e350]
+                  - cell "3m ago" [ref=f7e351]
+                - row [ref=f7e352]:
+                  - cell [ref=f7e353]:
+                    - link "buho-console" [ref=f7e354] [cursor=pointer]:
+                      - /url: /instances/6204
+                  - cell "app" [ref=f7e355]
+                  - cell "LAB" [ref=f7e356]
+                  - cell "100" [ref=f7e357]
+                  - cell "—" [ref=f7e358]
+                  - cell "—" [ref=f7e359]
+                  - cell "—" [ref=f7e360]
+                  - cell "23s ago" [ref=f7e361]
+                - row [ref=f7e362]:
+                  - cell [ref=f7e363]:
+                    - link "httpbin-probe" [ref=f7e364] [cursor=pointer]:
+                      - /url: /instances/6243
+                  - cell "app" [ref=f7e365]
+                  - cell "LAB" [ref=f7e366]
+                  - cell "100" [ref=f7e367]
+                  - cell "—" [ref=f7e368]
+                  - cell "—" [ref=f7e369]
+                  - cell "—" [ref=f7e370]
+                  - cell "30s ago" [ref=f7e371]
+                - row [ref=f7e372]:
+                  - cell [ref=f7e373]:
+                    - link "orders-api" [ref=f7e374] [cursor=pointer]:
+                      - /url: /instances/6184
+                  - cell "—" [ref=f7e375]
+                  - cell "LAB" [ref=f7e376]
+                  - cell "100" [ref=f7e377]
+                  - cell "—" [ref=f7e378]
+                  - cell "—" [ref=f7e379]
+                  - cell "—" [ref=f7e380]
+                  - cell "14s ago" [ref=f7e381]
+  - alert [ref=f7e382]

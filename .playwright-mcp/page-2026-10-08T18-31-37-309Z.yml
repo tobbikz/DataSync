@@ -1,0 +1,411 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]: Console without authentication · set BUHO_AUTH_SECRET before exposing it
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e6]:
+        - generic [ref=e7]:
+          - button "Open menu" [ref=e8] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=e12] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=e16]:
+              - generic [ref=e17]: Búho
+              - generic [ref=e18]: v1.6.0
+          - navigation "Product space" [ref=e19]:
+            - link "Databases" [ref=e20] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=e21] [cursor=pointer]:
+              - /url: /observability/services
+        - button "Admin" [ref=e24] [cursor=pointer]
+      - navigation "Sections" [ref=e27]:
+        - link "Services" [ref=e28] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=e29] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=e30] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=e31] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=e32] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=e33] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=e34] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=e35] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=e36]:
+      - complementary [ref=e38]:
+        - generic [ref=e39]: Observability
+        - navigation "Observability navigation" [ref=e40]:
+          - link "Services" [ref=e41] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=e43] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=e45] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=e47] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=e49] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=e51] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=e53] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=e55] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=e57]:
+            - generic [ref=e58]: Security
+            - link "Dashboards" [ref=e59] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=e61] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=e63] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=e65] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=e67] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=e69] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=e71]: Ops
+          - link "App alerts" [ref=e72] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=e74] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=e76] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "RPO" [ref=e78] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=e80]: Views
+          - link "Service map" [ref=e81] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=e83] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=e85]: Services (probes)
+        - navigation [ref=e86]:
+          - link "orders-api 50" [ref=e87] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=e89]: orders-api
+            - generic [ref=e90]: "50"
+          - link "buho-console 100" [ref=e91] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=e93]: buho-console
+            - generic [ref=e94]: "100"
+          - link "httpbin-probe 100" [ref=e95] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=e97]: httpbin-probe
+            - generic [ref=e98]: "100"
+      - main [ref=e99]:
+        - generic [ref=e100]:
+          - generic [ref=e101]:
+            - generic [ref=e102]:
+              - paragraph [ref=e103]: Observability · Probes
+              - heading "Probes" [level=1] [ref=e104]
+              - paragraph [ref=e105]: HTTP black-box checks · not APM
+            - generic [ref=e106]:
+              - link "Add APM" [ref=e107] [cursor=pointer]:
+                - /url: /observability/apm/setup
+              - link "Services · PROBES" [ref=e108] [cursor=pointer]:
+                - /url: /observability/services?lens=probes
+          - generic [ref=e109]:
+            - generic [ref=e110]:
+              - button "Add probe" [ref=e111] [cursor=pointer]
+              - button "Live probes" [ref=e112] [cursor=pointer]
+            - generic [ref=e408]:
+              - generic [ref=e409]:
+                - generic [ref=e410]: Base URL
+                - textbox "Base URL" [ref=e411]:
+                  - /placeholder: http://127.0.0.1:3100
+                  - text: http://127.0.0.1:3100
+              - generic [ref=e412]:
+                - checkbox "Búho console path catalog (~30 routes)" [checked] [ref=e413]
+                - text: Búho console path catalog (~30 routes)
+              - generic [ref=e414]:
+                - generic [ref=e415]: Extra / custom paths (optional, one per line)
+                - textbox "Extra / custom paths (optional, one per line)" [ref=e416]:
+                  - /placeholder: "optional extras, one per line\ne.g. /api/health"
+              - button "Run analysis" [ref=e417] [cursor=pointer]
+              - generic [ref=e424]:
+                - generic [ref=e425]:
+                  - generic [ref=e426]: Save probe
+                  - generic [ref=e427]: continuous HTTP check · not OTLP
+                - generic [ref=e428]:
+                  - generic [ref=e429]:
+                    - generic [ref=e430]: Probe name *
+                    - textbox "Probe name *" [ref=e431]:
+                      - /placeholder: required · e.g. http-127-0-0-1-3100
+                  - paragraph [ref=e432]: Depends-on DB is inferred automatically (same host peers / existing deps).
+                  - generic [ref=e433]:
+                    - checkbox "Only save up paths (31/31)" [checked] [ref=e434]
+                    - text: Only save up paths (31/31)
+                  - button "Save & open" [disabled] [ref=e435]
+            - generic [ref=e113]:
+              - textbox "Filter results · e.g. status:up path:/api" [ref=e419]
+              - generic [ref=e115]:
+                - strong [ref=e116]: "31"
+                - text: hits · 31 up · 0 down · p95 1098 ms · 2911 ms wall
+            - generic [ref=e117]:
+              - generic [ref=e118]: Latency distribution (this run)
+              - application [ref=e438]:
+                - generic [ref=e462]:
+                  - generic [ref=e463]:
+                    - generic [ref=e464]: <100ms
+                    - generic [ref=e466]: 100-300
+                    - generic [ref=e468]: 300-800
+                    - generic [ref=e470]: 800-1.5s
+                    - generic [ref=e472]: ≥1.5s
+                  - generic [ref=e474]:
+                    - generic [ref=e475]: "0"
+                    - generic [ref=e477]: "4"
+                    - generic [ref=e479]: "8"
+                    - generic [ref=e481]: "16"
+            - generic [ref=e122]:
+              - complementary [ref=e123]:
+                - generic [ref=e124]: Fields
+                - generic [ref=e126]:
+                  - button "status:up" [ref=e127] [cursor=pointer]
+                  - button "status:down" [ref=e128] [cursor=pointer]
+                  - button "status:slow" [ref=e129] [cursor=pointer]
+                  - button "path:/api" [ref=e130] [cursor=pointer]
+                  - button "path:/admin" [ref=e131] [cursor=pointer]
+                  - button "clear" [ref=e132] [cursor=pointer]
+                  - generic [ref=e133]:
+                    - generic [ref=e134]: Depends on
+                    - generic [ref=e136]:
+                      - button "PostgreSQL datalake-local 127.0.0.1:5435 3" [ref=e137] [cursor=pointer]:
+                        - generic [ref=e142]:
+                          - generic [ref=e143]: PostgreSQL
+                          - generic [ref=e144]: datalake-local
+                          - generic [ref=e145]: 127.0.0.1:5435
+                        - generic [ref=e146]: "3"
+                      - generic [ref=e147]:
+                        - generic [ref=e148]: used by
+                        - generic [ref=e149]:
+                          - button "buho-console" [ref=e150] [cursor=pointer]
+                          - button "httpbin-probe" [ref=e157] [cursor=pointer]
+                          - button "orders-api" [ref=e164] [cursor=pointer]
+              - generic [ref=e171]:
+                - generic [ref=e172]:
+                  - generic [ref=e173]: Documents
+                  - generic [ref=e174]: Probe results · HTTP only
+                - generic [ref=e182]:
+                  - button "200 / 875 ms http://127.0.0.1:3100/ · ttfb 811" [ref=e483] [cursor=pointer]:
+                    - generic [ref=e485]:
+                      - generic [ref=e486]:
+                        - generic [ref=e487]: "200"
+                        - generic [ref=e488]: /
+                        - generic [ref=e489]: 875 ms
+                      - generic [ref=e490]: http://127.0.0.1:3100/ · ttfb 811
+                  - button "200 /checks 894 ms http://127.0.0.1:3100/checks · ttfb 807" [ref=e491] [cursor=pointer]:
+                    - generic [ref=e493]:
+                      - generic [ref=e494]:
+                        - generic [ref=e495]: "200"
+                        - generic [ref=e496]: /checks
+                        - generic [ref=e497]: 894 ms
+                      - generic [ref=e498]: http://127.0.0.1:3100/checks · ttfb 807
+                  - button "200 /alerts 887 ms http://127.0.0.1:3100/alerts · ttfb 859" [ref=e499] [cursor=pointer]:
+                    - generic [ref=e501]:
+                      - generic [ref=e502]:
+                        - generic [ref=e503]: "200"
+                        - generic [ref=e504]: /alerts
+                        - generic [ref=e505]: 887 ms
+                      - generic [ref=e506]: http://127.0.0.1:3100/alerts · ttfb 859
+                  - button "200 /events 888 ms http://127.0.0.1:3100/events · ttfb 809" [ref=e507] [cursor=pointer]:
+                    - generic [ref=e509]:
+                      - generic [ref=e510]:
+                        - generic [ref=e511]: "200"
+                        - generic [ref=e512]: /events
+                        - generic [ref=e513]: 888 ms
+                      - generic [ref=e514]: http://127.0.0.1:3100/events · ttfb 809
+                  - button "200 /flow 885 ms http://127.0.0.1:3100/flow · ttfb 861" [ref=e515] [cursor=pointer]:
+                    - generic [ref=e517]:
+                      - generic [ref=e518]:
+                        - generic [ref=e519]: "200"
+                        - generic [ref=e520]: /flow
+                        - generic [ref=e521]: 885 ms
+                      - generic [ref=e522]: http://127.0.0.1:3100/flow · ttfb 861
+                  - button "200 /report 897 ms http://127.0.0.1:3100/report · ttfb 857" [ref=e523] [cursor=pointer]:
+                    - generic [ref=e525]:
+                      - generic [ref=e526]:
+                        - generic [ref=e527]: "200"
+                        - generic [ref=e528]: /report
+                        - generic [ref=e529]: 897 ms
+                      - generic [ref=e530]: http://127.0.0.1:3100/report · ttfb 857
+                  - button "200 /estate 877 ms http://127.0.0.1:3100/estate · ttfb 850" [ref=e531] [cursor=pointer]:
+                    - generic [ref=e533]:
+                      - generic [ref=e534]:
+                        - generic [ref=e535]: "200"
+                        - generic [ref=e536]: /estate
+                        - generic [ref=e537]: 877 ms
+                      - generic [ref=e538]: http://127.0.0.1:3100/estate · ttfb 850
+                  - button "200 /estate/versions 877 ms http://127.0.0.1:3100/estate/versions · ttfb 851" [ref=e539] [cursor=pointer]:
+                    - generic [ref=e541]:
+                      - generic [ref=e542]:
+                        - generic [ref=e543]: "200"
+                        - generic [ref=e544]: /estate/versions
+                        - generic [ref=e545]: 877 ms
+                      - generic [ref=e546]: http://127.0.0.1:3100/estate/versions · ttfb 851
+                  - button "200 /estate/disk 506 ms http://127.0.0.1:3100/estate/disk · ttfb 398" [ref=e547] [cursor=pointer]:
+                    - generic [ref=e549]:
+                      - generic [ref=e550]:
+                        - generic [ref=e551]: "200"
+                        - generic [ref=e552]: /estate/disk
+                        - generic [ref=e553]: 506 ms
+                      - generic [ref=e554]: http://127.0.0.1:3100/estate/disk · ttfb 398
+                  - button "200 /estate/configuration 513 ms http://127.0.0.1:3100/estate/configuration · ttfb 395" [ref=e555] [cursor=pointer]:
+                    - generic [ref=e557]:
+                      - generic [ref=e558]:
+                        - generic [ref=e559]: "200"
+                        - generic [ref=e560]: /estate/configuration
+                        - generic [ref=e561]: 513 ms
+                      - generic [ref=e562]: http://127.0.0.1:3100/estate/configuration · ttfb 395
+                  - button "200 /estate/jobs 504 ms http://127.0.0.1:3100/estate/jobs · ttfb 396" [ref=e563] [cursor=pointer]:
+                    - generic [ref=e565]:
+                      - generic [ref=e566]:
+                        - generic [ref=e567]: "200"
+                        - generic [ref=e568]: /estate/jobs
+                        - generic [ref=e569]: 504 ms
+                      - generic [ref=e570]: http://127.0.0.1:3100/estate/jobs · ttfb 396
+                  - button "200 /estate/licensing 506 ms http://127.0.0.1:3100/estate/licensing · ttfb 462" [ref=e571] [cursor=pointer]:
+                    - generic [ref=e573]:
+                      - generic [ref=e574]:
+                        - generic [ref=e575]: "200"
+                        - generic [ref=e576]: /estate/licensing
+                        - generic [ref=e577]: 506 ms
+                      - generic [ref=e578]: http://127.0.0.1:3100/estate/licensing · ttfb 462
+                  - button "200 /estate/replication 506 ms http://127.0.0.1:3100/estate/replication · ttfb 478" [ref=e579] [cursor=pointer]:
+                    - generic [ref=e581]:
+                      - generic [ref=e582]:
+                        - generic [ref=e583]: "200"
+                        - generic [ref=e584]: /estate/replication
+                        - generic [ref=e585]: 506 ms
+                      - generic [ref=e586]: http://127.0.0.1:3100/estate/replication · ttfb 478
+                  - button "200 /cluster 952 ms http://127.0.0.1:3100/cluster · ttfb 665" [ref=e587] [cursor=pointer]:
+                    - generic [ref=e589]:
+                      - generic [ref=e590]:
+                        - generic [ref=e591]: "200"
+                        - generic [ref=e592]: /cluster
+                        - generic [ref=e593]: 952 ms
+                      - generic [ref=e594]: http://127.0.0.1:3100/cluster · ttfb 665
+                  - button "200 /cluster/ha 524 ms http://127.0.0.1:3100/cluster/ha · ttfb 478" [ref=e595] [cursor=pointer]:
+                    - generic [ref=e597]:
+                      - generic [ref=e598]:
+                        - generic [ref=e599]: "200"
+                        - generic [ref=e600]: /cluster/ha
+                        - generic [ref=e601]: 524 ms
+                      - generic [ref=e602]: http://127.0.0.1:3100/cluster/ha · ttfb 478
+                  - button "200 /cluster/growth 538 ms http://127.0.0.1:3100/cluster/growth · ttfb 482" [ref=e603] [cursor=pointer]:
+                    - generic [ref=e605]:
+                      - generic [ref=e606]:
+                        - generic [ref=e607]: "200"
+                        - generic [ref=e608]: /cluster/growth
+                        - generic [ref=e609]: 538 ms
+                      - generic [ref=e610]: http://127.0.0.1:3100/cluster/growth · ttfb 482
+                  - button "200 /security 1025 ms http://127.0.0.1:3100/security · ttfb 670" [ref=e611] [cursor=pointer]:
+                    - generic [ref=e613]:
+                      - generic [ref=e614]:
+                        - generic [ref=e615]: "200"
+                        - generic [ref=e616]: /security
+                        - generic [ref=e617]: 1025 ms
+                      - generic [ref=e618]: http://127.0.0.1:3100/security · ttfb 670
+                  - button "200 /security/accounts 1075 ms http://127.0.0.1:3100/security/accounts · ttfb 941" [ref=e619] [cursor=pointer]:
+                    - generic [ref=e621]:
+                      - generic [ref=e622]:
+                        - generic [ref=e623]: "200"
+                        - generic [ref=e624]: /security/accounts
+                        - generic [ref=e625]: 1075 ms
+                      - generic [ref=e626]: http://127.0.0.1:3100/security/accounts · ttfb 941
+                  - button "200 /security/coverage 1098 ms http://127.0.0.1:3100/security/coverage · ttfb 959" [ref=e627] [cursor=pointer]:
+                    - generic [ref=e629]:
+                      - generic [ref=e630]:
+                        - generic [ref=e631]: "200"
+                        - generic [ref=e632]: /security/coverage
+                        - generic [ref=e633]: 1098 ms
+                      - generic [ref=e634]: http://127.0.0.1:3100/security/coverage · ttfb 959
+                  - button "200 /endpoints 1029 ms http://127.0.0.1:3100/endpoints · ttfb 938" [ref=e635] [cursor=pointer]:
+                    - generic [ref=e637]:
+                      - generic [ref=e638]:
+                        - generic [ref=e639]: "200"
+                        - generic [ref=e640]: /endpoints
+                        - generic [ref=e641]: 1029 ms
+                      - generic [ref=e642]: http://127.0.0.1:3100/endpoints · ttfb 938
+                  - button "200 /traces 1508 ms http://127.0.0.1:3100/traces · ttfb 1429" [ref=e643] [cursor=pointer]:
+                    - generic [ref=e645]:
+                      - generic [ref=e646]:
+                        - generic [ref=e647]: "200"
+                        - generic [ref=e648]: /traces
+                        - generic [ref=e649]: 1508 ms
+                      - generic [ref=e650]: http://127.0.0.1:3100/traces · ttfb 1429
+                  - button "200 /admin/instances 585 ms http://127.0.0.1:3100/admin/instances · ttfb 415" [ref=e651] [cursor=pointer]:
+                    - generic [ref=e653]:
+                      - generic [ref=e654]:
+                        - generic [ref=e655]: "200"
+                        - generic [ref=e656]: /admin/instances
+                        - generic [ref=e657]: 585 ms
+                      - generic [ref=e658]: http://127.0.0.1:3100/admin/instances · ttfb 415
+                  - button "200 /admin/alerts 895 ms http://127.0.0.1:3100/admin/alerts · ttfb 436" [ref=e659] [cursor=pointer]:
+                    - generic [ref=e661]:
+                      - generic [ref=e662]:
+                        - generic [ref=e663]: "200"
+                        - generic [ref=e664]: /admin/alerts
+                        - generic [ref=e665]: 895 ms
+                      - generic [ref=e666]: http://127.0.0.1:3100/admin/alerts · ttfb 436
+                  - button "200 /admin/discovery 589 ms http://127.0.0.1:3100/admin/discovery · ttfb 495" [ref=e667] [cursor=pointer]:
+                    - generic [ref=e669]:
+                      - generic [ref=e670]:
+                        - generic [ref=e671]: "200"
+                        - generic [ref=e672]: /admin/discovery
+                        - generic [ref=e673]: 589 ms
+                      - generic [ref=e674]: http://127.0.0.1:3100/admin/discovery · ttfb 495
+                  - button "200 /admin/users 763 ms http://127.0.0.1:3100/admin/users · ttfb 428" [ref=e675] [cursor=pointer]:
+                    - generic [ref=e677]:
+                      - generic [ref=e678]:
+                        - generic [ref=e679]: "200"
+                        - generic [ref=e680]: /admin/users
+                        - generic [ref=e681]: 763 ms
+                      - generic [ref=e682]: http://127.0.0.1:3100/admin/users · ttfb 428
+                  - button "200 /admin/retention 578 ms http://127.0.0.1:3100/admin/retention · ttfb 565" [ref=e683] [cursor=pointer]:
+                    - generic [ref=e685]:
+                      - generic [ref=e686]:
+                        - generic [ref=e687]: "200"
+                        - generic [ref=e688]: /admin/retention
+                        - generic [ref=e689]: 578 ms
+                      - generic [ref=e690]: http://127.0.0.1:3100/admin/retention · ttfb 565
+                  - button "200 /admin/audit 505 ms http://127.0.0.1:3100/admin/audit · ttfb 483" [ref=e691] [cursor=pointer]:
+                    - generic [ref=e693]:
+                      - generic [ref=e694]:
+                        - generic [ref=e695]: "200"
+                        - generic [ref=e696]: /admin/audit
+                        - generic [ref=e697]: 505 ms
+                      - generic [ref=e698]: http://127.0.0.1:3100/admin/audit · ttfb 483
+                  - button "200 /get-started 489 ms http://127.0.0.1:3100/get-started · ttfb 480" [ref=e699] [cursor=pointer]:
+                    - generic [ref=e701]:
+                      - generic [ref=e702]:
+                        - generic [ref=e703]: "200"
+                        - generic [ref=e704]: /get-started
+                        - generic [ref=e705]: 489 ms
+                      - generic [ref=e706]: http://127.0.0.1:3100/get-started · ttfb 480
+                  - button "200 /login 479 ms http://127.0.0.1:3100/login · ttfb 467" [ref=e707] [cursor=pointer]:
+                    - generic [ref=e709]:
+                      - generic [ref=e710]:
+                        - generic [ref=e711]: "200"
+                        - generic [ref=e712]: /login
+                        - generic [ref=e713]: 479 ms
+                      - generic [ref=e714]: http://127.0.0.1:3100/login · ttfb 467
+                  - button "200 /api/admin/get-started-status 422 ms http://127.0.0.1:3100/api/admin/get-started-status · ttfb 422" [ref=e715] [cursor=pointer]:
+                    - generic [ref=e717]:
+                      - generic [ref=e718]:
+                        - generic [ref=e719]: "200"
+                        - generic [ref=e720]: /api/admin/get-started-status
+                        - generic [ref=e721]: 422 ms
+                      - generic [ref=e722]: http://127.0.0.1:3100/api/admin/get-started-status · ttfb 422
+                  - button "200 /api/flow-live 416 ms http://127.0.0.1:3100/api/flow-live · ttfb 416" [ref=e723] [cursor=pointer]:
+                    - generic [ref=e725]:
+                      - generic [ref=e726]:
+                        - generic [ref=e727]: "200"
+                        - generic [ref=e728]: /api/flow-live
+                        - generic [ref=e729]: 416 ms
+                      - generic [ref=e730]: http://127.0.0.1:3100/api/flow-live · ttfb 416
+  - button "Open Next.js Dev Tools" [ref=e340] [cursor=pointer]
+  - alert [ref=e406]
+  - generic [aria-hidden] [ref=e407]: "12"

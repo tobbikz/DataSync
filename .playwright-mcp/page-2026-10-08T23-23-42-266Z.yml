@@ -1,0 +1,131 @@
+- generic [active] [ref=f163e1]:
+  - generic [ref=f163e2]:
+    - banner [ref=f163e3]:
+      - generic [ref=f163e5]:
+        - generic [ref=f163e6]:
+          - button "Open menu" [ref=f163e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f163e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f163e15]:
+              - generic [ref=f163e16]: Búho
+              - generic [ref=f163e17]: v1.6.0
+          - navigation "Product space" [ref=f163e18]:
+            - link "Databases" [ref=f163e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f163e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f163e21]:
+          - button "Admin" [ref=f163e23] [cursor=pointer]
+          - generic [ref=f163e26]:
+            - generic [aria-hidden] [ref=f163e28]: T
+            - button "Sign out" [ref=f163e30] [cursor=pointer]
+      - navigation "Sections" [ref=f163e31]:
+        - link "Add database" [ref=f163e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f163e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f163e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f163e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f163e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f163e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f163e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f163e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f163e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f163e41]:
+      - complementary [ref=f163e43]:
+        - generic [ref=f163e44]: Instances
+        - navigation [ref=f163e45]:
+          - generic [ref=f163e46]:
+            - generic [ref=f163e47]: prod
+            - link "brain 98" [ref=f163e48] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f163e50]: brain
+              - generic [ref=f163e51]: "98"
+      - button "Close navigation"
+      - main [ref=f163e52]:
+        - generic [ref=f163e53]:
+          - generic [ref=f163e54]: Fleet
+          - generic [ref=f163e57]:
+            - button "Pause auto-refresh" [ref=f163e58] [cursor=pointer]
+            - button "Refresh now" [ref=f163e62] [cursor=pointer]
+        - generic [ref=f163e66]:
+          - generic [ref=f163e67]:
+            - generic [ref=f163e68]:
+              - heading "Fleet overview" [level=1] [ref=f163e69]
+              - paragraph [ref=f163e70]: 1 monitored instance · store read at 17:23:41
+            - generic [ref=f163e71]:
+              - link "Add database" [ref=f163e72] [cursor=pointer]:
+                - /url: /admin/instances
+              - generic [ref=f163e73]:
+                - text: Group by
+                - combobox "Group by" [ref=f163e74]:
+                  - option "Grupo" [selected]
+                  - option "Environment"
+                  - option "Engine"
+                  - option "Host"
+                  - option "No grouping"
+          - generic [ref=f163e75]:
+            - generic [ref=f163e76]:
+              - generic [ref=f163e77]: Instances
+              - generic [ref=f163e78]: "1"
+              - generic [ref=f163e79]: all reporting
+            - generic [ref=f163e80]:
+              - generic [ref=f163e81]: With critical
+              - generic [ref=f163e82]: "0"
+              - generic [ref=f163e83]: nothing to handle now
+            - generic [ref=f163e84]:
+              - generic [ref=f163e85]: Open warnings
+              - generic [ref=f163e86]: "0"
+            - generic [ref=f163e87]:
+              - generic [ref=f163e88]: Worst score
+              - generic [ref=f163e89]: 98/100
+            - generic [ref=f163e90]:
+              - generic [ref=f163e91]: Wait time
+              - generic [ref=f163e92]: 0s
+              - generic [ref=f163e93]: no active lock waits
+          - group "Card density" [ref=f163e95]:
+            - generic [ref=f163e96]: Cards
+            - button "Compact" [ref=f163e97] [cursor=pointer]
+            - button "Medium" [pressed] [ref=f163e98] [cursor=pointer]
+            - button "Comfortable" [ref=f163e99] [cursor=pointer]
+          - generic [ref=f163e101]:
+            - generic [ref=f163e102]:
+              - link "prod" [ref=f163e103] [cursor=pointer]:
+                - /url: /?agrupar=grupo&filtro=grupo%3Aprod
+              - generic [ref=f163e104]: 1 instance
+            - article [ref=f163e106]:
+              - link "brain 98 /100 PROD · PostgreSQL 24% CPU 57% MEM 38.7/s TPT 2% CON 0s WAIT —" [ref=f163e107] [cursor=pointer]:
+                - /url: /instances/6311
+                - generic [ref=f163e109]:
+                  - generic [ref=f163e110]:
+                    - generic [ref=f163e112]: brain
+                    - generic [ref=f163e114]:
+                      - text: "98"
+                      - generic [ref=f163e115]: /100
+                  - generic [ref=f163e116]:
+                    - generic [ref=f163e117]: PROD
+                    - generic [ref=f163e118]: ·
+                    - generic [ref=f163e119]: PostgreSQL
+                - generic [ref=f163e120]:
+                  - generic "CPU" [ref=f163e121]: 24%
+                  - generic "Memory" [ref=f163e124]:
+                    - generic [ref=f163e125]: 57%
+                    - generic [ref=f163e126]: MEM
+                  - generic "Commits per second" [ref=f163e127]:
+                    - generic [ref=f163e128]: 38.7/s
+                    - generic [ref=f163e129]: TPT
+                  - generic "Connections" [ref=f163e130]:
+                    - generic [ref=f163e131]: 2%
+                    - generic [ref=f163e132]: CON
+                  - generic "Max lock wait" [ref=f163e133]:
+                    - generic [ref=f163e134]: 0s
+                    - generic [ref=f163e135]: WAIT
+                - generic [ref=f163e136]: —
+  - button "Open Next.js Dev Tools" [ref=f163e143] [cursor=pointer]

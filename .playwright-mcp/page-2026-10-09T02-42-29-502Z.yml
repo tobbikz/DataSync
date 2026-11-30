@@ -1,0 +1,127 @@
+- generic [active] [ref=f113e1]:
+  - generic [ref=f113e2]:
+    - banner [ref=f113e3]:
+      - generic [ref=f113e5]:
+        - generic [ref=f113e6]:
+          - link "Búho v1.6.0" [ref=f113e7] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f113e11]:
+              - generic [ref=f113e12]: Búho
+              - generic [ref=f113e13]: v1.6.0
+          - navigation "Product space" [ref=f113e14]:
+            - link "Databases" [ref=f113e15] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f113e16] [cursor=pointer]:
+              - /url: /observability/services
+          - navigation "Main navigation" [ref=f113e17]:
+            - generic [ref=f113e18]:
+              - link "Services" [ref=f113e19] [cursor=pointer]:
+                - /url: /observability/services
+              - link "Traces" [ref=f113e20] [cursor=pointer]:
+                - /url: /observability/apm/traces
+              - link "Add APM" [ref=f113e21] [cursor=pointer]:
+                - /url: /observability/apm/setup
+              - link "Probes" [ref=f113e22] [cursor=pointer]:
+                - /url: /observability/synthetics
+              - link "TLS" [ref=f113e23] [cursor=pointer]:
+                - /url: /observability/synthetics/tls
+              - link "Dependencies" [ref=f113e24] [cursor=pointer]:
+                - /url: /observability/apm/dependencies
+              - link "Metrics" [ref=f113e25] [cursor=pointer]:
+                - /url: /observability/metrics
+              - link "Logs" [ref=f113e26] [cursor=pointer]:
+                - /url: /observability/logs
+            - generic [ref=f113e27]:
+              - button "Security" [ref=f113e29] [cursor=pointer]
+              - button "Ops" [ref=f113e33] [cursor=pointer]
+              - button "Views" [ref=f113e37] [cursor=pointer]
+              - button "Fleet" [ref=f113e41] [cursor=pointer]
+        - generic [ref=f113e44]:
+          - button "Admin" [ref=f113e46] [cursor=pointer]
+          - generic [ref=f113e49]:
+            - generic [ref=f113e50]:
+              - generic [aria-hidden] [ref=f113e51]: T
+              - generic [ref=f113e52]:
+                - generic [ref=f113e53]: tomy
+                - generic [ref=f113e54]: admin
+            - button "Sign out" [ref=f113e56] [cursor=pointer]
+    - main [ref=f113e58]:
+      - generic [ref=f113e59]:
+        - generic [ref=f113e60]:
+          - generic [ref=f113e61]:
+            - paragraph [ref=f113e62]: Observability · APM
+            - heading "Add APM" [level=1] [ref=f113e63]
+            - paragraph [ref=f113e64]: 100% no-code · IP:port · remote = SSH once · SDK optional
+          - generic [ref=f113e65]:
+            - link "Traces" [ref=f113e66] [cursor=pointer]:
+              - /url: /observability/apm/traces
+            - link "Add probe" [ref=f113e67] [cursor=pointer]:
+              - /url: /observability/synthetics
+        - generic [ref=f113e68]:
+          - generic [ref=f113e69]:
+            - generic [ref=f113e70]:
+              - generic [ref=f113e71]: OTLP ingest
+              - generic [ref=f113e72]: Ready
+              - generic [ref=f113e73]: otlp/http+json
+            - generic [ref=f113e74]:
+              - generic [ref=f113e75]: Services with traces
+              - generic [ref=f113e76]: "2"
+              - generic [ref=f113e77]: OTLP · last hour
+            - generic [ref=f113e78]:
+              - generic [ref=f113e79]: Need APM
+              - generic [ref=f113e80]: "0"
+              - generic [ref=f113e81]: probe only · no binding
+            - generic [ref=f113e82]:
+              - generic [ref=f113e83]: Check
+              - button "Re-check" [ref=f113e85] [cursor=pointer]
+              - generic [ref=f113e86]: GET /api/otlp/v1/traces
+          - generic [ref=f113e87]:
+            - generic [ref=f113e88]:
+              - generic [ref=f113e89]: Zero-code
+              - generic [ref=f113e90]: no SDK · eBPF on the app host
+            - generic [ref=f113e91]:
+              - generic [ref=f113e92]:
+                - generic [ref=f113e93]:
+                  - generic [ref=f113e94]: Host · IP:port
+                  - textbox "Host · IP:port" [ref=f113e95]:
+                    - /placeholder: 192.168.1.10:8080
+                    - text: 127.0.0.1:8080
+                - generic [ref=f113e96]:
+                  - generic [ref=f113e97]: Service name
+                  - textbox "Service name" [ref=f113e98]:
+                    - /placeholder: app
+                - button "Enable APM" [ref=f113e99] [cursor=pointer]
+              - generic [ref=f113e100]:
+                - generic [ref=f113e101]: agent off
+                - generic [ref=f113e102]: OTLP → http://192.168.100.132:4318
+              - generic [ref=f113e103]:
+                - link "Open Traces" [ref=f113e104] [cursor=pointer]:
+                  - /url: /observability/apm/traces
+                - button "Refresh" [ref=f113e105] [cursor=pointer]
+          - generic [ref=f113e106]:
+            - generic [ref=f113e107]:
+              - generic [ref=f113e108]: APM on
+              - generic [ref=f113e109]: saved · zero-code binding
+            - generic [ref=f113e110]:
+              - generic [ref=f113e113]:
+                - generic [ref=f113e114]:
+                  - generic [ref=f113e115]: buho-console
+                  - generic [ref=f113e116]: APM on
+                  - generic [ref=f113e117]: 127.0.0.1:3100
+                - link "Open Traces" [ref=f113e119] [cursor=pointer]:
+                  - /url: /observability/apm/traces?service=buho-console
+              - generic [ref=f113e122]:
+                - generic [ref=f113e123]:
+                  - generic [ref=f113e124]: orders-api
+                  - generic [ref=f113e125]: APM on
+                  - generic [ref=f113e126]: orders.lab:18083
+                - link "Open Traces" [ref=f113e128] [cursor=pointer]:
+                  - /url: /observability/apm/traces?service=orders-api
+          - group [ref=f113e129]:
+            - generic "SDK / env (optional)" [ref=f113e130] [cursor=pointer]
+          - generic [ref=f113e131]:
+            - generic [ref=f113e132]:
+              - generic [ref=f113e133]: Need APM
+              - generic [ref=f113e134]: have a probe · missing binding
+            - generic [ref=f113e135]: No probe-only services waiting for APM.
+  - alert [ref=f113e137]

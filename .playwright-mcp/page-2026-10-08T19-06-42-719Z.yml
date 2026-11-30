@@ -1,0 +1,161 @@
+- generic [active] [ref=f8e1]:
+  - generic [ref=f8e2]: Console without authentication · set BUHO_AUTH_SECRET before exposing it
+  - generic [ref=f8e3]:
+    - banner [ref=f8e4]:
+      - generic [ref=f8e6]:
+        - generic [ref=f8e7]:
+          - button "Open menu" [ref=f8e8] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f8e12] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f8e16]:
+              - generic [ref=f8e17]: Búho
+              - generic [ref=f8e18]: v1.6.0
+          - navigation "Product space" [ref=f8e19]:
+            - link "Databases" [ref=f8e20] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f8e21] [cursor=pointer]:
+              - /url: /observability/services
+        - button "Admin" [ref=f8e24] [cursor=pointer]
+      - navigation "Sections" [ref=f8e27]:
+        - link "Services" [ref=f8e28] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f8e29] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f8e30] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f8e31] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f8e32] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f8e33] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=f8e34] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=f8e35] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f8e36]:
+      - complementary [ref=f8e38]:
+        - generic [ref=f8e39]: Observability
+        - navigation "Observability navigation" [ref=f8e40]:
+          - link "Services" [ref=f8e41] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f8e43] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f8e45] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f8e47] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f8e49] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f8e51] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=f8e53] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=f8e55] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f8e57]:
+            - generic [ref=f8e58]: Security
+            - link "Dashboards" [ref=f8e59] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=f8e61] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=f8e63] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=f8e65] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=f8e67] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=f8e69] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=f8e71]: Ops
+          - link "App alerts" [ref=f8e72] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f8e74] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f8e76] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "RPO" [ref=f8e78] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f8e80]: Views
+          - link "Service map" [ref=f8e81] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=f8e83] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f8e85]: Services (probes)
+        - navigation [ref=f8e86]:
+          - link "orders-api 50" [ref=f8e87] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f8e89]: orders-api
+            - generic [ref=f8e90]: "50"
+          - link "buho-console 100" [ref=f8e91] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f8e93]: buho-console
+            - generic [ref=f8e94]: "100"
+          - link "httpbin-probe 100" [ref=f8e95] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=f8e97]: httpbin-probe
+            - generic [ref=f8e98]: "100"
+      - main [ref=f8e99]:
+        - generic [ref=f8e100]:
+          - generic [ref=f8e101]:
+            - generic [ref=f8e102]:
+              - paragraph [ref=f8e103]: Observability · Probes
+              - heading "TLS Certificates" [level=1] [ref=f8e104]
+              - paragraph [ref=f8e105]: Days left on certificates from HTTP probes (endpoint_tls_days_left)
+            - link "Add probe" [ref=f8e107] [cursor=pointer]:
+              - /url: /observability/synthetics
+          - generic [ref=f8e108]:
+            - generic [ref=f8e109]:
+              - generic [ref=f8e110]: Certificates
+              - generic [ref=f8e111]: "3"
+              - generic [ref=f8e112]: from HTTP probes
+            - generic [ref=f8e113]:
+              - generic [ref=f8e114]: Critical
+              - generic [ref=f8e115]: "0"
+              - generic [ref=f8e116]: < 7 days
+            - generic [ref=f8e117]:
+              - generic [ref=f8e118]: Warning
+              - generic [ref=f8e119]: "0"
+              - generic [ref=f8e120]: < 30 days
+            - generic [ref=f8e121]:
+              - generic [ref=f8e122]: Unknown
+              - generic [ref=f8e123]: "2"
+              - generic [ref=f8e124]: no TLS sample
+          - generic [ref=f8e125]:
+            - generic [ref=f8e126]:
+              - generic [ref=f8e127]: Certificate inventory
+              - generic [ref=f8e128]: 3 shown
+            - table [ref=f8e130]:
+              - rowgroup [ref=f8e131]:
+                - row [ref=f8e132]:
+                  - columnheader "Status" [ref=f8e133]
+                  - columnheader "Monitor" [ref=f8e134]
+                  - columnheader "Target" [ref=f8e135]
+                  - columnheader "Days left" [ref=f8e136]
+                  - columnheader "Seen" [ref=f8e137]
+              - rowgroup [ref=f8e138]:
+                - row [ref=f8e139]:
+                  - cell "ok" [ref=f8e140]
+                  - cell [ref=f8e142]:
+                    - link "httpbin-probe" [ref=f8e143] [cursor=pointer]:
+                      - /url: /observability/services/httpbin-probe?tab=uptime
+                  - cell "httpbin.org:443" [ref=f8e144]
+                  - cell "86" [ref=f8e145]
+                  - cell "14s ago" [ref=f8e146]
+                - row [ref=f8e147]:
+                  - cell "unknown" [ref=f8e148]
+                  - cell [ref=f8e150]:
+                    - link "orders-api" [ref=f8e151] [cursor=pointer]:
+                      - /url: /observability/services/orders-api?tab=uptime
+                  - cell "orders.lab:80" [ref=f8e152]
+                  - cell "—" [ref=f8e153]
+                  - cell "6s ago" [ref=f8e154]
+                - row [ref=f8e155]:
+                  - cell "unknown" [ref=f8e156]
+                  - cell [ref=f8e158]:
+                    - link "buho-console" [ref=f8e159] [cursor=pointer]:
+                      - /url: /observability/services/buho-console?tab=uptime
+                  - cell "127.0.0.1:3100" [ref=f8e160]
+                  - cell "—" [ref=f8e161]
+                  - cell "9s ago" [ref=f8e162]
+  - button "Open Next.js Dev Tools" [ref=f8e168] [cursor=pointer]

@@ -1,0 +1,111 @@
+- generic [active] [ref=f32e1]:
+  - button "Open Next.js Dev Tools" [ref=f32e7] [cursor=pointer]
+  - generic [ref=f32e11]: Console without authentication · set BUHO_AUTH_SECRET before exposing it
+  - generic [ref=f32e12]:
+    - banner [ref=f32e13]:
+      - generic [ref=f32e15]:
+        - generic [ref=f32e16]:
+          - button "Open menu" [ref=f32e17] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f32e21] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f32e25]:
+              - generic [ref=f32e26]: Búho
+              - generic [ref=f32e27]: v1.6.0
+          - navigation "Product space" [ref=f32e28]:
+            - link "Databases" [ref=f32e29] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f32e30] [cursor=pointer]:
+              - /url: /observability/services
+        - button "Admin" [ref=f32e33] [cursor=pointer]
+      - navigation "Sections" [ref=f32e36]:
+        - link "Services" [ref=f32e37] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f32e38] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f32e39] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f32e40] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f32e41] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f32e42] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=f32e43] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=f32e44] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f32e45]:
+      - complementary [ref=f32e47]:
+        - generic [ref=f32e48]: Observability
+        - navigation "Observability navigation" [ref=f32e49]:
+          - link "Services" [ref=f32e50] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f32e52] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f32e54] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f32e56] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f32e58] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f32e60] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=f32e62] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=f32e64] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f32e66]:
+            - generic [ref=f32e67]: Security
+            - link "Dashboards" [ref=f32e68] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=f32e70] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=f32e72] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=f32e74] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=f32e76] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=f32e78] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=f32e80]: Ops
+          - link "App alerts" [ref=f32e81] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f32e83] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f32e85] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "RPO" [ref=f32e87] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f32e89]: Views
+          - link "Service map" [ref=f32e90] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=f32e92] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f32e94]: Services (probes)
+        - navigation [ref=f32e95]:
+          - link "orders-api 50" [ref=f32e96] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f32e98]: orders-api
+            - generic [ref=f32e99]: "50"
+          - link "Buho 99" [ref=f32e100] [cursor=pointer]:
+            - /url: /observability/services/Buho?tab=uptime
+            - generic [ref=f32e102]: Buho
+            - generic [ref=f32e103]: "99"
+          - link "buho-console 100" [ref=f32e104] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f32e106]: buho-console
+            - generic [ref=f32e107]: "100"
+          - link "httpbin-probe 100" [ref=f32e108] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=f32e110]: httpbin-probe
+            - generic [ref=f32e111]: "100"
+      - main [ref=f32e112]:
+        - generic [ref=f32e114]:
+          - generic [ref=f32e115]: No encontrado
+          - generic [ref=f32e117]:
+            - text: Esa instancia no existe en el store.
+            - link "Volver al resumen de flota" [ref=f32e118] [cursor=pointer]:
+              - /url: /
+            - text: .
+  - alert [ref=f32e119]

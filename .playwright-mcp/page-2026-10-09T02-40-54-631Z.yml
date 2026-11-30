@@ -1,0 +1,115 @@
+- generic [active] [ref=f111e1]:
+  - generic [ref=f111e2]:
+    - banner [ref=f111e3]:
+      - generic [ref=f111e5]:
+        - generic [ref=f111e6]:
+          - link "Búho v1.6.0" [ref=f111e7] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f111e11]:
+              - generic [ref=f111e12]: Búho
+              - generic [ref=f111e13]: v1.6.0
+          - navigation "Product space" [ref=f111e14]:
+            - link "Databases" [ref=f111e15] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f111e16] [cursor=pointer]:
+              - /url: /observability/services
+          - navigation "Main navigation" [ref=f111e17]:
+            - generic [ref=f111e18]:
+              - link "Services" [ref=f111e19] [cursor=pointer]:
+                - /url: /observability/services
+              - link "Traces" [ref=f111e20] [cursor=pointer]:
+                - /url: /observability/apm/traces
+              - link "Add APM" [ref=f111e21] [cursor=pointer]:
+                - /url: /observability/apm/setup
+              - link "Probes" [ref=f111e22] [cursor=pointer]:
+                - /url: /observability/synthetics
+              - link "TLS" [ref=f111e23] [cursor=pointer]:
+                - /url: /observability/synthetics/tls
+              - link "Dependencies" [ref=f111e24] [cursor=pointer]:
+                - /url: /observability/apm/dependencies
+              - link "Metrics" [ref=f111e25] [cursor=pointer]:
+                - /url: /observability/metrics
+              - link "Logs" [ref=f111e26] [cursor=pointer]:
+                - /url: /observability/logs
+            - generic [ref=f111e27]:
+              - button "Security" [ref=f111e29] [cursor=pointer]
+              - button "Ops" [ref=f111e33] [cursor=pointer]
+              - button "Views" [ref=f111e37] [cursor=pointer]
+              - button "Fleet" [ref=f111e41] [cursor=pointer]
+        - generic [ref=f111e44]:
+          - button "Admin" [ref=f111e46] [cursor=pointer]
+          - generic [ref=f111e49]:
+            - generic [ref=f111e50]:
+              - generic [aria-hidden] [ref=f111e51]: T
+              - generic [ref=f111e52]:
+                - generic [ref=f111e53]: tomy
+                - generic [ref=f111e54]: admin
+            - button "Sign out" [ref=f111e56] [cursor=pointer]
+    - main [ref=f111e58]:
+      - generic [ref=f111e59]:
+        - generic [ref=f111e60]:
+          - generic [ref=f111e61]:
+            - paragraph [ref=f111e62]: Observability · TLS
+            - heading "TLS" [level=1] [ref=f111e63]
+            - paragraph [ref=f111e64]: Certificate expiry from HTTPS probes · not APM
+          - generic [ref=f111e65]:
+            - link "Live probes" [ref=f111e66] [cursor=pointer]:
+              - /url: /observability/synthetics
+            - link "Add HTTPS probe" [ref=f111e67] [cursor=pointer]:
+              - /url: /observability/synthetics
+        - generic [ref=f111e68]:
+          - generic [ref=f111e69]:
+            - generic [ref=f111e70]: With cert
+            - generic [ref=f111e71]: "1"
+            - generic [ref=f111e72]: HTTPS probes with sample
+          - generic [ref=f111e73]:
+            - generic [ref=f111e74]: Critical
+            - generic [ref=f111e75]: "0"
+            - generic [ref=f111e76]: < 7 days
+          - generic [ref=f111e77]:
+            - generic [ref=f111e78]: Expiring
+            - generic [ref=f111e79]: "0"
+            - generic [ref=f111e80]: < 30 days
+          - generic [ref=f111e81]:
+            - generic [ref=f111e82]: No TLS
+            - generic [ref=f111e83]: "2"
+            - generic [ref=f111e84]: HTTP-only probes
+        - generic [ref=f111e85]:
+          - generic [ref=f111e86]:
+            - generic [ref=f111e87]: Certificate inventory
+            - generic [ref=f111e88]: 1 shown · HTTPS probes only get days-left samples
+          - generic [ref=f111e89]:
+            - generic [ref=f111e90]:
+              - textbox "Filter certificates" [ref=f111e91]:
+                - /placeholder: Filter · e.g. httpbin · critical · :443
+              - generic [ref=f111e92]:
+                - strong [ref=f111e93]: "1"
+                - text: hits · 0 critical · 0 expiring · 1 valid
+            - generic [ref=f111e94]:
+              - button "With cert (1)" [ref=f111e95] [cursor=pointer]
+              - button "Critical (0)" [ref=f111e96] [cursor=pointer]
+              - button "Expiring (0)" [ref=f111e97] [cursor=pointer]
+              - button "Valid (1)" [ref=f111e98] [cursor=pointer]
+              - button "No TLS (2)" [ref=f111e99] [cursor=pointer]
+              - button "All (3)" [ref=f111e100] [cursor=pointer]
+            - table [ref=f111e102]:
+              - rowgroup [ref=f111e103]:
+                - row [ref=f111e104]:
+                  - columnheader "Status" [ref=f111e105]
+                  - columnheader "Monitor" [ref=f111e106]
+                  - columnheader "Target" [ref=f111e107]
+                  - columnheader "Days left" [ref=f111e108]
+                  - columnheader "Seen" [ref=f111e109]
+              - rowgroup [ref=f111e110]:
+                - row [ref=f111e111]:
+                  - cell "Valid" [ref=f111e112]
+                  - cell [ref=f111e114]:
+                    - link "httpbin-probe" [ref=f111e115] [cursor=pointer]:
+                      - /url: /observability/services/httpbin-probe?tab=uptime
+                  - cell "https://httpbin.org:443" [ref=f111e116]:
+                    - generic [ref=f111e117]: https://
+                    - text: httpbin.org:443
+                  - cell "85" [ref=f111e118]
+                  - cell "48m ago" [ref=f111e119]
+        - paragraph [ref=f111e120]: TLS = black-box cert days-left from the same collector that runs Probes. Valid ≥ 30d · Expiring < 30d · Critical < 7d. · 1 valid right now.
+  - alert [ref=f111e121]

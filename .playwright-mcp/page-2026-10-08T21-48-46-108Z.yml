@@ -1,0 +1,192 @@
+- generic [ref=f110e2]:
+  - navigation [ref=f110e3]:
+    - generic [ref=f110e4]:
+      - generic [ref=f110e5]:
+        - link [ref=f110e8] [cursor=pointer]:
+          - /url: /
+          - img "Apache Superset" [ref=f110e10]
+        - menu [ref=f110e11]:
+          - menuitem [ref=f110e12] [cursor=pointer]:
+            - button "Dashboards" [ref=f110e14]
+          - menuitem [ref=f110e15] [cursor=pointer]:
+            - button "Charts" [ref=f110e17]
+          - menuitem [ref=f110e18] [cursor=pointer]:
+            - button "Datasets" [ref=f110e20]
+          - menuitem "down SQL" [ref=f110e21] [cursor=pointer]:
+            - img "down" [ref=f110e22]
+            - generic [ref=f110e25]: SQL
+      - menu [ref=f110e28]:
+        - menuitem [ref=f110e29] [cursor=pointer]:
+          - img "down" [ref=f110e30]
+          - img "plus" [ref=f110e34]
+        - menuitem [ref=f110e38] [cursor=pointer]:
+          - img "down" [ref=f110e39]
+          - img "format-painter" [ref=f110e43]
+        - menuitem "down Settings" [ref=f110e46] [cursor=pointer]:
+          - img "down" [ref=f110e47]
+          - generic [ref=f110e50]: Settings
+  - main [ref=f110e52]:
+    - generic [ref=f110e53]:
+      - generic [ref=f110e58]:
+        - generic [ref=f110e60]:
+          - generic [ref=f110e61]: Filters and controls
+          - button [ref=f110e62] [cursor=pointer]:
+            - img "setting" [ref=f110e63]
+          - button [ref=f110e66] [cursor=pointer]:
+            - img "vertical-align" [ref=f110e67]
+        - generic [ref=f110e71]:
+          - generic [ref=f110e78]:
+            - generic [ref=f110e81]:
+              - heading "Time range" [level=4] [ref=f110e82]
+              - button "info-circle" [ref=f110e84] [cursor=pointer]
+            - button "Time range" [ref=f110e96] [cursor=pointer]:
+              - generic [ref=f110e97]: No filter
+              - img "calendar" [ref=f110e98]
+          - button "collapsed Filters out of scope (2)" [ref=f110e104] [cursor=pointer]:
+            - img "collapsed" [ref=f110e106]
+            - generic [ref=f110e109]: Filters out of scope (2)
+        - generic [ref=f110e110]:
+          - button "Apply filters" [disabled] [ref=f110e111]
+          - generic [ref=f110e112]:
+            - button "Clear all" [disabled] [ref=f110e113]
+            - img "info-circle" [ref=f110e114]
+      - generic [ref=f110e118]:
+        - generic [ref=f110e120]:
+          - generic [ref=f110e121]:
+            - generic [ref=f110e122]:
+              - textbox "Dashboard title" [disabled] [ref=f110e123]:
+                - /placeholder: Add the name of the dashboard
+                - text: Brain · Usage & Performance
+              - generic [aria-hidden] [ref=f110e124]: Brain · Usage & Performance
+            - generic [ref=f110e125]:
+              - button [ref=f110e126] [cursor=pointer]:
+                - img "unstarred" [ref=f110e127]
+              - button "Refresh dashboard" [ref=f110e130] [cursor=pointer]:
+                - img "sync" [ref=f110e131]
+              - generic [ref=f110e134]:
+                - 'status "Auto-refresh status: idle" [ref=f110e136] [cursor=pointer]'
+                - button "Pause auto-refresh" [ref=f110e137] [cursor=pointer]:
+                  - img "pause-circle" [ref=f110e138]
+              - button "check-circle Published" [ref=f110e142] [cursor=pointer]:
+                - img "check-circle" [ref=f110e143]
+                - generic [ref=f110e147]: Published
+              - generic [ref=f110e148]:
+                - generic [ref=f110e149]:
+                  - img "user" [ref=f110e150]
+                  - generic [ref=f110e153]: Admin User
+                - generic [ref=f110e154]:
+                  - img "edit" [ref=f110e155]
+                  - generic [ref=f110e158]: 25 seconds ago
+          - generic [ref=f110e159]:
+            - button "Edit dashboard" [ref=f110e162] [cursor=pointer]
+            - button "Menu actions trigger" [ref=f110e165] [cursor=pointer]:
+              - img "ellipsis" [ref=f110e166]
+        - generic [ref=f110e173]:
+          - tablist [ref=f110e174]:
+            - generic [ref=f110e176]:
+              - tab "Overview Copy URL" [selected] [ref=f110e178] [cursor=pointer]:
+                - generic [ref=f110e180]:
+                  - generic [ref=f110e181]: Overview
+                  - button "Copy URL" [ref=f110e183]:
+                    - img "link" [ref=f110e185]
+              - tab "By project & role Copy URL" [ref=f110e189] [cursor=pointer]:
+                - generic [ref=f110e191]:
+                  - generic [ref=f110e192]: By project & role
+                  - button "Copy URL" [ref=f110e194]:
+                    - img "link" [ref=f110e196]
+              - tab "Detail Copy URL" [ref=f110e200] [cursor=pointer]:
+                - generic [ref=f110e202]:
+                  - generic [ref=f110e203]: Detail
+                  - button "Copy URL" [ref=f110e205]:
+                    - img "link" [ref=f110e207]
+          - generic:
+            - generic:
+              - tabpanel "Overview Copy URL"
+      - tabpanel [ref=f110e218]:
+        - generic [ref=f110e220]:
+          - generic [ref=f110e226]:
+            - heading "Overview" [level=3] [ref=f110e227]
+            - paragraph [ref=f110e228]: Fleet-wide · last activity · Project/Role filters apply on the other tabs
+          - generic [ref=f110e230]:
+            - generic [ref=f110e234]:
+              - generic [ref=f110e235]:
+                - link "Queries · 24h" [ref=f110e239] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=35BtwTYFzFkh1qghQfDkP&slice_id=619
+                - button "More Options" [ref=f110e241] [cursor=pointer]:
+                  - img "ellipsis" [ref=f110e242]
+              - generic [ref=f110e251]:
+                - generic [ref=f110e252]: 1,109
+                - generic [ref=f110e253]: consults last 24h
+            - generic [ref=f110e257]:
+              - generic [ref=f110e258]:
+                - link "Hit rate · 24h" [ref=f110e262] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=35BtwTYFzFkh1qghQfDkP&slice_id=620
+                - button "More Options" [ref=f110e264] [cursor=pointer]:
+                  - img "ellipsis" [ref=f110e265]
+              - generic [ref=f110e274]:
+                - generic [ref=f110e275]: "99.6"
+                - generic [ref=f110e276]: "% with ≥1 hit"
+            - generic [ref=f110e280]:
+              - generic [ref=f110e281]:
+                - link "Latency · 24h" [ref=f110e285] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=35BtwTYFzFkh1qghQfDkP&slice_id=621
+                - button "More Options" [ref=f110e287] [cursor=pointer]:
+                  - img "ellipsis" [ref=f110e288]
+              - generic [ref=f110e297]:
+                - generic [ref=f110e298]: "48.4"
+                - generic [ref=f110e299]: avg ms (capped)
+            - generic [ref=f110e303]:
+              - generic [ref=f110e304]:
+                - link "Documents" [ref=f110e308] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=35BtwTYFzFkh1qghQfDkP&slice_id=622
+                - button "More Options" [ref=f110e310] [cursor=pointer]:
+                  - img "ellipsis" [ref=f110e311]
+              - generic [ref=f110e320]:
+                - generic [ref=f110e321]: "503"
+                - generic [ref=f110e322]: in Brain corpus
+            - generic [ref=f110e326]:
+              - generic [ref=f110e327]:
+                - link "Chunks" [ref=f110e331] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=35BtwTYFzFkh1qghQfDkP&slice_id=623
+                - button "More Options" [ref=f110e333] [cursor=pointer]:
+                  - img "ellipsis" [ref=f110e334]
+              - generic [ref=f110e343]:
+                - generic [ref=f110e344]: 1,406
+                - generic [ref=f110e345]: embedded units
+            - generic [ref=f110e349]:
+              - generic [ref=f110e350]:
+                - link "Agents" [ref=f110e354] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=35BtwTYFzFkh1qghQfDkP&slice_id=624
+                - button "More Options" [ref=f110e356] [cursor=pointer]:
+                  - img "ellipsis" [ref=f110e357]
+              - generic [ref=f110e366]:
+                - generic [ref=f110e367]: "8"
+                - generic [ref=f110e368]: active roles
+          - heading "Traffic & performance" [level=3] [ref=f110e375]
+          - generic [ref=f110e382]:
+            - link "Consult volume vs latency" [ref=f110e386] [cursor=pointer]:
+              - /url: /explore/?dashboard_page_id=35BtwTYFzFkh1qghQfDkP&slice_id=615
+            - button "More Options" [ref=f110e388] [cursor=pointer]:
+              - img "ellipsis" [ref=f110e389]
+          - generic [ref=f110e401]:
+            - generic [ref=f110e406]:
+              - link "Hit rate & avg hits" [ref=f110e410] [cursor=pointer]:
+                - /url: /explore/?dashboard_page_id=35BtwTYFzFkh1qghQfDkP&slice_id=613
+              - button "More Options" [ref=f110e412] [cursor=pointer]:
+                - img "ellipsis" [ref=f110e413]
+            - generic [ref=f110e428]:
+              - link "Latency · avg vs p95" [ref=f110e432] [cursor=pointer]:
+                - /url: /explore/?dashboard_page_id=35BtwTYFzFkh1qghQfDkP&slice_id=614
+              - button "More Options" [ref=f110e434] [cursor=pointer]:
+                - img "ellipsis" [ref=f110e435]
+          - generic [ref=f110e447]:
+            - generic [ref=f110e452]:
+              - link "Consults · 15m" [ref=f110e456] [cursor=pointer]:
+                - /url: /explore/?dashboard_page_id=35BtwTYFzFkh1qghQfDkP&slice_id=612
+              - button "More Options" [ref=f110e458] [cursor=pointer]:
+                - img "ellipsis" [ref=f110e459]
+            - generic [ref=f110e474]:
+              - link "Zero-hit consults" [ref=f110e478] [cursor=pointer]:
+                - /url: /explore/?dashboard_page_id=35BtwTYFzFkh1qghQfDkP&slice_id=618
+              - button "More Options" [ref=f110e480] [cursor=pointer]:
+                - img "ellipsis" [ref=f110e481]

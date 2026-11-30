@@ -1,0 +1,38 @@
+- generic [ref=e2]:
+  - navigation [ref=e3]:
+    - generic [ref=e4]:
+      - generic [ref=e5]:
+        - link [ref=e8] [cursor=pointer]:
+          - /url: /
+          - img "Apache Superset" [ref=e10]
+        - menu
+      - generic [ref=e12]:
+        - menu [ref=e13]:
+          - menuitem [ref=e14] [cursor=pointer]:
+            - img "down" [ref=e15]
+            - img "format-painter" [ref=e19]
+          - menuitem "down Settings" [ref=e22] [cursor=pointer]:
+            - img "down" [ref=e23]
+            - generic [ref=e26]: Settings
+        - link [ref=e27] [cursor=pointer]:
+          - /url: /login/
+          - img "login" [ref=e28]
+          - text: Login
+  - main [ref=e32]:
+    - generic [ref=e34]:
+      - generic [ref=e35]: Sign in
+      - generic [ref=e39]:
+        - generic [ref=e40]: "Enter your login and password below:"
+        - generic [ref=e41]:
+          - generic [ref=e43]:
+            - generic [ref=e44]: "Username:"
+            - generic [ref=e50]:
+              - img "user" [ref=e52]
+              - textbox "Username:" [active] [ref=e55]
+          - generic [ref=e57]:
+            - generic [ref=e58]: "Password:"
+            - generic [ref=e64]:
+              - img "key" [ref=e66]
+              - textbox "Password:" [ref=e69]
+              - img "eye-invisible" [ref=e71] [cursor=pointer]
+          - button "Sign in" [ref=e81] [cursor=pointer]

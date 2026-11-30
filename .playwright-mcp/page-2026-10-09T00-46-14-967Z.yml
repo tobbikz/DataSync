@@ -1,0 +1,144 @@
+- generic [active] [ref=f13e1]:
+  - generic [ref=f13e2]:
+    - banner [ref=f13e3]:
+      - generic [ref=f13e5]:
+        - generic [ref=f13e6]:
+          - button "Open menu" [ref=f13e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f13e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f13e15]:
+              - generic [ref=f13e16]: Búho
+              - generic [ref=f13e17]: v1.6.0
+          - navigation "Product space" [ref=f13e18]:
+            - link "Databases" [ref=f13e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f13e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f13e21]:
+          - button "Admin" [ref=f13e23] [cursor=pointer]
+          - generic [ref=f13e26]:
+            - generic [aria-hidden] [ref=f13e28]: T
+            - button "Sign out" [ref=f13e30] [cursor=pointer]
+      - navigation "Sections" [ref=f13e31]:
+        - link "Add database" [ref=f13e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f13e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f13e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f13e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f13e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f13e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f13e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f13e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f13e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f13e41]:
+      - complementary [ref=f13e43]:
+        - generic [ref=f13e44]: Instances
+        - navigation [ref=f13e45]:
+          - generic [ref=f13e46]:
+            - generic [ref=f13e47]: untagged
+            - link "mssql-lab 0" [ref=f13e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f13e50]: mssql-lab
+              - generic [ref=f13e51]: "0"
+            - link "maria-1 49" [ref=f13e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f13e54]: maria-1
+              - generic [ref=f13e55]: "49"
+            - link "oracle-lab 71" [ref=f13e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f13e58]: oracle-lab
+              - generic [ref=f13e59]: "71"
+          - generic [ref=f13e60]:
+            - generic [ref=f13e61]: prod
+            - link "brain 99" [ref=f13e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f13e64]: brain
+              - generic [ref=f13e65]: "99"
+      - button "Close navigation"
+      - main [ref=f13e66]:
+        - generic [ref=f13e67]:
+          - generic [ref=f13e68]:
+            - link "Fleet" [ref=f13e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f13e71]:
+              - generic [ref=f13e72]: /
+              - link "oracle-lab" [ref=f13e73] [cursor=pointer]:
+                - /url: /instances/6338
+            - generic [ref=f13e74]:
+              - generic [ref=f13e75]: /
+              - generic [ref=f13e76]: Backups
+          - generic [ref=f13e77]:
+            - button "Pause auto-refresh" [ref=f13e78] [cursor=pointer]
+            - button "Refresh now" [ref=f13e82] [cursor=pointer]
+        - generic [ref=f13e86]:
+          - generic [ref=f13e87]:
+            - generic [ref=f13e88]:
+              - heading "Backups" [level=1] [ref=f13e89]
+              - paragraph [ref=f13e90]: Last known backup per database · Oracle
+            - link "Estate backups →" [ref=f13e91] [cursor=pointer]:
+              - /url: /estate
+          - navigation "Instance sections" [ref=f13e92]:
+            - group "On-call" [ref=f13e93]:
+              - link "Overview" [ref=f13e95] [cursor=pointer]:
+                - /url: /instances/6338
+              - link "Analysis" [ref=f13e96] [cursor=pointer]:
+                - /url: /instances/6338/analysis
+              - link "Sessions" [ref=f13e97] [cursor=pointer]:
+                - /url: /instances/6338/sessions
+              - link "Locks" [ref=f13e98] [cursor=pointer]:
+                - /url: /instances/6338/locks
+              - link "Replication" [ref=f13e99] [cursor=pointer]:
+                - /url: /instances/6338/replication
+              - link "Log" [ref=f13e100] [cursor=pointer]:
+                - /url: /instances/6338/logs
+            - group "Workload" [ref=f13e101]:
+              - link "Queries" [ref=f13e103] [cursor=pointer]:
+                - /url: /instances/6338/queries
+              - link "Slow queries" [ref=f13e104] [cursor=pointer]:
+                - /url: /instances/6338/slow-queries
+              - link "Indexes" [ref=f13e105] [cursor=pointer]:
+                - /url: /instances/6338/indexes
+            - group "Model" [ref=f13e106]:
+              - link "Flow" [ref=f13e108] [cursor=pointer]:
+                - /url: /instances/6338/flow
+              - link "ORM" [ref=f13e109] [cursor=pointer]:
+                - /url: /instances/6338/orm
+            - group "Storage" [ref=f13e110]:
+              - link "Capacity" [ref=f13e112] [cursor=pointer]:
+                - /url: /instances/6338/capacity
+              - link "Host" [ref=f13e113] [cursor=pointer]:
+                - /url: /instances/6338/host
+              - link "Backups" [ref=f13e114] [cursor=pointer]:
+                - /url: /instances/6338/backups
+              - link "Inventory" [ref=f13e115] [cursor=pointer]:
+                - /url: /instances/6338/inventory
+          - generic [ref=f13e116]:
+            - generic [ref=f13e117]:
+              - generic [ref=f13e118]: Databases tracked
+              - generic [ref=f13e119]: "0"
+            - generic [ref=f13e120]:
+              - generic [ref=f13e121]: No recovery
+              - generic [ref=f13e122]: "0"
+              - generic [ref=f13e123]: never backed up or PITR broken
+            - generic [ref=f13e124]:
+              - generic [ref=f13e125]: Overdue
+              - generic [ref=f13e126]: "0"
+            - generic [ref=f13e127]:
+              - generic [ref=f13e128]: OK
+              - generic [ref=f13e129]: "0"
+          - generic [ref=f13e130]:
+            - generic [ref=f13e131]: By database
+            - generic [ref=f13e133]:
+              - text: No backup inventory yet. Oracle RMAN / Data Pump catalog rows appear here when the collector can read them; until then open
+              - link "Inventory" [ref=f13e134] [cursor=pointer]:
+                - /url: /instances/6338/inventory
+              - text: for settings and disk findings.
+  - alert [ref=f13e135]

@@ -1,0 +1,57 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - link "SCHEMALENS" [ref=e3] [cursor=pointer]:
+      - /url: /
+    - generic [ref=e4]: Database change
+    - generic [ref=e5]: v0.2.0
+  - generic [ref=e6]:
+    - generic [ref=e7]:
+      - generic [ref=e8]:
+        - heading "Change control" [level=1] [ref=e9]
+        - paragraph [ref=e10]: Changelog as code · history · checksums · CI-ready — Liquibase-class
+      - generic [ref=e11]:
+        - button "Refresh" [ref=e12] [cursor=pointer]
+        - button "Validate" [ref=e13] [cursor=pointer]
+        - button "Dry-run" [ref=e14] [cursor=pointer]
+        - button "Update" [disabled] [ref=e15]
+        - button "Rollback 1" [ref=e16] [cursor=pointer]
+    - generic [ref=e17]:
+      - generic [ref=e18]:
+        - strong [ref=e19]: Target
+        - text: 127.0.0.1:55433/schemalens
+      - generic [ref=e20]:
+        - strong [ref=e21]: History schema
+        - text: schemalens
+      - generic [ref=e22]:
+        - strong [ref=e23]: Changelog
+        - generic "/home/iks/Projects/schemalens/examples/demo/changelog.yaml" [ref=e24]: …/examples/demo/changelog.yaml
+    - generic [ref=e25]:
+      - generic [ref=e26]:
+        - generic [ref=e27]: Total
+        - generic [ref=e28]: "3"
+        - generic [ref=e29]: changeSets in file
+      - generic [ref=e30]:
+        - generic [ref=e31]: Applied
+        - generic [ref=e32]: "3"
+        - generic [ref=e33]: in databasechangelog
+      - generic [ref=e34]:
+        - generic [ref=e35]: Pending
+        - generic [ref=e36]: "0"
+        - generic [ref=e37]: ready to update
+      - generic [ref=e38]:
+        - generic [ref=e39]: Drift
+        - generic [ref=e40]: "0"
+        - generic [ref=e41]: checksum mismatches
+    - generic [ref=e42]:
+      - button "Overview" [ref=e43] [cursor=pointer]
+      - button "Changelog" [ref=e44] [cursor=pointer]
+      - button "History" [ref=e45] [cursor=pointer]
+      - button "Diff" [ref=e46] [cursor=pointer]
+    - generic [ref=e47]:
+      - generic [ref=e48]:
+        - generic [ref=e49]: Pending queue
+        - generic [ref=e51]: No pending changeSets — head matches history
+      - generic [ref=e53]:
+        - generic [ref=e54]: SQL · 003-drop-demo
+        - generic [ref=e56]: "-- Placeholder destructive changeSet (no-op safe object) CREATE TABLE IF NOT EXISTS _schemalens_demo_drop ( id int PRIMARY KEY ); DROP TABLE IF EXISTS _schemalens_demo_drop;"
+  - alert [ref=e58]

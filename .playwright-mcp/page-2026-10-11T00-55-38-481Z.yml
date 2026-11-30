@@ -1,0 +1,208 @@
+- generic [active] [ref=f4e1]:
+  - banner [ref=f4e2]:
+    - link "SCHEMALENS" [ref=f4e3] [cursor=pointer]:
+      - /url: /
+    - navigation "Primary" [ref=f4e4]:
+      - button "Overview" [ref=f4e5] [cursor=pointer]
+      - button "Catalog" [ref=f4e6] [cursor=pointer]
+      - button "Topology" [ref=f4e7] [cursor=pointer]
+      - button "Changelog" [ref=f4e8] [cursor=pointer]
+      - button "History" [ref=f4e9] [cursor=pointer]
+      - button "Diff" [ref=f4e10] [cursor=pointer]
+      - button "Ops" [ref=f4e11] [cursor=pointer]
+    - generic [ref=f4e12]:
+      - generic [ref=f4e13]: Target
+      - generic [ref=f4e14]: DEV
+      - generic "127.0.0.1:55433/schemalens" [ref=f4e47]
+    - generic [ref=f4e16]: v0.3.0
+  - generic [ref=f4e17]:
+    - generic [ref=f4e18]:
+      - generic [ref=f4e19]:
+        - heading "Change control" [level=1] [ref=f4e20]
+        - paragraph [ref=f4e21]: Promote schema safely · DEV → QA → STG → PROD · every changeSet needs rollback
+      - generic [ref=f4e22]:
+        - button "New change" [ref=f4e23] [cursor=pointer]
+        - button "Refresh" [ref=f4e24] [cursor=pointer]
+        - button "Validate" [ref=f4e25] [cursor=pointer]
+        - button "Dry-run" [ref=f4e26] [cursor=pointer]
+        - button "Update" [ref=f4e27] [cursor=pointer]
+        - button "Rollback 1" [ref=f4e28] [cursor=pointer]
+    - generic [ref=f4e380]: Created 013-pipeline-demo-col · run Syntax → Test → Apply DEV
+    - region "Promotion pipeline" [ref=f4e48]:
+      - generic [ref=f4e49]:
+        - generic [ref=f4e50]: Promotion pipeline
+        - generic [ref=f4e51]: Each dot = environment · green applied · amber pending · red blocked · ring = this console target
+      - list [ref=f4e52]:
+        - listitem [ref=f4e53]:
+          - button "DEV blocked" [ref=f4e54] [cursor=pointer]:
+            - generic [ref=f4e56]: DEV
+            - generic [ref=f4e57]: blocked
+        - listitem [ref=f4e58]:
+          - button "QA 5 await approval" [ref=f4e60] [cursor=pointer]:
+            - generic [ref=f4e62]: QA
+            - generic [ref=f4e63]: 5 await approval
+        - listitem [ref=f4e64]:
+          - button "STG 5 await approval" [ref=f4e66] [cursor=pointer]:
+            - generic [ref=f4e68]: STG
+            - generic [ref=f4e69]: 5 await approval
+        - listitem [ref=f4e70]:
+          - button "PROD 5 await approval" [ref=f4e72] [cursor=pointer]:
+            - generic [ref=f4e74]: PROD
+            - generic [ref=f4e75]: 5 await approval
+    - generic [ref=f4e29]:
+      - generic [ref=f4e30]:
+        - generic [ref=f4e31]: Total
+        - generic [ref=f4e32]: "11"
+        - generic [ref=f4e33]: changeSets in file
+      - generic [ref=f4e34]:
+        - generic [ref=f4e35]: Applied
+        - generic [ref=f4e36]: "6"
+        - generic [ref=f4e37]: on this target
+      - generic [ref=f4e38]:
+        - generic [ref=f4e39]: Pending
+        - generic [ref=f4e40]: "5"
+        - generic [ref=f4e41]: waiting update
+      - generic [ref=f4e42]:
+        - generic [ref=f4e43]: Blocked
+        - generic [ref=f4e44]: "5"
+        - generic [ref=f4e45]: gates / drift
+    - generic [ref=f4e76]:
+      - generic [ref=f4e77]:
+        - generic [ref=f4e78]:
+          - text: Environments
+          - generic "Liquibase contexts — which envs a changeSet is allowed to run in" [ref=f4e79]: "?"
+        - generic [ref=f4e80]:
+          - button "All" [ref=f4e81] [cursor=pointer]
+          - button "DEV" [ref=f4e82] [cursor=pointer]
+          - button "QA" [ref=f4e83] [cursor=pointer]
+          - button "STG" [ref=f4e84] [cursor=pointer]
+          - button "PROD" [ref=f4e85] [cursor=pointer]
+        - paragraph [ref=f4e86]:
+          - text: Filters which changeSets count as pending here. Console target is
+          - strong [ref=f4e87]: DEV
+          - text: (set SCHEMALENS_ENV).
+      - generic [ref=f4e88]:
+        - generic [ref=f4e89]:
+          - text: Labels
+          - generic "Optional tags on changeSets (e.g. core, demo) — not environments" [ref=f4e90]: "?"
+        - generic [ref=f4e91]:
+          - button "Any" [ref=f4e92] [cursor=pointer]
+          - button "core" [ref=f4e93] [cursor=pointer]
+          - button "demo" [ref=f4e94] [cursor=pointer]
+          - button "extra" [ref=f4e95] [cursor=pointer]
+          - button "target:schemalens.app_meta" [ref=f4e96] [cursor=pointer]
+          - button "ui-authored" [ref=f4e97] [cursor=pointer]
+      - generic [ref=f4e98]:
+        - generic [ref=f4e99]: Changelog lock
+        - generic [ref=f4e100]: FREE
+        - generic [ref=f4e101]: tag release-1
+    - generic [ref=f4e237]:
+      - generic [ref=f4e238]:
+        - generic [ref=f4e239]:
+          - generic [ref=f4e240]:
+            - generic [ref=f4e241]: Migrations
+            - generic [ref=f4e242]: 11 scripts · Flyway / Liquibase
+          - button "New change" [ref=f4e243] [cursor=pointer]
+        - table [ref=f4e245]:
+          - rowgroup [ref=f4e246]:
+            - row [ref=f4e247]:
+              - columnheader "Version" [ref=f4e248]
+              - columnheader "Description" [ref=f4e249]
+              - columnheader "Installed on" [ref=f4e250]
+              - columnheader "State" [ref=f4e251]
+              - columnheader "Undo" [ref=f4e252]
+          - rowgroup [ref=f4e253]:
+            - row [ref=f4e254] [cursor=pointer]:
+              - cell "001-app-meta" [ref=f4e255]
+              - cell "Create app_meta key/value table" [ref=f4e256]
+              - cell "10/10/2026, 9:41:18 AM" [ref=f4e257]
+              - cell "Success" [ref=f4e258]
+              - cell "Yes" [ref=f4e260]
+            - row [ref=f4e262] [cursor=pointer]:
+              - cell "002-app-meta-seed" [ref=f4e263]
+              - cell "Seed schema version key" [ref=f4e264]
+              - cell "10/10/2026, 9:41:18 AM" [ref=f4e265]
+              - cell "Success" [ref=f4e266]
+              - cell "Yes" [ref=f4e268]
+            - row [ref=f4e270] [cursor=pointer]:
+              - cell "003-drop-demo" [ref=f4e271]
+              - cell "Optional destructive example (flagged)" [ref=f4e272]
+              - cell "10/10/2026, 9:41:19 AM" [ref=f4e273]
+              - cell "Success" [ref=f4e274]
+              - cell "Yes" [ref=f4e276]
+            - row [ref=f4e278] [cursor=pointer]:
+              - cell "V1" [ref=f4e279]
+              - cell "flyway sample" [ref=f4e280]
+              - cell "10/10/2026, 10:15:02 AM" [ref=f4e281]
+              - cell "Success" [ref=f4e282]
+              - cell "Yes" [ref=f4e284]
+            - row [ref=f4e286] [cursor=pointer]:
+              - cell "010-extra" [ref=f4e287]
+              - cell "Extra via include" [ref=f4e288]
+              - cell "10/10/2026, 10:15:02 AM" [ref=f4e289]
+              - cell "Success" [ref=f4e290]
+              - cell "Yes" [ref=f4e292]
+            - row [ref=f4e294] [cursor=pointer]:
+              - cell "V2" [ref=f4e295]
+              - cell "after tag" [ref=f4e296]
+              - cell "10/10/2026, 10:15:17 AM" [ref=f4e297]
+              - cell "Success" [ref=f4e298]
+              - cell "Yes" [ref=f4e300]
+            - row [ref=f4e302] [cursor=pointer]:
+              - cell "004-ui-author-notes" [ref=f4e303]
+              - cell "UI authored notes column" [ref=f4e304]
+              - cell "—" [ref=f4e305]
+              - cell "Pending" [ref=f4e306]
+              - cell "Yes" [ref=f4e308]
+            - row [ref=f4e310] [cursor=pointer]:
+              - cell "005-ui-qa-flag" [ref=f4e311]
+              - cell "UI QA flag column" [ref=f4e312]
+              - cell "—" [ref=f4e313]
+              - cell "Pending" [ref=f4e314]
+              - cell "Yes" [ref=f4e316]
+            - row [ref=f4e318] [cursor=pointer]:
+              - cell "011-add-gov-flag" [ref=f4e319]
+              - cell "add gov flag" [ref=f4e320]
+              - cell "—" [ref=f4e321]
+              - cell "Pending" [ref=f4e322]
+              - cell "Yes" [ref=f4e324]
+            - row [ref=f4e326] [cursor=pointer]:
+              - cell "012-add-gov-flag" [ref=f4e327]
+              - cell "add gov flag" [ref=f4e328]
+              - cell "—" [ref=f4e329]
+              - cell "Pending" [ref=f4e330]
+              - cell "Yes" [ref=f4e332]
+            - row [ref=f4e381] [cursor=pointer]:
+              - cell "013-pipeline-demo-col" [ref=f4e382]
+              - cell "pipeline demo col" [ref=f4e383]
+              - cell "—" [ref=f4e384]
+              - cell "Pending" [ref=f4e385]
+              - cell "Yes" [ref=f4e387]
+      - generic [ref=f4e334]:
+        - generic [ref=f4e335]:
+          - generic [ref=f4e336]: SQL preview
+          - generic [ref=f4e337]: sql/013-pipeline-demo-col.sql
+        - code [ref=f4e340]: ALTER TABLE schemalens.app_meta ADD COLUMN IF NOT EXISTS pipeline_demo text;
+    - dialog "Pipeline · 013-pipeline-demo-col" [ref=f4e389]:
+      - generic [ref=f4e342]:
+        - generic [ref=f4e343]: Pipeline · 013-pipeline-demo-col
+        - button "Close" [ref=f4e344] [cursor=pointer]
+      - generic [ref=f4e345]:
+        - list [ref=f4e390]:
+          - listitem [ref=f4e391]:
+            - strong [ref=f4e392]: Syntax
+            - generic [ref=f4e393]: Validate changelog checksums & policy
+          - listitem [ref=f4e394]:
+            - strong [ref=f4e395]: Test schema
+            - generic [ref=f4e396]: Run SQL in schemalens_test · rolled back
+          - listitem [ref=f4e397]:
+            - strong [ref=f4e398]: Apply DEV
+            - generic [ref=f4e399]: Persist history · author IKS
+          - listitem [ref=f4e400]:
+            - strong [ref=f4e401]: Escalate
+            - generic [ref=f4e402]: Unlock QA → STG → PROD (approval ladder)
+        - paragraph [ref=f4e403]: Executed in schemalens_test and rolled back
+      - generic [ref=f4e377]:
+        - button "Close" [ref=f4e404] [cursor=pointer]
+        - button "3 · Apply to DEV" [ref=f4e407] [cursor=pointer]
+  - alert [ref=f4e46]

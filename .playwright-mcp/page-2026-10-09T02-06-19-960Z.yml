@@ -1,0 +1,235 @@
+- generic [active] [ref=f104e1]:
+  - generic [ref=f104e2]:
+    - banner [ref=f104e3]:
+      - generic [ref=f104e5]:
+        - generic [ref=f104e6]:
+          - button "Open menu" [ref=f104e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f104e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f104e15]:
+              - generic [ref=f104e16]: Búho
+              - generic [ref=f104e17]: v1.6.0
+          - navigation "Product space" [ref=f104e18]:
+            - link "Databases" [ref=f104e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f104e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f104e21]:
+          - button "Admin" [ref=f104e23] [cursor=pointer]
+          - generic [ref=f104e26]:
+            - generic [aria-hidden] [ref=f104e28]: T
+            - button "Sign out" [ref=f104e30] [cursor=pointer]
+      - navigation "Sections" [ref=f104e31]:
+        - link "Add database" [ref=f104e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f104e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f104e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f104e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f104e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f104e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f104e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f104e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f104e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f104e41]:
+      - complementary [ref=f104e43]:
+        - generic [ref=f104e44]: Instances
+        - navigation [ref=f104e45]:
+          - generic [ref=f104e46]:
+            - generic [ref=f104e47]: untagged
+            - link "mssql-lab 0" [ref=f104e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f104e50]: mssql-lab
+              - generic [ref=f104e51]: "0"
+            - link "oracle-lab 37" [ref=f104e52] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f104e54]: oracle-lab
+              - generic [ref=f104e55]: "37"
+            - link "maria-1 48" [ref=f104e56] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f104e58]: maria-1
+              - generic [ref=f104e59]: "48"
+          - generic [ref=f104e60]:
+            - generic [ref=f104e61]: prod
+            - link "brain 79" [ref=f104e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f104e64]: brain
+              - generic [ref=f104e65]: "79"
+      - button "Close navigation"
+      - main [ref=f104e66]:
+        - generic [ref=f104e67]:
+          - generic [ref=f104e68]:
+            - link "Fleet" [ref=f104e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f104e71]:
+              - generic [ref=f104e72]: /
+              - link "brain" [ref=f104e73] [cursor=pointer]:
+                - /url: /instances/6311
+            - generic [ref=f104e74]:
+              - generic [ref=f104e75]: /
+              - generic [ref=f104e76]: Blame
+          - generic [ref=f104e77]:
+            - button "Pause auto-refresh" [ref=f104e78] [cursor=pointer]
+            - button "Refresh now" [ref=f104e82] [cursor=pointer]
+        - generic [ref=f104e86]:
+          - generic [ref=f104e87]:
+            - generic [ref=f104e88]:
+              - heading "Blame" [level=1] [ref=f104e89]
+              - paragraph [ref=f104e90]: Pain now vs DBA risk — recovery red does not mean the live pain is yours.
+            - generic [ref=f104e91]: PostgreSQL
+          - navigation "Instance sections" [ref=f104e92]:
+            - group "On-call" [ref=f104e93]:
+              - link "Overview" [ref=f104e95] [cursor=pointer]:
+                - /url: /instances/6311
+              - link "Analysis" [ref=f104e96] [cursor=pointer]:
+                - /url: /instances/6311/analysis
+              - link "Sessions" [ref=f104e97] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+              - link "Locks" [ref=f104e98] [cursor=pointer]:
+                - /url: /instances/6311/locks
+              - link "Replication" [ref=f104e99] [cursor=pointer]:
+                - /url: /instances/6311/replication
+              - link "Log" [ref=f104e100] [cursor=pointer]:
+                - /url: /instances/6311/logs
+              - link "Blame" [ref=f104e101] [cursor=pointer]:
+                - /url: /instances/6311/blame
+            - group "Workload" [ref=f104e102]:
+              - link "Queries" [ref=f104e104] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - link "Indexes" [ref=f104e105] [cursor=pointer]:
+                - /url: /instances/6311/indexes
+            - group "Model" [ref=f104e106]:
+              - link "Flow" [ref=f104e108] [cursor=pointer]:
+                - /url: /instances/6311/flow
+              - link "ORM" [ref=f104e109] [cursor=pointer]:
+                - /url: /instances/6311/orm
+            - group "Storage" [ref=f104e110]:
+              - link "Vacuum" [ref=f104e112] [cursor=pointer]:
+                - /url: /instances/6311/vacuum
+              - link "Capacity" [ref=f104e113] [cursor=pointer]:
+                - /url: /instances/6311/capacity
+              - link "Host" [ref=f104e114] [cursor=pointer]:
+                - /url: /instances/6311/host
+              - link "Backups" [ref=f104e115] [cursor=pointer]:
+                - /url: /instances/6311/backups
+              - link "Extensions" [ref=f104e116] [cursor=pointer]:
+                - /url: /instances/6311/extensions
+              - link "Inventory" [ref=f104e117] [cursor=pointer]:
+                - /url: /instances/6311/inventory
+          - generic [ref=f104e118]:
+            - generic [ref=f104e119]:
+              - button "Freeze window" [ref=f104e120] [cursor=pointer]
+              - generic [ref=f104e121]: 1h · 60m
+              - generic [ref=f104e122]: ·
+              - navigation [ref=f104e123]:
+                - link "Locks" [ref=f104e124] [cursor=pointer]:
+                  - /url: /instances/6311/locks
+                - link "Host" [ref=f104e125] [cursor=pointer]:
+                  - /url: /instances/6311/host
+                - link "Queries" [ref=f104e126] [cursor=pointer]:
+                  - /url: /instances/6311/queries
+                - link "Backups" [ref=f104e127] [cursor=pointer]:
+                  - /url: /instances/6311/backups
+                - link "Blame" [ref=f104e128] [cursor=pointer]:
+                  - /url: /instances/6311/blame?v=1h
+            - generic [ref=f104e129]:
+              - generic [ref=f104e130]:
+                - generic [ref=f104e131]: Blame picture
+                - generic [ref=f104e132]: pain now ≠ DBA risk
+              - generic [ref=f104e133]:
+                - generic [ref=f104e134]:
+                  - generic [ref=f104e135]:
+                    - generic [ref=f104e136]: Pain now
+                    - generic [ref=f104e137]: live traffic
+                  - generic [ref=f104e138]: Pain now · noisy neighbor query
+                  - generic "Who owns this lane" [ref=f104e140]: Page · DB user “buho_monitor”
+                  - paragraph [ref=f104e141]: "Top statement is 58% of DB time (22 calls) as buho_monitor. This is consuming most sampled DB time — page the app/owner of that role, not “the database” in general. SQL: with ajustes as ( select (select setting::numeric from pg_settings where name = $1) as base, (select setting::numeric fr…."
+                  - generic [ref=f104e142]:
+                    - generic [ref=f104e143]:
+                      - generic [ref=f104e144]: Locks
+                      - generic [ref=f104e145]: No active lock episodes
+                    - link "Host ↔ DB iowait 2% · DB I/O 71%" [ref=f104e146] [cursor=pointer]:
+                      - /url: /instances/6311/host
+                      - generic [ref=f104e147]: Host ↔ DB
+                      - generic [ref=f104e148]: iowait 2% · DB I/O 71%
+                    - generic [ref=f104e149]:
+                      - link "Noisy query 58% of DB time · buho_monitor" [ref=f104e150] [cursor=pointer]:
+                        - /url: /instances/6311/queries/603161688960296249
+                        - generic [ref=f104e151]: Noisy query
+                        - generic [ref=f104e152]: 58% of DB time · buho_monitor
+                      - generic [ref=f104e153]: with ajustes as ( select (select setting::numeric from pg_settings where name = $1) as base, (select setting::numeric fr…
+                - generic [ref=f104e154]:
+                  - generic [ref=f104e155]:
+                    - generic [ref=f104e156]: DBA risk
+                    - generic [ref=f104e157]: recovery / config
+                  - generic [ref=f104e158]: DBA risk · recovery chain broken
+                  - generic "Who owns this lane" [ref=f104e160]: Page · DBA — recovery chain or config/jobs
+                  - paragraph [ref=f104e161]: WAL archive · Archive off. Live traffic may look fine — restore would fail. Not the cause of “slow right now,” but highest DBA risk.
+                  - generic [ref=f104e162]:
+                    - link "Recovery WAL archive · Archive off" [ref=f104e163] [cursor=pointer]:
+                      - /url: /instances/6311/backups
+                      - generic [ref=f104e164]: Recovery
+                      - generic [ref=f104e165]: WAL archive · Archive off
+                    - generic [ref=f104e166]:
+                      - generic [ref=f104e167]: Config / jobs
+                      - generic [ref=f104e168]: No pending settings or failed jobs
+              - generic [ref=f104e169]:
+                - link "Recovery 0/100" [ref=f104e170] [cursor=pointer]:
+                  - /url: /instances/6311/backups
+                - link "No active locks" [ref=f104e171] [cursor=pointer]:
+                  - /url: /instances/6311/locks
+                - link "Host↔DB calm" [ref=f104e172] [cursor=pointer]:
+                  - /url: /instances/6311/host
+                - link "Noisy 58% DB time" [ref=f104e173] [cursor=pointer]:
+                  - /url: /instances/6311/queries/603161688960296249
+            - generic [ref=f104e174]:
+              - generic [ref=f104e175]:
+                - generic [ref=f104e176]:
+                  - generic [ref=f104e177]: What changed
+                  - generic [ref=f104e178]: last 24h
+                - list [ref=f104e180]:
+                  - listitem [ref=f104e181]:
+                    - generic [ref=f104e182]: collector
+                    - generic [ref=f104e183]:
+                      - 'link "inventory:backups: archive_mode is off: WAL is not archived, so point-in-time recovery is impossible. After a" [ref=f104e185] [cursor=pointer]':
+                        - /url: /events
+                      - generic [ref=f104e186]: 13m ago
+                  - listitem [ref=f104e187]:
+                    - generic [ref=f104e188]: collector
+                    - generic [ref=f104e189]:
+                      - 'link "security:coverage: 2 check(s) could not run (insufficient privileges): pg_hba, pg_password_hashes" [ref=f104e191] [cursor=pointer]':
+                        - /url: /events
+                      - generic [ref=f104e192]: 13m ago
+                  - listitem [ref=f104e193]:
+                    - generic [ref=f104e194]: collector
+                    - generic [ref=f104e195]:
+                      - 'link "security:cifrado: TLS disabled" [ref=f104e197] [cursor=pointer]':
+                        - /url: /events
+                      - generic [ref=f104e198]: 13m ago
+              - generic [ref=f104e199]:
+                - generic [ref=f104e200]:
+                  - generic [ref=f104e201]: Prove restore
+                  - generic [ref=f104e202]: ops checklist
+                - list [ref=f104e204]:
+                  - listitem [ref=f104e205]:
+                    - link "Confirm latest full / log / archive signal on Backups" [ref=f104e206] [cursor=pointer]:
+                      - /url: /instances/6311/backups
+                    - generic [ref=f104e207]: "Done when: exposure ≤ target on Estate RPO"
+                  - listitem [ref=f104e208]:
+                    - text: Smoke restore (one table or one PDB / DB)
+                    - generic [ref=f104e209]: "Done when: dated note with duration"
+                  - listitem [ref=f104e210]:
+                    - text: PITR to a known timestamp (if archive on)
+                    - generic [ref=f104e211]: "Done when: restored to T−target"
+                  - listitem [ref=f104e212]:
+                    - link "Cross-check Estate RPO row for this instance" [ref=f104e213] [cursor=pointer]:
+                      - /url: /estate/rpo
+                    - generic [ref=f104e214]: "Done when: status is Met (or accepted exception)"
+  - alert [ref=f104e215]

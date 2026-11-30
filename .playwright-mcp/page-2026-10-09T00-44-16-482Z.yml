@@ -1,0 +1,892 @@
+- generic [active] [ref=f74e1]:
+  - generic [ref=f74e2]:
+    - banner [ref=f74e3]:
+      - generic [ref=f74e5]:
+        - generic [ref=f74e6]:
+          - button "Open menu" [ref=f74e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f74e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f74e15]:
+              - generic [ref=f74e16]: Búho
+              - generic [ref=f74e17]: v1.6.0
+          - navigation "Product space" [ref=f74e18]:
+            - link "Databases" [ref=f74e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f74e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f74e21]:
+          - button "Admin" [ref=f74e23] [cursor=pointer]
+          - generic [ref=f74e26]:
+            - generic [aria-hidden] [ref=f74e28]: T
+            - button "Sign out" [ref=f74e30] [cursor=pointer]
+      - navigation "Sections" [ref=f74e31]:
+        - link "Add database" [ref=f74e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f74e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f74e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f74e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f74e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f74e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f74e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f74e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f74e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f74e41]:
+      - complementary [ref=f74e43]:
+        - generic [ref=f74e44]: Instances
+        - navigation [ref=f74e45]:
+          - generic [ref=f74e46]:
+            - generic [ref=f74e47]: untagged
+            - link "mssql-lab 0" [ref=f74e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f74e50]: mssql-lab
+              - generic [ref=f74e51]: "0"
+            - link "maria-1 49" [ref=f74e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f74e54]: maria-1
+              - generic [ref=f74e55]: "49"
+            - link "oracle-lab 71" [ref=f74e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f74e58]: oracle-lab
+              - generic [ref=f74e59]: "71"
+          - generic [ref=f74e60]:
+            - generic [ref=f74e61]: prod
+            - link "brain 99" [ref=f74e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f74e64]: brain
+              - generic [ref=f74e65]: "99"
+      - button "Close navigation"
+      - main [ref=f74e66]:
+        - generic [ref=f74e67]:
+          - generic [ref=f74e68]:
+            - link "Fleet" [ref=f74e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f74e71]:
+              - generic [ref=f74e72]: /
+              - link "brain" [ref=f74e73] [cursor=pointer]:
+                - /url: /instances/6311
+            - generic [ref=f74e74]:
+              - generic [ref=f74e75]: /
+              - generic [ref=f74e76]: Analysis
+          - generic [ref=f74e77]:
+            - button "Pause auto-refresh" [ref=f74e78] [cursor=pointer]
+            - button "Refresh now" [ref=f74e82] [cursor=pointer]
+        - generic [ref=f74e86]:
+          - generic [ref=f74e87]:
+            - generic [ref=f74e88]:
+              - heading "Analysis · brain" [level=1] [ref=f74e89]
+              - paragraph [ref=f74e90]: Any store metric as a line chart. Selection lives in the URL — the link is the chart.
+            - generic [ref=f74e91]:
+              - link "15m" [ref=f74e92] [cursor=pointer]:
+                - /url: /instances/6311/analysis?w=15m&m=connections_active&m=db_cache_hit_pct&m=db_xact_commit_per_sec&m=blocked_sessions&m=wal_bytes_per_sec&m=longest_active_query_seconds
+              - link "1h" [ref=f74e93] [cursor=pointer]:
+                - /url: /instances/6311/analysis?w=1h&m=connections_active&m=db_cache_hit_pct&m=db_xact_commit_per_sec&m=blocked_sessions&m=wal_bytes_per_sec&m=longest_active_query_seconds
+              - link "6h" [ref=f74e94] [cursor=pointer]:
+                - /url: /instances/6311/analysis?w=6h&m=connections_active&m=db_cache_hit_pct&m=db_xact_commit_per_sec&m=blocked_sessions&m=wal_bytes_per_sec&m=longest_active_query_seconds
+              - link "24h" [ref=f74e95] [cursor=pointer]:
+                - /url: /instances/6311/analysis?w=24h&m=connections_active&m=db_cache_hit_pct&m=db_xact_commit_per_sec&m=blocked_sessions&m=wal_bytes_per_sec&m=longest_active_query_seconds
+              - link "7d" [ref=f74e96] [cursor=pointer]:
+                - /url: /instances/6311/analysis?w=7d&m=connections_active&m=db_cache_hit_pct&m=db_xact_commit_per_sec&m=blocked_sessions&m=wal_bytes_per_sec&m=longest_active_query_seconds
+          - navigation "Instance sections" [ref=f74e97]:
+            - group "On-call" [ref=f74e98]:
+              - link "Overview" [ref=f74e100] [cursor=pointer]:
+                - /url: /instances/6311
+              - link "Analysis" [ref=f74e101] [cursor=pointer]:
+                - /url: /instances/6311/analysis
+              - link "Sessions" [ref=f74e102] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+              - link "Locks" [ref=f74e103] [cursor=pointer]:
+                - /url: /instances/6311/locks
+              - link "Replication" [ref=f74e104] [cursor=pointer]:
+                - /url: /instances/6311/replication
+              - link "Log" [ref=f74e105] [cursor=pointer]:
+                - /url: /instances/6311/logs
+            - group "Workload" [ref=f74e106]:
+              - link "Queries" [ref=f74e108] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - link "Indexes" [ref=f74e109] [cursor=pointer]:
+                - /url: /instances/6311/indexes
+            - group "Model" [ref=f74e110]:
+              - link "Flow" [ref=f74e112] [cursor=pointer]:
+                - /url: /instances/6311/flow
+              - link "ORM" [ref=f74e113] [cursor=pointer]:
+                - /url: /instances/6311/orm
+            - group "Storage" [ref=f74e114]:
+              - link "Vacuum" [ref=f74e116] [cursor=pointer]:
+                - /url: /instances/6311/vacuum
+              - link "Capacity" [ref=f74e117] [cursor=pointer]:
+                - /url: /instances/6311/capacity
+              - link "Host" [ref=f74e118] [cursor=pointer]:
+                - /url: /instances/6311/host
+              - link "Backups" [ref=f74e119] [cursor=pointer]:
+                - /url: /instances/6311/backups
+              - link "Extensions" [ref=f74e120] [cursor=pointer]:
+                - /url: /instances/6311/extensions
+              - link "Inventory" [ref=f74e121] [cursor=pointer]:
+                - /url: /instances/6311/inventory
+          - generic [ref=f74e122]:
+            - generic [ref=f74e123]: Presets
+            - link "Throughput" [ref=f74e124] [cursor=pointer]:
+              - /url: /instances/6311/analysis?w=1h&m=db_xact_commit_per_sec&m=db_cache_hit_pct&m=wal_bytes_per_sec&m=connections_active
+            - link "Locks" [ref=f74e125] [cursor=pointer]:
+              - /url: /instances/6311/analysis?w=1h&m=blocked_sessions&m=max_blocked_seconds&m=connections_active&m=longest_active_query_seconds
+            - link "Host" [ref=f74e126] [cursor=pointer]:
+              - /url: /instances/6311/analysis?w=1h&m=host_cpu_pct&m=host_mem_used_pct&m=host_disk_used_pct&m=host_cpu_iowait_pct
+          - generic [ref=f74e127]:
+            - generic [ref=f74e128]:
+              - generic [ref=f74e129]:
+                - generic [ref=f74e130]: Metrics
+                - generic [ref=f74e131]: 6 de 115
+              - generic [ref=f74e132]:
+                - searchbox "Filtrar (ej. cpu, tup_updated, wal)" [ref=f74e133]
+                - button "Quitar todas" [ref=f74e134]
+              - generic [ref=f74e135]:
+                - generic [ref=f74e136]:
+                  - generic [ref=f74e137]: Host
+                  - generic [ref=f74e138] [cursor=pointer]:
+                    - checkbox "Cores host_cores" [ref=f74e139]
+                    - generic [ref=f74e140]:
+                      - generic [ref=f74e141]: Cores
+                      - generic [ref=f74e142]: host_cores
+                  - generic [ref=f74e143] [cursor=pointer]:
+                    - checkbox "CPU waiting on I/O host_cpu_iowait_pct" [ref=f74e144]
+                    - generic [ref=f74e145]:
+                      - generic [ref=f74e146]: CPU waiting on I/O
+                      - generic [ref=f74e147]: host_cpu_iowait_pct
+                  - generic [ref=f74e148] [cursor=pointer]:
+                    - checkbox "Host CPU host_cpu_pct" [ref=f74e149]
+                    - generic [ref=f74e150]:
+                      - generic [ref=f74e151]: Host CPU
+                      - generic [ref=f74e152]: host_cpu_pct
+                  - generic [ref=f74e153] [cursor=pointer]:
+                    - checkbox "CPU stolen by hypervisor host_cpu_steal_pct" [ref=f74e154]
+                    - generic [ref=f74e155]:
+                      - generic [ref=f74e156]: CPU stolen by hypervisor
+                      - generic [ref=f74e157]: host_cpu_steal_pct
+                  - generic [ref=f74e158] [cursor=pointer]:
+                    - checkbox "Disk free host_disk_free_bytes" [ref=f74e159]
+                    - generic [ref=f74e160]:
+                      - generic [ref=f74e161]: Disk free
+                      - generic [ref=f74e162]: host_disk_free_bytes
+                  - generic [ref=f74e163] [cursor=pointer]:
+                    - checkbox "Disk used host_disk_used_pct" [ref=f74e164]
+                    - generic [ref=f74e165]:
+                      - generic [ref=f74e166]: Disk used
+                      - generic [ref=f74e167]: host_disk_used_pct
+                  - generic [ref=f74e168] [cursor=pointer]:
+                    - checkbox "Load per core host_load1_per_core" [ref=f74e169]
+                    - generic [ref=f74e170]:
+                      - generic [ref=f74e171]: Load per core
+                      - generic [ref=f74e172]: host_load1_per_core
+                  - generic [ref=f74e173] [cursor=pointer]:
+                    - checkbox "Memory available host_mem_available_bytes" [ref=f74e174]
+                    - generic [ref=f74e175]:
+                      - generic [ref=f74e176]: Memory available
+                      - generic [ref=f74e177]: host_mem_available_bytes
+                  - generic [ref=f74e178] [cursor=pointer]:
+                    - checkbox "Total memory host_mem_total_bytes" [ref=f74e179]
+                    - generic [ref=f74e180]:
+                      - generic [ref=f74e181]: Total memory
+                      - generic [ref=f74e182]: host_mem_total_bytes
+                  - generic [ref=f74e183] [cursor=pointer]:
+                    - checkbox "Memory used host_mem_used_pct" [ref=f74e184]
+                    - generic [ref=f74e185]:
+                      - generic [ref=f74e186]: Memory used
+                      - generic [ref=f74e187]: host_mem_used_pct
+                  - generic [ref=f74e188] [cursor=pointer]:
+                    - checkbox "Swap used host_swap_used_pct" [ref=f74e189]
+                    - generic [ref=f74e190]:
+                      - generic [ref=f74e191]: Swap used
+                      - generic [ref=f74e192]: host_swap_used_pct
+                - generic [ref=f74e193]:
+                  - generic [ref=f74e194]: Connections
+                  - generic [ref=f74e195] [cursor=pointer]:
+                    - checkbox "Active connections connections_active" [checked] [ref=f74e196]
+                    - generic [ref=f74e197]:
+                      - generic [ref=f74e198]: Active connections
+                      - generic [ref=f74e199]: connections_active
+                  - generic [ref=f74e200] [cursor=pointer]:
+                    - checkbox "Idle connections connections_idle" [ref=f74e201]
+                    - generic [ref=f74e202]:
+                      - generic [ref=f74e203]: Idle connections
+                      - generic [ref=f74e204]: connections_idle
+                  - generic [ref=f74e205] [cursor=pointer]:
+                    - checkbox "Idle-in-transaction connections connections_idle_in_transaction" [ref=f74e206]
+                    - generic [ref=f74e207]:
+                      - generic [ref=f74e208]: Idle-in-transaction connections
+                      - generic [ref=f74e209]: connections_idle_in_transaction
+                  - generic [ref=f74e210] [cursor=pointer]:
+                    - checkbox "Idle-in-transaction connections (aborted) connections_idle_in_transaction_aborted" [ref=f74e211]
+                    - generic [ref=f74e212]:
+                      - generic [ref=f74e213]: Idle-in-transaction connections (aborted)
+                      - generic [ref=f74e214]: connections_idle_in_transaction_aborted
+                  - generic [ref=f74e215] [cursor=pointer]:
+                    - checkbox "max_connections connections_max" [ref=f74e216]
+                    - generic [ref=f74e217]:
+                      - generic [ref=f74e218]: max_connections
+                      - generic [ref=f74e219]: connections_max
+                  - generic [ref=f74e220] [cursor=pointer]:
+                    - checkbox "Total connections connections_total" [ref=f74e221]
+                    - generic [ref=f74e222]:
+                      - generic [ref=f74e223]: Total connections
+                      - generic [ref=f74e224]: connections_total
+                  - generic [ref=f74e225] [cursor=pointer]:
+                    - checkbox "Connections used connections_used_pct" [ref=f74e226]
+                    - generic [ref=f74e227]:
+                      - generic [ref=f74e228]: Connections used
+                      - generic [ref=f74e229]: connections_used_pct
+                - generic [ref=f74e230]:
+                  - generic [ref=f74e231]: Activity
+                  - generic [ref=f74e232] [cursor=pointer]:
+                    - checkbox "Analyze running analyze_running" [ref=f74e233]
+                    - generic [ref=f74e234]:
+                      - generic [ref=f74e235]: Analyze running
+                      - generic [ref=f74e236]: analyze_running
+                  - generic [ref=f74e237] [cursor=pointer]:
+                    - checkbox "Bloat estimated bytes bloat_estimated_bytes" [ref=f74e238]
+                    - generic [ref=f74e239]:
+                      - generic [ref=f74e240]: Bloat estimated bytes
+                      - generic [ref=f74e241]: bloat_estimated_bytes
+                  - generic [ref=f74e242] [cursor=pointer]:
+                    - checkbox "Blocked sessions blocked_sessions" [checked] [ref=f74e243]
+                    - generic [ref=f74e244]:
+                      - generic [ref=f74e245]: Blocked sessions
+                      - generic [ref=f74e246]: blocked_sessions
+                  - generic [ref=f74e247] [cursor=pointer]:
+                    - checkbox "Longest active query longest_active_query_seconds" [checked] [ref=f74e248]
+                    - generic [ref=f74e249]:
+                      - generic [ref=f74e250]: Longest active query
+                      - generic [ref=f74e251]: longest_active_query_seconds
+                  - generic [ref=f74e252] [cursor=pointer]:
+                    - checkbox "Longest idle in transaction longest_idle_in_tx_seconds" [ref=f74e253]
+                    - generic [ref=f74e254]:
+                      - generic [ref=f74e255]: Longest idle in transaction
+                      - generic [ref=f74e256]: longest_idle_in_tx_seconds
+                  - generic [ref=f74e257] [cursor=pointer]:
+                    - checkbox "Max lock wait max_blocked_seconds" [ref=f74e258]
+                    - generic [ref=f74e259]:
+                      - generic [ref=f74e260]: Max lock wait
+                      - generic [ref=f74e261]: max_blocked_seconds
+                  - generic [ref=f74e262] [cursor=pointer]:
+                    - checkbox "Oldest open transaction oldest_xact_seconds" [ref=f74e263]
+                    - generic [ref=f74e264]:
+                      - generic [ref=f74e265]: Oldest open transaction
+                      - generic [ref=f74e266]: oldest_xact_seconds
+                  - generic [ref=f74e267] [cursor=pointer]:
+                    - checkbox "Probe latency probe_latency_ms" [ref=f74e268]
+                    - generic [ref=f74e269]:
+                      - generic [ref=f74e270]: Probe latency
+                      - generic [ref=f74e271]: probe_latency_ms
+                  - generic [ref=f74e272] [cursor=pointer]:
+                    - checkbox "Uptime uptime_seconds" [ref=f74e273]
+                    - generic [ref=f74e274]:
+                      - generic [ref=f74e275]: Uptime
+                      - generic [ref=f74e276]: uptime_seconds
+                  - generic [ref=f74e277] [cursor=pointer]:
+                    - checkbox "Vacuum running vacuum_running" [ref=f74e278]
+                    - generic [ref=f74e279]:
+                      - generic [ref=f74e280]: Vacuum running
+                      - generic [ref=f74e281]: vacuum_running
+                  - generic [ref=f74e282] [cursor=pointer]:
+                    - checkbox "Worst table xid age % worst_table_xid_age_pct" [ref=f74e283]
+                    - generic [ref=f74e284]:
+                      - generic [ref=f74e285]: Worst table xid age %
+                      - generic [ref=f74e286]: worst_table_xid_age_pct
+                - generic [ref=f74e287]:
+                  - generic [ref=f74e288]: Database
+                  - generic [ref=f74e289] [cursor=pointer]:
+                    - checkbox "Database size database_size_bytes" [ref=f74e290]
+                    - generic [ref=f74e291]:
+                      - generic [ref=f74e292]: Database size
+                      - generic [ref=f74e293]: database_size_bytes
+                  - generic [ref=f74e294] [cursor=pointer]:
+                    - checkbox "Connected sessions db_backends" [ref=f74e295]
+                    - generic [ref=f74e296]:
+                      - generic [ref=f74e297]: Connected sessions
+                      - generic [ref=f74e298]: db_backends
+                  - generic [ref=f74e299] [cursor=pointer]:
+                    - checkbox "Blocks from cache db_blks_hit" [ref=f74e300]
+                    - generic [ref=f74e301]:
+                      - generic [ref=f74e302]: Blocks from cache
+                      - generic [ref=f74e303]: db_blks_hit
+                  - generic [ref=f74e304] [cursor=pointer]:
+                    - checkbox "Blocks from cache per second db_blks_hit_per_sec" [ref=f74e305]
+                    - generic [ref=f74e306]:
+                      - generic [ref=f74e307]: Blocks from cache per second
+                      - generic [ref=f74e308]: db_blks_hit_per_sec
+                  - generic [ref=f74e309] [cursor=pointer]:
+                    - checkbox "Blocks read from disk db_blks_read" [ref=f74e310]
+                    - generic [ref=f74e311]:
+                      - generic [ref=f74e312]: Blocks read from disk
+                      - generic [ref=f74e313]: db_blks_read
+                  - generic [ref=f74e314] [cursor=pointer]:
+                    - checkbox "Blocks read from disk per second db_blks_read_per_sec" [ref=f74e315]
+                    - generic [ref=f74e316]:
+                      - generic [ref=f74e317]: Blocks read from disk per second
+                      - generic [ref=f74e318]: db_blks_read_per_sec
+                  - generic [ref=f74e319] [cursor=pointer]:
+                    - checkbox "Cache hit db_cache_hit_pct" [checked] [ref=f74e320]
+                    - generic [ref=f74e321]:
+                      - generic [ref=f74e322]: Cache hit
+                      - generic [ref=f74e323]: db_cache_hit_pct
+                  - generic [ref=f74e324] [cursor=pointer]:
+                    - checkbox "Recovery conflicts db_conflicts" [ref=f74e325]
+                    - generic [ref=f74e326]:
+                      - generic [ref=f74e327]: Recovery conflicts
+                      - generic [ref=f74e328]: db_conflicts
+                  - generic [ref=f74e329] [cursor=pointer]:
+                    - checkbox "Recovery conflicts per second db_conflicts_per_sec" [ref=f74e330]
+                    - generic [ref=f74e331]:
+                      - generic [ref=f74e332]: Recovery conflicts per second
+                      - generic [ref=f74e333]: db_conflicts_per_sec
+                  - generic [ref=f74e334] [cursor=pointer]:
+                    - checkbox "Deadlocks db_deadlocks" [ref=f74e335]
+                    - generic [ref=f74e336]:
+                      - generic [ref=f74e337]: Deadlocks
+                      - generic [ref=f74e338]: db_deadlocks
+                  - generic [ref=f74e339] [cursor=pointer]:
+                    - checkbox "Deadlocks per second db_deadlocks_per_sec" [ref=f74e340]
+                    - generic [ref=f74e341]:
+                      - generic [ref=f74e342]: Deadlocks per second
+                      - generic [ref=f74e343]: db_deadlocks_per_sec
+                  - generic [ref=f74e344] [cursor=pointer]:
+                    - checkbox "Temp file bytes db_temp_bytes" [ref=f74e345]
+                    - generic [ref=f74e346]:
+                      - generic [ref=f74e347]: Temp file bytes
+                      - generic [ref=f74e348]: db_temp_bytes
+                  - generic [ref=f74e349] [cursor=pointer]:
+                    - checkbox "Temp file bytes per second db_temp_bytes_per_sec" [ref=f74e350]
+                    - generic [ref=f74e351]:
+                      - generic [ref=f74e352]: Temp file bytes per second
+                      - generic [ref=f74e353]: db_temp_bytes_per_sec
+                  - generic [ref=f74e354] [cursor=pointer]:
+                    - checkbox "Temp files db_temp_files" [ref=f74e355]
+                    - generic [ref=f74e356]:
+                      - generic [ref=f74e357]: Temp files
+                      - generic [ref=f74e358]: db_temp_files
+                  - generic [ref=f74e359] [cursor=pointer]:
+                    - checkbox "Temp files per second db_temp_files_per_sec" [ref=f74e360]
+                    - generic [ref=f74e361]:
+                      - generic [ref=f74e362]: Temp files per second
+                      - generic [ref=f74e363]: db_temp_files_per_sec
+                  - generic [ref=f74e364] [cursor=pointer]:
+                    - checkbox "Tuples deleted db_tup_deleted" [ref=f74e365]
+                    - generic [ref=f74e366]:
+                      - generic [ref=f74e367]: Tuples deleted
+                      - generic [ref=f74e368]: db_tup_deleted
+                  - generic [ref=f74e369] [cursor=pointer]:
+                    - checkbox "Tuples deleted per second db_tup_deleted_per_sec" [ref=f74e370]
+                    - generic [ref=f74e371]:
+                      - generic [ref=f74e372]: Tuples deleted per second
+                      - generic [ref=f74e373]: db_tup_deleted_per_sec
+                  - generic [ref=f74e374] [cursor=pointer]:
+                    - checkbox "Tuples fetched db_tup_fetched" [ref=f74e375]
+                    - generic [ref=f74e376]:
+                      - generic [ref=f74e377]: Tuples fetched
+                      - generic [ref=f74e378]: db_tup_fetched
+                  - generic [ref=f74e379] [cursor=pointer]:
+                    - checkbox "Tuples fetched per second db_tup_fetched_per_sec" [ref=f74e380]
+                    - generic [ref=f74e381]:
+                      - generic [ref=f74e382]: Tuples fetched per second
+                      - generic [ref=f74e383]: db_tup_fetched_per_sec
+                  - generic [ref=f74e384] [cursor=pointer]:
+                    - checkbox "Tuples inserted db_tup_inserted" [ref=f74e385]
+                    - generic [ref=f74e386]:
+                      - generic [ref=f74e387]: Tuples inserted
+                      - generic [ref=f74e388]: db_tup_inserted
+                  - generic [ref=f74e389] [cursor=pointer]:
+                    - checkbox "Tuples inserted per second db_tup_inserted_per_sec" [ref=f74e390]
+                    - generic [ref=f74e391]:
+                      - generic [ref=f74e392]: Tuples inserted per second
+                      - generic [ref=f74e393]: db_tup_inserted_per_sec
+                  - generic [ref=f74e394] [cursor=pointer]:
+                    - checkbox "Tuples returned by scans db_tup_returned" [ref=f74e395]
+                    - generic [ref=f74e396]:
+                      - generic [ref=f74e397]: Tuples returned by scans
+                      - generic [ref=f74e398]: db_tup_returned
+                  - generic [ref=f74e399] [cursor=pointer]:
+                    - checkbox "Tuples returned by scans per second db_tup_returned_per_sec" [ref=f74e400]
+                    - generic [ref=f74e401]:
+                      - generic [ref=f74e402]: Tuples returned by scans per second
+                      - generic [ref=f74e403]: db_tup_returned_per_sec
+                  - generic [ref=f74e404] [cursor=pointer]:
+                    - checkbox "Tuples updated db_tup_updated" [ref=f74e405]
+                    - generic [ref=f74e406]:
+                      - generic [ref=f74e407]: Tuples updated
+                      - generic [ref=f74e408]: db_tup_updated
+                  - generic [ref=f74e409] [cursor=pointer]:
+                    - checkbox "Tuples updated per second db_tup_updated_per_sec" [ref=f74e410]
+                    - generic [ref=f74e411]:
+                      - generic [ref=f74e412]: Tuples updated per second
+                      - generic [ref=f74e413]: db_tup_updated_per_sec
+                  - generic [ref=f74e414] [cursor=pointer]:
+                    - checkbox "Commits db_xact_commit" [ref=f74e415]
+                    - generic [ref=f74e416]:
+                      - generic [ref=f74e417]: Commits
+                      - generic [ref=f74e418]: db_xact_commit
+                  - generic [ref=f74e419] [cursor=pointer]:
+                    - checkbox "Commits per second db_xact_commit_per_sec" [checked] [ref=f74e420]
+                    - generic [ref=f74e421]:
+                      - generic [ref=f74e422]: Commits per second
+                      - generic [ref=f74e423]: db_xact_commit_per_sec
+                  - generic [ref=f74e424] [cursor=pointer]:
+                    - checkbox "Rollbacks db_xact_rollback" [ref=f74e425]
+                    - generic [ref=f74e426]:
+                      - generic [ref=f74e427]: Rollbacks
+                      - generic [ref=f74e428]: db_xact_rollback
+                  - generic [ref=f74e429] [cursor=pointer]:
+                    - checkbox "Rollbacks per second db_xact_rollback_per_sec" [ref=f74e430]
+                    - generic [ref=f74e431]:
+                      - generic [ref=f74e432]: Rollbacks per second
+                      - generic [ref=f74e433]: db_xact_rollback_per_sec
+                  - generic [ref=f74e434] [cursor=pointer]:
+                    - checkbox "XID age xid_age" [ref=f74e435]
+                    - generic [ref=f74e436]:
+                      - generic [ref=f74e437]: XID age
+                      - generic [ref=f74e438]: xid_age
+                  - generic [ref=f74e439] [cursor=pointer]:
+                    - checkbox "XID age vs limit xid_age_pct" [ref=f74e440]
+                    - generic [ref=f74e441]:
+                      - generic [ref=f74e442]: XID age vs limit
+                      - generic [ref=f74e443]: xid_age_pct
+                - generic [ref=f74e444]:
+                  - generic [ref=f74e445]: WAL
+                  - generic [ref=f74e446] [cursor=pointer]:
+                    - checkbox "WAL buffers full wal_buffers_full" [ref=f74e447]
+                    - generic [ref=f74e448]:
+                      - generic [ref=f74e449]: WAL buffers full
+                      - generic [ref=f74e450]: wal_buffers_full
+                  - generic [ref=f74e451] [cursor=pointer]:
+                    - checkbox "WAL buffers full per second wal_buffers_full_per_sec" [ref=f74e452]
+                    - generic [ref=f74e453]:
+                      - generic [ref=f74e454]: WAL buffers full per second
+                      - generic [ref=f74e455]: wal_buffers_full_per_sec
+                  - generic [ref=f74e456] [cursor=pointer]:
+                    - checkbox "WAL generated wal_bytes" [ref=f74e457]
+                    - generic [ref=f74e458]:
+                      - generic [ref=f74e459]: WAL generated
+                      - generic [ref=f74e460]: wal_bytes
+                  - generic [ref=f74e461] [cursor=pointer]:
+                    - checkbox "WAL generated per second wal_bytes_per_sec" [checked] [ref=f74e462]
+                    - generic [ref=f74e463]:
+                      - generic [ref=f74e464]: WAL generated per second
+                      - generic [ref=f74e465]: wal_bytes_per_sec
+                  - generic [ref=f74e466] [cursor=pointer]:
+                    - checkbox "Full page images wal_fpi" [ref=f74e467]
+                    - generic [ref=f74e468]:
+                      - generic [ref=f74e469]: Full page images
+                      - generic [ref=f74e470]: wal_fpi
+                  - generic [ref=f74e471] [cursor=pointer]:
+                    - checkbox "Full page images per second wal_fpi_per_sec" [ref=f74e472]
+                    - generic [ref=f74e473]:
+                      - generic [ref=f74e474]: Full page images per second
+                      - generic [ref=f74e475]: wal_fpi_per_sec
+                  - generic [ref=f74e476] [cursor=pointer]:
+                    - checkbox "WAL records wal_records" [ref=f74e477]
+                    - generic [ref=f74e478]:
+                      - generic [ref=f74e479]: WAL records
+                      - generic [ref=f74e480]: wal_records
+                  - generic [ref=f74e481] [cursor=pointer]:
+                    - checkbox "WAL records per second wal_records_per_sec" [ref=f74e482]
+                    - generic [ref=f74e483]:
+                      - generic [ref=f74e484]: WAL records per second
+                      - generic [ref=f74e485]: wal_records_per_sec
+                - generic [ref=f74e486]:
+                  - generic [ref=f74e487]: Checkpoints
+                  - generic [ref=f74e488] [cursor=pointer]:
+                    - checkbox "Buffers written by checkpoint checkpoint_buffers_written" [ref=f74e489]
+                    - generic [ref=f74e490]:
+                      - generic [ref=f74e491]: Buffers written by checkpoint
+                      - generic [ref=f74e492]: checkpoint_buffers_written
+                  - generic [ref=f74e493] [cursor=pointer]:
+                    - checkbox "Buffers written by checkpoint per second checkpoint_buffers_written_per_sec" [ref=f74e494]
+                    - generic [ref=f74e495]:
+                      - generic [ref=f74e496]: Buffers written by checkpoint per second
+                      - generic [ref=f74e497]: checkpoint_buffers_written_per_sec
+                  - generic [ref=f74e498] [cursor=pointer]:
+                    - checkbox "Requested checkpoints checkpoint_num_requested" [ref=f74e499]
+                    - generic [ref=f74e500]:
+                      - generic [ref=f74e501]: Requested checkpoints
+                      - generic [ref=f74e502]: checkpoint_num_requested
+                  - generic [ref=f74e503] [cursor=pointer]:
+                    - checkbox "Requested checkpoints per second checkpoint_num_requested_per_sec" [ref=f74e504]
+                    - generic [ref=f74e505]:
+                      - generic [ref=f74e506]: Requested checkpoints per second
+                      - generic [ref=f74e507]: checkpoint_num_requested_per_sec
+                  - generic [ref=f74e508] [cursor=pointer]:
+                    - checkbox "Timed checkpoints checkpoint_num_timed" [ref=f74e509]
+                    - generic [ref=f74e510]:
+                      - generic [ref=f74e511]: Timed checkpoints
+                      - generic [ref=f74e512]: checkpoint_num_timed
+                  - generic [ref=f74e513] [cursor=pointer]:
+                    - checkbox "Timed checkpoints per second checkpoint_num_timed_per_sec" [ref=f74e514]
+                    - generic [ref=f74e515]:
+                      - generic [ref=f74e516]: Timed checkpoints per second
+                      - generic [ref=f74e517]: checkpoint_num_timed_per_sec
+                  - generic [ref=f74e518] [cursor=pointer]:
+                    - checkbox "Checkpoint sync time checkpoint_sync_time" [ref=f74e519]
+                    - generic [ref=f74e520]:
+                      - generic [ref=f74e521]: Checkpoint sync time
+                      - generic [ref=f74e522]: checkpoint_sync_time
+                  - generic [ref=f74e523] [cursor=pointer]:
+                    - checkbox "Checkpoint sync time per second checkpoint_sync_time_per_sec" [ref=f74e524]
+                    - generic [ref=f74e525]:
+                      - generic [ref=f74e526]: Checkpoint sync time per second
+                      - generic [ref=f74e527]: checkpoint_sync_time_per_sec
+                  - generic [ref=f74e528] [cursor=pointer]:
+                    - checkbox "Checkpoint write time checkpoint_write_time" [ref=f74e529]
+                    - generic [ref=f74e530]:
+                      - generic [ref=f74e531]: Checkpoint write time
+                      - generic [ref=f74e532]: checkpoint_write_time
+                  - generic [ref=f74e533] [cursor=pointer]:
+                    - checkbox "Checkpoint write time per second checkpoint_write_time_per_sec" [ref=f74e534]
+                    - generic [ref=f74e535]:
+                      - generic [ref=f74e536]: Checkpoint write time per second
+                      - generic [ref=f74e537]: checkpoint_write_time_per_sec
+                - generic [ref=f74e538]:
+                  - generic [ref=f74e539]: I/O
+                  - generic [ref=f74e540] [cursor=pointer]:
+                    - checkbox "Evictions io_evictions" [ref=f74e541]
+                    - generic [ref=f74e542]:
+                      - generic [ref=f74e543]: Evictions
+                      - generic [ref=f74e544]: io_evictions
+                  - generic [ref=f74e545] [cursor=pointer]:
+                    - checkbox "Evictions per second io_evictions_per_sec" [ref=f74e546]
+                    - generic [ref=f74e547]:
+                      - generic [ref=f74e548]: Evictions per second
+                      - generic [ref=f74e549]: io_evictions_per_sec
+                  - generic [ref=f74e550] [cursor=pointer]:
+                    - checkbox "fsyncs io_fsyncs" [ref=f74e551]
+                    - generic [ref=f74e552]:
+                      - generic [ref=f74e553]: fsyncs
+                      - generic [ref=f74e554]: io_fsyncs
+                  - generic [ref=f74e555] [cursor=pointer]:
+                    - checkbox "fsyncs per second io_fsyncs_per_sec" [ref=f74e556]
+                    - generic [ref=f74e557]:
+                      - generic [ref=f74e558]: fsyncs per second
+                      - generic [ref=f74e559]: io_fsyncs_per_sec
+                  - generic [ref=f74e560] [cursor=pointer]:
+                    - checkbox "I/O cache hits io_hits" [ref=f74e561]
+                    - generic [ref=f74e562]:
+                      - generic [ref=f74e563]: I/O cache hits
+                      - generic [ref=f74e564]: io_hits
+                  - generic [ref=f74e565] [cursor=pointer]:
+                    - checkbox "I/O cache hits per second io_hits_per_sec" [ref=f74e566]
+                    - generic [ref=f74e567]:
+                      - generic [ref=f74e568]: I/O cache hits per second
+                      - generic [ref=f74e569]: io_hits_per_sec
+                  - generic [ref=f74e570] [cursor=pointer]:
+                    - checkbox "Reads io_reads" [ref=f74e571]
+                    - generic [ref=f74e572]:
+                      - generic [ref=f74e573]: Reads
+                      - generic [ref=f74e574]: io_reads
+                  - generic [ref=f74e575] [cursor=pointer]:
+                    - checkbox "Reads per second io_reads_per_sec" [ref=f74e576]
+                    - generic [ref=f74e577]:
+                      - generic [ref=f74e578]: Reads per second
+                      - generic [ref=f74e579]: io_reads_per_sec
+                  - generic [ref=f74e580] [cursor=pointer]:
+                    - checkbox "Writes io_writes" [ref=f74e581]
+                    - generic [ref=f74e582]:
+                      - generic [ref=f74e583]: Writes
+                      - generic [ref=f74e584]: io_writes
+                  - generic [ref=f74e585] [cursor=pointer]:
+                    - checkbox "Writes per second io_writes_per_sec" [ref=f74e586]
+                    - generic [ref=f74e587]:
+                      - generic [ref=f74e588]: Writes per second
+                      - generic [ref=f74e589]: io_writes_per_sec
+                - generic [ref=f74e590]:
+                  - generic [ref=f74e591]: Tables
+                  - generic [ref=f74e592] [cursor=pointer]:
+                    - checkbox "Table autovacuum remaining table_autovacuum_remaining" [ref=f74e593]
+                    - generic [ref=f74e594]:
+                      - generic [ref=f74e595]: Table autovacuum remaining
+                      - generic [ref=f74e596]: table_autovacuum_remaining
+                  - generic [ref=f74e597] [cursor=pointer]:
+                    - checkbox "Dead tuples (%) table_dead_pct" [ref=f74e598]
+                    - generic [ref=f74e599]:
+                      - generic [ref=f74e600]: Dead tuples (%)
+                      - generic [ref=f74e601]: table_dead_pct
+                  - generic [ref=f74e602] [cursor=pointer]:
+                    - checkbox "Dead tuples table_dead_tuples" [ref=f74e603]
+                    - generic [ref=f74e604]:
+                      - generic [ref=f74e605]: Dead tuples
+                      - generic [ref=f74e606]: table_dead_tuples
+                  - generic [ref=f74e607] [cursor=pointer]:
+                    - checkbox "Table idx scans table_idx_scans" [ref=f74e608]
+                    - generic [ref=f74e609]:
+                      - generic [ref=f74e610]: Table idx scans
+                      - generic [ref=f74e611]: table_idx_scans
+                  - generic [ref=f74e612] [cursor=pointer]:
+                    - checkbox "Table idx scans per second table_idx_scans_per_sec" [ref=f74e613]
+                    - generic [ref=f74e614]:
+                      - generic [ref=f74e615]: Table idx scans per second
+                      - generic [ref=f74e616]: table_idx_scans_per_sec
+                  - generic [ref=f74e617] [cursor=pointer]:
+                    - checkbox "Table idx tuples fetched table_idx_tup_fetched" [ref=f74e618]
+                    - generic [ref=f74e619]:
+                      - generic [ref=f74e620]: Table idx tuples fetched
+                      - generic [ref=f74e621]: table_idx_tup_fetched
+                  - generic [ref=f74e622] [cursor=pointer]:
+                    - checkbox "Table idx tuples fetched per second table_idx_tup_fetched_per_sec" [ref=f74e623]
+                    - generic [ref=f74e624]:
+                      - generic [ref=f74e625]: Table idx tuples fetched per second
+                      - generic [ref=f74e626]: table_idx_tup_fetched_per_sec
+                  - generic [ref=f74e627] [cursor=pointer]:
+                    - checkbox "Index size table_index_bytes" [ref=f74e628]
+                    - generic [ref=f74e629]:
+                      - generic [ref=f74e630]: Index size
+                      - generic [ref=f74e631]: table_index_bytes
+                  - generic [ref=f74e632] [cursor=pointer]:
+                    - checkbox "Live tuples table_live_tuples" [ref=f74e633]
+                    - generic [ref=f74e634]:
+                      - generic [ref=f74e635]: Live tuples
+                      - generic [ref=f74e636]: table_live_tuples
+                  - generic [ref=f74e637] [cursor=pointer]:
+                    - checkbox "Time since last vacuum table_seconds_since_vacuum" [ref=f74e638]
+                    - generic [ref=f74e639]:
+                      - generic [ref=f74e640]: Time since last vacuum
+                      - generic [ref=f74e641]: table_seconds_since_vacuum
+                  - generic [ref=f74e642] [cursor=pointer]:
+                    - checkbox "Table seq scans table_seq_scans" [ref=f74e643]
+                    - generic [ref=f74e644]:
+                      - generic [ref=f74e645]: Table seq scans
+                      - generic [ref=f74e646]: table_seq_scans
+                  - generic [ref=f74e647] [cursor=pointer]:
+                    - checkbox "Table seq scans per second table_seq_scans_per_sec" [ref=f74e648]
+                    - generic [ref=f74e649]:
+                      - generic [ref=f74e650]: Table seq scans per second
+                      - generic [ref=f74e651]: table_seq_scans_per_sec
+                  - generic [ref=f74e652] [cursor=pointer]:
+                    - checkbox "Table seq tuples read table_seq_tup_read" [ref=f74e653]
+                    - generic [ref=f74e654]:
+                      - generic [ref=f74e655]: Table seq tuples read
+                      - generic [ref=f74e656]: table_seq_tup_read
+                  - generic [ref=f74e657] [cursor=pointer]:
+                    - checkbox "Table seq tuples read per second table_seq_tup_read_per_sec" [ref=f74e658]
+                    - generic [ref=f74e659]:
+                      - generic [ref=f74e660]: Table seq tuples read per second
+                      - generic [ref=f74e661]: table_seq_tup_read_per_sec
+                  - generic [ref=f74e662] [cursor=pointer]:
+                    - checkbox "Total table size table_total_bytes" [ref=f74e663]
+                    - generic [ref=f74e664]:
+                      - generic [ref=f74e665]: Total table size
+                      - generic [ref=f74e666]: table_total_bytes
+                  - generic [ref=f74e667] [cursor=pointer]:
+                    - checkbox "Table tuples deleted table_tup_deleted" [ref=f74e668]
+                    - generic [ref=f74e669]:
+                      - generic [ref=f74e670]: Table tuples deleted
+                      - generic [ref=f74e671]: table_tup_deleted
+                  - generic [ref=f74e672] [cursor=pointer]:
+                    - checkbox "Table tuples deleted per second table_tup_deleted_per_sec" [ref=f74e673]
+                    - generic [ref=f74e674]:
+                      - generic [ref=f74e675]: Table tuples deleted per second
+                      - generic [ref=f74e676]: table_tup_deleted_per_sec
+                  - generic [ref=f74e677] [cursor=pointer]:
+                    - checkbox "Table tuples hot updated table_tup_hot_updated" [ref=f74e678]
+                    - generic [ref=f74e679]:
+                      - generic [ref=f74e680]: Table tuples hot updated
+                      - generic [ref=f74e681]: table_tup_hot_updated
+                  - generic [ref=f74e682] [cursor=pointer]:
+                    - checkbox "Table tuples hot updated per second table_tup_hot_updated_per_sec" [ref=f74e683]
+                    - generic [ref=f74e684]:
+                      - generic [ref=f74e685]: Table tuples hot updated per second
+                      - generic [ref=f74e686]: table_tup_hot_updated_per_sec
+                  - generic [ref=f74e687] [cursor=pointer]:
+                    - checkbox "Table tuples inserted table_tup_inserted" [ref=f74e688]
+                    - generic [ref=f74e689]:
+                      - generic [ref=f74e690]: Table tuples inserted
+                      - generic [ref=f74e691]: table_tup_inserted
+                  - generic [ref=f74e692] [cursor=pointer]:
+                    - checkbox "Table tuples inserted per second table_tup_inserted_per_sec" [ref=f74e693]
+                    - generic [ref=f74e694]:
+                      - generic [ref=f74e695]: Table tuples inserted per second
+                      - generic [ref=f74e696]: table_tup_inserted_per_sec
+                  - generic [ref=f74e697] [cursor=pointer]:
+                    - checkbox "Table tuples updated table_tup_updated" [ref=f74e698]
+                    - generic [ref=f74e699]:
+                      - generic [ref=f74e700]: Table tuples updated
+                      - generic [ref=f74e701]: table_tup_updated
+                  - generic [ref=f74e702] [cursor=pointer]:
+                    - checkbox "Table tuples updated per second table_tup_updated_per_sec" [ref=f74e703]
+                    - generic [ref=f74e704]:
+                      - generic [ref=f74e705]: Table tuples updated per second
+                      - generic [ref=f74e706]: table_tup_updated_per_sec
+                  - generic [ref=f74e707] [cursor=pointer]:
+                    - checkbox "Table xid age % table_xid_age_pct" [ref=f74e708]
+                    - generic [ref=f74e709]:
+                      - generic [ref=f74e710]: Table xid age %
+                      - generic [ref=f74e711]: table_xid_age_pct
+                - generic [ref=f74e712]:
+                  - generic [ref=f74e713]: Waits
+                  - generic [ref=f74e714] [cursor=pointer]:
+                    - checkbox "Waiting sessions wait_event_sessions" [ref=f74e715]
+                    - generic [ref=f74e716]:
+                      - generic [ref=f74e717]: Waiting sessions
+                      - generic [ref=f74e718]: wait_event_sessions
+                - generic [ref=f74e719]:
+                  - generic [ref=f74e720]: Replication
+                  - generic [ref=f74e721] [cursor=pointer]:
+                    - checkbox "Replication slots replication_slots_total" [ref=f74e722]
+                    - generic [ref=f74e723]:
+                      - generic [ref=f74e724]: Replication slots
+                      - generic [ref=f74e725]: replication_slots_total
+                  - generic [ref=f74e726] [cursor=pointer]:
+                    - checkbox "Connected standbys replication_standbys" [ref=f74e727]
+                    - generic [ref=f74e728]:
+                      - generic [ref=f74e729]: Connected standbys
+                      - generic [ref=f74e730]: replication_standbys
+            - generic [ref=f74e731]:
+              - generic [ref=f74e733]:
+                - generic [ref=f74e734]:
+                  - generic [ref=f74e735]: Across labels
+                  - link "sum" [ref=f74e736] [cursor=pointer]:
+                    - /url: /instances/6311/analysis?w=1h&agg=sum&m=connections_active&m=db_cache_hit_pct&m=db_xact_commit_per_sec&m=blocked_sessions&m=wal_bytes_per_sec&m=longest_active_query_seconds
+                  - link "avg" [ref=f74e737] [cursor=pointer]:
+                    - /url: /instances/6311/analysis?w=1h&agg=avg&m=connections_active&m=db_cache_hit_pct&m=db_xact_commit_per_sec&m=blocked_sessions&m=wal_bytes_per_sec&m=longest_active_query_seconds
+                  - link "min" [ref=f74e738] [cursor=pointer]:
+                    - /url: /instances/6311/analysis?w=1h&agg=min&m=connections_active&m=db_cache_hit_pct&m=db_xact_commit_per_sec&m=blocked_sessions&m=wal_bytes_per_sec&m=longest_active_query_seconds
+                  - link "max" [ref=f74e739] [cursor=pointer]:
+                    - /url: /instances/6311/analysis?w=1h&agg=max&m=connections_active&m=db_cache_hit_pct&m=db_xact_commit_per_sec&m=blocked_sessions&m=wal_bytes_per_sec&m=longest_active_query_seconds
+                  - generic [ref=f74e740]: auto by unit (percentages use worst case)
+                - generic [ref=f74e741]:
+                  - generic [ref=f74e742]: Before / now
+                  - link "now" [ref=f74e743] [cursor=pointer]:
+                    - /url: /instances/6311/analysis?w=1h&m=connections_active&m=db_cache_hit_pct&m=db_xact_commit_per_sec&m=blocked_sessions&m=wal_bytes_per_sec&m=longest_active_query_seconds
+                  - link "1h" [ref=f74e744] [cursor=pointer]:
+                    - /url: /instances/6311/analysis?w=1h&vs=1h&m=connections_active&m=db_cache_hit_pct&m=db_xact_commit_per_sec&m=blocked_sessions&m=wal_bytes_per_sec&m=longest_active_query_seconds
+                  - link "6h" [ref=f74e745] [cursor=pointer]:
+                    - /url: /instances/6311/analysis?w=1h&vs=6h&m=connections_active&m=db_cache_hit_pct&m=db_xact_commit_per_sec&m=blocked_sessions&m=wal_bytes_per_sec&m=longest_active_query_seconds
+                  - link "24h" [ref=f74e746] [cursor=pointer]:
+                    - /url: /instances/6311/analysis?w=1h&vs=24h&m=connections_active&m=db_cache_hit_pct&m=db_xact_commit_per_sec&m=blocked_sessions&m=wal_bytes_per_sec&m=longest_active_query_seconds
+                  - link "7d" [ref=f74e747] [cursor=pointer]:
+                    - /url: /instances/6311/analysis?w=1h&vs=7d&m=connections_active&m=db_cache_hit_pct&m=db_xact_commit_per_sec&m=blocked_sessions&m=wal_bytes_per_sec&m=longest_active_query_seconds
+                - generic [ref=f74e748]: window 1h · raw samples
+              - generic [ref=f74e749]:
+                - generic [ref=f74e750]:
+                  - generic [ref=f74e751]: Counts
+                  - generic [ref=f74e752]: "one chart per unit: mixing them flattens the smaller series"
+                - generic [ref=f74e755]:
+                  - list [ref=f74e757]:
+                    - listitem [ref=f74e758]:
+                      - img "Active connections legend icon" [ref=f74e759]
+                      - text: Active connections
+                    - listitem [ref=f74e760]:
+                      - img "Blocked sessions legend icon" [ref=f74e761]
+                      - text: Blocked sessions
+                  - application [ref=f74e762]:
+                    - generic [ref=f74e777]:
+                      - generic [ref=f74e778]:
+                        - generic [ref=f74e779]: 17:56
+                        - generic [ref=f74e781]: 18:05
+                        - generic [ref=f74e783]: 18:10
+                        - generic [ref=f74e785]: 18:18
+                        - generic [ref=f74e787]: 18:23
+                        - generic [ref=f74e789]: 18:28
+                        - generic [ref=f74e791]: 18:33
+                        - generic [ref=f74e793]: 18:39
+                        - generic [ref=f74e795]: 18:44
+                      - generic [ref=f74e797]:
+                        - generic [ref=f74e798]: "0"
+                        - generic [ref=f74e800]: "0.5"
+                        - generic [ref=f74e802]: "1"
+                        - generic [ref=f74e804]: "1.5"
+                        - generic [ref=f74e806]: "2"
+              - generic [ref=f74e808]:
+                - generic [ref=f74e809]:
+                  - generic [ref=f74e810]: Percentages
+                  - generic [ref=f74e811]: "one chart per unit: mixing them flattens the smaller series"
+                - application [ref=f74e815]:
+                  - generic [ref=f74e830]:
+                    - generic [ref=f74e831]:
+                      - generic [ref=f74e832]: 18:00
+                      - generic [ref=f74e834]: 18:05
+                      - generic [ref=f74e836]: 18:09
+                      - generic [ref=f74e838]: 18:16
+                      - generic [ref=f74e840]: 18:21
+                      - generic [ref=f74e842]: 18:25
+                      - generic [ref=f74e844]: 18:29
+                      - generic [ref=f74e846]: 18:33
+                      - generic [ref=f74e848]: 18:38
+                      - generic [ref=f74e850]: 18:43
+                    - generic [ref=f74e852]:
+                      - generic [ref=f74e853]: 0.0%
+                      - generic [ref=f74e855]: 25.0%
+                      - generic [ref=f74e857]: 50.0%
+                      - generic [ref=f74e859]: 75.0%
+                      - generic [ref=f74e861]: 100.0%
+              - generic [ref=f74e863]:
+                - generic [ref=f74e864]:
+                  - generic [ref=f74e865]: Per second
+                  - generic [ref=f74e866]: "one chart per unit: mixing them flattens the smaller series"
+                - application [ref=f74e870]:
+                  - generic [ref=f74e885]:
+                    - generic [ref=f74e886]:
+                      - generic [ref=f74e887]: 18:08
+                      - generic [ref=f74e889]: 18:19
+                      - generic [ref=f74e891]: 18:22
+                      - generic [ref=f74e893]: 18:25
+                      - generic [ref=f74e895]: 18:28
+                      - generic [ref=f74e897]: 18:31
+                      - generic [ref=f74e899]: 18:34
+                      - generic [ref=f74e901]: 18:39
+                      - generic [ref=f74e903]: 18:43
+                    - generic [ref=f74e905]:
+                      - generic [ref=f74e906]: 0.00/s
+                      - generic [ref=f74e908]: 10/s
+                      - generic [ref=f74e910]: 20/s
+                      - generic [ref=f74e912]: 30/s
+                      - generic [ref=f74e914]: 40/s
+              - generic [ref=f74e916]:
+                - generic [ref=f74e917]:
+                  - generic [ref=f74e918]: Bytes
+                  - generic [ref=f74e919]: "one chart per unit: mixing them flattens the smaller series"
+                - application [ref=f74e923]:
+                  - generic [ref=f74e938]:
+                    - generic [ref=f74e939]:
+                      - generic [ref=f74e940]: 18:08
+                      - generic [ref=f74e942]: 18:19
+                      - generic [ref=f74e944]: 18:22
+                      - generic [ref=f74e946]: 18:25
+                      - generic [ref=f74e948]: 18:28
+                      - generic [ref=f74e950]: 18:31
+                      - generic [ref=f74e952]: 18:34
+                      - generic [ref=f74e954]: 18:39
+                      - generic [ref=f74e956]: 18:43
+                    - generic [ref=f74e958]:
+                      - generic [ref=f74e959]: 0 B
+                      - generic [ref=f74e961]: 34.2 kB
+                      - generic [ref=f74e963]: 68.4 kB
+                      - generic [ref=f74e965]: 103 kB
+                      - generic [ref=f74e967]: 137 kB
+              - generic [ref=f74e969]:
+                - generic [ref=f74e970]:
+                  - generic [ref=f74e971]: Durations
+                  - generic [ref=f74e972]: "one chart per unit: mixing them flattens the smaller series"
+                - application [ref=f74e976]:
+                  - generic [ref=f74e991]:
+                    - generic [ref=f74e992]:
+                      - generic [ref=f74e993]: 17:56
+                      - generic [ref=f74e995]: 18:05
+                      - generic [ref=f74e997]: 18:10
+                      - generic [ref=f74e999]: 18:18
+                      - generic [ref=f74e1001]: 18:23
+                      - generic [ref=f74e1003]: 18:28
+                      - generic [ref=f74e1005]: 18:33
+                      - generic [ref=f74e1007]: 18:39
+                      - generic [ref=f74e1009]: 18:44
+                    - generic [ref=f74e1011]:
+                      - generic [ref=f74e1012]: 0.00s
+                      - generic [ref=f74e1014]: 2.00s
+                      - generic [ref=f74e1016]: 4.00s
+                      - generic [ref=f74e1018]: 6.00s
+                      - generic [ref=f74e1020]: 8.00s
+  - alert [ref=f74e1022]
+  - generic [aria-hidden] [ref=f74e1023]: 0.00s

@@ -1,0 +1,321 @@
+- generic [ref=f108e2]:
+  - navigation [ref=f108e3]:
+    - generic [ref=f108e4]:
+      - generic [ref=f108e5]:
+        - link [ref=f108e8] [cursor=pointer]:
+          - /url: /
+          - img "Apache Superset" [ref=f108e10]
+        - menu [ref=f108e11]:
+          - menuitem [ref=f108e12] [cursor=pointer]:
+            - button "Dashboards" [ref=f108e14]
+          - menuitem [ref=f108e15] [cursor=pointer]:
+            - button "Charts" [ref=f108e17]
+          - menuitem [ref=f108e18] [cursor=pointer]:
+            - button "Datasets" [ref=f108e20]
+          - menuitem "down SQL" [ref=f108e21] [cursor=pointer]:
+            - img "down" [ref=f108e22]
+            - generic [ref=f108e25]: SQL
+      - menu [ref=f108e28]:
+        - menuitem [ref=f108e29] [cursor=pointer]:
+          - img "down" [ref=f108e30]
+          - img "plus" [ref=f108e34]
+        - menuitem [ref=f108e38] [cursor=pointer]:
+          - img "down" [ref=f108e39]
+          - img "format-painter" [ref=f108e43]
+        - menuitem "down Settings" [ref=f108e46] [cursor=pointer]:
+          - img "down" [ref=f108e47]
+          - generic [ref=f108e50]: Settings
+  - main [ref=f108e52]:
+    - generic [ref=f108e53]:
+      - generic [ref=f108e58]:
+        - generic [ref=f108e60]:
+          - generic [ref=f108e61]: Filters and controls
+          - button [ref=f108e62] [cursor=pointer]:
+            - img "setting" [ref=f108e63]
+          - button [ref=f108e66] [cursor=pointer]:
+            - img "vertical-align" [ref=f108e67]
+        - generic [ref=f108e580]:
+          - generic [ref=f108e585]:
+            - heading "Time range" [level=4] [ref=f108e589]
+            - button "Time range" [ref=f108e598] [cursor=pointer]:
+              - generic [ref=f108e599]: Last 24 hours
+              - img "calendar" [ref=f108e600]
+          - generic [ref=f108e607]:
+            - heading "Project" [level=4] [ref=f108e611]
+            - generic "NATIVE_FILTER-project" [ref=f108e627] [cursor=pointer]:
+              - generic [ref=f108e629]:
+                - combobox "NATIVE_FILTER-project" [ref=f108e633]
+                - generic: 6 options
+          - generic [ref=f108e641]:
+            - heading "Role" [level=4] [ref=f108e645]
+            - generic "NATIVE_FILTER-role" [ref=f108e661] [cursor=pointer]:
+              - generic [ref=f108e663]:
+                - combobox "NATIVE_FILTER-role" [ref=f108e667]
+                - generic: 6 options
+        - generic [ref=f108e75]:
+          - button "Apply filters" [disabled] [ref=f108e76]
+          - button "Clear all" [ref=f108e78] [cursor=pointer]
+      - generic [ref=f108e82]:
+        - generic [ref=f108e83]:
+          - generic [ref=f108e84]:
+            - textbox "Dashboard title" [disabled] [ref=f108e85]:
+              - /placeholder: Add the name of the dashboard
+              - text: Brain · Usage & Performance
+            - generic [aria-hidden] [ref=f108e86]: Brain · Usage & Performance
+          - generic [ref=f108e87]:
+            - button [ref=f108e88] [cursor=pointer]:
+              - img "unstarred" [ref=f108e89]
+            - button "Refresh dashboard" [ref=f108e92] [cursor=pointer]:
+              - img "sync" [ref=f108e93]
+            - generic [ref=f108e96]:
+              - 'status "Auto-refresh status: idle" [ref=f108e98] [cursor=pointer]'
+              - button "Pause auto-refresh" [ref=f108e99] [cursor=pointer]:
+                - img "pause-circle" [ref=f108e100]
+            - button "check-circle Published" [ref=f108e104] [cursor=pointer]:
+              - img "check-circle" [ref=f108e105]
+              - generic [ref=f108e109]: Published
+            - generic [ref=f108e110]:
+              - generic [ref=f108e111]:
+                - img "user" [ref=f108e112]
+                - generic [ref=f108e115]: Admin User
+              - generic [ref=f108e116]:
+                - img "edit" [ref=f108e117]
+                - generic [ref=f108e120]: 8 seconds ago
+        - generic [ref=f108e121]:
+          - button "Edit dashboard" [ref=f108e124] [cursor=pointer]
+          - button "Menu actions trigger" [ref=f108e127] [cursor=pointer]:
+            - img "ellipsis" [ref=f108e128]
+      - tabpanel [ref=f108e139]:
+        - generic [ref=f108e141]:
+          - generic [ref=f108e147]:
+            - heading "Overview" [level=3] [ref=f108e148]
+            - paragraph [ref=f108e149]: Last 24h · latency winsorized at 250ms · 15‑minute grain
+          - generic [ref=f108e151]:
+            - generic [ref=f108e155]:
+              - generic [ref=f108e156]:
+                - link "Queries · 24h" [ref=f108e160] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=619
+                - button "More Options" [ref=f108e162] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e163]
+              - alert [ref=f108e673]:
+                - img "close-circle" [ref=f108e674]
+                - generic [ref=f108e677]:
+                  - generic [ref=f108e678]: DB engine Error
+                  - generic [ref=f108e680]:
+                    - generic [ref=f108e681]: From date cannot be larger than to date
+                    - button "See more" [ref=f108e683] [cursor=pointer]
+            - generic [ref=f108e178]:
+              - generic [ref=f108e179]:
+                - link "Hit rate · 24h" [ref=f108e183] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=620
+                - button "More Options" [ref=f108e185] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e186]
+              - alert [ref=f108e685]:
+                - img "close-circle" [ref=f108e686]
+                - generic [ref=f108e689]:
+                  - generic [ref=f108e690]: DB engine Error
+                  - generic [ref=f108e692]:
+                    - generic [ref=f108e693]: From date cannot be larger than to date
+                    - button "See more" [ref=f108e695] [cursor=pointer]
+            - generic [ref=f108e201]:
+              - generic [ref=f108e202]:
+                - link "Latency · 24h" [ref=f108e206] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=621
+                - button "More Options" [ref=f108e208] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e209]
+              - alert [ref=f108e697]:
+                - img "close-circle" [ref=f108e698]
+                - generic [ref=f108e701]:
+                  - generic [ref=f108e702]: DB engine Error
+                  - generic [ref=f108e704]:
+                    - generic [ref=f108e705]: From date cannot be larger than to date
+                    - button "See more" [ref=f108e707] [cursor=pointer]
+            - generic [ref=f108e224]:
+              - generic [ref=f108e225]:
+                - link "Documents" [ref=f108e229] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=622
+                - button "More Options" [ref=f108e231] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e232]
+              - alert [ref=f108e709]:
+                - img "close-circle" [ref=f108e710]
+                - generic [ref=f108e713]:
+                  - generic [ref=f108e714]: DB engine Error
+                  - generic [ref=f108e716]:
+                    - generic [ref=f108e717]: From date cannot be larger than to date
+                    - button "See more" [ref=f108e719] [cursor=pointer]
+            - generic [ref=f108e247]:
+              - generic [ref=f108e248]:
+                - link "Chunks" [ref=f108e252] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=623
+                - button "More Options" [ref=f108e254] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e255]
+              - alert [ref=f108e721]:
+                - img "close-circle" [ref=f108e722]
+                - generic [ref=f108e725]:
+                  - generic [ref=f108e726]: DB engine Error
+                  - generic [ref=f108e728]:
+                    - generic [ref=f108e729]: From date cannot be larger than to date
+                    - button "See more" [ref=f108e731] [cursor=pointer]
+            - generic [ref=f108e270]:
+              - generic [ref=f108e271]:
+                - link "Agents" [ref=f108e275] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=624
+                - button "More Options" [ref=f108e277] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e278]
+              - alert [ref=f108e733]:
+                - img "close-circle" [ref=f108e734]
+                - generic [ref=f108e737]:
+                  - generic [ref=f108e738]: DB engine Error
+                  - generic [ref=f108e740]:
+                    - generic [ref=f108e741]: From date cannot be larger than to date
+                    - button "See more" [ref=f108e743] [cursor=pointer]
+          - heading "Traffic & performance" [level=3] [ref=f108e296]
+          - generic [ref=f108e302]:
+            - generic [ref=f108e303]:
+              - link "Consult volume vs latency" [ref=f108e307] [cursor=pointer]:
+                - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=615
+              - button "More Options" [ref=f108e309] [cursor=pointer]:
+                - img "ellipsis" [ref=f108e310]
+            - alert [ref=f108e745]:
+              - img "close-circle" [ref=f108e746]
+              - generic [ref=f108e749]:
+                - generic [ref=f108e750]: DB engine Error
+                - generic [ref=f108e752]:
+                  - generic [ref=f108e753]: From date cannot be larger than to date
+                  - button "See more" [ref=f108e755] [cursor=pointer]
+          - generic [ref=f108e323]:
+            - generic [ref=f108e327]:
+              - generic [ref=f108e328]:
+                - link "Hit rate & avg hits" [ref=f108e332] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=613
+                - button "More Options" [ref=f108e334] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e335]
+              - alert [ref=f108e757]:
+                - img "close-circle" [ref=f108e758]
+                - generic [ref=f108e761]:
+                  - generic [ref=f108e762]: DB engine Error
+                  - generic [ref=f108e764]:
+                    - generic [ref=f108e765]: From date cannot be larger than to date
+                    - button "See more" [ref=f108e767] [cursor=pointer]
+            - generic [ref=f108e350]:
+              - generic [ref=f108e351]:
+                - link "Latency · avg vs p95" [ref=f108e355] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=614
+                - button "More Options" [ref=f108e357] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e358]
+              - alert [ref=f108e769]:
+                - img "close-circle" [ref=f108e770]
+                - generic [ref=f108e773]:
+                  - generic [ref=f108e774]: DB engine Error
+                  - generic [ref=f108e776]:
+                    - generic [ref=f108e777]: From date cannot be larger than to date
+                    - button "See more" [ref=f108e779] [cursor=pointer]
+          - heading "Who hits Brain" [level=3] [ref=f108e376]
+          - generic [ref=f108e378]:
+            - generic [ref=f108e382]:
+              - generic [ref=f108e383]:
+                - link "Consults by project" [ref=f108e387] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=628
+                - button "More Options" [ref=f108e389] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e390]
+              - alert [ref=f108e781]:
+                - img "close-circle" [ref=f108e782]
+                - generic [ref=f108e785]:
+                  - generic [ref=f108e786]: DB engine Error
+                  - generic [ref=f108e788]:
+                    - generic [ref=f108e789]: From date cannot be larger than to date
+                    - button "See more" [ref=f108e791] [cursor=pointer]
+            - generic [ref=f108e405]:
+              - generic [ref=f108e406]:
+                - link "Consults by role" [ref=f108e410] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=617
+                - button "More Options" [ref=f108e412] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e413]
+              - alert [ref=f108e793]:
+                - img "close-circle" [ref=f108e794]
+                - generic [ref=f108e797]:
+                  - generic [ref=f108e798]: DB engine Error
+                  - generic [ref=f108e800]:
+                    - generic [ref=f108e801]: From date cannot be larger than to date
+                    - button "See more" [ref=f108e803] [cursor=pointer]
+          - generic [ref=f108e426]:
+            - generic [ref=f108e430]:
+              - generic [ref=f108e431]:
+                - link "Consults · 15m" [ref=f108e435] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=612
+                - button "More Options" [ref=f108e437] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e438]
+              - alert [ref=f108e805]:
+                - img "close-circle" [ref=f108e806]
+                - generic [ref=f108e809]:
+                  - generic [ref=f108e810]: DB engine Error
+                  - generic [ref=f108e812]:
+                    - generic [ref=f108e813]: From date cannot be larger than to date
+                    - button "See more" [ref=f108e815] [cursor=pointer]
+            - generic [ref=f108e453]:
+              - generic [ref=f108e454]:
+                - link "Avg hits per consult" [ref=f108e458] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=627
+                - button "More Options" [ref=f108e460] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e461]
+              - alert [ref=f108e817]:
+                - img "close-circle" [ref=f108e818]
+                - generic [ref=f108e821]:
+                  - generic [ref=f108e822]: DB engine Error
+                  - generic [ref=f108e824]:
+                    - generic [ref=f108e825]: From date cannot be larger than to date
+                    - button "See more" [ref=f108e827] [cursor=pointer]
+          - generic [ref=f108e474]:
+            - generic [ref=f108e478]:
+              - generic [ref=f108e479]:
+                - link "Zero-hit consults" [ref=f108e483] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=618
+                - button "More Options" [ref=f108e485] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e486]
+              - alert [ref=f108e829]:
+                - img "close-circle" [ref=f108e830]
+                - generic [ref=f108e833]:
+                  - generic [ref=f108e834]: DB engine Error
+                  - generic [ref=f108e836]:
+                    - generic [ref=f108e837]: From date cannot be larger than to date
+                    - button "See more" [ref=f108e839] [cursor=pointer]
+            - generic [ref=f108e501]:
+              - generic [ref=f108e502]:
+                - link "Consults by project (stacked)" [ref=f108e506] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=616
+                - button "More Options" [ref=f108e508] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e509]
+              - alert [ref=f108e841]:
+                - img "close-circle" [ref=f108e842]
+                - generic [ref=f108e845]:
+                  - generic [ref=f108e846]: DB engine Error
+                  - generic [ref=f108e848]:
+                    - generic [ref=f108e849]: From date cannot be larger than to date
+                    - button "See more" [ref=f108e851] [cursor=pointer]
+          - heading "Detail" [level=3] [ref=f108e527]
+          - generic [ref=f108e533]:
+            - generic [ref=f108e534]:
+              - link "Latest consults" [ref=f108e538] [cursor=pointer]:
+                - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=625
+              - button "More Options" [ref=f108e540] [cursor=pointer]:
+                - img "ellipsis" [ref=f108e541]
+            - alert [ref=f108e853]:
+              - img "close-circle" [ref=f108e854]
+              - generic [ref=f108e857]:
+                - generic [ref=f108e858]: DB engine Error
+                - generic [ref=f108e860]:
+                  - generic [ref=f108e861]: From date cannot be larger than to date
+                  - button "See more" [ref=f108e863] [cursor=pointer]
+          - generic [ref=f108e558]:
+            - generic [ref=f108e559]:
+              - link "Delivery board" [ref=f108e563] [cursor=pointer]:
+                - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=626
+              - button "More Options" [ref=f108e565] [cursor=pointer]:
+                - img "ellipsis" [ref=f108e566]
+            - alert [ref=f108e865]:
+              - img "close-circle" [ref=f108e866]
+              - generic [ref=f108e869]:
+                - generic [ref=f108e870]: DB engine Error
+                - generic [ref=f108e872]:
+                  - generic [ref=f108e873]: From date cannot be larger than to date
+                  - button "See more" [ref=f108e875] [cursor=pointer]

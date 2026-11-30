@@ -1,0 +1,763 @@
+- generic [active] [ref=f24e1]:
+  - generic [ref=f24e2]:
+    - banner [ref=f24e3]:
+      - generic [ref=f24e5]:
+        - generic [ref=f24e6]:
+          - button "Open menu" [ref=f24e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f24e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f24e15]:
+              - generic [ref=f24e16]: Búho
+              - generic [ref=f24e17]: v1.6.0
+          - navigation "Product space" [ref=f24e18]:
+            - link "Databases" [ref=f24e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f24e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f24e21]:
+          - button "Admin" [ref=f24e23] [cursor=pointer]
+          - generic [ref=f24e26]:
+            - generic [aria-hidden] [ref=f24e28]: T
+            - button "Sign out" [ref=f24e30] [cursor=pointer]
+      - navigation "Sections" [ref=f24e31]:
+        - link "Add database" [ref=f24e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f24e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f24e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f24e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f24e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f24e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f24e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f24e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f24e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f24e41]:
+      - complementary [ref=f24e43]:
+        - generic [ref=f24e44]: Instances
+        - navigation [ref=f24e45]:
+          - generic [ref=f24e46]:
+            - generic [ref=f24e47]: untagged
+            - link "mssql-lab 0" [ref=f24e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f24e50]: mssql-lab
+              - generic [ref=f24e51]: "0"
+            - link "maria-1 49" [ref=f24e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f24e54]: maria-1
+              - generic [ref=f24e55]: "49"
+            - link "oracle-lab 71" [ref=f24e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f24e58]: oracle-lab
+              - generic [ref=f24e59]: "71"
+          - generic [ref=f24e60]:
+            - generic [ref=f24e61]: prod
+            - link "brain 99" [ref=f24e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f24e64]: brain
+              - generic [ref=f24e65]: "99"
+      - button "Close navigation"
+      - main [ref=f24e66]:
+        - generic [ref=f24e67]:
+          - generic [ref=f24e68]:
+            - link "Fleet" [ref=f24e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f24e71]:
+              - generic [ref=f24e72]: /
+              - generic [ref=f24e73]: brain
+          - generic [ref=f24e74]:
+            - button "Pause auto-refresh" [ref=f24e75] [cursor=pointer]
+            - button "Refresh now" [ref=f24e79] [cursor=pointer]
+        - generic [ref=f24e83]:
+          - generic [ref=f24e84]:
+            - generic [ref=f24e85]:
+              - heading "brain" [level=1] [ref=f24e86]
+              - paragraph [ref=f24e87]: 127.0.0.1:5432/brain
+              - generic [ref=f24e88]:
+                - generic [ref=f24e89]: PROD
+                - generic [ref=f24e90]: PG 18.4
+                - generic [ref=f24e91]: primary
+                - generic [ref=f24e92]: pg_monitor
+                - generic [ref=f24e93]: stat_statements
+                - generic [ref=f24e94]: track_io_timing
+                - generic [ref=f24e95]: seen 6s ago
+              - generic [ref=f24e96]:
+                - generic [ref=f24e97]: Primary lens
+                - link "Queries" [ref=f24e98] [cursor=pointer]:
+                  - /url: /instances/6311/queries
+                - link "Sessions" [ref=f24e99] [cursor=pointer]:
+                  - /url: /instances/6311/sessions
+                - link "Locks" [ref=f24e100] [cursor=pointer]:
+                  - /url: /instances/6311/locks
+                - link "Replication" [ref=f24e101] [cursor=pointer]:
+                  - /url: /instances/6311/replication
+                - link "Vacuum" [ref=f24e102] [cursor=pointer]:
+                  - /url: /instances/6311/vacuum
+            - generic [ref=f24e103]:
+              - link "15m" [ref=f24e104] [cursor=pointer]:
+                - /url: /instances/6311?w=15m
+              - link "1h" [ref=f24e105] [cursor=pointer]:
+                - /url: /instances/6311?w=1h
+              - link "6h" [ref=f24e106] [cursor=pointer]:
+                - /url: /instances/6311?w=6h
+              - link "24h" [ref=f24e107] [cursor=pointer]:
+                - /url: /instances/6311?w=24h
+              - link "7d" [ref=f24e108] [cursor=pointer]:
+                - /url: /instances/6311?w=7d
+          - navigation "Instance sections" [ref=f24e109]:
+            - group "On-call" [ref=f24e110]:
+              - link "Overview" [ref=f24e112] [cursor=pointer]:
+                - /url: /instances/6311
+              - link "Analysis" [ref=f24e113] [cursor=pointer]:
+                - /url: /instances/6311/analysis
+              - link "Sessions" [ref=f24e114] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+              - link "Locks" [ref=f24e115] [cursor=pointer]:
+                - /url: /instances/6311/locks
+              - link "Replication" [ref=f24e116] [cursor=pointer]:
+                - /url: /instances/6311/replication
+              - link "Log" [ref=f24e117] [cursor=pointer]:
+                - /url: /instances/6311/logs
+            - group "Workload" [ref=f24e118]:
+              - link "Queries" [ref=f24e120] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - link "Indexes" [ref=f24e121] [cursor=pointer]:
+                - /url: /instances/6311/indexes
+            - group "Model" [ref=f24e122]:
+              - link "Flow" [ref=f24e124] [cursor=pointer]:
+                - /url: /instances/6311/flow
+              - link "ORM" [ref=f24e125] [cursor=pointer]:
+                - /url: /instances/6311/orm
+            - group "Storage" [ref=f24e126]:
+              - link "Vacuum" [ref=f24e128] [cursor=pointer]:
+                - /url: /instances/6311/vacuum
+              - link "Capacity" [ref=f24e129] [cursor=pointer]:
+                - /url: /instances/6311/capacity
+              - link "Host" [ref=f24e130] [cursor=pointer]:
+                - /url: /instances/6311/host
+              - link "Backups" [ref=f24e131] [cursor=pointer]:
+                - /url: /instances/6311/backups
+              - link "Extensions" [ref=f24e132] [cursor=pointer]:
+                - /url: /instances/6311/extensions
+              - link "Inventory" [ref=f24e133] [cursor=pointer]:
+                - /url: /instances/6311/inventory
+          - generic [ref=f24e134]:
+            - generic [ref=f24e135]:
+              - generic [ref=f24e136]: Ops pulse
+              - generic [ref=f24e137]: on-call at a glance
+            - generic [ref=f24e138]:
+              - generic "Age of last collector sample for this instance" [ref=f24e139]: Fresh · 6s ago
+              - link "No blockers" [ref=f24e140] [cursor=pointer]:
+                - /url: /instances/6311/locks
+              - link "WAL archive · Archive off" [ref=f24e141] [cursor=pointer]:
+                - /url: /instances/6311/backups
+              - link "No disk projection" [ref=f24e142] [cursor=pointer]:
+                - /url: /instances/6311/capacity
+              - link "Connections 19%" [ref=f24e143] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+              - link "Live queries →" [ref=f24e144] [cursor=pointer]:
+                - /url: /instances/6311/queries?vista=live
+          - generic [ref=f24e146]:
+            - generic [ref=f24e147]:
+              - generic [ref=f24e148]: Host CPU and memory
+              - generic [ref=f24e149]: 24 cores · 9.9 GB available · detail on Host tab
+            - generic [ref=f24e152]:
+              - list [ref=f24e154]:
+                - listitem [ref=f24e155]:
+                  - img "CPU legend icon" [ref=f24e156]
+                  - text: CPU
+                - listitem [ref=f24e157]:
+                  - img "I/O wait legend icon" [ref=f24e158]
+                  - text: I/O wait
+                - listitem [ref=f24e159]:
+                  - img "Memory legend icon" [ref=f24e160]
+                  - text: Memory
+              - application [ref=f24e161]:
+                - generic [ref=f24e182]:
+                  - generic [ref=f24e183]:
+                    - generic [ref=f24e184]: 18:02
+                    - generic [ref=f24e186]: 18:09
+                    - generic [ref=f24e188]: 18:18
+                    - generic [ref=f24e190]: 18:24
+                    - generic [ref=f24e192]: 18:30
+                    - generic [ref=f24e194]: 18:36
+                    - generic [ref=f24e196]: 18:43
+                    - generic [ref=f24e198]: 18:50
+                    - generic [ref=f24e200]: 18:56
+                  - generic [ref=f24e202]:
+                    - generic [ref=f24e203]: 0.0%
+                    - generic [ref=f24e205]: 25.0%
+                    - generic [ref=f24e207]: 50.0%
+                    - generic [ref=f24e209]: 75.0%
+                    - generic [ref=f24e211]: 100.0%
+          - generic [ref=f24e213]:
+            - generic [ref=f24e214]:
+              - generic [ref=f24e215]: Health score
+              - generic [ref=f24e216]: 99/100
+              - generic [ref=f24e217]: 0 crit · 0 warn · 34s ago
+            - generic [ref=f24e218]:
+              - generic [ref=f24e219]: Connections
+              - generic [ref=f24e220]: 19%
+              - generic [ref=f24e221]: 19 of 100
+            - generic [ref=f24e222]:
+              - generic [ref=f24e223]: DML throughput
+              - generic [ref=f24e224]: 22/s
+              - generic [ref=f24e225]: insert + update + delete tuples
+            - generic [ref=f24e226]:
+              - generic [ref=f24e227]: Commits/s
+              - generic [ref=f24e228]: "36.2"
+              - generic [ref=f24e229]: from transaction counters
+            - generic [ref=f24e230]:
+              - generic [ref=f24e231]: Cache hit
+              - generic [ref=f24e232]: 99.60%
+              - generic [ref=f24e233]: worst database
+          - generic [ref=f24e234]:
+            - generic [ref=f24e235]:
+              - generic [ref=f24e236]: Wait time
+              - generic [ref=f24e237]: 0s
+              - generic [ref=f24e238]: max lock wait now
+            - generic [ref=f24e239]:
+              - generic [ref=f24e240]: Blocked sessions
+              - generic [ref=f24e241]: "0"
+            - generic [ref=f24e242]:
+              - generic [ref=f24e243]: XID age
+              - generic [ref=f24e244]: 18.1%
+              - generic [ref=f24e245]: of autovacuum_freeze_max_age
+            - generic [ref=f24e246]:
+              - generic [ref=f24e247]: Dead tuples
+              - generic [ref=f24e248]: 50.0%
+              - generic [ref=f24e249]: worst table
+            - generic [ref=f24e250]:
+              - generic [ref=f24e251]: Uptime
+              - generic [ref=f24e252]: 6h 32m
+          - generic [ref=f24e253]:
+            - generic [ref=f24e254]:
+              - generic [ref=f24e255]: Peak conn util (1h)
+              - generic [ref=f24e256]: 21%
+              - generic [ref=f24e257]: max connections_used_pct in window
+            - generic [ref=f24e258]:
+              - generic [ref=f24e259]: Peak DML/s (1h)
+              - generic [ref=f24e260]: 47/s
+              - generic [ref=f24e261]: max insert+update+delete rate
+            - generic [ref=f24e262]:
+              - generic [ref=f24e263]: Peak commits/s (1h)
+              - generic [ref=f24e264]: 37.4/s
+              - generic [ref=f24e265]: max commit rate in window
+            - generic [ref=f24e266]:
+              - generic [ref=f24e267]: Peak temp bytes/s (1h)
+              - generic [ref=f24e268]: 0 B/s
+              - generic [ref=f24e269]: spill to disk — short work_mem symptom
+            - generic [ref=f24e270]:
+              - generic [ref=f24e271]: Peak temp files/s (1h)
+              - generic [ref=f24e272]: 0/s
+              - generic [ref=f24e273]: temp file creation rate
+          - generic [ref=f24e274]:
+            - generic [ref=f24e275]:
+              - generic [ref=f24e276]: Something worth a closer look.
+              - generic [ref=f24e277]: at 10/8/2026, 6:42:20 PM
+            - generic [ref=f24e278]:
+              - text: "In the last 1 h there were 16 session samples, averaging 1.1 busy session(s) at a time. The heaviest wait was IO (WalSync): 35 % of session time. Waiting on disk. If it dominates, either cache memory is short or storage cannot keep up. Disk took 35 %: check cache and storage before adding vCPU. At the worst moment (10/8/2026, 6:42:20 PM) the longest query had been running for 31.9 s from psql as tomy.berrios: «select pg_sleep(35)»."
+              - link "View sessions" [ref=f24e279] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+          - generic [ref=f24e280]:
+            - generic [ref=f24e281]:
+              - generic [ref=f24e282]:
+                - generic [ref=f24e283]: Connections
+                - generic [ref=f24e284]: window 1h · raw samples
+              - generic [ref=f24e287]:
+                - list [ref=f24e289]:
+                  - listitem [ref=f24e290]:
+                    - img "Active legend icon" [ref=f24e291]
+                    - text: Active
+                  - listitem [ref=f24e292]:
+                    - img "Idle in tx legend icon" [ref=f24e293]
+                    - text: Idle in tx
+                  - listitem [ref=f24e294]:
+                    - img "Total legend icon" [ref=f24e295]
+                    - text: Total
+                - application [ref=f24e296]:
+                  - generic [ref=f24e317]:
+                    - generic [ref=f24e318]:
+                      - generic [ref=f24e319]: 18:02
+                      - generic [ref=f24e321]: 18:09
+                      - generic [ref=f24e323]: 18:18
+                      - generic [ref=f24e325]: 18:24
+                      - generic [ref=f24e327]: 18:30
+                      - generic [ref=f24e329]: 18:36
+                      - generic [ref=f24e331]: 18:43
+                      - generic [ref=f24e333]: 18:50
+                      - generic [ref=f24e335]: 18:56
+                    - generic [ref=f24e337]:
+                      - generic [ref=f24e338]: "0"
+                      - generic [ref=f24e340]: "6"
+                      - generic [ref=f24e342]: "12"
+                      - generic [ref=f24e344]: "18"
+                      - generic [ref=f24e346]: "24"
+            - generic [ref=f24e348]:
+              - generic [ref=f24e349]:
+                - generic [ref=f24e350]: Transactions per second
+                - generic [ref=f24e351]: window 1h · raw samples
+              - generic [ref=f24e354]:
+                - list [ref=f24e356]:
+                  - listitem [ref=f24e357]:
+                    - img "Commits legend icon" [ref=f24e358]
+                    - text: Commits
+                  - listitem [ref=f24e359]:
+                    - img "Rollbacks legend icon" [ref=f24e360]
+                    - text: Rollbacks
+                - application [ref=f24e361]:
+                  - generic [ref=f24e379]:
+                    - generic [ref=f24e380]:
+                      - generic [ref=f24e381]: 18:07
+                      - generic [ref=f24e383]: 18:19
+                      - generic [ref=f24e385]: 18:23
+                      - generic [ref=f24e387]: 18:27
+                      - generic [ref=f24e389]: 18:31
+                      - generic [ref=f24e391]: 18:35
+                      - generic [ref=f24e393]: 18:42
+                      - generic [ref=f24e395]: 18:46
+                      - generic [ref=f24e397]: 18:53
+                    - generic [ref=f24e399]:
+                      - generic [ref=f24e400]: 0.00/s
+                      - generic [ref=f24e402]: 10/s
+                      - generic [ref=f24e404]: 20/s
+                      - generic [ref=f24e406]: 30/s
+                      - generic [ref=f24e408]: 40/s
+          - generic [ref=f24e411]:
+            - generic [ref=f24e412]:
+              - generic [ref=f24e413]: DML throughput (tuples per second)
+              - generic [ref=f24e414]: window 1h · raw samples
+            - generic [ref=f24e417]:
+              - list [ref=f24e419]:
+                - listitem [ref=f24e420]:
+                  - img "Delete legend icon" [ref=f24e421]
+                  - text: Delete
+                - listitem [ref=f24e422]:
+                  - img "Insert legend icon" [ref=f24e423]
+                  - text: Insert
+                - listitem [ref=f24e424]:
+                  - img "Update legend icon" [ref=f24e425]
+                  - text: Update
+              - application [ref=f24e426]:
+                - generic [ref=f24e447]:
+                  - generic [ref=f24e448]:
+                    - generic [ref=f24e449]: 18:07
+                    - generic [ref=f24e451]: 18:19
+                    - generic [ref=f24e453]: 18:23
+                    - generic [ref=f24e455]: 18:27
+                    - generic [ref=f24e457]: 18:31
+                    - generic [ref=f24e459]: 18:35
+                    - generic [ref=f24e461]: 18:42
+                    - generic [ref=f24e463]: 18:46
+                    - generic [ref=f24e465]: 18:53
+                  - generic [ref=f24e467]:
+                    - generic [ref=f24e468]: 0.00/s
+                    - generic [ref=f24e470]: 5.00/s
+                    - generic [ref=f24e472]: 10/s
+                    - generic [ref=f24e474]: 15/s
+                    - generic [ref=f24e476]: 20/s
+          - generic [ref=f24e479]:
+            - generic [ref=f24e480]:
+              - generic [ref=f24e481]: I/O per second
+              - generic [ref=f24e482]: window 1h · raw samples
+            - generic [ref=f24e485]:
+              - list [ref=f24e487]:
+                - listitem [ref=f24e488]:
+                  - img "Reads legend icon" [ref=f24e489]
+                  - text: Reads
+                - listitem [ref=f24e490]:
+                  - img "Writes legend icon" [ref=f24e491]
+                  - text: Writes
+              - application [ref=f24e492]:
+                - generic [ref=f24e507]:
+                  - generic [ref=f24e508]:
+                    - generic [ref=f24e509]: 18:07
+                    - generic [ref=f24e511]: 18:19
+                    - generic [ref=f24e513]: 18:23
+                    - generic [ref=f24e515]: 18:27
+                    - generic [ref=f24e517]: 18:31
+                    - generic [ref=f24e519]: 18:35
+                    - generic [ref=f24e521]: 18:42
+                    - generic [ref=f24e523]: 18:46
+                    - generic [ref=f24e525]: 18:53
+                  - generic [ref=f24e527]:
+                    - generic [ref=f24e528]: 0.00/s
+                    - generic [ref=f24e530]: 4.00/s
+                    - generic [ref=f24e532]: 8.00/s
+                    - generic [ref=f24e534]: 12/s
+                    - generic [ref=f24e536]: 16/s
+          - generic [ref=f24e538]:
+            - generic [ref=f24e539]:
+              - generic [ref=f24e540]:
+                - generic [ref=f24e541]: WAL generated per second
+                - generic [ref=f24e542]: window 1h · raw samples
+              - application [ref=f24e546]:
+                - generic [ref=f24e561]:
+                  - generic [ref=f24e562]:
+                    - generic [ref=f24e563]: 18:07
+                    - generic [ref=f24e565]: 18:19
+                    - generic [ref=f24e567]: 18:23
+                    - generic [ref=f24e569]: 18:27
+                    - generic [ref=f24e571]: 18:31
+                    - generic [ref=f24e573]: 18:35
+                    - generic [ref=f24e575]: 18:42
+                    - generic [ref=f24e577]: 18:46
+                    - generic [ref=f24e579]: 18:53
+                  - generic [ref=f24e581]:
+                    - generic [ref=f24e582]: 0 B
+                    - generic [ref=f24e584]: 34.2 kB
+                    - generic [ref=f24e586]: 68.4 kB
+                    - generic [ref=f24e588]: 103 kB
+                    - generic [ref=f24e590]: 137 kB
+            - generic [ref=f24e592]:
+              - generic [ref=f24e593]:
+                - generic [ref=f24e594]: Blocked sessions
+                - generic [ref=f24e595]: window 1h · raw samples
+              - application [ref=f24e599]:
+                - generic [ref=f24e610]:
+                  - generic [ref=f24e611]:
+                    - generic [ref=f24e612]: 18:02
+                    - generic [ref=f24e614]: 18:09
+                    - generic [ref=f24e616]: 18:18
+                    - generic [ref=f24e618]: 18:24
+                    - generic [ref=f24e620]: 18:30
+                    - generic [ref=f24e622]: 18:36
+                    - generic [ref=f24e624]: 18:43
+                    - generic [ref=f24e626]: 18:50
+                    - generic [ref=f24e628]: 18:56
+                  - generic [ref=f24e630]:
+                    - generic [ref=f24e631]: "0"
+                    - generic [ref=f24e633]: "1"
+                    - generic [ref=f24e635]: "2"
+                    - generic [ref=f24e637]: "3"
+                    - generic [ref=f24e639]: "4"
+            - generic [ref=f24e641]:
+              - generic [ref=f24e642]:
+                - generic [ref=f24e643]: Active sessions by wait class
+                - generic [ref=f24e644]: CPU = running, not waiting
+              - generic [ref=f24e647]:
+                - list [ref=f24e649]:
+                  - listitem [ref=f24e650]:
+                    - img "CPU legend icon" [ref=f24e651]
+                    - text: CPU
+                  - listitem [ref=f24e652]:
+                    - img "IO legend icon" [ref=f24e653]
+                    - text: IO
+                  - listitem [ref=f24e654]:
+                    - img "LWLock legend icon" [ref=f24e655]
+                    - text: LWLock
+                  - listitem [ref=f24e656]:
+                    - img "Timeout legend icon" [ref=f24e657]
+                    - text: Timeout
+                - application [ref=f24e658]:
+                  - generic [ref=f24e673]:
+                    - generic [ref=f24e674]:
+                      - generic [ref=f24e675]: 18:02
+                      - generic [ref=f24e677]: 18:09
+                      - generic [ref=f24e679]: 18:18
+                      - generic [ref=f24e681]: 18:24
+                      - generic [ref=f24e683]: 18:30
+                      - generic [ref=f24e685]: 18:36
+                      - generic [ref=f24e687]: 18:43
+                      - generic [ref=f24e689]: 18:50
+                      - generic [ref=f24e691]: 18:56
+                    - generic [ref=f24e693]:
+                      - generic [ref=f24e694]: "0"
+                      - generic [ref=f24e696]: "0.5"
+                      - generic [ref=f24e698]: "1"
+                      - generic [ref=f24e700]: "1.5"
+                      - generic [ref=f24e702]: "2"
+            - generic [ref=f24e704]:
+              - generic [ref=f24e705]:
+                - generic [ref=f24e706]: Cache hit
+                - generic [ref=f24e707]: "effective memory: shared_buffers + OS cache"
+              - application [ref=f24e711]:
+                - generic [ref=f24e726]:
+                  - generic [ref=f24e727]:
+                    - generic [ref=f24e728]: 18:02
+                    - generic [ref=f24e730]: 18:08
+                    - generic [ref=f24e732]: 18:16
+                    - generic [ref=f24e734]: 18:22
+                    - generic [ref=f24e736]: 18:27
+                    - generic [ref=f24e738]: 18:32
+                    - generic [ref=f24e740]: 18:38
+                    - generic [ref=f24e742]: 18:43
+                    - generic [ref=f24e744]: 18:49
+                    - generic [ref=f24e746]: 18:55
+                  - generic [ref=f24e748]:
+                    - generic [ref=f24e749]: 0.0%
+                    - generic [ref=f24e751]: 25.0%
+                    - generic [ref=f24e753]: 50.0%
+                    - generic [ref=f24e755]: 75.0%
+                    - generic [ref=f24e757]: 100.0%
+            - generic [ref=f24e759]:
+              - generic [ref=f24e760]:
+                - generic [ref=f24e761]: Checkpoints
+                - generic [ref=f24e762]: window 1h · raw samples · timed vs requested
+              - generic [ref=f24e765]:
+                - list [ref=f24e767]:
+                  - listitem [ref=f24e768]:
+                    - img "Buffers written legend icon" [ref=f24e769]
+                    - text: Buffers written
+                  - listitem [ref=f24e770]:
+                    - img "Requested legend icon" [ref=f24e771]
+                    - text: Requested
+                  - listitem [ref=f24e772]:
+                    - img "Timed legend icon" [ref=f24e773]
+                    - text: Timed
+                - application [ref=f24e774]:
+                  - generic [ref=f24e792]:
+                    - generic [ref=f24e793]:
+                      - generic [ref=f24e794]: 18:07
+                      - generic [ref=f24e796]: 18:19
+                      - generic [ref=f24e798]: 18:23
+                      - generic [ref=f24e800]: 18:27
+                      - generic [ref=f24e802]: 18:31
+                      - generic [ref=f24e804]: 18:35
+                      - generic [ref=f24e806]: 18:42
+                      - generic [ref=f24e808]: 18:46
+                      - generic [ref=f24e810]: 18:53
+                    - generic [ref=f24e812]:
+                      - generic [ref=f24e813]: 0.00/s
+                      - generic [ref=f24e815]: 3.00/s
+                      - generic [ref=f24e817]: 6.00/s
+                      - generic [ref=f24e819]: 9.00/s
+                      - generic [ref=f24e821]: 12/s
+            - generic [ref=f24e823]:
+              - generic [ref=f24e824]:
+                - generic [ref=f24e825]: Spill to temporary files
+                - generic [ref=f24e826]: symptom of short work_mem — bytes and file creation rate
+              - generic [ref=f24e829]:
+                - list [ref=f24e831]:
+                  - listitem [ref=f24e832]:
+                    - img "Temp bytes/s legend icon" [ref=f24e833]
+                    - text: Temp bytes/s
+                  - listitem [ref=f24e834]:
+                    - img "Temp files/s legend icon" [ref=f24e835]
+                    - text: Temp files/s
+                - application [ref=f24e836]:
+                  - generic [ref=f24e847]:
+                    - generic [ref=f24e848]:
+                      - generic [ref=f24e849]: 18:07
+                      - generic [ref=f24e851]: 18:19
+                      - generic [ref=f24e853]: 18:23
+                      - generic [ref=f24e855]: 18:27
+                      - generic [ref=f24e857]: 18:31
+                      - generic [ref=f24e859]: 18:35
+                      - generic [ref=f24e861]: 18:42
+                      - generic [ref=f24e863]: 18:46
+                      - generic [ref=f24e865]: 18:53
+                    - generic [ref=f24e867]:
+                      - generic [ref=f24e868]: 0 B
+                      - generic [ref=f24e870]: 1 B
+                      - generic [ref=f24e872]: 2 B
+                      - generic [ref=f24e874]: 3 B
+                      - generic [ref=f24e876]: 4 B
+          - generic [ref=f24e878]:
+            - generic [ref=f24e879]:
+              - generic [ref=f24e880]: Findings
+              - generic [ref=f24e881]:
+                - generic [ref=f24e882]: run 18:55:38
+                - generic [ref=f24e883]:
+                  - button "All 3" [ref=f24e884] [cursor=pointer]
+                  - button "Critical 0" [ref=f24e885] [cursor=pointer]
+                  - button "Warnings 0" [ref=f24e886] [cursor=pointer]
+                  - button "Info 3" [ref=f24e887] [cursor=pointer]
+            - generic [ref=f24e888]:
+              - article [ref=f24e889]:
+                - generic [ref=f24e890]: Info
+                - generic [ref=f24e892]:
+                  - generic [ref=f24e893]:
+                    - generic [ref=f24e894]: Dead tuples and lagging autovacuum
+                    - generic [ref=f24e895]: brain.decisions
+                    - generic [ref=f24e896]: dead_tuples
+                  - paragraph [ref=f24e897]: 11 dead tuples and autovacuum has never run on this table.
+                  - paragraph [ref=f24e898]: Normal if the table is new or small. If it grows, verify that autovacuum is enabled at the table level (reloptions).
+              - article [ref=f24e899]:
+                - generic [ref=f24e900]: Info
+                - generic [ref=f24e902]:
+                  - generic [ref=f24e903]:
+                    - generic [ref=f24e904]: Dead tuples and lagging autovacuum
+                    - generic [ref=f24e905]: brain.mcp_servers
+                    - generic [ref=f24e906]: dead_tuples
+                  - paragraph [ref=f24e907]: 12 dead tuples and autovacuum has never run on this table.
+                  - paragraph [ref=f24e908]: Normal if the table is new or small. If it grows, verify that autovacuum is enabled at the table level (reloptions).
+              - article [ref=f24e909]:
+                - generic [ref=f24e910]: Info
+                - generic [ref=f24e912]:
+                  - generic [ref=f24e913]:
+                    - generic [ref=f24e914]: Dead tuples and lagging autovacuum
+                    - generic [ref=f24e915]: brain.rules
+                    - generic [ref=f24e916]: dead_tuples
+                  - paragraph [ref=f24e917]: 13 dead tuples and autovacuum has never run on this table.
+                  - paragraph [ref=f24e918]: Normal if the table is new or small. If it grows, verify that autovacuum is enabled at the table level (reloptions).
+          - generic [ref=f24e919]:
+            - generic [ref=f24e920]:
+              - generic [ref=f24e921]:
+                - generic [ref=f24e922]: Wait events
+                - generic [ref=f24e923]: active sessions
+              - table [ref=f24e924]:
+                - rowgroup [ref=f24e929]:
+                  - row [ref=f24e930]:
+                    - cell "CPU CPU" [ref=f24e931]:
+                      - generic "CPU" [ref=f24e932]
+                      - generic [ref=f24e933]: CPU
+                    - cell [ref=f24e934]
+                    - cell "1" [ref=f24e937]
+            - generic [ref=f24e938]:
+              - generic [ref=f24e939]:
+                - generic [ref=f24e940]: Largest tables
+                - generic [ref=f24e941]: total size
+              - table [ref=f24e942]:
+                - rowgroup [ref=f24e947]:
+                  - row [ref=f24e948]:
+                    - cell "brain.chunks indexes 20.7 MB" [ref=f24e949]:
+                      - generic "brain.chunks" [ref=f24e950]
+                      - generic [ref=f24e951]: indexes 20.7 MB
+                    - cell [ref=f24e952]
+                    - cell "34.3 MB" [ref=f24e955]
+                  - row [ref=f24e956]:
+                    - cell "brain.documents indexes 11.2 MB" [ref=f24e957]:
+                      - generic "brain.documents" [ref=f24e958]
+                      - generic [ref=f24e959]: indexes 11.2 MB
+                    - cell [ref=f24e960]
+                    - cell "15.6 MB" [ref=f24e963]
+                  - row [ref=f24e964]:
+                    - cell "brain.runs indexes 416 kB" [ref=f24e965]:
+                      - generic "brain.runs" [ref=f24e966]
+                      - generic [ref=f24e967]: indexes 416 kB
+                    - cell [ref=f24e968]
+                    - cell "2.7 MB" [ref=f24e971]
+                  - row [ref=f24e972]:
+                    - cell "brain.queries indexes 224 kB" [ref=f24e973]:
+                      - generic "brain.queries" [ref=f24e974]
+                      - generic [ref=f24e975]: indexes 224 kB
+                    - cell [ref=f24e976]
+                    - cell "1.6 MB" [ref=f24e979]
+                  - row [ref=f24e980]:
+                    - cell "brain.tasks indexes 88.0 kB" [ref=f24e981]:
+                      - generic "brain.tasks" [ref=f24e982]
+                      - generic [ref=f24e983]: indexes 88.0 kB
+                    - cell [ref=f24e984]
+                    - cell "712 kB" [ref=f24e987]
+                  - row [ref=f24e988]:
+                    - cell "brain.eval_runs indexes 16.0 kB" [ref=f24e989]:
+                      - generic "brain.eval_runs" [ref=f24e990]
+                      - generic [ref=f24e991]: indexes 16.0 kB
+                    - cell [ref=f24e992]
+                    - cell "624 kB" [ref=f24e995]
+                  - row [ref=f24e996]:
+                    - cell "brain.links indexes 216 kB" [ref=f24e997]:
+                      - generic "brain.links" [ref=f24e998]
+                      - generic [ref=f24e999]: indexes 216 kB
+                    - cell [ref=f24e1000]
+                    - cell "464 kB" [ref=f24e1003]
+                  - row [ref=f24e1004]:
+                    - cell "brain.entities indexes 312 kB" [ref=f24e1005]:
+                      - generic "brain.entities" [ref=f24e1006]
+                      - generic [ref=f24e1007]: indexes 312 kB
+                    - cell [ref=f24e1008]
+                    - cell "440 kB" [ref=f24e1011]
+                  - row [ref=f24e1012]:
+                    - cell "brain.agent_roles indexes 128 kB" [ref=f24e1013]:
+                      - generic "brain.agent_roles" [ref=f24e1014]
+                      - generic [ref=f24e1015]: indexes 128 kB
+                    - cell [ref=f24e1016]
+                    - cell "344 kB" [ref=f24e1019]
+                  - row [ref=f24e1020]:
+                    - cell "brain.relations indexes 120 kB" [ref=f24e1021]:
+                      - generic "brain.relations" [ref=f24e1022]
+                      - generic [ref=f24e1023]: indexes 120 kB
+                    - cell [ref=f24e1024]
+                    - cell "200 kB" [ref=f24e1027]
+            - generic [ref=f24e1028]:
+              - generic [ref=f24e1029]:
+                - generic [ref=f24e1030]: Dead tuples
+                - generic [ref=f24e1031]: top by count
+              - table [ref=f24e1032]:
+                - rowgroup [ref=f24e1037]:
+                  - row [ref=f24e1038]:
+                    - cell "brain.chunks 16.3% dead" [ref=f24e1039]:
+                      - generic "brain.chunks" [ref=f24e1040]
+                      - generic [ref=f24e1041]: 16.3% dead
+                    - cell [ref=f24e1042]
+                    - cell "279" [ref=f24e1045]
+                  - row [ref=f24e1046]:
+                    - cell "brain.links 9.7% dead" [ref=f24e1047]:
+                      - generic "brain.links" [ref=f24e1048]
+                      - generic [ref=f24e1049]: 9.7% dead
+                    - cell [ref=f24e1050]
+                    - cell "165" [ref=f24e1053]
+                  - row [ref=f24e1054]:
+                    - cell "brain.tasks 14.9% dead" [ref=f24e1055]:
+                      - generic "brain.tasks" [ref=f24e1056]
+                      - generic [ref=f24e1057]: 14.9% dead
+                    - cell [ref=f24e1058]
+                    - cell "49" [ref=f24e1061]
+                  - row [ref=f24e1062]:
+                    - cell "brain.agent_roles 47.2% dead" [ref=f24e1063]:
+                      - generic "brain.agent_roles" [ref=f24e1064]
+                      - generic [ref=f24e1065]: 47.2% dead
+                    - cell [ref=f24e1066]
+                    - cell "34" [ref=f24e1069]
+                  - row [ref=f24e1070]:
+                    - cell "brain.model_routing 42.5% dead" [ref=f24e1071]:
+                      - generic "brain.model_routing" [ref=f24e1072]
+                      - generic [ref=f24e1073]: 42.5% dead
+                    - cell [ref=f24e1074]
+                    - cell "31" [ref=f24e1077]
+                  - row [ref=f24e1078]:
+                    - cell "brain.rules 50.0% dead" [ref=f24e1079]:
+                      - generic "brain.rules" [ref=f24e1080]
+                      - generic [ref=f24e1081]: 50.0% dead
+                    - cell [ref=f24e1082]
+                    - cell "13" [ref=f24e1085]
+                  - row [ref=f24e1086]:
+                    - cell "brain.mcp_servers 41.4% dead" [ref=f24e1087]:
+                      - generic "brain.mcp_servers" [ref=f24e1088]
+                      - generic [ref=f24e1089]: 41.4% dead
+                    - cell [ref=f24e1090]
+                    - cell "12" [ref=f24e1093]
+                  - row [ref=f24e1094]:
+                    - cell "brain.decisions 22.9% dead" [ref=f24e1095]:
+                      - generic "brain.decisions" [ref=f24e1096]
+                      - generic [ref=f24e1097]: 22.9% dead
+                    - cell [ref=f24e1098]
+                    - cell "11" [ref=f24e1101]
+          - generic [ref=f24e1102]:
+            - generic [ref=f24e1103]:
+              - generic [ref=f24e1104]: Out of range
+              - generic [ref=f24e1105]: own baseline
+            - generic [ref=f24e1106]: "Baseline forming: 47 metrics with 1 observation(s) per hour. At least 5 are needed for a band to mean anything."
+          - generic [ref=f24e1107]:
+            - generic [ref=f24e1108]:
+              - generic [ref=f24e1109]:
+                - generic [ref=f24e1110]: Replication
+                - generic [ref=f24e1111]: 0 slots
+              - generic [ref=f24e1112]: No replication slots.
+            - generic [ref=f24e1113]:
+              - generic [ref=f24e1114]:
+                - generic [ref=f24e1115]: Collector events
+                - generic [ref=f24e1116]: this instance
+              - table [ref=f24e1117]:
+                - rowgroup [ref=f24e1118]:
+                  - row [ref=f24e1119]:
+                    - cell "18:55:37" [ref=f24e1120]
+                    - cell "error" [ref=f24e1121]
+                    - 'cell "archive_mode is off: WAL is not archived, so point-in-time recovery is impossible. After a crash, everything since the last full backup is lost." [ref=f24e1123]'
+                  - row [ref=f24e1124]:
+                    - cell "18:55:36" [ref=f24e1125]
+                    - cell "info" [ref=f24e1126]
+                    - 'cell "2 check(s) could not run (insufficient privileges): pg_hba, pg_password_hashes" [ref=f24e1128]'
+                  - row [ref=f24e1129]:
+                    - cell "18:55:36" [ref=f24e1130]
+                    - cell "warn" [ref=f24e1131]
+                    - cell "TLS disabled" [ref=f24e1133]
+  - alert [ref=f24e1134]
+  - generic [aria-hidden] [ref=f24e1135]: 1 B

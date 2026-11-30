@@ -1,0 +1,78 @@
+- generic [active] [ref=f178e1]:
+  - generic [ref=f178e2]:
+    - banner [ref=f178e3]:
+      - generic [ref=f178e5]:
+        - generic [ref=f178e6]:
+          - button "Open menu" [ref=f178e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f178e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f178e15]:
+              - generic [ref=f178e16]: Búho
+              - generic [ref=f178e17]: v1.6.0
+          - navigation "Product space" [ref=f178e18]:
+            - link "Databases" [ref=f178e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f178e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f178e21]:
+          - button "Admin" [ref=f178e23] [cursor=pointer]
+          - generic [ref=f178e26]:
+            - generic [aria-hidden] [ref=f178e28]: T
+            - button "Sign out" [ref=f178e30] [cursor=pointer]
+      - navigation "Sections" [ref=f178e31]:
+        - link "Add database" [ref=f178e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f178e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f178e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f178e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f178e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f178e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f178e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f178e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f178e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f178e41]:
+      - complementary [ref=f178e43]:
+        - generic [ref=f178e44]: Instances
+        - navigation [ref=f178e45]:
+          - generic [ref=f178e46]:
+            - generic [ref=f178e47]: untagged
+            - link "mssql-lab 0" [ref=f178e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f178e50]: mssql-lab
+              - generic [ref=f178e51]: "0"
+            - link "maria-1 49" [ref=f178e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f178e54]: maria-1
+              - generic [ref=f178e55]: "49"
+            - link "oracle-lab 71" [ref=f178e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f178e58]: oracle-lab
+              - generic [ref=f178e59]: "71"
+          - generic [ref=f178e60]:
+            - generic [ref=f178e61]: prod
+            - link "brain 99" [ref=f178e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f178e64]: brain
+              - generic [ref=f178e65]: "99"
+      - button "Close navigation"
+      - main [ref=f178e66]:
+        - generic [ref=f178e68]:
+          - generic [ref=f178e69]: Not found
+          - generic [ref=f178e71]:
+            - paragraph [ref=f178e72]: That page or resource does not exist.
+            - paragraph [ref=f178e73]:
+              - link "Services" [ref=f178e74] [cursor=pointer]:
+                - /url: /observability/services
+              - link "Traces" [ref=f178e75] [cursor=pointer]:
+                - /url: /observability/apm/traces
+              - link "Databases" [ref=f178e76] [cursor=pointer]:
+                - /url: /
+  - alert [ref=f178e77]

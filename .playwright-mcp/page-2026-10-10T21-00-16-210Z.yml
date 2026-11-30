@@ -1,0 +1,256 @@
+- generic [ref=f9e1]:
+  - banner [ref=f9e2]:
+    - link "SCHEMALENS" [ref=f9e3] [cursor=pointer]:
+      - /url: /
+    - navigation "Primary" [ref=f9e4]:
+      - button "Overview" [ref=f9e5] [cursor=pointer]
+      - button "Catalog" [active] [ref=f9e6] [cursor=pointer]
+      - button "Topology" [ref=f9e7] [cursor=pointer]
+      - button "Changelog" [ref=f9e8] [cursor=pointer]
+      - button "History" [ref=f9e9] [cursor=pointer]
+      - button "Diff" [ref=f9e10] [cursor=pointer]
+      - button "Ops" [ref=f9e11] [cursor=pointer]
+    - generic [ref=f9e12]:
+      - generic [ref=f9e13]: Target
+      - generic [ref=f9e14]: DEV
+      - generic "127.0.0.1:55433/schemalens" [ref=f9e46]
+    - generic [ref=f9e16]: v0.3.0
+  - generic [ref=f9e17]:
+    - generic [ref=f9e18]:
+      - generic [ref=f9e19]:
+        - heading "Change control" [level=1] [ref=f9e20]
+        - paragraph [ref=f9e21]: Promote schema safely · DEV → QA → STG → PROD · every changeSet needs rollback
+      - generic [ref=f9e22]:
+        - button "Refresh" [ref=f9e23] [cursor=pointer]
+        - button "Validate" [ref=f9e24] [cursor=pointer]
+        - button "Dry-run" [ref=f9e25] [cursor=pointer]
+        - button "Update" [disabled] [ref=f9e26]
+        - button "Rollback 1" [ref=f9e27] [cursor=pointer]
+    - region "Promotion pipeline" [ref=f9e47]:
+      - generic [ref=f9e48]:
+        - generic [ref=f9e49]: Promotion pipeline
+        - generic [ref=f9e50]: Each dot = environment · green applied · amber pending · red blocked · ring = this console target
+      - list [ref=f9e51]:
+        - listitem [ref=f9e52]:
+          - button "DEV applied" [ref=f9e53] [cursor=pointer]:
+            - generic [ref=f9e55]: DEV
+            - generic [ref=f9e56]: applied
+        - listitem [ref=f9e57]:
+          - button "QA 5 await approval" [ref=f9e59] [cursor=pointer]:
+            - generic [ref=f9e61]: QA
+            - generic [ref=f9e62]: 5 await approval
+        - listitem [ref=f9e63]:
+          - button "STG 5 await approval" [ref=f9e65] [cursor=pointer]:
+            - generic [ref=f9e67]: STG
+            - generic [ref=f9e68]: 5 await approval
+        - listitem [ref=f9e69]:
+          - button "PROD 5 await approval" [ref=f9e71] [cursor=pointer]:
+            - generic [ref=f9e73]: PROD
+            - generic [ref=f9e74]: 5 await approval
+    - generic [ref=f9e28]:
+      - generic [ref=f9e29]:
+        - generic [ref=f9e30]: Total
+        - generic [ref=f9e31]: "6"
+        - generic [ref=f9e32]: changeSets in file
+      - generic [ref=f9e33]:
+        - generic [ref=f9e34]: Applied
+        - generic [ref=f9e35]: "6"
+        - generic [ref=f9e36]: on this target
+      - generic [ref=f9e37]:
+        - generic [ref=f9e38]: Pending
+        - generic [ref=f9e39]: "0"
+        - generic [ref=f9e40]: waiting update
+      - generic [ref=f9e41]:
+        - generic [ref=f9e42]: Blocked
+        - generic [ref=f9e43]: "0"
+        - generic [ref=f9e44]: gates / drift
+    - generic [ref=f9e75]:
+      - generic [ref=f9e76]:
+        - generic [ref=f9e77]:
+          - text: Environments
+          - generic "Liquibase contexts — which envs a changeSet is allowed to run in" [ref=f9e78]: "?"
+        - generic [ref=f9e79]:
+          - button "All" [ref=f9e80] [cursor=pointer]
+          - button "DEV" [ref=f9e81] [cursor=pointer]
+          - button "QA" [ref=f9e82] [cursor=pointer]
+          - button "STG" [ref=f9e83] [cursor=pointer]
+          - button "PROD" [ref=f9e84] [cursor=pointer]
+        - paragraph [ref=f9e85]:
+          - text: Filters which changeSets count as pending here. Console target is
+          - strong [ref=f9e86]: DEV
+          - text: (set SCHEMALENS_ENV).
+      - generic [ref=f9e87]:
+        - generic [ref=f9e88]:
+          - text: Labels
+          - generic "Optional tags on changeSets (e.g. core, demo) — not environments" [ref=f9e89]: "?"
+        - generic [ref=f9e90]:
+          - button "Any" [ref=f9e91] [cursor=pointer]
+          - button "core" [ref=f9e92] [cursor=pointer]
+          - button "demo" [ref=f9e93] [cursor=pointer]
+          - button "extra" [ref=f9e94] [cursor=pointer]
+      - generic [ref=f9e95]:
+        - generic [ref=f9e96]: Changelog lock
+        - generic [ref=f9e97]: FREE
+        - generic [ref=f9e98]: tag release-1
+    - generic [ref=f9e99]:
+      - generic [ref=f9e100]:
+        - generic [ref=f9e101]: Catalog — DDL + last deploy / tags per env
+        - button "Rescan" [ref=f9e102] [cursor=pointer]
+      - generic [ref=f9e103]:
+        - paragraph [ref=f9e104]:
+          - text: DDL source of truth from
+          - strong [ref=f9e105]: schemalens
+          - text: · captured 10/10/2026, 3:00:13 PM · changelog head tag
+          - generic [ref=f9e106]: release-1
+        - generic [ref=f9e107]:
+          - generic [ref=f9e108]:
+            - generic [ref=f9e109]: Release posture by environment
+            - generic [ref=f9e110]: Tag = Liquibase/Flyway release marker · Live target syncs from history · Promote records the same tag on QA/STG/PROD (until each env has its own DB)
+          - generic [ref=f9e111]:
+            - generic [ref=f9e112]:
+              - generic [ref=f9e113]:
+                - text: DEV
+                - generic [ref=f9e114]: LIVE
+              - generic [ref=f9e115]: release-1
+              - generic [ref=f9e116]: head V2
+              - generic [ref=f9e117]: 10/10/2026, 10:15:17 AM
+            - generic [ref=f9e118]:
+              - generic [ref=f9e119]: QA
+              - generic [ref=f9e120]: release-1
+              - generic [ref=f9e121]: head V2
+              - generic [ref=f9e122]: 10/10/2026, 2:19:34 PM
+              - button "Mark deployed" [ref=f9e123] [cursor=pointer]
+            - generic [ref=f9e124]:
+              - generic [ref=f9e125]: STG
+              - generic [ref=f9e126]: — no tag —
+              - generic [ref=f9e127]: not recorded
+              - generic [ref=f9e128]: awaiting promote
+              - button "Mark deployed" [ref=f9e129] [cursor=pointer]
+            - generic [ref=f9e130]:
+              - generic [ref=f9e131]: PROD
+              - generic [ref=f9e132]: — no tag —
+              - generic [ref=f9e133]: not recorded
+              - generic [ref=f9e134]: awaiting promote
+              - button "Mark deployed" [ref=f9e135] [cursor=pointer]
+        - generic [ref=f9e136]:
+          - generic [ref=f9e137]:
+            - generic [ref=f9e138]: Schemas
+            - generic [ref=f9e139]: "2"
+          - generic [ref=f9e140]:
+            - generic [ref=f9e141]: Tables
+            - generic [ref=f9e142]: "6"
+          - generic [ref=f9e143]:
+            - generic [ref=f9e144]: Views
+            - generic [ref=f9e145]: "0"
+          - generic [ref=f9e146]:
+            - generic [ref=f9e147]: Columns
+            - generic [ref=f9e148]: "27"
+          - generic [ref=f9e149]:
+            - generic [ref=f9e150]: Indexes
+            - generic [ref=f9e151]: "7"
+          - generic [ref=f9e152]:
+            - generic [ref=f9e153]: FKs
+            - generic [ref=f9e154]: "0"
+          - generic [ref=f9e155]:
+            - generic [ref=f9e156]: Sequences
+            - generic [ref=f9e157]: "1"
+          - generic [ref=f9e158]:
+            - generic [ref=f9e159]: Routines
+            - generic [ref=f9e160]: "0"
+        - generic [ref=f9e161]:
+          - generic [ref=f9e162]:
+            - generic [ref=f9e163]: Objects · click for deploy detail
+            - table [ref=f9e165]:
+              - rowgroup [ref=f9e166]:
+                - row [ref=f9e167]:
+                  - columnheader "Object" [ref=f9e168]
+                  - columnheader "Kind" [ref=f9e169]
+                  - columnheader "Last changeSet" [ref=f9e170]
+                  - columnheader "Tag" [ref=f9e171]
+                  - columnheader "By" [ref=f9e172]
+              - rowgroup [ref=f9e173]:
+                - row [ref=f9e174] [cursor=pointer]:
+                  - cell "schemalens.app_meta" [ref=f9e175]
+                  - cell "table" [ref=f9e176]
+                  - cell "001-app-meta" [ref=f9e178]
+                  - cell "release-1" [ref=f9e179]
+                  - cell "schemalens" [ref=f9e181]
+                - row [ref=f9e182] [cursor=pointer]:
+                  - cell "schemalens.databasechangelog" [ref=f9e183]
+                  - cell "table" [ref=f9e184]
+                  - cell "—" [ref=f9e186]
+                  - cell "—" [ref=f9e187]
+                  - cell "—" [ref=f9e188]
+                - row [ref=f9e189] [cursor=pointer]:
+                  - cell "schemalens.databasechangeloglock" [ref=f9e190]
+                  - cell "table" [ref=f9e191]
+                  - cell "—" [ref=f9e193]
+                  - cell "—" [ref=f9e194]
+                  - cell "—" [ref=f9e195]
+                - row [ref=f9e196] [cursor=pointer]:
+                  - cell "schemalens.env_release" [ref=f9e197]
+                  - cell "table" [ref=f9e198]
+                  - cell "—" [ref=f9e200]
+                  - cell "—" [ref=f9e201]
+                  - cell "—" [ref=f9e202]
+                - row [ref=f9e203] [cursor=pointer]:
+                  - cell "schemalens.extra_table" [ref=f9e204]
+                  - cell "table" [ref=f9e205]
+                  - cell "010-extra" [ref=f9e207]
+                  - cell "release-1" [ref=f9e208]
+                  - cell "schemalens" [ref=f9e210]
+                - row [ref=f9e211] [cursor=pointer]:
+                  - cell "schemalens.flyway_sample" [ref=f9e212]
+                  - cell "table" [ref=f9e213]
+                  - cell "V1" [ref=f9e215]
+                  - cell "release-1" [ref=f9e216]
+                  - cell "flyway" [ref=f9e218]
+          - complementary [ref=f9e219]:
+            - generic [ref=f9e220]: Deploy detail
+            - generic [ref=f9e223]:
+              - generic [ref=f9e224]: schemalens.app_meta
+              - generic [ref=f9e225]:
+                - generic [ref=f9e226]: table
+                - generic [ref=f9e227]: ~-1 rows
+              - generic [ref=f9e228]:
+                - generic [ref=f9e229]:
+                  - term [ref=f9e230]: Last changeSet
+                  - definition [ref=f9e231]: 001-app-meta
+                - generic [ref=f9e232]:
+                  - term [ref=f9e233]: Changelog
+                  - definition [ref=f9e234]: sql/001_app_meta.sql
+                - generic [ref=f9e235]:
+                  - term [ref=f9e236]: Description
+                  - definition [ref=f9e237]: Create app_meta key/value table
+                - generic [ref=f9e238]:
+                  - term [ref=f9e239]: Tag / version
+                  - definition [ref=f9e240]:
+                    - generic [ref=f9e241]: release-1
+                - generic [ref=f9e242]:
+                  - term [ref=f9e243]: Deployed by
+                  - definition [ref=f9e244]: schemalens
+                - generic [ref=f9e245]:
+                  - term [ref=f9e246]: Installed on
+                  - definition [ref=f9e247]: 10/10/2026, 9:41:18 AM
+                - generic [ref=f9e248]:
+                  - term [ref=f9e249]: Contexts
+                  - definition [ref=f9e250]: dev, qa, stg, prod
+              - generic [ref=f9e251]: Columns
+              - list [ref=f9e252]:
+                - listitem [ref=f9e253]: "◆ key: text"
+                - listitem [ref=f9e254]: "· value: text"
+                - listitem [ref=f9e255]: "· updated_at: timestamptz"
+        - generic [ref=f9e256]: Schemas
+        - table [ref=f9e257]:
+          - rowgroup [ref=f9e258]:
+            - row [ref=f9e259]:
+              - columnheader "Name" [ref=f9e260]
+              - columnheader "Owner" [ref=f9e261]
+          - rowgroup [ref=f9e262]:
+            - row [ref=f9e263]:
+              - cell "public" [ref=f9e264]
+              - cell "pg_database_owner" [ref=f9e265]
+            - row [ref=f9e266]:
+              - cell "schemalens" [ref=f9e267]
+              - cell "schemalens" [ref=f9e268]
+  - alert [ref=f9e45]

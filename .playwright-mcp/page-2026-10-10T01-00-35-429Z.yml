@@ -1,0 +1,196 @@
+- generic [active] [ref=f41e1]:
+  - generic [ref=f41e2]:
+    - banner [ref=f41e3]:
+      - generic [ref=f41e5]:
+        - generic [ref=f41e6]:
+          - button "Open menu" [ref=f41e7] [cursor=pointer]
+          - link "Búho v1.6.1" [ref=f41e11] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f41e15]:
+              - generic [ref=f41e16]: Búho
+              - generic [ref=f41e17]: v1.6.1
+          - navigation "Product space" [ref=f41e18]:
+            - link "Databases" [ref=f41e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f41e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f41e21]:
+          - button "Admin" [ref=f41e23] [cursor=pointer]
+          - generic [ref=f41e26]:
+            - generic [aria-hidden] [ref=f41e28]: S
+            - button "Sign out" [ref=f41e30] [cursor=pointer]
+      - navigation "Sections" [ref=f41e31]:
+        - link "Services" [ref=f41e32] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f41e33] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f41e34] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f41e35] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f41e36] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f41e37] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Probe metrics" [ref=f41e38] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "DB logs" [ref=f41e39] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f41e40]:
+      - complementary [ref=f41e42]:
+        - generic [ref=f41e43]: Observability
+        - navigation "Observability navigation" [ref=f41e44]:
+          - link "Services" [ref=f41e45] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f41e47] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f41e49] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f41e51] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f41e53] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f41e55] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Probe metrics" [ref=f41e57] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "DB logs" [ref=f41e59] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f41e61]:
+            - generic [ref=f41e62]: Securitylab
+            - link "Dashboards lab" [ref=f41e63] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+              - generic [ref=f41e64]: Dashboards
+              - generic [ref=f41e65]: lab
+            - link "Rules lab" [ref=f41e66] [cursor=pointer]:
+              - /url: /observability/security/rules
+              - generic [ref=f41e67]: Rules
+              - generic [ref=f41e68]: lab
+            - link "Alerts lab" [ref=f41e69] [cursor=pointer]:
+              - /url: /observability/security/alerts
+              - generic [ref=f41e70]: Alerts
+              - generic [ref=f41e71]: lab
+            - link "Findings lab" [ref=f41e72] [cursor=pointer]:
+              - /url: /observability/security/findings
+              - generic [ref=f41e73]: Findings
+              - generic [ref=f41e74]: lab
+            - link "Cases lab" [ref=f41e75] [cursor=pointer]:
+              - /url: /observability/security/cases
+              - generic [ref=f41e76]: Cases
+              - generic [ref=f41e77]: lab
+            - link "Explore lab" [ref=f41e78] [cursor=pointer]:
+              - /url: /observability/security/explore
+              - generic [ref=f41e79]: Explore
+              - generic [ref=f41e80]: lab
+          - generic [ref=f41e81]: Ops
+          - link "App alerts" [ref=f41e82] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f41e84] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f41e86] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "Probe RPO" [ref=f41e88] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f41e90]: Views
+          - link "Service map" [ref=f41e91] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Geo map" [ref=f41e93] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f41e95]: Services (probes)
+        - navigation [ref=f41e96]:
+          - link "buho-console 100" [ref=f41e97] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f41e99]: buho-console
+            - generic [ref=f41e100]: "100"
+          - link "httpbin-probe 100" [ref=f41e101] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=f41e103]: httpbin-probe
+            - generic [ref=f41e104]: "100"
+          - link "orders-api 100" [ref=f41e105] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f41e107]: orders-api
+            - generic [ref=f41e108]: "100"
+      - main [ref=f41e109]:
+        - generic [ref=f41e110]:
+          - generic [ref=f41e111]:
+            - generic [ref=f41e112]:
+              - paragraph [ref=f41e113]: Observability · Metrics
+              - heading "Probe metrics" [level=1] [ref=f41e114]
+              - paragraph [ref=f41e115]:
+                - text: HTTP / TLS probe series (not Kibana Infra Metrics) · DB host & engine series →
+                - link "Databases → Analysis / Host" [ref=f41e116] [cursor=pointer]:
+                  - /url: /
+            - generic [ref=f41e118]:
+              - link "15m" [ref=f41e119] [cursor=pointer]:
+                - /url: /observability/metrics?metric=endpoint_http_ms&w=15m
+              - link "1h" [ref=f41e120] [cursor=pointer]:
+                - /url: /observability/metrics?metric=endpoint_http_ms&w=1h
+              - link "6h" [ref=f41e121] [cursor=pointer]:
+                - /url: /observability/metrics?metric=endpoint_http_ms&w=6h
+              - link "24h" [ref=f41e122] [cursor=pointer]:
+                - /url: /observability/metrics?metric=endpoint_http_ms&w=24h
+          - generic [ref=f41e123]:
+            - link "Probe HTTP ms" [ref=f41e124] [cursor=pointer]:
+              - /url: /observability/metrics?metric=endpoint_http_ms&w=1h
+            - link "Probe up" [ref=f41e125] [cursor=pointer]:
+              - /url: /observability/metrics?metric=endpoint_up&w=1h
+            - link "TLS days left" [ref=f41e126] [cursor=pointer]:
+              - /url: /observability/metrics?metric=endpoint_tls_days_left&w=1h
+            - link "Probe HTTP status" [ref=f41e127] [cursor=pointer]:
+              - /url: /observability/metrics?metric=endpoint_http_status&w=1h
+            - link "Probe TTFB ms" [ref=f41e128] [cursor=pointer]:
+              - /url: /observability/metrics?metric=endpoint_ttfb_ms&w=1h
+          - generic [ref=f41e129]:
+            - generic [ref=f41e130]:
+              - generic [ref=f41e131]: Probe HTTP ms
+              - generic [ref=f41e132]: endpoint_http_ms · 1h · 3 probes · freshest scrape 7s ago
+            - paragraph [ref=f41e134]:
+              - text: "Contributing probes (3):"
+              - link "buho-console" [ref=f41e136] [cursor=pointer]:
+                - /url: /observability/services/buho-console?tab=uptime
+              - generic [ref=f41e137]:
+                - text: ","
+                - link "httpbin-probe" [ref=f41e138] [cursor=pointer]:
+                  - /url: /observability/services/httpbin-probe?tab=uptime
+              - generic [ref=f41e139]:
+                - text: ","
+                - link "orders-api" [ref=f41e140] [cursor=pointer]:
+                  - /url: /observability/services/orders-api?tab=uptime
+            - table [ref=f41e142]:
+              - rowgroup [ref=f41e143]:
+                - row [ref=f41e144]:
+                  - columnheader "Entity" [ref=f41e145]
+                  - columnheader "Engine" [ref=f41e146]
+                  - columnheader "Host" [ref=f41e147]
+                  - columnheader "Latest" [ref=f41e148]
+                  - columnheader "Trend" [ref=f41e149]
+                  - columnheader "Seen" [ref=f41e150]
+              - rowgroup [ref=f41e151]:
+                - row [ref=f41e152]:
+                  - cell [ref=f41e153]:
+                    - link "orders-api" [ref=f41e154] [cursor=pointer]:
+                      - /url: /observability/services/orders-api?tab=uptime
+                  - cell "endpoint" [ref=f41e155]
+                  - cell "127.0.0.1" [ref=f41e157]
+                  - cell "1.00" [ref=f41e158]
+                  - cell [ref=f41e159]
+                  - cell "7s ago" [ref=f41e162]
+                - row [ref=f41e163]:
+                  - cell [ref=f41e164]:
+                    - link "buho-console" [ref=f41e165] [cursor=pointer]:
+                      - /url: /observability/services/buho-console?tab=uptime
+                  - cell "endpoint" [ref=f41e166]
+                  - cell "127.0.0.1" [ref=f41e168]
+                  - cell "73.00" [ref=f41e169]
+                  - cell [ref=f41e170]
+                  - cell "28s ago" [ref=f41e173]
+                - row [ref=f41e174]:
+                  - cell [ref=f41e175]:
+                    - link "httpbin-probe" [ref=f41e176] [cursor=pointer]:
+                      - /url: /observability/services/httpbin-probe?tab=uptime
+                  - cell "endpoint" [ref=f41e177]
+                  - cell "httpbin.org" [ref=f41e179]
+                  - cell "281.00" [ref=f41e180]
+                  - cell [ref=f41e181]
+                  - cell "10s ago" [ref=f41e184]
+  - alert [ref=f41e185]

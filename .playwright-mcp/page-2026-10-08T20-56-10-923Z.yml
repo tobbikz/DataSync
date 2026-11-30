@@ -1,0 +1,14 @@
+- generic [ref=f90e1]:
+  - generic [ref=f90e2]:
+    - generic [ref=f90e3]:
+      - generic [ref=f90e4]: Búho
+      - generic [ref=f90e5]: v0.1
+    - generic [ref=f90e7]:
+      - generic [ref=f90e8]: Username
+      - textbox [active] [ref=f90e9]
+      - generic [ref=f90e10]: Password
+      - textbox [ref=f90e11]
+      - button "Sign in" [ref=f90e12] [cursor=pointer]
+    - paragraph [ref=f90e13]: "The session lasts 12 hours. Búho is not meant to expose this console to the internet: put it behind an internal network or a TLS proxy."
+  - button "Open Next.js Dev Tools" [ref=f90e19] [cursor=pointer]
+  - alert [ref=f90e23]

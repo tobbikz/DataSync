@@ -1,0 +1,311 @@
+- generic [active] [ref=f42e1]:
+  - generic [ref=f42e2]:
+    - banner [ref=f42e3]:
+      - generic [ref=f42e5]:
+        - generic [ref=f42e6]:
+          - button "Open menu" [ref=f42e7] [cursor=pointer]
+          - link "Búho v1.6.1" [ref=f42e11] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f42e15]:
+              - generic [ref=f42e16]: Búho
+              - generic [ref=f42e17]: v1.6.1
+          - navigation "Product space" [ref=f42e18]:
+            - link "Databases" [ref=f42e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f42e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f42e21]:
+          - button "Admin" [ref=f42e23] [cursor=pointer]
+          - generic [ref=f42e26]:
+            - generic [aria-hidden] [ref=f42e28]: S
+            - button "Sign out" [ref=f42e30] [cursor=pointer]
+      - navigation "Sections" [ref=f42e31]:
+        - link "Services" [ref=f42e32] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f42e33] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f42e34] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f42e35] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f42e36] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f42e37] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Probe metrics" [ref=f42e38] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "DB logs" [ref=f42e39] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f42e40]:
+      - complementary [ref=f42e42]:
+        - generic [ref=f42e43]: Observability
+        - navigation "Observability navigation" [ref=f42e44]:
+          - link "Services" [ref=f42e45] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f42e47] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f42e49] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f42e51] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f42e53] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f42e55] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Probe metrics" [ref=f42e57] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "DB logs" [ref=f42e59] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f42e61]:
+            - generic [ref=f42e62]: Securitylab
+            - link "Dashboards lab" [ref=f42e63] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+              - generic [ref=f42e64]: Dashboards
+              - generic [ref=f42e65]: lab
+            - link "Rules lab" [ref=f42e66] [cursor=pointer]:
+              - /url: /observability/security/rules
+              - generic [ref=f42e67]: Rules
+              - generic [ref=f42e68]: lab
+            - link "Alerts lab" [ref=f42e69] [cursor=pointer]:
+              - /url: /observability/security/alerts
+              - generic [ref=f42e70]: Alerts
+              - generic [ref=f42e71]: lab
+            - link "Findings lab" [ref=f42e72] [cursor=pointer]:
+              - /url: /observability/security/findings
+              - generic [ref=f42e73]: Findings
+              - generic [ref=f42e74]: lab
+            - link "Cases lab" [ref=f42e75] [cursor=pointer]:
+              - /url: /observability/security/cases
+              - generic [ref=f42e76]: Cases
+              - generic [ref=f42e77]: lab
+            - link "Explore lab" [ref=f42e78] [cursor=pointer]:
+              - /url: /observability/security/explore
+              - generic [ref=f42e79]: Explore
+              - generic [ref=f42e80]: lab
+          - generic [ref=f42e81]: Ops
+          - link "App alerts" [ref=f42e82] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f42e84] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f42e86] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "Probe RPO" [ref=f42e88] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f42e90]: Views
+          - link "Service map" [ref=f42e91] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Geo map" [ref=f42e93] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f42e95]: Services (probes)
+        - navigation [ref=f42e96]:
+          - link "buho-console 100" [ref=f42e97] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f42e99]: buho-console
+            - generic [ref=f42e100]: "100"
+          - link "httpbin-probe 100" [ref=f42e101] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=f42e103]: httpbin-probe
+            - generic [ref=f42e104]: "100"
+          - link "orders-api 100" [ref=f42e105] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f42e107]: orders-api
+            - generic [ref=f42e108]: "100"
+      - main [ref=f42e109]:
+        - generic [ref=f42e111]:
+          - generic [ref=f42e112]: lab
+          - strong [ref=f42e113]: Not a SIEM.
+          - text: DB security posture from the collector audit (principals, findings, cases) — not Elastic Security / detection-engine rules.
+          - link "App alerts" [ref=f42e114] [cursor=pointer]:
+            - /url: /observability/alerts
+          - text: ·
+          - link "Databases alerts" [ref=f42e115] [cursor=pointer]:
+            - /url: /alerts
+          - text: .
+        - generic [ref=f42e116]:
+          - generic [ref=f42e118]:
+            - paragraph [ref=f42e119]: Observability · Security · lab
+            - heading "Explore" [level=1] [ref=f42e120]
+            - paragraph [ref=f42e121]: Principals · roles · grants · 14/15 can sign in · 1 disabled
+          - generic [ref=f42e122]:
+            - generic [ref=f42e123]:
+              - generic [ref=f42e124]: Full control
+              - generic [ref=f42e125]: "7"
+              - generic [ref=f42e126]: superuser / sysadmin
+            - generic [ref=f42e127]:
+              - generic [ref=f42e128]: Weak auth
+              - generic [ref=f42e129]: "7"
+              - generic [ref=f42e130]: md5 / native / none
+            - generic [ref=f42e131]:
+              - generic [ref=f42e132]: Any host
+              - generic [ref=f42e133]: "2"
+              - generic [ref=f42e134]: host '%'
+            - generic [ref=f42e135]:
+              - generic [ref=f42e136]: Role sprawl
+              - generic [ref=f42e137]: "0"
+              - generic [ref=f42e138]: ≥5 roles or ≥20 grants
+          - generic [ref=f42e140]:
+            - generic [ref=f42e141]:
+              - generic [ref=f42e142]: Principal explorer
+              - generic [ref=f42e143]: click a row for membership and object access
+            - generic [ref=f42e144]:
+              - generic [ref=f42e145]:
+                - text: Instance
+                - combobox "Instance" [ref=f42e146]:
+                  - option "All instances" [selected]
+                  - option "brain"
+                  - option "maria-1"
+                  - option "mssql-lab"
+              - generic [ref=f42e147]:
+                - button "All 15" [ref=f42e148] [cursor=pointer]
+                - button "Logins" [ref=f42e149] [cursor=pointer]
+                - button "Roles & groups" [ref=f42e150] [cursor=pointer]
+                - button "Superusers" [ref=f42e151] [cursor=pointer]
+                - button "Disabled" [ref=f42e152] [cursor=pointer]
+                - button "Role sprawl" [ref=f42e153] [cursor=pointer]
+            - generic [ref=f42e154]:
+              - generic [ref=f42e155]:
+                - link "brain" [ref=f42e156] [cursor=pointer]:
+                  - /url: /instances/6311
+                - generic [ref=f42e157]: PostgreSQL · 4 principal(s)
+              - table [ref=f42e159]:
+                - rowgroup [ref=f42e160]:
+                  - row [ref=f42e161]:
+                    - columnheader "Principal" [ref=f42e162]
+                    - columnheader "Type" [ref=f42e163]
+                    - columnheader "Summary" [ref=f42e164]
+                    - columnheader "Authentication" [ref=f42e165]
+                    - columnheader "State" [ref=f42e166]
+                - rowgroup [ref=f42e167]:
+                  - row [ref=f42e168] [cursor=pointer]:
+                    - cell "▸postgres superuser" [ref=f42e169]:
+                      - text: ▸postgres
+                      - generic [ref=f42e170]: superuser
+                    - cell "login" [ref=f42e171]
+                    - cell "5 global" [ref=f42e172]
+                    - cell "—" [ref=f42e173]
+                    - cell "active" [ref=f42e174]
+                  - row [ref=f42e176] [cursor=pointer]:
+                    - cell "▸tomy.berrios superuser" [ref=f42e177]:
+                      - text: ▸tomy.berrios
+                      - generic [ref=f42e178]: superuser
+                    - cell "login" [ref=f42e179]
+                    - cell "2 global" [ref=f42e180]
+                    - cell "—" [ref=f42e181]
+                    - cell "active" [ref=f42e182]
+                  - row [ref=f42e184] [cursor=pointer]:
+                    - cell "▸buho_monitor" [ref=f42e185]
+                    - cell "login" [ref=f42e186]
+                    - cell "4 roles" [ref=f42e187]
+                    - cell "—" [ref=f42e188]
+                    - cell "active" [ref=f42e189]
+                  - row [ref=f42e191] [cursor=pointer]:
+                    - cell "▸testuser" [ref=f42e192]
+                    - cell "login" [ref=f42e193]
+                    - cell "no mapped access" [ref=f42e194]
+                    - cell "—" [ref=f42e195]
+                    - cell "active" [ref=f42e196]
+            - generic [ref=f42e198]:
+              - generic [ref=f42e199]:
+                - link "maria-1" [ref=f42e200] [cursor=pointer]:
+                  - /url: /instances/6323
+                - generic [ref=f42e201]: MariaDB · 7 principal(s)
+              - table [ref=f42e203]:
+                - rowgroup [ref=f42e204]:
+                  - row [ref=f42e205]:
+                    - columnheader "Principal" [ref=f42e206]
+                    - columnheader "Type" [ref=f42e207]
+                    - columnheader "Summary" [ref=f42e208]
+                    - columnheader "Authentication" [ref=f42e209]
+                    - columnheader "State" [ref=f42e210]
+                - rowgroup [ref=f42e211]:
+                  - row [ref=f42e212] [cursor=pointer]:
+                    - cell "▸root@localhost superuser" [ref=f42e213]:
+                      - text: ▸root@localhost
+                      - generic [ref=f42e214]: superuser
+                    - cell "login" [ref=f42e215]
+                    - cell "6 global" [ref=f42e216]
+                    - cell "mysql_native_password" [ref=f42e217]
+                    - cell "active" [ref=f42e219]
+                  - row [ref=f42e221] [cursor=pointer]:
+                    - cell "▸root@% superuser" [ref=f42e222]:
+                      - text: ▸root@%
+                      - generic [ref=f42e223]: superuser
+                    - cell "login" [ref=f42e224]
+                    - cell "6 global" [ref=f42e225]
+                    - cell "mysql_native_password" [ref=f42e226]
+                    - cell "active" [ref=f42e228]
+                  - row [ref=f42e230] [cursor=pointer]:
+                    - cell "▸buho_monitor@%" [ref=f42e231]
+                    - cell "login" [ref=f42e232]
+                    - cell "1 global" [ref=f42e233]
+                    - cell "mysql_native_password" [ref=f42e234]
+                    - cell "active" [ref=f42e236]
+                  - row [ref=f42e238] [cursor=pointer]:
+                    - cell "▸healthcheck@::1" [ref=f42e239]
+                    - cell "login" [ref=f42e240]
+                    - cell "no mapped access" [ref=f42e241]
+                    - cell "mysql_native_password" [ref=f42e242]
+                    - cell "active" [ref=f42e244]
+                  - row [ref=f42e246] [cursor=pointer]:
+                    - cell "▸healthcheck@127.0.0.1" [ref=f42e247]
+                    - cell "login" [ref=f42e248]
+                    - cell "no mapped access" [ref=f42e249]
+                    - cell "mysql_native_password" [ref=f42e250]
+                    - cell "active" [ref=f42e252]
+                  - row [ref=f42e254] [cursor=pointer]:
+                    - cell "▸healthcheck@localhost" [ref=f42e255]
+                    - cell "login" [ref=f42e256]
+                    - cell "no mapped access" [ref=f42e257]
+                    - cell "mysql_native_password" [ref=f42e258]
+                    - cell "active" [ref=f42e260]
+                  - row [ref=f42e262] [cursor=pointer]:
+                    - cell "▸mariadb.sys@localhost" [ref=f42e263]
+                    - cell "role" [ref=f42e264]
+                    - cell "no mapped access" [ref=f42e265]
+                    - cell "mysql_native_password" [ref=f42e266]
+                    - cell "disabled" [ref=f42e268]
+            - generic [ref=f42e270]:
+              - generic [ref=f42e271]:
+                - link "mssql-lab" [ref=f42e272] [cursor=pointer]:
+                  - /url: /instances/6324
+                - generic [ref=f42e273]: SQL Server · 4 principal(s)
+              - table [ref=f42e275]:
+                - rowgroup [ref=f42e276]:
+                  - row [ref=f42e277]:
+                    - columnheader "Principal" [ref=f42e278]
+                    - columnheader "Type" [ref=f42e279]
+                    - columnheader "Summary" [ref=f42e280]
+                    - columnheader "Authentication" [ref=f42e281]
+                    - columnheader "State" [ref=f42e282]
+                - rowgroup [ref=f42e283]:
+                  - row [ref=f42e284] [cursor=pointer]:
+                    - cell "▸BUILTIN\\Administrators superuser" [ref=f42e285]:
+                      - text: ▸BUILTIN\Administrators
+                      - generic [ref=f42e286]: superuser
+                    - cell "group" [ref=f42e287]
+                    - cell "1 role · 1 global" [ref=f42e288]
+                    - cell "WINDOWS_GROUP" [ref=f42e289]
+                    - cell "active" [ref=f42e291]
+                  - row [ref=f42e293] [cursor=pointer]:
+                    - cell "▸NT AUTHORITY\\NETWORK SERVICE superuser" [ref=f42e294]:
+                      - text: ▸NT AUTHORITY\NETWORK SERVICE
+                      - generic [ref=f42e295]: superuser
+                    - cell "login" [ref=f42e296]
+                    - cell "1 role · 1 global" [ref=f42e297]
+                    - cell "WINDOWS_LOGIN" [ref=f42e298]
+                    - cell "active" [ref=f42e300]
+                  - row [ref=f42e302] [cursor=pointer]:
+                    - cell "▸sa superuser" [ref=f42e303]:
+                      - text: ▸sa
+                      - generic [ref=f42e304]: superuser
+                    - cell "login" [ref=f42e305]
+                    - cell "1 role · 1 global" [ref=f42e306]
+                    - cell "SQL_LOGIN" [ref=f42e307]
+                    - cell "active" [ref=f42e309]
+                  - row [ref=f42e311] [cursor=pointer]:
+                    - cell "▸NT AUTHORITY\\SYSTEM" [ref=f42e312]
+                    - cell "login" [ref=f42e313]
+                    - cell "no mapped access" [ref=f42e314]
+                    - cell "WINDOWS_LOGIN" [ref=f42e315]
+                    - cell "active" [ref=f42e317]
+  - alert [ref=f42e319]

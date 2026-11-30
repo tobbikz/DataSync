@@ -1,0 +1,396 @@
+- generic [active] [ref=f5e1]:
+  - generic [ref=f5e2]: Console without authentication · set BUHO_AUTH_SECRET before exposing it
+  - generic [ref=f5e3]:
+    - banner [ref=f5e4]:
+      - generic [ref=f5e6]:
+        - generic [ref=f5e7]:
+          - button "Open menu" [ref=f5e8] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f5e12] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f5e16]:
+              - generic [ref=f5e17]: Búho
+              - generic [ref=f5e18]: v1.6.0
+          - navigation "Product space" [ref=f5e19]:
+            - link "Databases" [ref=f5e20] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f5e21] [cursor=pointer]:
+              - /url: /observability/services
+        - button "Admin" [ref=f5e24] [cursor=pointer]
+      - navigation "Sections" [ref=f5e27]:
+        - link "Services" [ref=f5e28] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f5e29] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f5e30] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f5e31] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f5e32] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f5e33] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=f5e34] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=f5e35] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f5e36]:
+      - complementary [ref=f5e38]:
+        - generic [ref=f5e39]: Observability
+        - navigation "Observability navigation" [ref=f5e40]:
+          - link "Services" [ref=f5e41] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f5e43] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f5e45] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f5e47] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f5e49] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f5e51] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=f5e53] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=f5e55] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f5e57]:
+            - generic [ref=f5e58]: Security
+            - link "Dashboards" [ref=f5e59] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=f5e61] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=f5e63] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=f5e65] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=f5e67] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=f5e69] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=f5e71]: Ops
+          - link "App alerts" [ref=f5e72] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f5e74] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f5e76] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "RPO" [ref=f5e78] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f5e80]: Views
+          - link "Service map" [ref=f5e81] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=f5e83] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f5e85]: Services (probes)
+        - navigation [ref=f5e86]:
+          - link "orders-api 50" [ref=f5e87] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f5e89]: orders-api
+            - generic [ref=f5e90]: "50"
+          - link "buho-console 100" [ref=f5e91] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f5e93]: buho-console
+            - generic [ref=f5e94]: "100"
+          - link "httpbin-probe 100" [ref=f5e95] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=f5e97]: httpbin-probe
+            - generic [ref=f5e98]: "100"
+      - main [ref=f5e99]:
+        - generic [ref=f5e100]:
+          - generic [ref=f5e102]:
+            - paragraph [ref=f5e103]: Observability · Services
+            - heading "buho-console" [level=1] [ref=f5e104]
+            - paragraph [ref=f5e105]:
+              - text: 1215 traces · last 1h · 127.0.0.1:3100 ·
+              - link "All services" [ref=f5e106] [cursor=pointer]:
+                - /url: /observability/services
+          - generic [ref=f5e107]:
+            - link "Overview" [ref=f5e108] [cursor=pointer]:
+              - /url: /observability/services/buho-console
+            - link "Probes" [ref=f5e109] [cursor=pointer]:
+              - /url: /observability/services/buho-console?tab=uptime
+            - link "Traces" [ref=f5e110] [cursor=pointer]:
+              - /url: /observability/services/buho-console?tab=traces
+            - link "Depends on" [ref=f5e111] [cursor=pointer]:
+              - /url: /observability/services/buho-console?tab=depends
+          - generic [ref=f5e112]:
+            - generic [ref=f5e113]:
+              - generic [ref=f5e114]:
+                - generic [ref=f5e115]: Depends on
+                - generic [ref=f5e116]:
+                  - text: declared dependency ·
+                  - link "open DB for locks / queries" [ref=f5e117] [cursor=pointer]:
+                    - /url: /instances/3369
+              - generic [ref=f5e119]:
+                - generic [ref=f5e126]:
+                  - generic [ref=f5e127]: HTTP
+                  - generic [ref=f5e128]: buho-console
+                - generic [ref=f5e131]: depends on
+                - link "PostgreSQL datalake-local 127.0.0.1:5435" [ref=f5e133] [cursor=pointer]:
+                  - /url: /instances/3369
+                  - generic [ref=f5e138]:
+                    - generic [ref=f5e139]: PostgreSQL
+                    - generic [ref=f5e140]: datalake-local
+                    - generic [ref=f5e141]: 127.0.0.1:5435
+            - generic [ref=f5e142]:
+              - generic [ref=f5e143]:
+                - generic [ref=f5e144]: Availability
+                - generic [ref=f5e145]: Slow
+              - generic [ref=f5e146]:
+                - generic [ref=f5e147]: HTTP latency
+                - generic [ref=f5e148]: 1,529 ms
+              - generic [ref=f5e149]:
+                - generic [ref=f5e150]: HTTP status
+                - generic [ref=f5e151]: "200"
+              - generic [ref=f5e152]:
+                - generic [ref=f5e153]: Paths
+                - generic [ref=f5e154]: "31"
+            - generic [ref=f5e155]:
+              - generic [ref=f5e156]:
+                - generic [ref=f5e157]: Probed paths
+                - generic [ref=f5e158]: 31 paths · HTTP probes (not APM traces)
+                - link "Open traces" [ref=f5e159] [cursor=pointer]:
+                  - /url: /observability/services/buho-console?tab=traces
+              - group "Row color legend" [ref=f5e160]:
+                - generic [ref=f5e161]: Up
+                - generic [ref=f5e163]: Slow
+                - generic [ref=f5e165]: Down
+              - generic [ref=f5e167]:
+                - article "Up — HTTP probe OK" [ref=f5e168]:
+                  - generic [ref=f5e171]:
+                    - generic [ref=f5e172]: "200"
+                    - generic [ref=f5e173]: /
+                    - generic "Latency trend" [ref=f5e174]:
+                      - img "tendencia" [ref=f5e175]
+                    - generic [ref=f5e179]: 861 ms
+                - article "Up — HTTP probe OK" [ref=f5e180]:
+                  - generic [ref=f5e183]:
+                    - generic [ref=f5e184]: "200"
+                    - generic [ref=f5e185]: /admin/alerts
+                    - generic "Latency trend" [ref=f5e186]:
+                      - img "tendencia" [ref=f5e187]
+                    - generic [ref=f5e191]: 683 ms
+                - article "Up — HTTP probe OK" [ref=f5e192]:
+                  - generic [ref=f5e195]:
+                    - generic [ref=f5e196]: "200"
+                    - generic [ref=f5e197]: /admin/audit
+                    - generic "Latency trend" [ref=f5e198]:
+                      - img "tendencia" [ref=f5e199]
+                    - generic [ref=f5e203]: 583 ms
+                - article "Up — HTTP probe OK" [ref=f5e204]:
+                  - generic [ref=f5e207]:
+                    - generic [ref=f5e208]: "200"
+                    - generic [ref=f5e209]: /admin/discovery
+                    - generic "Latency trend" [ref=f5e210]:
+                      - img "tendencia" [ref=f5e211]
+                    - generic [ref=f5e215]: 672 ms
+                - article "Up — HTTP probe OK" [ref=f5e216]:
+                  - generic [ref=f5e219]:
+                    - generic [ref=f5e220]: "200"
+                    - generic [ref=f5e221]: /admin/instances
+                    - generic "Latency trend" [ref=f5e222]:
+                      - img "tendencia" [ref=f5e223]
+                    - generic [ref=f5e227]: 582 ms
+                - article "Up — HTTP probe OK" [ref=f5e228]:
+                  - generic [ref=f5e231]:
+                    - generic [ref=f5e232]: "200"
+                    - generic [ref=f5e233]: /admin/retention
+                    - generic "Latency trend" [ref=f5e234]:
+                      - img "tendencia" [ref=f5e235]
+                    - generic [ref=f5e239]: 816 ms
+                - article "Up — HTTP probe OK" [ref=f5e240]:
+                  - generic [ref=f5e243]:
+                    - generic [ref=f5e244]: "200"
+                    - generic [ref=f5e245]: /admin/users
+                    - generic "Latency trend" [ref=f5e246]:
+                      - img "tendencia" [ref=f5e247]
+                    - generic [ref=f5e251]: 848 ms
+                - article "Up — HTTP probe OK" [ref=f5e252]:
+                  - generic [ref=f5e255]:
+                    - generic [ref=f5e256]: "200"
+                    - generic [ref=f5e257]: /alerts
+                    - generic "Latency trend" [ref=f5e258]:
+                      - img "tendencia" [ref=f5e259]
+                    - generic [ref=f5e263]: 865 ms
+                - article "Up — HTTP probe OK" [ref=f5e264]:
+                  - generic [ref=f5e267]:
+                    - generic [ref=f5e268]: "200"
+                    - generic [ref=f5e269]: /api/admin/get-started-status
+                    - generic "Latency trend" [ref=f5e270]:
+                      - img "tendencia" [ref=f5e271]
+                    - generic [ref=f5e275]: 394 ms
+                - article "Up — HTTP probe OK" [ref=f5e276]:
+                  - generic [ref=f5e279]:
+                    - generic [ref=f5e280]: "200"
+                    - generic [ref=f5e281]: /api/flow-live
+                    - generic "Latency trend" [ref=f5e282]:
+                      - img "tendencia" [ref=f5e283]
+                    - generic [ref=f5e287]: 397 ms
+                - article "Up — HTTP probe OK" [ref=f5e288]:
+                  - generic [ref=f5e291]:
+                    - generic [ref=f5e292]: "200"
+                    - generic [ref=f5e293]: /checks
+                    - generic "Latency trend" [ref=f5e294]:
+                      - img "tendencia" [ref=f5e295]
+                    - generic [ref=f5e299]: 863 ms
+                - article "Up — HTTP probe OK" [ref=f5e300]:
+                  - generic [ref=f5e303]:
+                    - generic [ref=f5e304]: "200"
+                    - generic [ref=f5e305]: /cluster
+                    - generic "Latency trend" [ref=f5e306]:
+                      - img "tendencia" [ref=f5e307]
+                    - generic [ref=f5e311]: 875 ms
+                - article "Up — HTTP probe OK" [ref=f5e312]:
+                  - generic [ref=f5e315]:
+                    - generic [ref=f5e316]: "200"
+                    - generic [ref=f5e317]: /cluster/growth
+                    - generic "Latency trend" [ref=f5e318]:
+                      - img "tendencia" [ref=f5e319]
+                    - generic [ref=f5e323]: 470 ms
+                - article "Up — HTTP probe OK" [ref=f5e324]:
+                  - generic [ref=f5e327]:
+                    - generic [ref=f5e328]: "200"
+                    - generic [ref=f5e329]: /cluster/ha
+                    - generic "Latency trend" [ref=f5e330]:
+                      - img "tendencia" [ref=f5e331]
+                    - generic [ref=f5e335]: 470 ms
+                - article "Up — HTTP probe OK" [ref=f5e336]:
+                  - generic [ref=f5e339]:
+                    - generic [ref=f5e340]: "200"
+                    - generic [ref=f5e341]: /endpoints
+                    - generic "Latency trend" [ref=f5e342]:
+                      - img "tendencia" [ref=f5e343]
+                    - generic [ref=f5e347]: 1096 ms
+                - article "Up — HTTP probe OK" [ref=f5e348]:
+                  - generic [ref=f5e351]:
+                    - generic [ref=f5e352]: "200"
+                    - generic [ref=f5e353]: /estate
+                    - generic "Latency trend" [ref=f5e354]:
+                      - img "tendencia" [ref=f5e355]
+                    - generic [ref=f5e359]: 864 ms
+                - article "Up — HTTP probe OK" [ref=f5e360]:
+                  - generic [ref=f5e363]:
+                    - generic [ref=f5e364]: "200"
+                    - generic [ref=f5e365]: /estate/configuration
+                    - generic "Latency trend" [ref=f5e366]:
+                      - img "tendencia" [ref=f5e367]
+                    - generic [ref=f5e371]: 448 ms
+                - article "Up — HTTP probe OK" [ref=f5e372]:
+                  - generic [ref=f5e375]:
+                    - generic [ref=f5e376]: "200"
+                    - generic [ref=f5e377]: /estate/disk
+                    - generic "Latency trend" [ref=f5e378]:
+                      - img "tendencia" [ref=f5e379]
+                    - generic [ref=f5e383]: 453 ms
+                - article "Up — HTTP probe OK" [ref=f5e384]:
+                  - generic [ref=f5e387]:
+                    - generic [ref=f5e388]: "200"
+                    - generic [ref=f5e389]: /estate/jobs
+                    - generic "Latency trend" [ref=f5e390]:
+                      - img "tendencia" [ref=f5e391]
+                    - generic [ref=f5e395]: 451 ms
+                - article "Up — HTTP probe OK" [ref=f5e396]:
+                  - generic [ref=f5e399]:
+                    - generic [ref=f5e400]: "200"
+                    - generic [ref=f5e401]: /estate/licensing
+                    - generic "Latency trend" [ref=f5e402]:
+                      - img "tendencia" [ref=f5e403]
+                    - generic [ref=f5e407]: 452 ms
+                - article "Up — HTTP probe OK" [ref=f5e408]:
+                  - generic [ref=f5e411]:
+                    - generic [ref=f5e412]: "200"
+                    - generic [ref=f5e413]: /estate/replication
+                    - generic "Latency trend" [ref=f5e414]:
+                      - img "tendencia" [ref=f5e415]
+                    - generic [ref=f5e419]: 451 ms
+                - article "Up — HTTP probe OK" [ref=f5e420]:
+                  - generic [ref=f5e423]:
+                    - generic [ref=f5e424]: "200"
+                    - generic [ref=f5e425]: /estate/versions
+                    - generic "Latency trend" [ref=f5e426]:
+                      - img "tendencia" [ref=f5e427]
+                    - generic [ref=f5e431]: 865 ms
+                - article "Up — HTTP probe OK" [ref=f5e432]:
+                  - generic [ref=f5e435]:
+                    - generic [ref=f5e436]: "200"
+                    - generic [ref=f5e437]: /events
+                    - generic "Latency trend" [ref=f5e438]:
+                      - img "tendencia" [ref=f5e439]
+                    - generic [ref=f5e443]: 862 ms
+                - article "Up — HTTP probe OK" [ref=f5e444]:
+                  - generic [ref=f5e447]:
+                    - generic [ref=f5e448]: "200"
+                    - generic [ref=f5e449]: /flow
+                    - generic "Latency trend" [ref=f5e450]:
+                      - img "tendencia" [ref=f5e451]
+                    - generic [ref=f5e455]: 877 ms
+                - article "Up — HTTP probe OK" [ref=f5e456]:
+                  - generic [ref=f5e459]:
+                    - generic [ref=f5e460]: "200"
+                    - generic [ref=f5e461]: /get-started
+                    - generic "Latency trend" [ref=f5e462]:
+                      - img "tendencia" [ref=f5e463]
+                    - generic [ref=f5e467]: 434 ms
+                - article "Up — HTTP probe OK" [ref=f5e468]:
+                  - generic [ref=f5e471]:
+                    - generic [ref=f5e472]: "200"
+                    - generic [ref=f5e473]: /login
+                    - generic "Latency trend" [ref=f5e474]:
+                      - img "tendencia" [ref=f5e475]
+                    - generic [ref=f5e479]: 434 ms
+                - article "Up — HTTP probe OK" [ref=f5e480]:
+                  - generic [ref=f5e483]:
+                    - generic [ref=f5e484]: "200"
+                    - generic [ref=f5e485]: /report
+                    - generic "Latency trend" [ref=f5e486]:
+                      - img "tendencia" [ref=f5e487]
+                    - generic [ref=f5e491]: 877 ms
+                - article "Up — HTTP probe OK" [ref=f5e492]:
+                  - generic [ref=f5e495]:
+                    - generic [ref=f5e496]: "200"
+                    - generic [ref=f5e497]: /security
+                    - generic "Latency trend" [ref=f5e498]:
+                      - img "tendencia" [ref=f5e499]
+                    - generic [ref=f5e503]: 952 ms
+                - article "Up — HTTP probe OK" [ref=f5e504]:
+                  - generic [ref=f5e507]:
+                    - generic [ref=f5e508]: "200"
+                    - generic [ref=f5e509]: /security/accounts
+                    - generic "Latency trend" [ref=f5e510]:
+                      - img "tendencia" [ref=f5e511]
+                    - generic [ref=f5e515]: 1105 ms
+                - article "Up — HTTP probe OK" [ref=f5e516]:
+                  - generic [ref=f5e519]:
+                    - generic [ref=f5e520]: "200"
+                    - generic [ref=f5e521]: /security/coverage
+                    - generic "Latency trend" [ref=f5e522]:
+                      - img "tendencia" [ref=f5e523]
+                    - generic [ref=f5e527]: 1129 ms
+                - article "Slow — responding but latency ≥ 1.5s" [ref=f5e528]:
+                  - generic [ref=f5e531]:
+                    - generic [ref=f5e532]: "200"
+                    - generic [ref=f5e533]: /traces
+                    - generic "Latency trend" [ref=f5e534]:
+                      - img "tendencia" [ref=f5e535]
+                    - generic [ref=f5e539]: 1529 ms
+            - generic [ref=f5e541]:
+              - generic [ref=f5e542]: HTTP latency
+              - generic [ref=f5e543]: 1h
+            - generic [ref=f5e547]:
+              - generic [ref=f5e548]: Availability
+              - generic [ref=f5e549]: 1h
+            - generic [ref=f5e552]:
+              - generic [ref=f5e553]:
+                - generic [ref=f5e554]: Checks
+                - generic [ref=f5e555]: "1"
+              - generic [ref=f5e557]:
+                - generic [ref=f5e558]: info
+                - generic [ref=f5e559]: Endpoint slow
+            - paragraph [ref=f5e560]:
+              - text: Probes = external HTTP checks. Traces = in-app OTLP waterfalls. Same service, different signals.
+              - link "Service overview" [ref=f5e561] [cursor=pointer]:
+                - /url: /observability/services/buho-console
+              - text: ·
+              - link "All services" [ref=f5e562] [cursor=pointer]:
+                - /url: /observability/services
+  - button "Open Next.js Dev Tools" [ref=f5e568] [cursor=pointer]

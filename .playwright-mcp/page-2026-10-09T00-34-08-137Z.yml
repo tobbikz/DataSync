@@ -1,0 +1,221 @@
+- generic [active] [ref=f174e1]:
+  - generic [ref=f174e2]:
+    - banner [ref=f174e3]:
+      - generic [ref=f174e5]:
+        - generic [ref=f174e6]:
+          - button "Open menu" [ref=f174e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f174e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f174e15]:
+              - generic [ref=f174e16]: Búho
+              - generic [ref=f174e17]: v1.6.0
+          - navigation "Product space" [ref=f174e18]:
+            - link "Databases" [ref=f174e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f174e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f174e21]:
+          - button "Admin" [ref=f174e23] [cursor=pointer]
+          - generic [ref=f174e26]:
+            - generic [aria-hidden] [ref=f174e28]: T
+            - button "Sign out" [ref=f174e30] [cursor=pointer]
+      - navigation "Sections" [ref=f174e31]:
+        - link "Add database" [ref=f174e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f174e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f174e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f174e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f174e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f174e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f174e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f174e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f174e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f174e41]:
+      - complementary [ref=f174e43]:
+        - generic [ref=f174e44]: Instances
+        - navigation [ref=f174e45]:
+          - generic [ref=f174e46]:
+            - generic [ref=f174e47]: untagged
+            - link "mssql-lab 0" [ref=f174e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f174e50]: mssql-lab
+              - generic [ref=f174e51]: "0"
+            - link "maria-1 49" [ref=f174e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f174e54]: maria-1
+              - generic [ref=f174e55]: "49"
+            - link "oracle-lab 71" [ref=f174e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f174e58]: oracle-lab
+              - generic [ref=f174e59]: "71"
+          - generic [ref=f174e60]:
+            - generic [ref=f174e61]: prod
+            - link "brain 99" [ref=f174e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f174e64]: brain
+              - generic [ref=f174e65]: "99"
+      - button "Close navigation"
+      - main [ref=f174e66]:
+        - generic [ref=f174e67]:
+          - generic [ref=f174e68]:
+            - link "Fleet" [ref=f174e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f174e71]:
+              - generic [ref=f174e72]: /
+              - link "maria-1" [ref=f174e73] [cursor=pointer]:
+                - /url: /instances/6323
+            - generic [ref=f174e74]:
+              - generic [ref=f174e75]: /
+              - generic [ref=f174e76]: Log
+          - generic [ref=f174e77]:
+            - button "Pause auto-refresh" [ref=f174e78] [cursor=pointer]
+            - button "Refresh now" [ref=f174e82] [cursor=pointer]
+        - generic [ref=f174e86]:
+          - generic [ref=f174e88]:
+            - heading "Log · maria-1" [level=1] [ref=f174e89]
+            - paragraph [ref=f174e90]: "What no statistics view shows: the full report of each deadlock with the two queries that crossed, and the errors the application saw. Grouped by message, because a hundred errors from the same insert are one problem, not a hundred."
+          - navigation "Instance sections" [ref=f174e91]:
+            - group "On-call" [ref=f174e92]:
+              - link "Overview" [ref=f174e94] [cursor=pointer]:
+                - /url: /instances/6323
+              - link "Analysis" [ref=f174e95] [cursor=pointer]:
+                - /url: /instances/6323/analysis
+              - link "Sessions" [ref=f174e96] [cursor=pointer]:
+                - /url: /instances/6323/sessions
+              - link "Locks" [ref=f174e97] [cursor=pointer]:
+                - /url: /instances/6323/locks
+              - link "Replication" [ref=f174e98] [cursor=pointer]:
+                - /url: /instances/6323/replication
+              - link "Log" [ref=f174e99] [cursor=pointer]:
+                - /url: /instances/6323/logs
+            - group "Workload" [ref=f174e100]:
+              - link "Queries" [ref=f174e102] [cursor=pointer]:
+                - /url: /instances/6323/queries
+              - link "Slow queries" [ref=f174e103] [cursor=pointer]:
+                - /url: /instances/6323/slow-queries
+              - link "Indexes" [ref=f174e104] [cursor=pointer]:
+                - /url: /instances/6323/indexes
+            - group "Model" [ref=f174e105]:
+              - link "Flow" [ref=f174e107] [cursor=pointer]:
+                - /url: /instances/6323/flow
+              - link "ORM" [ref=f174e108] [cursor=pointer]:
+                - /url: /instances/6323/orm
+            - group "Storage" [ref=f174e109]:
+              - link "Maintenance" [ref=f174e111] [cursor=pointer]:
+                - /url: /instances/6323/vacuum
+              - link "Capacity" [ref=f174e112] [cursor=pointer]:
+                - /url: /instances/6323/capacity
+              - link "Host" [ref=f174e113] [cursor=pointer]:
+                - /url: /instances/6323/host
+              - link "Backups" [ref=f174e114] [cursor=pointer]:
+                - /url: /instances/6323/backups
+              - link "Inventory" [ref=f174e115] [cursor=pointer]:
+                - /url: /instances/6323/inventory
+          - generic [ref=f174e116]:
+            - strong [ref=f174e117]: What is not being seen.
+            - text: A screen with no errors can mean there were none or that they could not be read; this says which of the two.
+            - list [ref=f174e118]:
+              - listitem [ref=f174e119]: "el log de errores de MariaDB sólo existe como archivo en el servidor: lo que se ve acá son los deadlocks de InnoDB y las consultas lentas, que sí se leen por SQL."
+          - generic [ref=f174e120]:
+            - generic [ref=f174e121]:
+              - generic [ref=f174e122]: Fatales
+              - generic [ref=f174e123]: "0"
+              - generic [ref=f174e124]: session terminated by the server
+            - generic [ref=f174e125]:
+              - generic [ref=f174e126]: Errors
+              - generic [ref=f174e127]: "0"
+              - generic [ref=f174e128]: failures the application saw
+            - generic [ref=f174e129]:
+              - generic [ref=f174e130]: Deadlocks
+              - generic [ref=f174e131]: "0"
+              - generic [ref=f174e132]: none in the window
+            - generic [ref=f174e133]:
+              - generic [ref=f174e134]: Canceladas
+              - generic [ref=f174e135]: "0"
+              - generic [ref=f174e136]: by timeout or intervention
+            - generic [ref=f174e137]:
+              - generic [ref=f174e138]: Lock waits
+              - generic [ref=f174e139]: "0"
+              - generic [ref=f174e140]: requires log_lock_waits
+            - generic [ref=f174e141]:
+              - generic [ref=f174e142]: Entries read
+              - generic [ref=f174e143]: "2"
+              - generic [ref=f174e144]: InnoDB status y mysql.slow_log
+          - generic [ref=f174e145]:
+            - generic [ref=f174e146]: Window
+            - link "6 h" [ref=f174e147] [cursor=pointer]:
+              - /url: /instances/6323/logs?window=6&tipo=todo
+            - link "24 h" [ref=f174e148] [cursor=pointer]:
+              - /url: /instances/6323/logs?window=24&tipo=todo
+            - link "3 d" [ref=f174e149] [cursor=pointer]:
+              - /url: /instances/6323/logs?window=72&tipo=todo
+            - link "7 d" [ref=f174e150] [cursor=pointer]:
+              - /url: /instances/6323/logs?window=168&tipo=todo
+            - generic [ref=f174e151]: Tipo
+            - link "Fallas" [ref=f174e152] [cursor=pointer]:
+              - /url: /instances/6323/logs?window=24&tipo=fallas
+            - link "Deadlocks and locks" [ref=f174e153] [cursor=pointer]:
+              - /url: /instances/6323/logs?window=24&tipo=deadlocks
+            - link "Connections" [ref=f174e154] [cursor=pointer]:
+              - /url: /instances/6323/logs?window=24&tipo=connections
+            - link "Mantenimiento" [ref=f174e155] [cursor=pointer]:
+              - /url: /instances/6323/logs?window=24&tipo=mantenimiento
+            - link "Todo" [ref=f174e156] [cursor=pointer]:
+              - /url: /instances/6323/logs?window=24&tipo=todo
+          - generic [ref=f174e157]:
+            - generic [ref=f174e158]:
+              - generic [ref=f174e159]: Failures over time
+              - generic [ref=f174e160]: window 24 h
+            - generic [ref=f174e163]:
+              - list [ref=f174e165]:
+                - listitem [ref=f174e166]:
+                  - img "Canceladas legend icon" [ref=f174e167]
+                  - text: Canceladas
+                - listitem [ref=f174e168]:
+                  - img "Deadlocks legend icon" [ref=f174e169]
+                  - text: Deadlocks
+                - listitem [ref=f174e170]:
+                  - img "Errors legend icon" [ref=f174e171]
+                  - text: Errors
+                - listitem [ref=f174e172]:
+                  - img "Fatales legend icon" [ref=f174e173]
+                  - text: Fatales
+              - application [ref=f174e174]:
+                - generic [ref=f174e185]:
+                  - generic [ref=f174e186]:
+                    - generic [ref=f174e187]: 19:45
+                    - generic [ref=f174e189]: 22:15
+                    - generic [ref=f174e191]: 00:45
+                    - generic [ref=f174e193]: 03:15
+                    - generic [ref=f174e195]: 05:45
+                    - generic [ref=f174e197]: 08:15
+                    - generic [ref=f174e199]: 10:45
+                    - generic [ref=f174e201]: 13:15
+                    - generic [ref=f174e203]: 15:45
+                    - generic [ref=f174e205]: 18:30
+                  - generic [ref=f174e207]:
+                    - generic [ref=f174e208]: "0"
+                    - generic [ref=f174e210]: "1"
+                    - generic [ref=f174e212]: "2"
+                    - generic [ref=f174e214]: "3"
+                    - generic [ref=f174e216]: "4"
+          - generic [ref=f174e218]:
+            - generic [ref=f174e219]:
+              - generic [ref=f174e220]: Todo agrupadas · 1
+              - generic [ref=f174e221]: most repeated first
+            - group [ref=f174e223]:
+              - 'generic "Other 2× consulta lenta: 00:00:00.200095 examinando 0 fila(s) now" [ref=f174e224] [cursor=pointer]':
+                - generic [ref=f174e225]: Other
+                - generic [ref=f174e226]: 2×
+                - generic [ref=f174e227]: "consulta lenta: 00:00:00.200095 examinando 0 fila(s)"
+                - generic [ref=f174e228]: now
+  - alert [ref=f174e229]
+  - generic [aria-hidden] [ref=f174e230]: "0"

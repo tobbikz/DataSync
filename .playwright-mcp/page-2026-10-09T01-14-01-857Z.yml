@@ -1,0 +1,242 @@
+- generic [active] [ref=f87e1]:
+  - generic [ref=f87e2]:
+    - banner [ref=f87e3]:
+      - generic [ref=f87e5]:
+        - generic [ref=f87e6]:
+          - button "Open menu" [ref=f87e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f87e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f87e15]:
+              - generic [ref=f87e16]: Búho
+              - generic [ref=f87e17]: v1.6.0
+          - navigation "Product space" [ref=f87e18]:
+            - link "Databases" [ref=f87e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f87e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f87e21]:
+          - button "Admin" [ref=f87e23] [cursor=pointer]
+          - generic [ref=f87e26]:
+            - generic [aria-hidden] [ref=f87e28]: T
+            - button "Sign out" [ref=f87e30] [cursor=pointer]
+      - navigation "Sections" [ref=f87e31]:
+        - link "Add database" [ref=f87e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f87e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f87e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f87e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f87e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f87e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f87e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f87e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f87e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f87e41]:
+      - complementary [ref=f87e43]:
+        - generic [ref=f87e44]: Instances
+        - navigation [ref=f87e45]:
+          - generic [ref=f87e46]:
+            - generic [ref=f87e47]: untagged
+            - link "mssql-lab 0" [ref=f87e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f87e50]: mssql-lab
+              - generic [ref=f87e51]: "0"
+            - link "oracle-lab 39" [ref=f87e52] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f87e54]: oracle-lab
+              - generic [ref=f87e55]: "39"
+            - link "maria-1 49" [ref=f87e56] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f87e58]: maria-1
+              - generic [ref=f87e59]: "49"
+          - generic [ref=f87e60]:
+            - generic [ref=f87e61]: prod
+            - link "brain 99" [ref=f87e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f87e64]: brain
+              - generic [ref=f87e65]: "99"
+      - button "Close navigation"
+      - main [ref=f87e66]:
+        - generic [ref=f87e67]:
+          - generic [ref=f87e68]:
+            - link "Fleet" [ref=f87e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f87e71]:
+              - generic [ref=f87e72]: /
+              - generic [ref=f87e73]: Estate
+          - generic [ref=f87e74]:
+            - button "Pause auto-refresh" [ref=f87e75] [cursor=pointer]
+            - button "Refresh now" [ref=f87e79] [cursor=pointer]
+        - generic [ref=f87e83]:
+          - generic [ref=f87e84]:
+            - generic [ref=f87e85]:
+              - heading "Estate" [level=1] [ref=f87e86]
+              - paragraph [ref=f87e87]:
+                - text: "Fleet inventory: backups, disk, jobs, replication, configuration, licenses, and versions. Refreshed once an hour — these change month to month. HA lag and data growth also live under"
+                - link "Cluster" [ref=f87e88] [cursor=pointer]:
+                  - /url: /cluster
+                - text: .
+            - generic [ref=f87e89]:
+              - generic [ref=f87e90]: Endpoint · 3
+              - generic [ref=f87e91]: MariaDB · 1
+              - generic [ref=f87e92]: PostgreSQL · 1
+              - generic [ref=f87e93]: Oracle · 1
+              - generic [ref=f87e94]: SQL Server · 1
+          - navigation [ref=f87e95]:
+            - link "Backups" [ref=f87e96] [cursor=pointer]:
+              - /url: /estate
+            - link "RPO" [ref=f87e97] [cursor=pointer]:
+              - /url: /estate/rpo
+            - link "Disk" [ref=f87e98] [cursor=pointer]:
+              - /url: /estate/disk
+            - link "Jobs" [ref=f87e99] [cursor=pointer]:
+              - /url: /estate/jobs
+            - link "Replication" [ref=f87e100] [cursor=pointer]:
+              - /url: /estate/replication
+            - link "Configuration" [ref=f87e101] [cursor=pointer]:
+              - /url: /estate/configuration
+            - link "Licensing" [ref=f87e102] [cursor=pointer]:
+              - /url: /estate/licensing
+            - link "Versions" [ref=f87e103] [cursor=pointer]:
+              - /url: /estate/versions
+          - generic [ref=f87e104]:
+            - generic [ref=f87e105]:
+              - heading "RPO · four engines" [level=1] [ref=f87e106]
+              - paragraph [ref=f87e107]:
+                - text: How much data you could lose
+                - emphasis [ref=f87e108]: right now
+                - text: if the instance dies — calculated from what each engine can prove inside the server (WAL / log backups / binlog / RMAN). Default target 15m. This is Databases Estate RPO, not Observability probes.
+            - generic [ref=f87e109]:
+              - generic [ref=f87e110]:
+                - generic [ref=f87e111]: Met
+                - generic [ref=f87e112]: "1"
+                - generic [ref=f87e113]: exposure ≤ target
+              - generic [ref=f87e114]:
+                - generic [ref=f87e115]: Breached
+                - generic [ref=f87e116]: "0"
+                - generic [ref=f87e117]: signal older than target
+              - generic [ref=f87e118]:
+                - generic [ref=f87e119]: Broken
+                - generic [ref=f87e120]: "2"
+                - generic [ref=f87e121]: PITR chain off / no backup
+              - generic [ref=f87e122]:
+                - generic [ref=f87e123]: Unknown
+                - generic [ref=f87e124]: "1"
+                - generic [ref=f87e125]: no inventory yet
+            - generic [ref=f87e126]:
+              - generic [ref=f87e127]:
+                - generic [ref=f87e128]: Fleet RPO
+                - generic [ref=f87e129]: PG · SQL Server · MariaDB · Oracle
+              - table [ref=f87e132]:
+                - rowgroup [ref=f87e133]:
+                  - row [ref=f87e134]:
+                    - columnheader "Status" [ref=f87e135]
+                    - columnheader "Instance" [ref=f87e136]
+                    - columnheader "Engine" [ref=f87e137]
+                    - columnheader "How measured" [ref=f87e138]
+                    - columnheader "Target" [ref=f87e139]
+                    - columnheader "Exposure" [ref=f87e140]
+                    - columnheader "Signal" [ref=f87e141]
+                    - columnheader "Detail" [ref=f87e142]
+                - rowgroup [ref=f87e143]:
+                  - row [ref=f87e144]:
+                    - cell "Broken" [ref=f87e145]
+                    - cell [ref=f87e147]:
+                      - link "brain" [ref=f87e148] [cursor=pointer]:
+                        - /url: /instances/6311/backups
+                    - cell "PostgreSQL" [ref=f87e149]
+                    - cell "WAL archive (archive_mode)" [ref=f87e150]
+                    - cell "15m 0s" [ref=f87e151]
+                    - cell "unknown" [ref=f87e152]
+                    - cell "Archive off" [ref=f87e153]
+                    - cell "archive_mode=off — point-in-time recovery is unavailable. Crash recovery only to last checkpoint; RPO cannot be met for continuous protect." [ref=f87e154]
+                  - row [ref=f87e155]:
+                    - cell "Broken" [ref=f87e156]
+                    - cell [ref=f87e158]:
+                      - link "mssql-lab" [ref=f87e159] [cursor=pointer]:
+                        - /url: /instances/6324/backups
+                    - cell "SQL Server" [ref=f87e160]
+                    - cell "msdb log / full backup age" [ref=f87e161]
+                    - cell "15m 0s" [ref=f87e162]
+                    - cell "unknown" [ref=f87e163]
+                    - cell "No log backup" [ref=f87e164]
+                    - cell "FULL recovery without a log backup — PITR chain broken. RPO is unbounded until log backups run." [ref=f87e165]
+                  - row [ref=f87e166]:
+                    - cell "Unknown" [ref=f87e167]
+                    - cell [ref=f87e169]:
+                      - link "oracle-lab" [ref=f87e170] [cursor=pointer]:
+                        - /url: /instances/6338/backups
+                    - cell "Oracle" [ref=f87e171]
+                    - cell "RMAN / archive inventory" [ref=f87e172]
+                    - cell "15m 0s" [ref=f87e173]
+                    - cell "unknown" [ref=f87e174]
+                    - cell "No RMAN inventory" [ref=f87e175]
+                    - cell "Oracle backup catalog not collected yet — enable RMAN / archive inventory on the monitor login to prove RPO." [ref=f87e176]
+                  - row [ref=f87e177]:
+                    - cell "Met" [ref=f87e178]
+                    - cell [ref=f87e180]:
+                      - link "maria-1" [ref=f87e181] [cursor=pointer]:
+                        - /url: /instances/6323/backups
+                    - cell "MariaDB" [ref=f87e182]
+                    - cell "Binary log (log_bin)" [ref=f87e183]
+                    - cell "15m 0s" [ref=f87e184]
+                    - cell "0s" [ref=f87e185]
+                    - cell "Binlog on" [ref=f87e186]
+                    - cell "PITR possible via binary log. Retention ~10d 0h (expire_logs). Pair with external full backups for base restore." [ref=f87e187]
+            - generic [ref=f87e188]:
+              - generic [ref=f87e189]:
+                - generic [ref=f87e190]:
+                  - generic [ref=f87e191]: PostgreSQL
+                  - generic [ref=f87e192]: 1 instance(s) · WAL archive (archive_mode)
+                - generic [ref=f87e194]:
+                  - generic [ref=f87e195]:
+                    - link "brain" [ref=f87e196] [cursor=pointer]:
+                      - /url: /instances/6311/backups
+                    - generic [ref=f87e197]: Broken
+                    - generic [ref=f87e198]: exposure unknown / target 15m 0s
+                  - generic [ref=f87e199]: archive_mode=off — point-in-time recovery is unavailable. Crash recovery only to last checkpoint; RPO cannot be met for continuous protect.
+                  - generic [ref=f87e200]: "PostgreSQL: provable RPO needs archive_mode=on (WAL). Dump/pgBackRest age is separate."
+              - generic [ref=f87e201]:
+                - generic [ref=f87e202]:
+                  - generic [ref=f87e203]: SQL Server
+                  - generic [ref=f87e204]: 1 instance(s) · msdb log / full backup age
+                - generic [ref=f87e206]:
+                  - generic [ref=f87e207]:
+                    - link "mssql-lab" [ref=f87e208] [cursor=pointer]:
+                      - /url: /instances/6324/backups
+                    - generic [ref=f87e209]: Broken
+                    - generic [ref=f87e210]: exposure unknown / target 15m 0s
+                  - generic [ref=f87e211]: FULL recovery without a log backup — PITR chain broken. RPO is unbounded until log backups run.
+                  - generic [ref=f87e212]: "SQL Server: FULL/BULK → RPO ≈ newest log backup; SIMPLE → RPO ≈ newest full/diff."
+              - generic [ref=f87e213]:
+                - generic [ref=f87e214]:
+                  - generic [ref=f87e215]: MariaDB
+                  - generic [ref=f87e216]: 1 instance(s) · Binary log (log_bin)
+                - generic [ref=f87e218]:
+                  - generic [ref=f87e219]:
+                    - link "maria-1" [ref=f87e220] [cursor=pointer]:
+                      - /url: /instances/6323/backups
+                    - generic [ref=f87e221]: Met
+                    - generic [ref=f87e222]: exposure 0s / target 15m 0s
+                  - generic [ref=f87e223]: PITR possible via binary log. Retention ~10d 0h (expire_logs). Pair with external full backups for base restore.
+                  - generic [ref=f87e224]: "MariaDB/MySQL: in-server RPO signal is binary log (PITR). Dumps (mariabackup) are outside the engine."
+              - generic [ref=f87e225]:
+                - generic [ref=f87e226]:
+                  - generic [ref=f87e227]: Oracle
+                  - generic [ref=f87e228]: 1 instance(s) · RMAN / archive inventory
+                - generic [ref=f87e230]:
+                  - generic [ref=f87e231]:
+                    - link "oracle-lab" [ref=f87e232] [cursor=pointer]:
+                      - /url: /instances/6338/backups
+                    - generic [ref=f87e233]: Unknown
+                    - generic [ref=f87e234]: exposure unknown / target 15m 0s
+                  - generic [ref=f87e235]: Oracle backup catalog not collected yet — enable RMAN / archive inventory on the monitor login to prove RPO.
+                  - generic [ref=f87e236]: "Oracle: RPO from RMAN / archive log inventory when collected. Empty inventory ⇒ unknown."
+  - alert [ref=f87e237]

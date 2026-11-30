@@ -1,0 +1,429 @@
+- generic [active] [ref=f192e1]:
+  - generic [ref=f192e2]:
+    - banner [ref=f192e3]:
+      - generic [ref=f192e5]:
+        - generic [ref=f192e6]:
+          - button "Open menu" [ref=f192e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f192e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f192e15]:
+              - generic [ref=f192e16]: Búho
+              - generic [ref=f192e17]: v1.6.0
+          - navigation "Product space" [ref=f192e18]:
+            - link "Databases" [ref=f192e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f192e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f192e21]:
+          - button "Admin" [ref=f192e23] [cursor=pointer]
+          - generic [ref=f192e26]:
+            - generic [aria-hidden] [ref=f192e28]: T
+            - button "Sign out" [ref=f192e30] [cursor=pointer]
+      - navigation "Sections" [ref=f192e31]:
+        - link "Add database" [ref=f192e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f192e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f192e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f192e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f192e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f192e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f192e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f192e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f192e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f192e41]:
+      - complementary [ref=f192e43]:
+        - generic [ref=f192e44]: Instances
+        - navigation [ref=f192e45]:
+          - generic [ref=f192e46]:
+            - generic [ref=f192e47]: untagged
+            - link "mssql-lab 0" [ref=f192e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f192e50]: mssql-lab
+              - generic [ref=f192e51]: "0"
+            - link "maria-1 49" [ref=f192e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f192e54]: maria-1
+              - generic [ref=f192e55]: "49"
+            - link "oracle-lab 71" [ref=f192e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f192e58]: oracle-lab
+              - generic [ref=f192e59]: "71"
+          - generic [ref=f192e60]:
+            - generic [ref=f192e61]: prod
+            - link "brain 99" [ref=f192e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f192e64]: brain
+              - generic [ref=f192e65]: "99"
+      - button "Close navigation"
+      - main [ref=f192e66]:
+        - generic [ref=f192e67]:
+          - generic [ref=f192e68]:
+            - link "Fleet" [ref=f192e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f192e71]:
+              - generic [ref=f192e72]: /
+              - link "maria-1" [ref=f192e73] [cursor=pointer]:
+                - /url: /instances/6323
+            - generic [ref=f192e74]:
+              - generic [ref=f192e75]: /
+              - generic [ref=f192e76]: Flow
+          - generic [ref=f192e77]:
+            - button "Pause auto-refresh" [ref=f192e78] [cursor=pointer]
+            - button "Refresh now" [ref=f192e82] [cursor=pointer]
+        - generic [ref=f192e86]:
+          - generic [ref=f192e88]:
+            - heading "Flow · maria-1" [level=1] [ref=f192e89]
+            - paragraph [ref=f192e90]:
+              - text: "Which tables are taking the heat in this window — by rows, time, or calls. Attribution is approximate (from query text). Full catalog map:"
+              - link "ORM" [ref=f192e91] [cursor=pointer]:
+                - /url: /instances/6323/orm
+              - text: .
+          - navigation "Instance sections" [ref=f192e92]:
+            - group "On-call" [ref=f192e93]:
+              - link "Overview" [ref=f192e95] [cursor=pointer]:
+                - /url: /instances/6323
+              - link "Analysis" [ref=f192e96] [cursor=pointer]:
+                - /url: /instances/6323/analysis
+              - link "Sessions" [ref=f192e97] [cursor=pointer]:
+                - /url: /instances/6323/sessions
+              - link "Locks" [ref=f192e98] [cursor=pointer]:
+                - /url: /instances/6323/locks
+              - link "Replication" [ref=f192e99] [cursor=pointer]:
+                - /url: /instances/6323/replication
+              - link "Log" [ref=f192e100] [cursor=pointer]:
+                - /url: /instances/6323/logs
+            - group "Workload" [ref=f192e101]:
+              - link "Queries" [ref=f192e103] [cursor=pointer]:
+                - /url: /instances/6323/queries
+              - link "Slow queries" [ref=f192e104] [cursor=pointer]:
+                - /url: /instances/6323/slow-queries
+              - link "Indexes" [ref=f192e105] [cursor=pointer]:
+                - /url: /instances/6323/indexes
+            - group "Model" [ref=f192e106]:
+              - link "Flow" [ref=f192e108] [cursor=pointer]:
+                - /url: /instances/6323/flow
+              - link "ORM" [ref=f192e109] [cursor=pointer]:
+                - /url: /instances/6323/orm
+            - group "Storage" [ref=f192e110]:
+              - link "Maintenance" [ref=f192e112] [cursor=pointer]:
+                - /url: /instances/6323/vacuum
+              - link "Capacity" [ref=f192e113] [cursor=pointer]:
+                - /url: /instances/6323/capacity
+              - link "Host" [ref=f192e114] [cursor=pointer]:
+                - /url: /instances/6323/host
+              - link "Backups" [ref=f192e115] [cursor=pointer]:
+                - /url: /instances/6323/backups
+              - link "Inventory" [ref=f192e116] [cursor=pointer]:
+                - /url: /instances/6323/inventory
+          - generic [ref=f192e117]:
+            - generic [ref=f192e118]:
+              - generic [ref=f192e119]: Write heat
+              - generic [ref=f192e120]: "0"
+              - generic [ref=f192e121]: attributed · 24 h
+            - generic [ref=f192e122]:
+              - generic [ref=f192e123]: Read heat
+              - generic [ref=f192e124]: "0"
+              - generic [ref=f192e125]: attributed · 24 h
+            - generic [ref=f192e126]:
+              - generic [ref=f192e127]: Hot tables
+              - generic [ref=f192e128]: "0"
+              - generic [ref=f192e129]: with attributed traffic
+            - generic [ref=f192e130]:
+              - generic [ref=f192e131]: Attribution coverage
+              - generic [ref=f192e132]: 0%
+              - generic [ref=f192e133]: 0 / 55 queries
+          - generic [ref=f192e134]:
+            - generic [ref=f192e135]:
+              - generic [ref=f192e136]: Where traffic lands · writes & reads
+              - generic [ref=f192e137]:
+                - link "Rows" [ref=f192e138] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=avg
+                - link "Time" [ref=f192e139] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=time&v=24h&calor=batch&cv=30d&agg=avg
+                - link "Calls" [ref=f192e140] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=calls&v=24h&calor=batch&cv=30d&agg=avg
+                - generic [ref=f192e141]: ·
+                - link "1 h" [ref=f192e142] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=1h&calor=batch&cv=30d&agg=avg
+                - link "6 h" [ref=f192e143] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=6h&calor=batch&cv=30d&agg=avg
+                - link "24 h" [ref=f192e144] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=avg
+                - link "7 d" [ref=f192e145] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=7d&calor=batch&cv=30d&agg=avg
+            - generic [ref=f192e146]:
+              - generic [ref=f192e147]: MariaDB digests often report zero rows affected, so weighting by rows is empty even when time and calls are not. Try "Time" or "Calls".
+              - paragraph [ref=f192e148]: Green = writes, blue = reads. Live motion on by default (slower for 60 Hz); use Static / Zoom in the map toolbar. Coverage 0% — the rest could not be pinned to a table from the statement text.
+          - generic [ref=f192e149]:
+            - generic [ref=f192e150]:
+              - generic [ref=f192e151]:
+                - generic [ref=f192e152]: Hottest tables
+                - generic [ref=f192e153]: by rows · 24 h
+              - generic [ref=f192e154]: No attributed tables in the window.
+            - generic [ref=f192e156]:
+              - generic [ref=f192e157]: Traffic mix
+              - generic [ref=f192e159]: No attributed tables in the window.
+          - generic [ref=f192e161]:
+            - generic [ref=f192e162]:
+              - generic [ref=f192e163]: Contrast with engine counters
+              - generic [ref=f192e164]: window 24 h
+            - generic [ref=f192e165]: MariaDB does not expose per-table row counters like pg_stat_user_tables, so the diagram is the only source and its attribution is approximate.
+          - generic [ref=f192e167]:
+            - generic [ref=f192e168]:
+              - generic [ref=f192e169]: When it is used · Batch requests
+              - generic [ref=f192e170]:
+                - link "Batch requests" [ref=f192e171] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=avg
+                - link "Writes" [ref=f192e172] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=24h&calor=escrituras&cv=30d&agg=avg
+                - link "Transactions" [ref=f192e173] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=24h&calor=transactions&cv=30d&agg=avg
+                - link "Connections" [ref=f192e174] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=24h&calor=connections&cv=30d&agg=avg
+                - link "CPU" [ref=f192e175] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=24h&calor=cpu&cv=30d&agg=avg
+                - link "Disk reads" [ref=f192e176] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=24h&calor=lecturas&cv=30d&agg=avg
+                - link "Blocked sessions" [ref=f192e177] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=24h&calor=bloqueos&cv=30d&agg=avg
+                - generic [ref=f192e178]: ·
+                - link "typical" [ref=f192e179] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=avg
+                - link "worst case" [ref=f192e180] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=max
+                - generic [ref=f192e181]: ·
+                - link "7 days" [ref=f192e182] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=24h&calor=batch&cv=7d&agg=avg
+                - link "30 days" [ref=f192e183] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=avg
+                - link "90 days" [ref=f192e184] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=24h&calor=batch&cv=90d&agg=avg
+                - link "1 year" [ref=f192e185] [cursor=pointer]:
+                  - /url: /instances/6323/flow?peso=rows&v=24h&calor=batch&cv=365d&agg=avg
+            - generic [ref=f192e186]:
+              - generic [ref=f192e187]:
+                - table [ref=f192e188]:
+                  - rowgroup [ref=f192e189]:
+                    - row [ref=f192e190]:
+                      - columnheader [ref=f192e191]
+                      - columnheader "00" [ref=f192e192]
+                      - columnheader [ref=f192e193]
+                      - columnheader [ref=f192e194]
+                      - columnheader "03" [ref=f192e195]
+                      - columnheader [ref=f192e196]
+                      - columnheader [ref=f192e197]
+                      - columnheader "06" [ref=f192e198]
+                      - columnheader [ref=f192e199]
+                      - columnheader [ref=f192e200]
+                      - columnheader "09" [ref=f192e201]
+                      - columnheader [ref=f192e202]
+                      - columnheader [ref=f192e203]
+                      - columnheader "12" [ref=f192e204]
+                      - columnheader [ref=f192e205]
+                      - columnheader [ref=f192e206]
+                      - columnheader "15" [ref=f192e207]
+                      - columnheader [ref=f192e208]
+                      - columnheader [ref=f192e209]
+                      - columnheader "18" [ref=f192e210]
+                      - columnheader [ref=f192e211]
+                      - columnheader [ref=f192e212]
+                      - columnheader "21" [ref=f192e213]
+                      - columnheader [ref=f192e214]
+                      - columnheader [ref=f192e215]
+                  - rowgroup [ref=f192e216]:
+                    - row [ref=f192e217]:
+                      - cell "Mon" [ref=f192e218]
+                      - cell "Mon 00:00 · no data" [ref=f192e219]
+                      - cell "Mon 01:00 · no data" [ref=f192e221]
+                      - cell "Mon 02:00 · no data" [ref=f192e223]
+                      - cell "Mon 03:00 · no data" [ref=f192e225]
+                      - cell "Mon 04:00 · no data" [ref=f192e227]
+                      - cell "Mon 05:00 · no data" [ref=f192e229]
+                      - cell "Mon 06:00 · no data" [ref=f192e231]
+                      - cell "Mon 07:00 · no data" [ref=f192e233]
+                      - cell "Mon 08:00 · no data" [ref=f192e235]
+                      - cell "Mon 09:00 · no data" [ref=f192e237]
+                      - cell "Mon 10:00 · no data" [ref=f192e239]
+                      - cell "Mon 11:00 · no data" [ref=f192e241]
+                      - cell "Mon 12:00 · no data" [ref=f192e243]
+                      - cell "Mon 13:00 · no data" [ref=f192e245]
+                      - cell "Mon 14:00 · no data" [ref=f192e247]
+                      - cell "Mon 15:00 · no data" [ref=f192e249]
+                      - cell "Mon 16:00 · no data" [ref=f192e251]
+                      - cell "Mon 17:00 · no data" [ref=f192e253]
+                      - cell "Mon 18:00 · no data" [ref=f192e255]
+                      - cell "Mon 19:00 · no data" [ref=f192e257]
+                      - cell "Mon 20:00 · no data" [ref=f192e259]
+                      - cell "Mon 21:00 · no data" [ref=f192e261]
+                      - cell "Mon 22:00 · no data" [ref=f192e263]
+                      - cell "Mon 23:00 · no data" [ref=f192e265]
+                    - row [ref=f192e267]:
+                      - cell "Tue" [ref=f192e268]
+                      - cell "Tue 00:00 · no data" [ref=f192e269]
+                      - cell "Tue 01:00 · no data" [ref=f192e271]
+                      - cell "Tue 02:00 · no data" [ref=f192e273]
+                      - cell "Tue 03:00 · no data" [ref=f192e275]
+                      - cell "Tue 04:00 · no data" [ref=f192e277]
+                      - cell "Tue 05:00 · no data" [ref=f192e279]
+                      - cell "Tue 06:00 · no data" [ref=f192e281]
+                      - cell "Tue 07:00 · no data" [ref=f192e283]
+                      - cell "Tue 08:00 · no data" [ref=f192e285]
+                      - cell "Tue 09:00 · no data" [ref=f192e287]
+                      - cell "Tue 10:00 · no data" [ref=f192e289]
+                      - cell "Tue 11:00 · no data" [ref=f192e291]
+                      - cell "Tue 12:00 · no data" [ref=f192e293]
+                      - cell "Tue 13:00 · no data" [ref=f192e295]
+                      - cell "Tue 14:00 · no data" [ref=f192e297]
+                      - cell "Tue 15:00 · no data" [ref=f192e299]
+                      - cell "Tue 16:00 · no data" [ref=f192e301]
+                      - cell "Tue 17:00 · no data" [ref=f192e303]
+                      - cell "Tue 18:00 · no data" [ref=f192e305]
+                      - cell "Tue 19:00 · no data" [ref=f192e307]
+                      - cell "Tue 20:00 · no data" [ref=f192e309]
+                      - cell "Tue 21:00 · no data" [ref=f192e311]
+                      - cell "Tue 22:00 · no data" [ref=f192e313]
+                      - cell "Tue 23:00 · no data" [ref=f192e315]
+                    - row [ref=f192e317]:
+                      - cell "Wed" [ref=f192e318]
+                      - cell "Wed 00:00 · no data" [ref=f192e319]
+                      - cell "Wed 01:00 · no data" [ref=f192e321]
+                      - cell "Wed 02:00 · no data" [ref=f192e323]
+                      - cell "Wed 03:00 · no data" [ref=f192e325]
+                      - cell "Wed 04:00 · no data" [ref=f192e327]
+                      - cell "Wed 05:00 · no data" [ref=f192e329]
+                      - cell "Wed 06:00 · no data" [ref=f192e331]
+                      - cell "Wed 07:00 · no data" [ref=f192e333]
+                      - cell "Wed 08:00 · no data" [ref=f192e335]
+                      - cell "Wed 09:00 · no data" [ref=f192e337]
+                      - cell "Wed 10:00 · no data" [ref=f192e339]
+                      - cell "Wed 11:00 · no data" [ref=f192e341]
+                      - cell "Wed 12:00 · no data" [ref=f192e343]
+                      - cell "Wed 13:00 · no data" [ref=f192e345]
+                      - cell "Wed 14:00 · no data" [ref=f192e347]
+                      - cell "Wed 15:00 · no data" [ref=f192e349]
+                      - cell "Wed 16:00 · no data" [ref=f192e351]
+                      - cell "Wed 17:00 · no data" [ref=f192e353]
+                      - cell "Wed 18:00 · no data" [ref=f192e355]
+                      - cell "Wed 19:00 · no data" [ref=f192e357]
+                      - cell "Wed 20:00 · no data" [ref=f192e359]
+                      - cell "Wed 21:00 · no data" [ref=f192e361]
+                      - cell "Wed 22:00 · no data" [ref=f192e363]
+                      - cell "Wed 23:00 · no data" [ref=f192e365]
+                    - row [ref=f192e367]:
+                      - cell "Thu" [ref=f192e368]
+                      - cell "Thu 00:00 · no data" [ref=f192e369]
+                      - cell "Thu 01:00 · no data" [ref=f192e371]
+                      - cell "Thu 02:00 · no data" [ref=f192e373]
+                      - cell "Thu 03:00 · no data" [ref=f192e375]
+                      - cell "Thu 04:00 · no data" [ref=f192e377]
+                      - cell "Thu 05:00 · no data" [ref=f192e379]
+                      - cell "Thu 06:00 · no data" [ref=f192e381]
+                      - cell "Thu 07:00 · no data" [ref=f192e383]
+                      - cell "Thu 08:00 · no data" [ref=f192e385]
+                      - cell "Thu 09:00 · no data" [ref=f192e387]
+                      - cell "Thu 10:00 · no data" [ref=f192e389]
+                      - cell "Thu 11:00 · no data" [ref=f192e391]
+                      - cell "Thu 12:00 · no data" [ref=f192e393]
+                      - cell "Thu 13:00 · no data" [ref=f192e395]
+                      - cell "Thu 14:00 · no data" [ref=f192e397]
+                      - cell "Thu 15:00 · no data" [ref=f192e399]
+                      - cell "Thu 16:00 · no data" [ref=f192e401]
+                      - cell "Thu 17:00 · no data" [ref=f192e403]
+                      - cell "Thu 18:00 · 2.1/s · 1 hora medida · sparse data" [ref=f192e405]
+                      - cell "Thu 19:00 · no data" [ref=f192e407]
+                      - cell "Thu 20:00 · no data" [ref=f192e409]
+                      - cell "Thu 21:00 · no data" [ref=f192e411]
+                      - cell "Thu 22:00 · no data" [ref=f192e413]
+                      - cell "Thu 23:00 · no data" [ref=f192e415]
+                    - row [ref=f192e417]:
+                      - cell "Fri" [ref=f192e418]
+                      - cell "Fri 00:00 · no data" [ref=f192e419]
+                      - cell "Fri 01:00 · no data" [ref=f192e421]
+                      - cell "Fri 02:00 · no data" [ref=f192e423]
+                      - cell "Fri 03:00 · no data" [ref=f192e425]
+                      - cell "Fri 04:00 · no data" [ref=f192e427]
+                      - cell "Fri 05:00 · no data" [ref=f192e429]
+                      - cell "Fri 06:00 · no data" [ref=f192e431]
+                      - cell "Fri 07:00 · no data" [ref=f192e433]
+                      - cell "Fri 08:00 · no data" [ref=f192e435]
+                      - cell "Fri 09:00 · no data" [ref=f192e437]
+                      - cell "Fri 10:00 · no data" [ref=f192e439]
+                      - cell "Fri 11:00 · no data" [ref=f192e441]
+                      - cell "Fri 12:00 · no data" [ref=f192e443]
+                      - cell "Fri 13:00 · no data" [ref=f192e445]
+                      - cell "Fri 14:00 · no data" [ref=f192e447]
+                      - cell "Fri 15:00 · no data" [ref=f192e449]
+                      - cell "Fri 16:00 · no data" [ref=f192e451]
+                      - cell "Fri 17:00 · no data" [ref=f192e453]
+                      - cell "Fri 18:00 · no data" [ref=f192e455]
+                      - cell "Fri 19:00 · no data" [ref=f192e457]
+                      - cell "Fri 20:00 · no data" [ref=f192e459]
+                      - cell "Fri 21:00 · no data" [ref=f192e461]
+                      - cell "Fri 22:00 · no data" [ref=f192e463]
+                      - cell "Fri 23:00 · no data" [ref=f192e465]
+                    - row [ref=f192e467]:
+                      - cell "Sat" [ref=f192e468]
+                      - cell "Sat 00:00 · no data" [ref=f192e469]
+                      - cell "Sat 01:00 · no data" [ref=f192e471]
+                      - cell "Sat 02:00 · no data" [ref=f192e473]
+                      - cell "Sat 03:00 · no data" [ref=f192e475]
+                      - cell "Sat 04:00 · no data" [ref=f192e477]
+                      - cell "Sat 05:00 · no data" [ref=f192e479]
+                      - cell "Sat 06:00 · no data" [ref=f192e481]
+                      - cell "Sat 07:00 · no data" [ref=f192e483]
+                      - cell "Sat 08:00 · no data" [ref=f192e485]
+                      - cell "Sat 09:00 · no data" [ref=f192e487]
+                      - cell "Sat 10:00 · no data" [ref=f192e489]
+                      - cell "Sat 11:00 · no data" [ref=f192e491]
+                      - cell "Sat 12:00 · no data" [ref=f192e493]
+                      - cell "Sat 13:00 · no data" [ref=f192e495]
+                      - cell "Sat 14:00 · no data" [ref=f192e497]
+                      - cell "Sat 15:00 · no data" [ref=f192e499]
+                      - cell "Sat 16:00 · no data" [ref=f192e501]
+                      - cell "Sat 17:00 · no data" [ref=f192e503]
+                      - cell "Sat 18:00 · no data" [ref=f192e505]
+                      - cell "Sat 19:00 · no data" [ref=f192e507]
+                      - cell "Sat 20:00 · no data" [ref=f192e509]
+                      - cell "Sat 21:00 · no data" [ref=f192e511]
+                      - cell "Sat 22:00 · no data" [ref=f192e513]
+                      - cell "Sat 23:00 · no data" [ref=f192e515]
+                    - row [ref=f192e517]:
+                      - cell "Sun" [ref=f192e518]
+                      - cell "Sun 00:00 · no data" [ref=f192e519]
+                      - cell "Sun 01:00 · no data" [ref=f192e521]
+                      - cell "Sun 02:00 · no data" [ref=f192e523]
+                      - cell "Sun 03:00 · no data" [ref=f192e525]
+                      - cell "Sun 04:00 · no data" [ref=f192e527]
+                      - cell "Sun 05:00 · no data" [ref=f192e529]
+                      - cell "Sun 06:00 · no data" [ref=f192e531]
+                      - cell "Sun 07:00 · no data" [ref=f192e533]
+                      - cell "Sun 08:00 · no data" [ref=f192e535]
+                      - cell "Sun 09:00 · no data" [ref=f192e537]
+                      - cell "Sun 10:00 · no data" [ref=f192e539]
+                      - cell "Sun 11:00 · no data" [ref=f192e541]
+                      - cell "Sun 12:00 · no data" [ref=f192e543]
+                      - cell "Sun 13:00 · no data" [ref=f192e545]
+                      - cell "Sun 14:00 · no data" [ref=f192e547]
+                      - cell "Sun 15:00 · no data" [ref=f192e549]
+                      - cell "Sun 16:00 · no data" [ref=f192e551]
+                      - cell "Sun 17:00 · no data" [ref=f192e553]
+                      - cell "Sun 18:00 · no data" [ref=f192e555]
+                      - cell "Sun 19:00 · no data" [ref=f192e557]
+                      - cell "Sun 20:00 · no data" [ref=f192e559]
+                      - cell "Sun 21:00 · no data" [ref=f192e561]
+                      - cell "Sun 22:00 · no data" [ref=f192e563]
+                      - cell "Sun 23:00 · no data" [ref=f192e565]
+                - generic [ref=f192e567]:
+                  - generic [ref=f192e568]: "0"
+                  - generic [ref=f192e574]: 2.1/s
+                  - generic [ref=f192e575]: no data
+              - paragraph
+  - alert [ref=f192e577]

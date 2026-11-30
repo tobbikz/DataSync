@@ -1,0 +1,109 @@
+- generic [active] [ref=f5e1]:
+  - banner [ref=f5e2]:
+    - link "SCHEMALENS" [ref=f5e3] [cursor=pointer]:
+      - /url: /
+    - navigation "Primary" [ref=f5e4]:
+      - button "Overview" [ref=f5e5] [cursor=pointer]
+      - button "Changelog" [ref=f5e6] [cursor=pointer]
+      - button "History" [ref=f5e7] [cursor=pointer]
+      - button "Diff" [ref=f5e8] [cursor=pointer]
+      - button "Ops" [ref=f5e9] [cursor=pointer]
+    - generic [ref=f5e10]:
+      - generic [ref=f5e11]: Target
+      - generic [ref=f5e12]: DEV
+      - generic "127.0.0.1:55433/schemalens" [ref=f5e53]
+    - generic [ref=f5e14]: v0.3.0
+  - generic [ref=f5e15]:
+    - generic [ref=f5e16]:
+      - generic [ref=f5e17]:
+        - heading "Change control" [level=1] [ref=f5e18]
+        - paragraph [ref=f5e19]: Promote schema safely · DEV → QA → STG → PROD · every changeSet needs rollback
+      - generic [ref=f5e20]:
+        - button "Refresh" [ref=f5e21] [cursor=pointer]
+        - button "Validate" [ref=f5e22] [cursor=pointer]
+        - button "Dry-run" [ref=f5e23] [cursor=pointer]
+        - button "Update" [disabled] [ref=f5e24]
+        - button "Rollback 1" [ref=f5e25] [cursor=pointer]
+    - region "Promotion pipeline" [ref=f5e54]:
+      - generic [ref=f5e55]:
+        - generic [ref=f5e56]: Promotion pipeline
+        - generic [ref=f5e57]: Each dot = environment · green applied · amber pending · red blocked · ring = this console target
+      - list [ref=f5e58]:
+        - listitem [ref=f5e59]:
+          - button "DEV applied" [ref=f5e60] [cursor=pointer]:
+            - generic [ref=f5e62]: DEV
+            - generic [ref=f5e63]: applied
+        - listitem [ref=f5e64]:
+          - button "QA 5 await approval" [ref=f5e66] [cursor=pointer]:
+            - generic [ref=f5e68]: QA
+            - generic [ref=f5e69]: 5 await approval
+        - listitem [ref=f5e70]:
+          - button "STG 5 await approval" [ref=f5e72] [cursor=pointer]:
+            - generic [ref=f5e74]: STG
+            - generic [ref=f5e75]: 5 await approval
+        - listitem [ref=f5e76]:
+          - button "PROD 5 await approval" [ref=f5e78] [cursor=pointer]:
+            - generic [ref=f5e80]: PROD
+            - generic [ref=f5e81]: 5 await approval
+    - generic [ref=f5e26]:
+      - generic [ref=f5e27]:
+        - generic [ref=f5e28]: Total
+        - generic [ref=f5e29]: "6"
+        - generic [ref=f5e30]: changeSets in file
+      - generic [ref=f5e31]:
+        - generic [ref=f5e32]: Applied
+        - generic [ref=f5e33]: "6"
+        - generic [ref=f5e34]: on this target
+      - generic [ref=f5e35]:
+        - generic [ref=f5e36]: Pending
+        - generic [ref=f5e37]: "0"
+        - generic [ref=f5e38]: waiting update
+      - generic [ref=f5e39]:
+        - generic [ref=f5e40]: Blocked
+        - generic [ref=f5e41]: "0"
+        - generic [ref=f5e42]: gates / drift
+    - generic [ref=f5e82]:
+      - generic [ref=f5e83]:
+        - generic [ref=f5e84]:
+          - text: Environments
+          - generic "Liquibase contexts — which envs a changeSet is allowed to run in" [ref=f5e85]: "?"
+        - generic [ref=f5e86]:
+          - button "All" [ref=f5e87] [cursor=pointer]
+          - button "DEV" [ref=f5e88] [cursor=pointer]
+          - button "QA" [ref=f5e89] [cursor=pointer]
+          - button "STG" [ref=f5e90] [cursor=pointer]
+          - button "PROD" [ref=f5e91] [cursor=pointer]
+        - paragraph [ref=f5e92]:
+          - text: Filters which changeSets count as pending here. Console target is
+          - strong [ref=f5e93]: DEV
+          - text: (set SCHEMALENS_ENV).
+      - generic [ref=f5e94]:
+        - generic [ref=f5e95]:
+          - text: Labels
+          - generic "Optional tags on changeSets (e.g. core, demo) — not environments" [ref=f5e96]: "?"
+        - generic [ref=f5e97]:
+          - button "Any" [ref=f5e98] [cursor=pointer]
+          - button "core" [ref=f5e99] [cursor=pointer]
+          - button "demo" [ref=f5e100] [cursor=pointer]
+          - button "extra" [ref=f5e101] [cursor=pointer]
+      - generic [ref=f5e102]:
+        - generic [ref=f5e103]: Changelog lock
+        - generic [ref=f5e104]: FREE
+        - generic [ref=f5e105]: tag release-1
+    - generic [ref=f5e106]:
+      - generic [ref=f5e107]:
+        - generic [ref=f5e108]: Pending queue — what's blocking?
+        - generic [ref=f5e110]: Nothing pending on this filter — head matches history.
+      - generic [ref=f5e112]:
+        - generic [ref=f5e113]:
+          - generic [ref=f5e114]: SQL · V2
+          - button "Approve promote" [ref=f5e115] [cursor=pointer]
+        - generic [ref=f5e116]:
+          - generic [ref=f5e118]:
+            - generic [ref=f5e119]: ✓ rollback.sql
+            - generic [ref=f5e120]: ✗ validated
+            - generic [ref=f5e121]: ✗ approved
+            - generic [ref=f5e122]: ✓ tag release-1
+          - generic [ref=f5e123]: CREATE TABLE IF NOT EXISTS after_tag (id int PRIMARY KEY);
+  - button "Open Next.js Dev Tools" [ref=f5e48] [cursor=pointer]
+  - alert [ref=f5e52]

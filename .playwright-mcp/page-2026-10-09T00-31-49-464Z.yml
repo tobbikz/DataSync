@@ -1,0 +1,159 @@
+- generic [active] [ref=f80e1]:
+  - generic [ref=f80e2]:
+    - banner [ref=f80e3]:
+      - generic [ref=f80e5]:
+        - generic [ref=f80e6]:
+          - button "Open menu" [ref=f80e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f80e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f80e15]:
+              - generic [ref=f80e16]: Búho
+              - generic [ref=f80e17]: v1.6.0
+          - navigation "Product space" [ref=f80e18]:
+            - link "Databases" [ref=f80e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f80e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f80e21]:
+          - button "Admin" [ref=f80e23] [cursor=pointer]
+          - generic [ref=f80e26]:
+            - generic [aria-hidden] [ref=f80e28]: T
+            - button "Sign out" [ref=f80e30] [cursor=pointer]
+      - navigation "Sections" [ref=f80e31]:
+        - link "Add database" [ref=f80e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f80e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f80e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f80e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f80e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f80e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f80e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f80e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f80e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f80e41]:
+      - complementary [ref=f80e43]:
+        - generic [ref=f80e44]: Instances
+        - navigation [ref=f80e45]:
+          - generic [ref=f80e46]:
+            - generic [ref=f80e47]: untagged
+            - link "mssql-lab 0" [ref=f80e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f80e50]: mssql-lab
+              - generic [ref=f80e51]: "0"
+            - link "maria-1 49" [ref=f80e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f80e54]: maria-1
+              - generic [ref=f80e55]: "49"
+            - link "oracle-lab 71" [ref=f80e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f80e58]: oracle-lab
+              - generic [ref=f80e59]: "71"
+          - generic [ref=f80e60]:
+            - generic [ref=f80e61]: prod
+            - link "brain 99" [ref=f80e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f80e64]: brain
+              - generic [ref=f80e65]: "99"
+      - button "Close navigation"
+      - main [ref=f80e66]:
+        - generic [ref=f80e67]:
+          - generic [ref=f80e68]:
+            - link "Fleet" [ref=f80e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f80e71]:
+              - generic [ref=f80e72]: /
+              - link "brain" [ref=f80e73] [cursor=pointer]:
+                - /url: /instances/6311
+            - generic [ref=f80e74]:
+              - generic [ref=f80e75]: /
+              - generic [ref=f80e76]: Backups
+          - generic [ref=f80e77]:
+            - button "Pause auto-refresh" [ref=f80e78] [cursor=pointer]
+            - button "Refresh now" [ref=f80e82] [cursor=pointer]
+        - generic [ref=f80e86]:
+          - generic [ref=f80e87]:
+            - generic [ref=f80e88]:
+              - heading "Backups" [level=1] [ref=f80e89]
+              - paragraph [ref=f80e90]: Last known backup per database · PostgreSQL
+            - link "Estate backups →" [ref=f80e91] [cursor=pointer]:
+              - /url: /estate
+          - navigation "Instance sections" [ref=f80e92]:
+            - group "On-call" [ref=f80e93]:
+              - link "Overview" [ref=f80e95] [cursor=pointer]:
+                - /url: /instances/6311
+              - link "Analysis" [ref=f80e96] [cursor=pointer]:
+                - /url: /instances/6311/analysis
+              - link "Sessions" [ref=f80e97] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+              - link "Locks" [ref=f80e98] [cursor=pointer]:
+                - /url: /instances/6311/locks
+              - link "Replication" [ref=f80e99] [cursor=pointer]:
+                - /url: /instances/6311/replication
+              - link "Log" [ref=f80e100] [cursor=pointer]:
+                - /url: /instances/6311/logs
+            - group "Workload" [ref=f80e101]:
+              - link "Queries" [ref=f80e103] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - link "Indexes" [ref=f80e104] [cursor=pointer]:
+                - /url: /instances/6311/indexes
+            - group "Model" [ref=f80e105]:
+              - link "Flow" [ref=f80e107] [cursor=pointer]:
+                - /url: /instances/6311/flow
+              - link "ORM" [ref=f80e108] [cursor=pointer]:
+                - /url: /instances/6311/orm
+            - group "Storage" [ref=f80e109]:
+              - link "Vacuum" [ref=f80e111] [cursor=pointer]:
+                - /url: /instances/6311/vacuum
+              - link "Capacity" [ref=f80e112] [cursor=pointer]:
+                - /url: /instances/6311/capacity
+              - link "Host" [ref=f80e113] [cursor=pointer]:
+                - /url: /instances/6311/host
+              - link "Backups" [ref=f80e114] [cursor=pointer]:
+                - /url: /instances/6311/backups
+              - link "Extensions" [ref=f80e115] [cursor=pointer]:
+                - /url: /instances/6311/extensions
+              - link "Inventory" [ref=f80e116] [cursor=pointer]:
+                - /url: /instances/6311/inventory
+          - generic [ref=f80e117]:
+            - generic [ref=f80e118]:
+              - generic [ref=f80e119]: Databases tracked
+              - generic [ref=f80e120]: "1"
+            - generic [ref=f80e121]:
+              - generic [ref=f80e122]: No recovery
+              - generic [ref=f80e123]: "1"
+              - generic [ref=f80e124]: never backed up or PITR broken
+            - generic [ref=f80e125]:
+              - generic [ref=f80e126]: Overdue
+              - generic [ref=f80e127]: "0"
+            - generic [ref=f80e128]:
+              - generic [ref=f80e129]: OK
+              - generic [ref=f80e130]: "0"
+          - generic [ref=f80e131]:
+            - generic [ref=f80e132]: By database
+            - table [ref=f80e134]:
+              - rowgroup [ref=f80e135]:
+                - row [ref=f80e136]:
+                  - columnheader "Database" [ref=f80e137]
+                  - columnheader "Kind" [ref=f80e138]
+                  - columnheader "State" [ref=f80e139]
+                  - columnheader "Last" [ref=f80e140]
+                  - columnheader "Age" [ref=f80e141]
+                  - columnheader "Size" [ref=f80e142]
+              - rowgroup [ref=f80e143]:
+                - row [ref=f80e144]:
+                  - cell "(servidor)" [ref=f80e145]
+                  - cell "wal_archive" [ref=f80e146]
+                  - cell "Archive off" [ref=f80e147]:
+                    - generic "archive_mode is off — point-in-time recovery unavailable. Separate from streaming replication." [ref=f80e148]: Archive off
+                  - cell "—" [ref=f80e149]
+                  - cell "—" [ref=f80e150]
+                  - cell "·" [ref=f80e151]
+  - alert [ref=f80e152]

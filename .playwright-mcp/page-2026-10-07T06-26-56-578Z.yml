@@ -1,0 +1,293 @@
+- generic [active] [ref=f9e1]:
+  - generic [ref=f9e2]: Console without authentication · set BUHO_AUTH_SECRET before exposing it
+  - generic [ref=f9e3]:
+    - banner [ref=f9e4]:
+      - generic [ref=f9e6]:
+        - generic [ref=f9e7]:
+          - button "Open menu" [ref=f9e8] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f9e12] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f9e16]:
+              - generic [ref=f9e17]: Búho
+              - generic [ref=f9e18]: v1.6.0
+          - navigation "Product space" [ref=f9e19]:
+            - link "Databases" [ref=f9e20] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f9e21] [cursor=pointer]:
+              - /url: /observability/services
+        - button "Admin" [ref=f9e24] [cursor=pointer]
+      - navigation "Sections" [ref=f9e27]:
+        - link "Services" [ref=f9e28] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=f9e29] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=f9e30] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=f9e31] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=f9e32] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=f9e33] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=f9e34] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=f9e35] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=f9e36]:
+      - complementary [ref=f9e38]:
+        - generic [ref=f9e39]: Observability
+        - navigation "Observability navigation" [ref=f9e40]:
+          - link "Services" [ref=f9e41] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=f9e43] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=f9e45] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=f9e47] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=f9e49] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=f9e51] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=f9e53] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=f9e55] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=f9e57]:
+            - generic [ref=f9e58]: Security
+            - link "Dashboards" [ref=f9e59] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=f9e61] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=f9e63] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=f9e65] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=f9e67] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=f9e69] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=f9e71]: Ops
+          - link "App alerts" [ref=f9e72] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=f9e74] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=f9e76] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "RPO" [ref=f9e78] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=f9e80]: Views
+          - link "Service map" [ref=f9e81] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=f9e83] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=f9e85]: Services (probes)
+        - navigation [ref=f9e86]:
+          - link "orders-api 50" [ref=f9e87] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=f9e89]: orders-api
+            - generic [ref=f9e90]: "50"
+          - link "Buho 99" [ref=f9e91] [cursor=pointer]:
+            - /url: /observability/services/Buho?tab=uptime
+            - generic [ref=f9e93]: Buho
+            - generic [ref=f9e94]: "99"
+          - link "buho-console 99" [ref=f9e95] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=f9e97]: buho-console
+            - generic [ref=f9e98]: "99"
+          - link "httpbin-probe 100" [ref=f9e99] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=f9e101]: httpbin-probe
+            - generic [ref=f9e102]: "100"
+      - main [ref=f9e103]:
+        - generic [ref=f9e104]:
+          - generic [ref=f9e105]:
+            - generic [ref=f9e106]:
+              - paragraph [ref=f9e107]: Observability · APM
+              - heading "Traces" [level=1] [ref=f9e108]
+              - paragraph [ref=f9e109]:
+                - text: Trace Discover from OTLP ·
+                - link "Add APM" [ref=f9e110] [cursor=pointer]:
+                  - /url: /observability/apm/setup
+                - text: ·
+                - link "Services" [ref=f9e111] [cursor=pointer]:
+                  - /url: /observability/services
+            - generic [ref=f9e113]:
+              - link "15m" [ref=f9e114] [cursor=pointer]:
+                - /url: /observability/apm/traces?w=15m&service=orders-api
+              - link "1h" [ref=f9e115] [cursor=pointer]:
+                - /url: /observability/apm/traces?w=1h&service=orders-api
+              - link "6h" [ref=f9e116] [cursor=pointer]:
+                - /url: /observability/apm/traces?w=6h&service=orders-api
+              - link "24h" [ref=f9e117] [cursor=pointer]:
+                - /url: /observability/apm/traces?w=24h&service=orders-api
+              - link "all" [ref=f9e118] [cursor=pointer]:
+                - /url: /observability/apm/traces?w=all&service=orders-api
+          - generic [ref=f9e119]:
+            - generic [ref=f9e120]: Service
+            - combobox "Filter traces by service" [ref=f9e121] [cursor=pointer]:
+              - option "All services"
+              - option "buho-console"
+              - option "orders-api" [selected]
+            - generic [ref=f9e122]:
+              - generic [ref=f9e123]: orders-api
+              - link "Clear service filter orders-api" [ref=f9e124] [cursor=pointer]:
+                - /url: /observability/apm/traces?w=all
+                - text: ×
+          - generic [ref=f9e125]:
+            - generic [ref=f9e126]:
+              - textbox "Filter traces" [ref=f9e128]:
+                - /placeholder: "Filter · try has:  service:  method:  status:  db:"
+              - generic [ref=f9e129]:
+                - strong [ref=f9e130]: "141"
+                - text: traces
+            - generic [ref=f9e131]: Trace volume
+            - generic [ref=f9e136]:
+              - generic [ref=f9e137]:
+                - generic [ref=f9e138]: Documents
+                - generic [ref=f9e139]: OTLP traces · click a row for waterfall
+                - generic "Row color legend" [ref=f9e140]:
+                  - generic [ref=f9e141]: OK
+                  - generic [ref=f9e143]: Has SQL
+                  - generic [ref=f9e145]: Errors
+              - generic [ref=f9e147]:
+                - generic [ref=f9e148]:
+                  - link "23:39:34 orders-api GET / tendencia 0 ms 3 spans 200" [ref=f9e149] [cursor=pointer]:
+                    - /url: /observability/apm/4776dafe8a5111a922d29a92e2b09c9f?w=all&service=orders-api
+                    - generic [ref=f9e152]:
+                      - generic [ref=f9e153]: 23:39:34
+                      - generic [ref=f9e154]: orders-api
+                      - generic [ref=f9e155]: GET /
+                      - generic "Latency trend (same route)" [ref=f9e156]:
+                        - img "tendencia" [ref=f9e157]
+                      - generic [ref=f9e161]: 0 ms
+                      - generic [ref=f9e162]:
+                        - generic [ref=f9e163]: 3 spans
+                        - generic [ref=f9e164]: "200"
+                  - link "23:39:34 orders-api GET / tendencia 0 ms 3 spans 200" [ref=f9e165] [cursor=pointer]:
+                    - /url: /observability/apm/e0852154b6c472f338f1849477bff119?w=all&service=orders-api
+                    - generic [ref=f9e168]:
+                      - generic [ref=f9e169]: 23:39:34
+                      - generic [ref=f9e170]: orders-api
+                      - generic [ref=f9e171]: GET /
+                      - generic "Latency trend (same route)" [ref=f9e172]:
+                        - img "tendencia" [ref=f9e173]
+                      - generic [ref=f9e177]: 0 ms
+                      - generic [ref=f9e178]:
+                        - generic [ref=f9e179]: 3 spans
+                        - generic [ref=f9e180]: "200"
+                  - link "23:39:34 orders-api GET / tendencia 0 ms 3 spans 200" [ref=f9e181] [cursor=pointer]:
+                    - /url: /observability/apm/ce100a353666a20ea768ba19a844b0cf?w=all&service=orders-api
+                    - generic [ref=f9e184]:
+                      - generic [ref=f9e185]: 23:39:34
+                      - generic [ref=f9e186]: orders-api
+                      - generic [ref=f9e187]: GET /
+                      - generic "Latency trend (same route)" [ref=f9e188]:
+                        - img "tendencia" [ref=f9e189]
+                      - generic [ref=f9e193]: 0 ms
+                      - generic [ref=f9e194]:
+                        - generic [ref=f9e195]: 3 spans
+                        - generic [ref=f9e196]: "200"
+                  - link "23:39:34 orders-api GET / tendencia 0 ms 3 spans 200" [ref=f9e197] [cursor=pointer]:
+                    - /url: /observability/apm/5c48ca065a09e9298af63699723ba3b3?w=all&service=orders-api
+                    - generic [ref=f9e200]:
+                      - generic [ref=f9e201]: 23:39:34
+                      - generic [ref=f9e202]: orders-api
+                      - generic [ref=f9e203]: GET /
+                      - generic "Latency trend (same route)" [ref=f9e204]:
+                        - img "tendencia" [ref=f9e205]
+                      - generic [ref=f9e209]: 0 ms
+                      - generic [ref=f9e210]:
+                        - generic [ref=f9e211]: 3 spans
+                        - generic [ref=f9e212]: "200"
+                  - link "23:39:34 orders-api GET / tendencia 0 ms 3 spans 200" [ref=f9e213] [cursor=pointer]:
+                    - /url: /observability/apm/9abefa59655aed6cbea0593387dd3b0c?w=all&service=orders-api
+                    - generic [ref=f9e216]:
+                      - generic [ref=f9e217]: 23:39:34
+                      - generic [ref=f9e218]: orders-api
+                      - generic [ref=f9e219]: GET /
+                      - generic "Latency trend (same route)" [ref=f9e220]:
+                        - img "tendencia" [ref=f9e221]
+                      - generic [ref=f9e225]: 0 ms
+                      - generic [ref=f9e226]:
+                        - generic [ref=f9e227]: 3 spans
+                        - generic [ref=f9e228]: "200"
+                  - link "23:39:34 orders-api GET / tendencia 0 ms 3 spans 200" [ref=f9e229] [cursor=pointer]:
+                    - /url: /observability/apm/0c04ee3bcb949a2b947a6dfbe5e866d8?w=all&service=orders-api
+                    - generic [ref=f9e232]:
+                      - generic [ref=f9e233]: 23:39:34
+                      - generic [ref=f9e234]: orders-api
+                      - generic [ref=f9e235]: GET /
+                      - generic "Latency trend (same route)" [ref=f9e236]:
+                        - img "tendencia" [ref=f9e237]
+                      - generic [ref=f9e241]: 0 ms
+                      - generic [ref=f9e242]:
+                        - generic [ref=f9e243]: 3 spans
+                        - generic [ref=f9e244]: "200"
+                  - link "23:39:34 orders-api GET / tendencia 1 ms 3 spans 200" [ref=f9e245] [cursor=pointer]:
+                    - /url: /observability/apm/2f4c5678932d274b0f24b42b848a7c4f?w=all&service=orders-api
+                    - generic [ref=f9e248]:
+                      - generic [ref=f9e249]: 23:39:34
+                      - generic [ref=f9e250]: orders-api
+                      - generic [ref=f9e251]: GET /
+                      - generic "Latency trend (same route)" [ref=f9e252]:
+                        - img "tendencia" [ref=f9e253]
+                      - generic [ref=f9e257]: 1 ms
+                      - generic [ref=f9e258]:
+                        - generic [ref=f9e259]: 3 spans
+                        - generic [ref=f9e260]: "200"
+                  - link "23:39:34 orders-api GET / tendencia 0 ms 3 spans 200" [ref=f9e261] [cursor=pointer]:
+                    - /url: /observability/apm/87d2f3233dd23f00ccbbd0958c49ab99?w=all&service=orders-api
+                    - generic [ref=f9e264]:
+                      - generic [ref=f9e265]: 23:39:34
+                      - generic [ref=f9e266]: orders-api
+                      - generic [ref=f9e267]: GET /
+                      - generic "Latency trend (same route)" [ref=f9e268]:
+                        - img "tendencia" [ref=f9e269]
+                      - generic [ref=f9e273]: 0 ms
+                      - generic [ref=f9e274]:
+                        - generic [ref=f9e275]: 3 spans
+                        - generic [ref=f9e276]: "200"
+                  - link "23:39:34 orders-api GET / tendencia 0 ms 3 spans 200" [ref=f9e277] [cursor=pointer]:
+                    - /url: /observability/apm/100423c3e8c1f78c2b03a20ab6743a98?w=all&service=orders-api
+                    - generic [ref=f9e280]:
+                      - generic [ref=f9e281]: 23:39:34
+                      - generic [ref=f9e282]: orders-api
+                      - generic [ref=f9e283]: GET /
+                      - generic "Latency trend (same route)" [ref=f9e284]:
+                        - img "tendencia" [ref=f9e285]
+                      - generic [ref=f9e289]: 0 ms
+                      - generic [ref=f9e290]:
+                        - generic [ref=f9e291]: 3 spans
+                        - generic [ref=f9e292]: "200"
+                  - link "23:39:34 orders-api GET / tendencia 0 ms 3 spans 200" [ref=f9e293] [cursor=pointer]:
+                    - /url: /observability/apm/ca059774c874cf5a8d4452d16b939fc9?w=all&service=orders-api
+                    - generic [ref=f9e296]:
+                      - generic [ref=f9e297]: 23:39:34
+                      - generic [ref=f9e298]: orders-api
+                      - generic [ref=f9e299]: GET /
+                      - generic "Latency trend (same route)" [ref=f9e300]:
+                        - img "tendencia" [ref=f9e301]
+                      - generic [ref=f9e305]: 0 ms
+                      - generic [ref=f9e306]:
+                        - generic [ref=f9e307]: 3 spans
+                        - generic [ref=f9e308]: "200"
+                - generic [ref=f9e309]:
+                  - generic [ref=f9e310]:
+                    - text: Showing
+                    - strong [ref=f9e311]: "1"
+                    - text: –
+                    - strong [ref=f9e312]: "10"
+                    - text: of
+                    - strong [ref=f9e313]: "141"
+                    - text: · use Prev/Next to browse
+                  - generic [ref=f9e314]:
+                    - generic [ref=f9e315]:
+                      - text: Per page
+                      - combobox "Per page" [ref=f9e316] [cursor=pointer]:
+                        - option "5"
+                        - option "10" [selected]
+                    - button "Prev" [disabled] [ref=f9e317]
+                    - generic [ref=f9e318]: 1 / 15
+                    - button "Next" [ref=f9e319] [cursor=pointer]
+  - button "Open Next.js Dev Tools" [ref=f9e325] [cursor=pointer]

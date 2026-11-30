@@ -1,0 +1,610 @@
+- generic [ref=e1]:
+  - alert [ref=e14]: brain · PostgreSQL · Búho
+  - generic [ref=e15]:
+    - banner [ref=e16]:
+      - generic [ref=e18]:
+        - generic [ref=e19]:
+          - button "Open menu" [ref=e20] [cursor=pointer]
+          - link "Búho v1.6.1" [ref=e24] [cursor=pointer]:
+            - /url: /
+            - generic [ref=e28]:
+              - generic [ref=e29]: Búho
+              - generic [ref=e30]: v1.6.1
+          - navigation "Product space" [ref=e31]:
+            - link "Databases" [ref=e32] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=e33] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=e34]:
+          - button "Admin" [ref=e36] [cursor=pointer]
+          - generic [ref=e39]:
+            - generic [aria-hidden] [ref=e41]: T
+            - button "Sign out" [ref=e43] [cursor=pointer]
+      - navigation "Sections" [ref=e44]:
+        - link "Add database" [ref=e45] [cursor=pointer]:
+          - /url: /admin/targets
+        - link "Overview" [ref=e46] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=e47] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=e48] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=e49] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=e50] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=e51] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=e52] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=e53] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=e54]:
+      - complementary [ref=e56]:
+        - generic [ref=e57]: Instances
+        - navigation [ref=e58]:
+          - generic [ref=e59]:
+            - generic [ref=e60]: personal
+            - link "brain 98" [ref=e61] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=e63]: brain
+              - generic [ref=e64]: "98"
+      - button "Close navigation"
+      - main [ref=e65]:
+        - generic [ref=e66]:
+          - generic [ref=e67]:
+            - link "Fleet" [ref=e69] [cursor=pointer]:
+              - /url: /
+            - generic [ref=e70]:
+              - generic [ref=e71]: /
+              - link "brain" [ref=e72] [cursor=pointer]:
+                - /url: /instances/6311
+            - generic [ref=e73]:
+              - generic [ref=e74]: /
+              - generic [ref=e75]: Indexes
+          - generic [ref=e76]:
+            - button "Pause auto-refresh" [ref=e77] [cursor=pointer]
+            - button "Refresh now" [ref=e81] [cursor=pointer]
+        - generic [ref=e85]:
+          - generic [ref=e87]:
+            - heading "Indexes · brain" [level=1] [ref=e88]
+            - paragraph [ref=e89]:
+              - text: Inventory is what exists on the server (size, scans, overlap). Suggestions come only from
+              - link "Queries" [ref=e90] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - text: with
+              - strong [ref=e91]: Executed with ANALYZE
+              - text: — hypotheses, not DDL Búho will run.
+          - navigation "Instance sections" [ref=e92]:
+            - link "Overview" [ref=e93] [cursor=pointer]:
+              - /url: /instances/6311
+            - link "Analysis" [ref=e94] [cursor=pointer]:
+              - /url: /instances/6311/analysis
+            - link "Queries" [ref=e95] [cursor=pointer]:
+              - /url: /instances/6311/queries
+            - link "Indexes" [ref=e96] [cursor=pointer]:
+              - /url: /instances/6311/indexes
+            - link "Extensions" [ref=e97] [cursor=pointer]:
+              - /url: /instances/6311/extensions
+            - link "Flow" [ref=e98] [cursor=pointer]:
+              - /url: /instances/6311/flow
+            - link "Catalog" [ref=e99] [cursor=pointer]:
+              - /url: /instances/6311/topology
+            - link "Sessions" [ref=e100] [cursor=pointer]:
+              - /url: /instances/6311/sessions
+            - link "Capacity" [ref=e101] [cursor=pointer]:
+              - /url: /instances/6311/capacity
+            - link "Host" [ref=e102] [cursor=pointer]:
+              - /url: /instances/6311/host
+            - link "Backups" [ref=e103] [cursor=pointer]:
+              - /url: /instances/6311/backups
+            - link "Vacuum" [ref=e104] [cursor=pointer]:
+              - /url: /instances/6311/vacuum
+            - link "Replication" [ref=e105] [cursor=pointer]:
+              - /url: /instances/6311/replication
+            - link "Locks" [ref=e106] [cursor=pointer]:
+              - /url: /instances/6311/locks
+            - link "Log" [ref=e107] [cursor=pointer]:
+              - /url: /instances/6311/logs
+          - generic [ref=e108]:
+            - generic [ref=e109]:
+              - generic [ref=e110]: Indexes
+              - generic [ref=e111]: "100"
+              - generic [ref=e112]: total size 78.0 MB · 22m ago
+            - generic [ref=e113]:
+              - generic [ref=e114]: Unused
+              - generic [ref=e115]: "1"
+              - generic [ref=e116]: large secondary indexes with zero scans
+            - generic [ref=e117]:
+              - generic [ref=e118]: Redundant
+              - generic [ref=e119]: "4"
+              - generic [ref=e120]: left prefix of another index on the same table
+            - generic [ref=e121]:
+              - generic [ref=e122]: Invalid
+              - generic [ref=e123]: "0"
+              - generic [ref=e124]: failed CREATE INDEX CONCURRENTLY — rebuild or drop
+            - generic [ref=e125]:
+              - generic [ref=e126]: Suggestions
+              - generic [ref=e127]: "0"
+              - generic [ref=e128]: from 0 ANALYZE plan(s)
+          - generic [ref=e129]:
+            - generic [ref=e130]:
+              - generic [ref=e131]: All indexes
+              - generic [ref=e132]: as of 22m ago · size desc
+            - generic [ref=e133]:
+              - generic [ref=e134]:
+                - generic [ref=e135]:
+                  - text: Status
+                  - combobox "Status" [ref=e136]:
+                    - option "All statuses" [selected]
+                    - option "Redundant"
+                    - option "Unused"
+                    - option "Invalid"
+                    - option "Healthy"
+                    - option "Fragmented"
+                - generic [ref=e137]:
+                  - text: Schema
+                  - combobox "Schema" [ref=e138]:
+                    - option "All schemas" [selected]
+                    - option "brain (100)"
+                - generic [ref=e139]:
+                  - text: Search
+                  - textbox "Search" [ref=e140]:
+                    - /placeholder: Index, table, or definition
+                - button "Search" [ref=e141] [cursor=pointer]
+              - generic [ref=e142]:
+                - generic [ref=e143]: Sort
+                - link "Size ↓" [ref=e144] [cursor=pointer]:
+                  - /url: /instances/6311/indexes?sort=size&dir=asc
+                - link "Scans" [ref=e145] [cursor=pointer]:
+                  - /url: /instances/6311/indexes?sort=scans&dir=desc
+                - link "Index" [ref=e146] [cursor=pointer]:
+                  - /url: /instances/6311/indexes?sort=name&dir=desc
+                - link "Table" [ref=e147] [cursor=pointer]:
+                  - /url: /instances/6311/indexes?sort=table&dir=desc
+              - paragraph [ref=e148]: Page 1 of 3 · 100 indexes. The list is paged so the browser does not render the whole inventory at once.
+              - table [ref=e150]:
+                - rowgroup [ref=e151]:
+                  - row [ref=e152]:
+                    - columnheader "Index" [ref=e153]
+                    - columnheader "Status" [ref=e154]
+                - rowgroup [ref=e155]:
+                  - button "Details for chunks_embedding_hnsw" [active] [ref=e156] [cursor=pointer]:
+                    - cell "chunks_embedding_hnsw brain.chunks" [ref=e157]:
+                      - text: chunks_embedding_hnsw
+                      - generic [ref=e158]: brain.chunks
+                    - cell "Healthy" [ref=e159]
+                  - button "Details for chunks_text_trgm" [ref=e161] [cursor=pointer]:
+                    - cell "chunks_text_trgm brain.chunks" [ref=e162]:
+                      - text: chunks_text_trgm
+                      - generic [ref=e163]: brain.chunks
+                    - cell "Unused" [ref=e164]
+                  - button "Details for chunks_tsv_idx" [ref=e166] [cursor=pointer]:
+                    - cell "chunks_tsv_idx brain.chunks" [ref=e167]:
+                      - text: chunks_tsv_idx
+                      - generic [ref=e168]: brain.chunks
+                    - cell "Healthy" [ref=e169]
+                  - button "Details for chunks_tsv_en_idx" [ref=e171] [cursor=pointer]:
+                    - cell "chunks_tsv_en_idx brain.chunks" [ref=e172]:
+                      - text: chunks_tsv_en_idx
+                      - generic [ref=e173]: brain.chunks
+                    - cell "Healthy" [ref=e174]
+                  - button "Details for documents_tsv_title" [ref=e176] [cursor=pointer]:
+                    - cell "documents_tsv_title brain.documents" [ref=e177]:
+                      - text: documents_tsv_title
+                      - generic [ref=e178]: brain.documents
+                    - cell "Healthy" [ref=e179]
+                  - button "Details for documents_tsv_en_idx" [ref=e181] [cursor=pointer]:
+                    - cell "documents_tsv_en_idx brain.documents" [ref=e182]:
+                      - text: documents_tsv_en_idx
+                      - generic [ref=e183]: brain.documents
+                    - cell "Healthy" [ref=e184]
+                  - button "Details for documents_path_trgm" [ref=e186] [cursor=pointer]:
+                    - cell "documents_path_trgm brain.documents" [ref=e187]:
+                      - text: documents_path_trgm
+                      - generic [ref=e188]: brain.documents
+                    - cell "Healthy" [ref=e189]
+                  - button "Details for documents_frontmatter_gin" [ref=e191] [cursor=pointer]:
+                    - cell "documents_frontmatter_gin brain.documents" [ref=e192]:
+                      - text: documents_frontmatter_gin
+                      - generic [ref=e193]: brain.documents
+                    - cell "Healthy" [ref=e194]
+                  - button "Details for documents_title_trgm" [ref=e196] [cursor=pointer]:
+                    - cell "documents_title_trgm brain.documents" [ref=e197]:
+                      - text: documents_title_trgm
+                      - generic [ref=e198]: brain.documents
+                    - cell "Healthy" [ref=e199]
+                  - button "Details for chunks_document_id_ordinal_key" [ref=e201] [cursor=pointer]:
+                    - cell "chunks_document_id_ordinal_key brain.chunks" [ref=e202]:
+                      - text: chunks_document_id_ordinal_key
+                      - generic [ref=e203]: brain.chunks
+                    - cell "Healthy" [ref=e204]
+                  - button "Details for chunks_pkey" [ref=e206] [cursor=pointer]:
+                    - cell "chunks_pkey brain.chunks" [ref=e207]:
+                      - text: chunks_pkey
+                      - generic [ref=e208]: brain.chunks
+                    - cell "Healthy" [ref=e209]
+                  - button "Details for cursor_usage_events_pkey" [ref=e211] [cursor=pointer]:
+                    - cell "cursor_usage_events_pkey brain.cursor_usage_events" [ref=e212]:
+                      - text: cursor_usage_events_pkey
+                      - generic [ref=e213]: brain.cursor_usage_events
+                    - cell "Healthy" [ref=e214]
+                  - button "Details for runs_kind_idx" [ref=e216] [cursor=pointer]:
+                    - cell "runs_kind_idx brain.runs" [ref=e217]:
+                      - text: runs_kind_idx
+                      - generic [ref=e218]: brain.runs
+                    - cell "Healthy" [ref=e219]
+                  - button "Details for entities_title_trgm" [ref=e221] [cursor=pointer]:
+                    - cell "entities_title_trgm brain.entities" [ref=e222]:
+                      - text: entities_title_trgm
+                      - generic [ref=e223]: brain.entities
+                    - cell "Healthy" [ref=e224]
+                  - button "Details for runs_at_idx" [ref=e226] [cursor=pointer]:
+                    - cell "runs_at_idx brain.runs" [ref=e227]:
+                      - text: runs_at_idx
+                      - generic [ref=e228]: brain.runs
+                    - cell "Healthy" [ref=e229]
+                  - button "Details for queries_at_idx" [ref=e231] [cursor=pointer]:
+                    - cell "queries_at_idx brain.queries" [ref=e232]:
+                      - text: queries_at_idx
+                      - generic [ref=e233]: brain.queries
+                    - cell "Healthy" [ref=e234]
+                  - button "Details for documents_source_id_path_key" [ref=e236] [cursor=pointer]:
+                    - cell "documents_source_id_path_key brain.documents" [ref=e237]:
+                      - text: documents_source_id_path_key
+                      - generic [ref=e238]: brain.documents
+                    - cell "Healthy" [ref=e239]
+                  - button "Details for chunks_document_idx" [ref=e241] [cursor=pointer]:
+                    - cell "chunks_document_idx brain.chunks" [ref=e242]:
+                      - text: chunks_document_idx
+                      - generic [ref=e243]: brain.chunks
+                    - cell "Redundant" [ref=e244]
+                  - button "Details for cursor_usage_events_model_at_idx" [ref=e246] [cursor=pointer]:
+                    - cell "cursor_usage_events_model_at_idx brain.cursor_usage_events" [ref=e247]:
+                      - text: cursor_usage_events_model_at_idx
+                      - generic [ref=e248]: brain.cursor_usage_events
+                    - cell "Healthy" [ref=e249]
+                  - button "Details for runs_pkey" [ref=e251] [cursor=pointer]:
+                    - cell "runs_pkey brain.runs" [ref=e252]:
+                      - text: runs_pkey
+                      - generic [ref=e253]: brain.runs
+                    - cell "Healthy" [ref=e254]
+                  - button "Details for queries_pkey" [ref=e256] [cursor=pointer]:
+                    - cell "queries_pkey brain.queries" [ref=e257]:
+                      - text: queries_pkey
+                      - generic [ref=e258]: brain.queries
+                    - cell "Healthy" [ref=e259]
+                  - button "Details for documents_wiki_title_idx" [ref=e261] [cursor=pointer]:
+                    - cell "documents_wiki_title_idx brain.documents" [ref=e262]:
+                      - text: documents_wiki_title_idx
+                      - generic [ref=e263]: brain.documents
+                    - cell "Healthy" [ref=e264]
+                  - button "Details for documents_tags_gin" [ref=e266] [cursor=pointer]:
+                    - cell "documents_tags_gin brain.documents" [ref=e267]:
+                      - text: documents_tags_gin
+                      - generic [ref=e268]: brain.documents
+                    - cell "Healthy" [ref=e269]
+                  - button "Details for cursor_usage_events_at_idx" [ref=e271] [cursor=pointer]:
+                    - cell "cursor_usage_events_at_idx brain.cursor_usage_events" [ref=e272]:
+                      - text: cursor_usage_events_at_idx
+                      - generic [ref=e273]: brain.cursor_usage_events
+                    - cell "Healthy" [ref=e274]
+                  - button "Details for links_pkey" [ref=e276] [cursor=pointer]:
+                    - cell "links_pkey brain.links" [ref=e277]:
+                      - text: links_pkey
+                      - generic [ref=e278]: brain.links
+                    - cell "Healthy" [ref=e279]
+                  - button "Details for agent_roles_title_trgm" [ref=e281] [cursor=pointer]:
+                    - cell "agent_roles_title_trgm brain.agent_roles" [ref=e282]:
+                      - text: agent_roles_title_trgm
+                      - generic [ref=e283]: brain.agent_roles
+                    - cell "Healthy" [ref=e284]
+                  - button "Details for links_target_title_idx" [ref=e286] [cursor=pointer]:
+                    - cell "links_target_title_idx brain.links" [ref=e287]:
+                      - text: links_target_title_idx
+                      - generic [ref=e288]: brain.links
+                    - cell "Healthy" [ref=e289]
+                  - button "Details for cursor_usage_events_conversation_idx" [ref=e291] [cursor=pointer]:
+                    - cell "cursor_usage_events_conversation_idx brain.cursor_usage_events" [ref=e292]:
+                      - text: cursor_usage_events_conversation_idx
+                      - generic [ref=e293]: brain.cursor_usage_events
+                    - cell "Healthy" [ref=e294]
+                  - button "Details for documents_pkey" [ref=e296] [cursor=pointer]:
+                    - cell "documents_pkey brain.documents" [ref=e297]:
+                      - text: documents_pkey
+                      - generic [ref=e298]: brain.documents
+                    - cell "Healthy" [ref=e299]
+                  - button "Details for links_from_idx" [ref=e301] [cursor=pointer]:
+                    - cell "links_from_idx brain.links" [ref=e302]:
+                      - text: links_from_idx
+                      - generic [ref=e303]: brain.links
+                    - cell "Healthy" [ref=e304]
+                  - button "Details for links_to_idx" [ref=e306] [cursor=pointer]:
+                    - cell "links_to_idx brain.links" [ref=e307]:
+                      - text: links_to_idx
+                      - generic [ref=e308]: brain.links
+                    - cell "Healthy" [ref=e309]
+                  - button "Details for entities_slug_key" [ref=e311] [cursor=pointer]:
+                    - cell "entities_slug_key brain.entities" [ref=e312]:
+                      - text: entities_slug_key
+                      - generic [ref=e313]: brain.entities
+                    - cell "Healthy" [ref=e314]
+                  - button "Details for relations_from_id_to_id_rel_type_key" [ref=e316] [cursor=pointer]:
+                    - cell "relations_from_id_to_id_rel_type_key brain.relations" [ref=e317]:
+                      - text: relations_from_id_to_id_rel_type_key
+                      - generic [ref=e318]: brain.relations
+                    - cell "Healthy" [ref=e319]
+                  - button "Details for documents_project_idx" [ref=e321] [cursor=pointer]:
+                    - cell "documents_project_idx brain.documents" [ref=e322]:
+                      - text: documents_project_idx
+                      - generic [ref=e323]: brain.documents
+                    - cell "Healthy" [ref=e324]
+                  - button "Details for tag_dict_pkey" [ref=e326] [cursor=pointer]:
+                    - cell "tag_dict_pkey brain.tag_dict" [ref=e327]:
+                      - text: tag_dict_pkey
+                      - generic [ref=e328]: brain.tag_dict
+                    - cell "Healthy" [ref=e329]
+                  - button "Details for mcp_tools_summary_trgm" [ref=e331] [cursor=pointer]:
+                    - cell "mcp_tools_summary_trgm brain.mcp_tools" [ref=e332]:
+                      - text: mcp_tools_summary_trgm
+                      - generic [ref=e333]: brain.mcp_tools
+                    - cell "Healthy" [ref=e334]
+                  - button "Details for documents_space_idx" [ref=e336] [cursor=pointer]:
+                    - cell "documents_space_idx brain.documents" [ref=e337]:
+                      - text: documents_space_idx
+                      - generic [ref=e338]: brain.documents
+                    - cell "Healthy" [ref=e339]
+                  - button "Details for tasks_pkey" [ref=e341] [cursor=pointer]:
+                    - cell "tasks_pkey brain.tasks" [ref=e342]:
+                      - text: tasks_pkey
+                      - generic [ref=e343]: brain.tasks
+                    - cell "Healthy" [ref=e344]
+                  - button "Details for tasks_project_id_external_id_key" [ref=e346] [cursor=pointer]:
+                    - cell "tasks_project_id_external_id_key brain.tasks" [ref=e347]:
+                      - text: tasks_project_id_external_id_key
+                      - generic [ref=e348]: brain.tasks
+                    - cell "Healthy" [ref=e349]
+                  - button "Details for documents_kind_idx" [ref=e351] [cursor=pointer]:
+                    - cell "documents_kind_idx brain.documents" [ref=e352]:
+                      - text: documents_kind_idx
+                      - generic [ref=e353]: brain.documents
+                    - cell "Healthy" [ref=e354]
+              - dialog [ref=e561]:
+                - generic [ref=e562]:
+                  - generic [ref=e563]:
+                    - heading "chunks_embedding_hnsw" [level=2] [ref=e564]
+                    - paragraph [ref=e565]: brain.chunks · Healthy
+                  - button "Close" [ref=e566] [cursor=pointer]: ×
+                - generic [ref=e568]:
+                  - generic [ref=e569]:
+                    - generic [ref=e570]:
+                      - generic [ref=e571]: Size
+                      - generic [ref=e572]: 25.8 MB
+                    - generic [ref=e573]:
+                      - generic [ref=e574]: Scans
+                      - generic [ref=e575]: "1"
+                    - generic [ref=e576]:
+                      - generic [ref=e577]: Columns
+                      - generic [ref=e578]: ·
+                    - generic [ref=e579]:
+                      - generic [ref=e580]: Flags
+                      - generic [ref=e581]: none
+                  - paragraph [ref=e582]: Tuples read 40 · fetched 26 · captured 22m ago
+                  - generic [ref=e583]:
+                    - generic [ref=e584]: Definition
+                    - generic [ref=e585]: CREATE INDEX chunks_embedding_hnsw ON brain.chunks USING hnsw (embedding vector_cosine_ops) WITH (m='16', ef_construction='64')
+                  - paragraph [ref=e586]:
+                    - link "Open ORM map" [ref=e587] [cursor=pointer]:
+                      - /url: /instances/6311/orm
+              - link "Next" [ref=e357] [cursor=pointer]:
+                - /url: /instances/6311/indexes?sort=size&dir=desc&page=2
+          - generic [ref=e358]:
+            - generic [ref=e359]:
+              - generic [ref=e360]: Footprint by schema and table
+              - generic [ref=e361]: 34 tables
+            - generic [ref=e362]:
+              - generic [ref=e363]:
+                - generic [ref=e364]:
+                  - text: Schema
+                  - combobox "Schema" [ref=e365]:
+                    - option "All schemas" [selected]
+                    - option "brain"
+                - generic [ref=e366]:
+                  - text: Table
+                  - textbox "Table" [ref=e367]:
+                    - /placeholder: Schema or table
+                - button "Filter" [ref=e368] [cursor=pointer]
+              - table [ref=e370]:
+                - rowgroup [ref=e371]:
+                  - row [ref=e372]:
+                    - columnheader "Schema" [ref=e373]
+                    - columnheader "Indexes" [ref=e374]
+                    - columnheader "Flagged" [ref=e375]
+                    - columnheader "Total size" [ref=e376]
+                - rowgroup [ref=e377]:
+                  - row [ref=e378]:
+                    - cell "brain" [ref=e379]
+                    - cell "100" [ref=e380]
+                    - cell "5" [ref=e381]
+                    - cell "78.0 MB" [ref=e382]
+              - table [ref=e384]:
+                - rowgroup [ref=e385]:
+                  - row [ref=e386]:
+                    - columnheader "Table" [ref=e387]
+                    - columnheader "Indexes" [ref=e388]
+                    - columnheader "Flagged" [ref=e389]
+                    - columnheader "Total size" [ref=e390]
+                    - columnheader "Total scans" [ref=e391]
+                - rowgroup [ref=e392]:
+                  - row [ref=e393]:
+                    - cell "brain.chunks" [ref=e394]
+                    - cell "7" [ref=e395]
+                    - cell "2" [ref=e396]
+                    - cell "58.3 MB" [ref=e397]
+                    - cell "331" [ref=e398]
+                  - row [ref=e399]:
+                    - cell "brain.documents" [ref=e400]
+                    - cell "12" [ref=e401]
+                    - cell "0" [ref=e402]
+                    - cell "16.5 MB" [ref=e403]
+                    - cell "246" [ref=e404]
+                  - row [ref=e405]:
+                    - cell "brain.runs" [ref=e406]
+                    - cell "3" [ref=e407]
+                    - cell "0" [ref=e408]
+                    - cell "568 kB" [ref=e409]
+                    - cell "0" [ref=e410]
+                  - row [ref=e411]:
+                    - cell "brain.cursor_usage_events" [ref=e412]
+                    - cell "4" [ref=e413]
+                    - cell "0" [ref=e414]
+                    - cell "560 kB" [ref=e415]
+                    - cell "0" [ref=e416]
+                  - row [ref=e417]:
+                    - cell "brain.entities" [ref=e418]
+                    - cell "5" [ref=e419]
+                    - cell "0" [ref=e420]
+                    - cell "312 kB" [ref=e421]
+                    - cell "42" [ref=e422]
+                  - row [ref=e423]:
+                    - cell "brain.queries" [ref=e424]
+                    - cell "2" [ref=e425]
+                    - cell "0" [ref=e426]
+                    - cell "272 kB" [ref=e427]
+                    - cell "0" [ref=e428]
+                  - row [ref=e429]:
+                    - cell "brain.links" [ref=e430]
+                    - cell "4" [ref=e431]
+                    - cell "0" [ref=e432]
+                    - cell "248 kB" [ref=e433]
+                    - cell "0" [ref=e434]
+                  - row [ref=e435]:
+                    - cell "brain.relations" [ref=e436]
+                    - cell "5" [ref=e437]
+                    - cell "1" [ref=e438]
+                    - cell "144 kB" [ref=e439]
+                    - cell "32" [ref=e440]
+                  - row [ref=e441]:
+                    - cell "brain.mcp_tools" [ref=e442]
+                    - cell "6" [ref=e443]
+                    - cell "2" [ref=e444]
+                    - cell "136 kB" [ref=e445]
+                    - cell "0" [ref=e446]
+                  - row [ref=e447]:
+                    - cell "brain.tasks" [ref=e448]
+                    - cell "4" [ref=e449]
+                    - cell "0" [ref=e450]
+                    - cell "112 kB" [ref=e451]
+                    - cell "10,591" [ref=e452]
+                  - row [ref=e453]:
+                    - cell "brain.agent_roles" [ref=e454]
+                    - cell "3" [ref=e455]
+                    - cell "0" [ref=e456]
+                    - cell "104 kB" [ref=e457]
+                    - cell "16" [ref=e458]
+                  - row [ref=e459]:
+                    - cell "brain.hygiene_runs" [ref=e460]
+                    - cell "3" [ref=e461]
+                    - cell "0" [ref=e462]
+                    - cell "48.0 kB" [ref=e463]
+                    - cell "0" [ref=e464]
+                  - row [ref=e465]:
+                    - cell "brain.rules" [ref=e466]
+                    - cell "3" [ref=e467]
+                    - cell "0" [ref=e468]
+                    - cell "48.0 kB" [ref=e469]
+                    - cell "0" [ref=e470]
+                  - row [ref=e471]:
+                    - cell "brain.pats" [ref=e472]
+                    - cell "3" [ref=e473]
+                    - cell "0" [ref=e474]
+                    - cell "48.0 kB" [ref=e475]
+                    - cell "0" [ref=e476]
+                  - row [ref=e477]:
+                    - cell "brain.events" [ref=e478]
+                    - cell "3" [ref=e479]
+                    - cell "0" [ref=e480]
+                    - cell "48.0 kB" [ref=e481]
+                    - cell "0" [ref=e482]
+                  - row [ref=e483]:
+                    - cell "brain.tag_dict" [ref=e484]
+                    - cell "1" [ref=e485]
+                    - cell "0" [ref=e486]
+                    - cell "40.0 kB" [ref=e487]
+                    - cell "0" [ref=e488]
+                  - row [ref=e489]:
+                    - cell "brain.eval_agent_gold" [ref=e490]
+                    - cell "2" [ref=e491]
+                    - cell "0" [ref=e492]
+                    - cell "32.0 kB" [ref=e493]
+                    - cell "0" [ref=e494]
+                  - row [ref=e495]:
+                    - cell "brain.sessions" [ref=e496]
+                    - cell "2" [ref=e497]
+                    - cell "0" [ref=e498]
+                    - cell "32.0 kB" [ref=e499]
+                    - cell "10" [ref=e500]
+                  - row [ref=e501]:
+                    - cell "brain.decisions" [ref=e502]
+                    - cell "2" [ref=e503]
+                    - cell "0" [ref=e504]
+                    - cell "32.0 kB" [ref=e505]
+                    - cell "0" [ref=e506]
+                  - row [ref=e507]:
+                    - cell "brain.eval_gold" [ref=e508]
+                    - cell "2" [ref=e509]
+                    - cell "0" [ref=e510]
+                    - cell "32.0 kB" [ref=e511]
+                    - cell "0" [ref=e512]
+              - generic [ref=e513]:
+                - link "Next" [ref=e514] [cursor=pointer]:
+                  - /url: /instances/6311/indexes?sort=size&dir=desc&fpage=2
+                - generic [ref=e515]: Page 1 of 2
+          - generic [ref=e516]:
+            - generic [ref=e517]:
+              - generic [ref=e518]: Missing indexes (suggestions only)
+              - generic [ref=e519]: no plans yet
+            - generic [ref=e520]:
+              - generic [ref=e521]:
+                - generic [ref=e522]:
+                  - generic [ref=e523]: Rows discarded
+                  - generic [ref=e524]: "0"
+                  - generic [ref=e525]: read then thrown away in evidence nodes
+                - generic [ref=e526]:
+                  - generic [ref=e527]: Time in those nodes
+                  - generic [ref=e528]: 0s
+                  - generic [ref=e529]: observed — not promised savings
+                - generic [ref=e530]:
+                  - generic [ref=e531]: Plans analyzed
+                  - generic [ref=e532]: "0"
+                  - generic [ref=e533]: none yet
+                - generic [ref=e534]:
+                  - generic [ref=e535]: Suggestions
+                  - generic [ref=e536]: "0"
+                  - generic [ref=e537]: never auto-applied
+              - paragraph [ref=e538]:
+                - strong [ref=e539]: Búho never creates or drops indexes.
+                - text: "Each card is a hypothesis: what looked wasteful in an `ANALYZE` plan, a candidate DDL for you to review, and caveats before you run anything. Inventory above is about what already exists; this section is about possible additions."
+              - generic [ref=e540]:
+                - paragraph [ref=e541]: This section does not guess from pg_stat alone. It needs plans executed with ANALYZE so each filter reports how many rows it discarded. Estimated plans can be wrong by orders of magnitude.
+                - paragraph [ref=e542]:
+                  - text: "To populate it: open"
+                  - link "Queries" [ref=e543] [cursor=pointer]:
+                    - /url: /instances/6311/queries
+                  - text: ", pick expensive read-only statements, and request"
+                  - strong [ref=e544]: Executed with ANALYZE
+                  - text: . They always run inside a rolled-back transaction.
+          - generic [ref=e545]:
+            - generic [ref=e546]:
+              - generic [ref=e547]: Check findings
+              - generic [ref=e548]: last 24h
+            - generic [ref=e550]:
+              - generic [ref=e551]:
+                - generic [ref=e552]: Unused
+                - generic [ref=e553]: 1 · 1 schema
+              - group [ref=e554]:
+                - generic "Unused brain 1 index" [ref=e555] [cursor=pointer]:
+                  - generic [ref=e556]: Unused
+                  - generic [ref=e557]:
+                    - generic [ref=e558]: brain
+                    - generic [ref=e559]: 1 index

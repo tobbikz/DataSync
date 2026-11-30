@@ -1,0 +1,436 @@
+- generic [active] [ref=f190e1]:
+  - generic [ref=f190e2]:
+    - banner [ref=f190e3]:
+      - generic [ref=f190e5]:
+        - generic [ref=f190e6]:
+          - button "Open menu" [ref=f190e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f190e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f190e15]:
+              - generic [ref=f190e16]: Búho
+              - generic [ref=f190e17]: v1.6.0
+          - navigation "Product space" [ref=f190e18]:
+            - link "Databases" [ref=f190e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f190e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f190e21]:
+          - button "Admin" [ref=f190e23] [cursor=pointer]
+          - generic [ref=f190e26]:
+            - generic [aria-hidden] [ref=f190e28]: T
+            - button "Sign out" [ref=f190e30] [cursor=pointer]
+      - navigation "Sections" [ref=f190e31]:
+        - link "Add database" [ref=f190e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f190e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f190e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f190e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f190e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f190e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f190e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f190e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f190e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f190e41]:
+      - complementary [ref=f190e43]:
+        - generic [ref=f190e44]: Instances
+        - navigation [ref=f190e45]:
+          - generic [ref=f190e46]:
+            - generic [ref=f190e47]: untagged
+            - link "mssql-lab 0" [ref=f190e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f190e50]: mssql-lab
+              - generic [ref=f190e51]: "0"
+            - link "maria-1 49" [ref=f190e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f190e54]: maria-1
+              - generic [ref=f190e55]: "49"
+            - link "oracle-lab 71" [ref=f190e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f190e58]: oracle-lab
+              - generic [ref=f190e59]: "71"
+          - generic [ref=f190e60]:
+            - generic [ref=f190e61]: prod
+            - link "brain 99" [ref=f190e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f190e64]: brain
+              - generic [ref=f190e65]: "99"
+      - button "Close navigation"
+      - main [ref=f190e66]:
+        - generic [ref=f190e67]:
+          - generic [ref=f190e68]:
+            - link "Fleet" [ref=f190e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f190e71]:
+              - generic [ref=f190e72]: /
+              - link "maria-1" [ref=f190e73] [cursor=pointer]:
+                - /url: /instances/6323
+            - generic [ref=f190e74]:
+              - generic [ref=f190e75]: /
+              - generic [ref=f190e76]: Host
+          - generic [ref=f190e77]:
+            - button "Pause auto-refresh" [ref=f190e78] [cursor=pointer]
+            - button "Refresh now" [ref=f190e82] [cursor=pointer]
+        - generic [ref=f190e86]:
+          - generic [ref=f190e87]:
+            - generic [ref=f190e88]:
+              - heading "Host · maria-1" [level=1] [ref=f190e89]
+              - paragraph [ref=f190e90]: "OS CPU/RAM/disk when hostMetrics is set (docker/ssh/local). Always: InnoDB memory, buffer pool, threads, I/O."
+            - generic [ref=f190e91]:
+              - link "15m" [ref=f190e92] [cursor=pointer]:
+                - /url: /instances/6323/host?w=15m
+              - link "1h" [ref=f190e93] [cursor=pointer]:
+                - /url: /instances/6323/host?w=1h
+              - link "6h" [ref=f190e94] [cursor=pointer]:
+                - /url: /instances/6323/host?w=6h
+              - link "24h" [ref=f190e95] [cursor=pointer]:
+                - /url: /instances/6323/host?w=24h
+              - link "7d" [ref=f190e96] [cursor=pointer]:
+                - /url: /instances/6323/host?w=7d
+          - navigation "Instance sections" [ref=f190e97]:
+            - group "On-call" [ref=f190e98]:
+              - link "Overview" [ref=f190e100] [cursor=pointer]:
+                - /url: /instances/6323
+              - link "Analysis" [ref=f190e101] [cursor=pointer]:
+                - /url: /instances/6323/analysis
+              - link "Sessions" [ref=f190e102] [cursor=pointer]:
+                - /url: /instances/6323/sessions
+              - link "Locks" [ref=f190e103] [cursor=pointer]:
+                - /url: /instances/6323/locks
+              - link "Replication" [ref=f190e104] [cursor=pointer]:
+                - /url: /instances/6323/replication
+              - link "Log" [ref=f190e105] [cursor=pointer]:
+                - /url: /instances/6323/logs
+            - group "Workload" [ref=f190e106]:
+              - link "Queries" [ref=f190e108] [cursor=pointer]:
+                - /url: /instances/6323/queries
+              - link "Slow queries" [ref=f190e109] [cursor=pointer]:
+                - /url: /instances/6323/slow-queries
+              - link "Indexes" [ref=f190e110] [cursor=pointer]:
+                - /url: /instances/6323/indexes
+            - group "Model" [ref=f190e111]:
+              - link "Flow" [ref=f190e113] [cursor=pointer]:
+                - /url: /instances/6323/flow
+              - link "ORM" [ref=f190e114] [cursor=pointer]:
+                - /url: /instances/6323/orm
+            - group "Storage" [ref=f190e115]:
+              - link "Maintenance" [ref=f190e117] [cursor=pointer]:
+                - /url: /instances/6323/vacuum
+              - link "Capacity" [ref=f190e118] [cursor=pointer]:
+                - /url: /instances/6323/capacity
+              - link "Host" [ref=f190e119] [cursor=pointer]:
+                - /url: /instances/6323/host
+              - link "Backups" [ref=f190e120] [cursor=pointer]:
+                - /url: /instances/6323/backups
+              - link "Inventory" [ref=f190e121] [cursor=pointer]:
+                - /url: /instances/6323/inventory
+          - generic [ref=f190e122]:
+            - generic [ref=f190e123]:
+              - generic [ref=f190e124]: CPU
+              - generic [ref=f190e125]: 5.7%
+              - generic [ref=f190e126]: 24 cores
+            - generic [ref=f190e127]:
+              - generic [ref=f190e128]: I/O wait
+              - generic [ref=f190e129]: 0.6%
+              - generic [ref=f190e130]: CPU stalled waiting on disk
+            - generic [ref=f190e131]:
+              - generic [ref=f190e132]: CPU steal
+              - generic [ref=f190e133]: 0.0%
+              - generic [ref=f190e134]: "hypervisor: noisy neighbors"
+            - generic [ref=f190e135]:
+              - generic [ref=f190e136]: Memory used
+              - generic [ref=f190e137]: 64.3%
+              - generic [ref=f190e138]: 10.9 GB available
+            - generic [ref=f190e139]:
+              - generic [ref=f190e140]: Swap used
+              - generic [ref=f190e141]: 31.5%
+              - generic [ref=f190e142]: a database that is swapping is in trouble
+            - generic [ref=f190e143]:
+              - generic [ref=f190e144]: Load per core
+              - generic [ref=f190e145]: "0.09"
+              - generic [ref=f190e146]: 1.00 = saturated
+            - generic [ref=f190e147]:
+              - generic [ref=f190e148]: Disk used
+              - generic [ref=f190e149]: 84.2%
+              - generic [ref=f190e150]: on /var/lib/mysql
+            - generic [ref=f190e151]:
+              - generic [ref=f190e152]: Disk free
+              - generic [ref=f190e153]: 7.7 GB
+              - generic [ref=f190e154]: measured 10s ago
+          - generic [ref=f190e155]:
+            - generic [ref=f190e156]:
+              - generic [ref=f190e157]:
+                - generic [ref=f190e158]: CPU
+                - generic [ref=f190e159]: window 1h · raw samples · container /proc via hostMetrics
+              - generic [ref=f190e162]:
+                - list [ref=f190e164]:
+                  - listitem [ref=f190e165]:
+                    - img "I/O wait legend icon" [ref=f190e166]
+                    - text: I/O wait
+                  - listitem [ref=f190e167]:
+                    - img "Steal legend icon" [ref=f190e168]
+                    - text: Steal
+                  - listitem [ref=f190e169]:
+                    - img "Total usage legend icon" [ref=f190e170]
+                    - text: Total usage
+                - application [ref=f190e171]:
+                  - generic [ref=f190e192]:
+                    - generic [ref=f190e193]:
+                      - generic [ref=f190e194]: 18:07
+                      - generic [ref=f190e196]: 18:16
+                      - generic [ref=f190e198]: 18:19
+                      - generic [ref=f190e200]: 18:22
+                      - generic [ref=f190e202]: 18:25
+                      - generic [ref=f190e204]: 18:28
+                      - generic [ref=f190e206]: 18:31
+                      - generic [ref=f190e208]: 18:34
+                    - generic [ref=f190e210]:
+                      - generic [ref=f190e211]: 0.0%
+                      - generic [ref=f190e213]: 5.0%
+                      - generic [ref=f190e215]: 10.0%
+                      - generic [ref=f190e217]: 15.0%
+                      - generic [ref=f190e219]: 20.0%
+            - generic [ref=f190e221]:
+              - generic [ref=f190e222]:
+                - generic [ref=f190e223]: Memory
+                - generic [ref=f190e224]: used = total − available
+              - generic [ref=f190e227]:
+                - list [ref=f190e229]:
+                  - listitem [ref=f190e230]:
+                    - img "Memory legend icon" [ref=f190e231]
+                    - text: Memory
+                  - listitem [ref=f190e232]:
+                    - img "Swap legend icon" [ref=f190e233]
+                    - text: Swap
+                - application [ref=f190e234]:
+                  - generic [ref=f190e255]:
+                    - generic [ref=f190e256]:
+                      - generic [ref=f190e257]: 17:54
+                      - generic [ref=f190e259]: 18:02
+                      - generic [ref=f190e261]: 18:07
+                      - generic [ref=f190e263]: 18:13
+                      - generic [ref=f190e265]: 18:18
+                      - generic [ref=f190e267]: 18:22
+                      - generic [ref=f190e269]: 18:26
+                      - generic [ref=f190e271]: 18:30
+                      - generic [ref=f190e273]: 18:34
+                    - generic [ref=f190e275]:
+                      - generic [ref=f190e276]: 0.0%
+                      - generic [ref=f190e278]: 25.0%
+                      - generic [ref=f190e280]: 50.0%
+                      - generic [ref=f190e282]: 75.0%
+                      - generic [ref=f190e284]: 100.0%
+            - generic [ref=f190e286]:
+              - generic [ref=f190e287]:
+                - generic [ref=f190e288]: Load per core
+                - generic [ref=f190e289]: window 1h · raw samples
+              - application [ref=f190e293]:
+                - generic [ref=f190e308]:
+                  - generic [ref=f190e309]:
+                    - generic [ref=f190e310]: 17:54
+                    - generic [ref=f190e312]: 18:02
+                    - generic [ref=f190e314]: 18:07
+                    - generic [ref=f190e316]: 18:13
+                    - generic [ref=f190e318]: 18:18
+                    - generic [ref=f190e320]: 18:22
+                    - generic [ref=f190e322]: 18:26
+                    - generic [ref=f190e324]: 18:30
+                    - generic [ref=f190e326]: 18:34
+                  - generic [ref=f190e328]:
+                    - generic [ref=f190e329]: "0"
+                    - generic [ref=f190e331]: "0.055"
+                    - generic [ref=f190e333]: "0.11"
+                    - generic [ref=f190e335]: "0.17"
+                    - generic [ref=f190e337]: "0.22"
+            - generic [ref=f190e339]:
+              - generic [ref=f190e340]:
+                - generic [ref=f190e341]: Disk used
+                - generic [ref=f190e342]: filesystem /var/lib/mysql
+              - application [ref=f190e346]:
+                - generic [ref=f190e361]:
+                  - generic [ref=f190e362]:
+                    - generic [ref=f190e363]: 17:54
+                    - generic [ref=f190e365]: 18:02
+                    - generic [ref=f190e367]: 18:07
+                    - generic [ref=f190e369]: 18:13
+                    - generic [ref=f190e371]: 18:18
+                    - generic [ref=f190e373]: 18:22
+                    - generic [ref=f190e375]: 18:26
+                    - generic [ref=f190e377]: 18:30
+                    - generic [ref=f190e379]: 18:34
+                  - generic [ref=f190e381]:
+                    - generic [ref=f190e382]: 0.0%
+                    - generic [ref=f190e384]: 25.0%
+                    - generic [ref=f190e386]: 50.0%
+                    - generic [ref=f190e388]: 75.0%
+                    - generic [ref=f190e390]: 100.0%
+          - generic [ref=f190e392]:
+            - generic [ref=f190e393]:
+              - generic [ref=f190e394]:
+                - generic [ref=f190e395]: Buffer pool
+                - generic [ref=f190e396]: window 1h · raw samples · InnoDB pages
+              - generic [ref=f190e399]:
+                - list [ref=f190e401]:
+                  - listitem [ref=f190e402]:
+                    - img "Dirty % legend icon" [ref=f190e403]
+                    - text: Dirty %
+                  - listitem [ref=f190e404]:
+                    - img "Free % legend icon" [ref=f190e405]
+                    - text: Free %
+                - application [ref=f190e406]:
+                  - generic [ref=f190e428]:
+                    - generic [ref=f190e429]:
+                      - generic [ref=f190e430]: 17:54
+                      - generic [ref=f190e432]: 18:02
+                      - generic [ref=f190e434]: 18:07
+                      - generic [ref=f190e436]: 18:13
+                      - generic [ref=f190e438]: 18:18
+                      - generic [ref=f190e440]: 18:22
+                      - generic [ref=f190e442]: 18:26
+                      - generic [ref=f190e444]: 18:30
+                      - generic [ref=f190e446]: 18:34
+                    - generic [ref=f190e448]:
+                      - generic [ref=f190e449]: 0.0%
+                      - generic [ref=f190e451]: 25.0%
+                      - generic [ref=f190e453]: 50.0%
+                      - generic [ref=f190e455]: 75.0%
+                      - generic [ref=f190e457]: 100.0%
+            - generic [ref=f190e459]:
+              - generic [ref=f190e460]:
+                - generic [ref=f190e461]: Threads & connections
+                - generic [ref=f190e462]: window 1h · raw samples
+              - generic [ref=f190e465]:
+                - list [ref=f190e467]:
+                  - listitem [ref=f190e468]:
+                    - img "Active legend icon" [ref=f190e469]
+                    - text: Active
+                  - listitem [ref=f190e470]:
+                    - img "Connected legend icon" [ref=f190e471]
+                    - text: Connected
+                  - listitem [ref=f190e472]:
+                    - img "Max used legend icon" [ref=f190e473]
+                    - text: Max used
+                  - listitem [ref=f190e474]:
+                    - img "Threads running legend icon" [ref=f190e475]
+                    - text: Threads running
+                - application [ref=f190e476]:
+                  - generic [ref=f190e496]:
+                    - generic [ref=f190e497]:
+                      - generic [ref=f190e498]: 17:54
+                      - generic [ref=f190e500]: 18:02
+                      - generic [ref=f190e502]: 18:07
+                      - generic [ref=f190e504]: 18:13
+                      - generic [ref=f190e506]: 18:18
+                      - generic [ref=f190e508]: 18:22
+                      - generic [ref=f190e510]: 18:26
+                      - generic [ref=f190e512]: 18:30
+                      - generic [ref=f190e514]: 18:34
+                    - generic [ref=f190e516]:
+                      - generic [ref=f190e517]: "0"
+                      - generic [ref=f190e519]: "0.5"
+                      - generic [ref=f190e521]: "1"
+                      - generic [ref=f190e523]: "1.5"
+                      - generic [ref=f190e525]: "2"
+          - generic [ref=f190e527]:
+            - generic [ref=f190e528]:
+              - generic [ref=f190e529]:
+                - generic [ref=f190e530]: MariaDB memory
+                - generic [ref=f190e531]: window 1h · raw samples · Memory_used + buffer pool bytes
+              - generic [ref=f190e534]:
+                - list [ref=f190e536]:
+                  - listitem [ref=f190e537]:
+                    - img "Buffer data legend icon" [ref=f190e538]
+                    - text: Buffer data
+                  - listitem [ref=f190e539]:
+                    - img "Buffer dirty legend icon" [ref=f190e540]
+                    - text: Buffer dirty
+                  - listitem [ref=f190e541]:
+                    - img "Memory used legend icon" [ref=f190e542]
+                    - text: Memory used
+                - application [ref=f190e543]:
+                  - generic [ref=f190e564]:
+                    - generic [ref=f190e565]:
+                      - generic [ref=f190e566]: 17:54
+                      - generic [ref=f190e568]: 18:02
+                      - generic [ref=f190e570]: 18:07
+                      - generic [ref=f190e572]: 18:13
+                      - generic [ref=f190e574]: 18:18
+                      - generic [ref=f190e576]: 18:22
+                      - generic [ref=f190e578]: 18:26
+                      - generic [ref=f190e580]: 18:30
+                      - generic [ref=f190e582]: 18:34
+                    - generic [ref=f190e584]:
+                      - generic [ref=f190e585]: 0 B
+                      - generic [ref=f190e587]: 143 MB
+                      - generic [ref=f190e589]: 286 MB
+                      - generic [ref=f190e591]: 429 MB
+                      - generic [ref=f190e593]: 572 MB
+            - generic [ref=f190e595]:
+              - generic [ref=f190e596]:
+                - generic [ref=f190e597]: History list & open tables
+                - generic [ref=f190e598]: window 1h · raw samples · undo purge lag + table cache
+              - generic [ref=f190e601]:
+                - list [ref=f190e603]:
+                  - listitem [ref=f190e604]:
+                    - img "History list legend icon" [ref=f190e605]
+                    - text: History list
+                  - listitem [ref=f190e606]:
+                    - img "Open tables legend icon" [ref=f190e607]
+                    - text: Open tables
+                - application [ref=f190e608]:
+                  - generic [ref=f190e623]:
+                    - generic [ref=f190e624]:
+                      - generic [ref=f190e625]: 17:54
+                      - generic [ref=f190e627]: 18:02
+                      - generic [ref=f190e629]: 18:07
+                      - generic [ref=f190e631]: 18:13
+                      - generic [ref=f190e633]: 18:18
+                      - generic [ref=f190e635]: 18:22
+                      - generic [ref=f190e637]: 18:26
+                      - generic [ref=f190e639]: 18:30
+                      - generic [ref=f190e641]: 18:34
+                    - generic [ref=f190e643]:
+                      - generic [ref=f190e644]: "0"
+                      - generic [ref=f190e646]: "35"
+                      - generic [ref=f190e648]: "70"
+                      - generic [ref=f190e650]: "105"
+                      - generic [ref=f190e652]: "140"
+          - generic [ref=f190e655]:
+            - generic [ref=f190e656]:
+              - generic [ref=f190e657]: InnoDB I/O
+              - generic [ref=f190e658]: window 1h · raw samples · data reads/writes
+            - generic [ref=f190e661]:
+              - list [ref=f190e663]:
+                - listitem [ref=f190e664]:
+                  - img "Reads/s legend icon" [ref=f190e665]
+                  - text: Reads/s
+                - listitem [ref=f190e666]:
+                  - img "Writes/s legend icon" [ref=f190e667]
+                  - text: Writes/s
+              - application [ref=f190e668]:
+                - generic [ref=f190e679]:
+                  - generic [ref=f190e680]:
+                    - generic [ref=f190e681]: 17:54
+                    - generic [ref=f190e683]: 18:02
+                    - generic [ref=f190e685]: 18:07
+                    - generic [ref=f190e687]: 18:13
+                    - generic [ref=f190e689]: 18:18
+                    - generic [ref=f190e691]: 18:22
+                    - generic [ref=f190e693]: 18:26
+                    - generic [ref=f190e695]: 18:30
+                    - generic [ref=f190e697]: 18:34
+                  - generic [ref=f190e699]:
+                    - generic [ref=f190e700]: 0.00/s
+                    - generic [ref=f190e702]: 1.00/s
+                    - generic [ref=f190e704]: 2.00/s
+                    - generic [ref=f190e706]: 3.00/s
+                    - generic [ref=f190e708]: 4.00/s
+  - alert [ref=f190e710]
+  - generic [aria-hidden] [ref=f190e711]: 0.00/s

@@ -1,0 +1,290 @@
+- generic [active] [ref=f110e1]:
+  - generic [ref=f110e2]:
+    - banner [ref=f110e3]:
+      - generic [ref=f110e5]:
+        - generic [ref=f110e6]:
+          - link "Búho v1.6.0" [ref=f110e7] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=f110e11]:
+              - generic [ref=f110e12]: Búho
+              - generic [ref=f110e13]: v1.6.0
+          - navigation "Product space" [ref=f110e14]:
+            - link "Databases" [ref=f110e15] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f110e16] [cursor=pointer]:
+              - /url: /observability/services
+          - navigation "Main navigation" [ref=f110e17]:
+            - generic [ref=f110e18]:
+              - link "Services" [ref=f110e19] [cursor=pointer]:
+                - /url: /observability/services
+              - link "Traces" [ref=f110e20] [cursor=pointer]:
+                - /url: /observability/apm/traces
+              - link "Add APM" [ref=f110e21] [cursor=pointer]:
+                - /url: /observability/apm/setup
+              - link "Probes" [ref=f110e22] [cursor=pointer]:
+                - /url: /observability/synthetics
+              - link "TLS" [ref=f110e23] [cursor=pointer]:
+                - /url: /observability/synthetics/tls
+              - link "Dependencies" [ref=f110e24] [cursor=pointer]:
+                - /url: /observability/apm/dependencies
+              - link "Metrics" [ref=f110e25] [cursor=pointer]:
+                - /url: /observability/metrics
+              - link "Logs" [ref=f110e26] [cursor=pointer]:
+                - /url: /observability/logs
+            - generic [ref=f110e27]:
+              - button "Security" [ref=f110e29] [cursor=pointer]
+              - button "Ops" [ref=f110e33] [cursor=pointer]
+              - button "Views" [ref=f110e37] [cursor=pointer]
+              - button "Fleet" [ref=f110e41] [cursor=pointer]
+        - generic [ref=f110e44]:
+          - button "Admin" [ref=f110e46] [cursor=pointer]
+          - generic [ref=f110e49]:
+            - generic [ref=f110e50]:
+              - generic [aria-hidden] [ref=f110e51]: T
+              - generic [ref=f110e52]:
+                - generic [ref=f110e53]: tomy
+                - generic [ref=f110e54]: admin
+            - button "Sign out" [ref=f110e56] [cursor=pointer]
+    - main [ref=f110e58]:
+      - generic [ref=f110e59]:
+        - generic [ref=f110e60]:
+          - generic [ref=f110e61]:
+            - paragraph [ref=f110e62]: Observability · APM
+            - heading "Traces" [level=1] [ref=f110e63]
+            - paragraph [ref=f110e64]:
+              - text: HTTP endpoints from OTLP (SQL orphans omitted · see Databases for SQL) ·
+              - link "Add APM" [ref=f110e65] [cursor=pointer]:
+                - /url: /observability/apm/setup
+              - text: ·
+              - link "Services" [ref=f110e66] [cursor=pointer]:
+                - /url: /observability/services
+          - generic [ref=f110e69]:
+            - link "15m" [ref=f110e70] [cursor=pointer]:
+              - /url: /observability/apm/traces?w=15m
+            - link "1h" [ref=f110e71] [cursor=pointer]:
+              - /url: /observability/apm/traces?w=1h
+            - link "6h" [ref=f110e72] [cursor=pointer]:
+              - /url: /observability/apm/traces?w=6h
+            - link "24h" [ref=f110e73] [cursor=pointer]:
+              - /url: /observability/apm/traces?w=24h
+            - link "all" [ref=f110e74] [cursor=pointer]:
+              - /url: /observability/apm/traces?w=all
+            - button "Custom" [ref=f110e75] [cursor=pointer]
+        - generic [ref=f110e80]:
+          - generic [ref=f110e81]: Service
+          - combobox "Filter traces by service" [ref=f110e82] [cursor=pointer]:
+            - option "All services" [selected]
+            - option "buho-console"
+            - option "httpbin-probe"
+            - option "orders-api"
+        - generic [ref=f110e83]:
+          - generic [ref=f110e84]:
+            - textbox "Filter traces" [ref=f110e86]:
+              - /placeholder: "Filter · try has:  service:  method:  status:  db:"
+            - button "Hide assets" [ref=f110e87]
+            - generic [ref=f110e88]:
+              - strong [ref=f110e89]: "177"
+              - text: / 200 endpoints
+          - generic [ref=f110e90]:
+            - generic [ref=f110e91]: Trace volume
+            - application [ref=f110e96]:
+              - generic [ref=f110e107]:
+                - generic [ref=f110e108]:
+                  - generic [ref=f110e109]: 20:35
+                  - generic [ref=f110e111]: 20:40
+                - generic [ref=f110e113]:
+                  - generic [ref=f110e114]: "0"
+                  - generic [ref=f110e116]: "70"
+                  - generic [ref=f110e118]: "140"
+          - generic [ref=f110e120]:
+            - generic [ref=f110e121]:
+              - generic [ref=f110e122]: Documents
+              - generic [ref=f110e123]: OTLP traces · click a row for waterfall
+              - generic "Row color legend" [ref=f110e124]:
+                - generic [ref=f110e125]: OK
+                - generic [ref=f110e127]: Has SQL
+                - generic [ref=f110e129]: Errors
+            - generic [ref=f110e131]:
+              - generic [ref=f110e132]:
+                - generic [aria-hidden]:
+                  - generic:
+                    - generic:
+                      - generic: Time
+                      - generic: Service
+                      - generic: Endpoint
+                      - generic: Trend
+                      - generic: Duration
+                      - generic: Method
+                      - generic: DB
+                      - generic: SQL %
+                      - generic: Meta
+                - link "20:40:28 buho-console GET /instances/6323 tendencia 26 ms GET — 0% 1 spans 200" [ref=f110e133] [cursor=pointer]:
+                  - /url: /observability/apm/8d8d5e7ff1328a996761ee4fe8aad7a0?w=1h
+                  - generic [ref=f110e136]:
+                    - generic [ref=f110e137]: 20:40:28
+                    - generic [ref=f110e138]: buho-console
+                    - generic [ref=f110e139]: GET /instances/6323
+                    - generic "Latency trend (same route)" [ref=f110e140]:
+                      - img "tendencia" [ref=f110e141]
+                    - generic [ref=f110e145]: 26 ms
+                    - generic [ref=f110e146]: GET
+                    - generic [ref=f110e147]: —
+                    - generic [ref=f110e148]: 0%
+                    - generic [ref=f110e149]:
+                      - generic [ref=f110e150]: 1 spans
+                      - generic [ref=f110e151]: "200"
+                - link "20:40:28 buho-console GET /instances/6324 tendencia 28 ms GET — 0% 1 spans 200" [ref=f110e152] [cursor=pointer]:
+                  - /url: /observability/apm/72bbc2937ac08798968dfad5742b6390?w=1h
+                  - generic [ref=f110e155]:
+                    - generic [ref=f110e156]: 20:40:28
+                    - generic [ref=f110e157]: buho-console
+                    - generic [ref=f110e158]: GET /instances/6324
+                    - generic "Latency trend (same route)" [ref=f110e159]:
+                      - img "tendencia" [ref=f110e160]
+                    - generic [ref=f110e164]: 28 ms
+                    - generic [ref=f110e165]: GET
+                    - generic [ref=f110e166]: —
+                    - generic [ref=f110e167]: 0%
+                    - generic [ref=f110e168]:
+                      - generic [ref=f110e169]: 1 spans
+                      - generic [ref=f110e170]: "200"
+                - link "20:40:28 buho-console GET /cluster tendencia 27 ms GET — 0% 1 spans 200" [ref=f110e171] [cursor=pointer]:
+                  - /url: /observability/apm/d32ff1696aa26530b42bebeb37fdfdc0?w=1h
+                  - generic [ref=f110e174]:
+                    - generic [ref=f110e175]: 20:40:28
+                    - generic [ref=f110e176]: buho-console
+                    - generic [ref=f110e177]: GET /cluster
+                    - generic "Latency trend (same route)" [ref=f110e178]:
+                      - img "tendencia" [ref=f110e179]
+                    - generic [ref=f110e183]: 27 ms
+                    - generic [ref=f110e184]: GET
+                    - generic [ref=f110e185]: —
+                    - generic [ref=f110e186]: 0%
+                    - generic [ref=f110e187]:
+                      - generic [ref=f110e188]: 1 spans
+                      - generic [ref=f110e189]: "200"
+                - link "20:40:28 buho-console GET /estate tendencia 27 ms GET — 0% 1 spans 200" [ref=f110e190] [cursor=pointer]:
+                  - /url: /observability/apm/fcebd67d348bc0eadad1f9d372100c04?w=1h
+                  - generic [ref=f110e193]:
+                    - generic [ref=f110e194]: 20:40:28
+                    - generic [ref=f110e195]: buho-console
+                    - generic [ref=f110e196]: GET /estate
+                    - generic "Latency trend (same route)" [ref=f110e197]:
+                      - img "tendencia" [ref=f110e198]
+                    - generic [ref=f110e202]: 27 ms
+                    - generic [ref=f110e203]: GET
+                    - generic [ref=f110e204]: —
+                    - generic [ref=f110e205]: 0%
+                    - generic [ref=f110e206]:
+                      - generic [ref=f110e207]: 1 spans
+                      - generic [ref=f110e208]: "200"
+                - link "20:40:28 buho-console GET /report tendencia 17 ms GET — 0% 1 spans 200" [ref=f110e209] [cursor=pointer]:
+                  - /url: /observability/apm/a4dea1d253f8489b5003067da57f507a?w=1h
+                  - generic [ref=f110e212]:
+                    - generic [ref=f110e213]: 20:40:28
+                    - generic [ref=f110e214]: buho-console
+                    - generic [ref=f110e215]: GET /report
+                    - generic "Latency trend (same route)" [ref=f110e216]:
+                      - img "tendencia" [ref=f110e217]
+                    - generic [ref=f110e221]: 17 ms
+                    - generic [ref=f110e222]: GET
+                    - generic [ref=f110e223]: —
+                    - generic [ref=f110e224]: 0%
+                    - generic [ref=f110e225]:
+                      - generic [ref=f110e226]: 1 spans
+                      - generic [ref=f110e227]: "200"
+                - link "20:40:28 buho-console GET /flow tendencia 18 ms GET — 0% 1 spans 200" [ref=f110e228] [cursor=pointer]:
+                  - /url: /observability/apm/33044a156512e6a2a985e8b9fe3bfbdf?w=1h
+                  - generic [ref=f110e231]:
+                    - generic [ref=f110e232]: 20:40:28
+                    - generic [ref=f110e233]: buho-console
+                    - generic [ref=f110e234]: GET /flow
+                    - generic "Latency trend (same route)" [ref=f110e235]:
+                      - img "tendencia" [ref=f110e236]
+                    - generic [ref=f110e240]: 18 ms
+                    - generic [ref=f110e241]: GET
+                    - generic [ref=f110e242]: —
+                    - generic [ref=f110e243]: 0%
+                    - generic [ref=f110e244]:
+                      - generic [ref=f110e245]: 1 spans
+                      - generic [ref=f110e246]: "200"
+                - link "20:40:28 buho-console GET /events tendencia 20 ms GET — 0% 1 spans 200" [ref=f110e247] [cursor=pointer]:
+                  - /url: /observability/apm/7ec4482c50a36af4e1840352de36db39?w=1h
+                  - generic [ref=f110e250]:
+                    - generic [ref=f110e251]: 20:40:28
+                    - generic [ref=f110e252]: buho-console
+                    - generic [ref=f110e253]: GET /events
+                    - generic "Latency trend (same route)" [ref=f110e254]:
+                      - img "tendencia" [ref=f110e255]
+                    - generic [ref=f110e259]: 20 ms
+                    - generic [ref=f110e260]: GET
+                    - generic [ref=f110e261]: —
+                    - generic [ref=f110e262]: 0%
+                    - generic [ref=f110e263]:
+                      - generic [ref=f110e264]: 1 spans
+                      - generic [ref=f110e265]: "200"
+                - link "20:40:28 buho-console GET /alerts tendencia 22 ms GET — 0% 1 spans 200" [ref=f110e266] [cursor=pointer]:
+                  - /url: /observability/apm/9d554f54da22bcabf616854af3d09698?w=1h
+                  - generic [ref=f110e269]:
+                    - generic [ref=f110e270]: 20:40:28
+                    - generic [ref=f110e271]: buho-console
+                    - generic [ref=f110e272]: GET /alerts
+                    - generic "Latency trend (same route)" [ref=f110e273]:
+                      - img "tendencia" [ref=f110e274]
+                    - generic [ref=f110e278]: 22 ms
+                    - generic [ref=f110e279]: GET
+                    - generic [ref=f110e280]: —
+                    - generic [ref=f110e281]: 0%
+                    - generic [ref=f110e282]:
+                      - generic [ref=f110e283]: 1 spans
+                      - generic [ref=f110e284]: "200"
+                - link "20:40:28 buho-console GET /observability/services tendencia 24 ms GET — 0% 3 spans 200" [ref=f110e285] [cursor=pointer]:
+                  - /url: /observability/apm/50e9a4e7bc4c4bb9aa8fc9da54e8fa9a?w=1h
+                  - generic [ref=f110e288]:
+                    - generic [ref=f110e289]: 20:40:28
+                    - generic [ref=f110e290]: buho-console
+                    - generic [ref=f110e291]: GET /observability/services
+                    - generic "Latency trend (same route)" [ref=f110e292]:
+                      - img "tendencia" [ref=f110e293]
+                    - generic [ref=f110e297]: 24 ms
+                    - generic [ref=f110e298]: GET
+                    - generic [ref=f110e299]: —
+                    - generic [ref=f110e300]: 0%
+                    - generic [ref=f110e301]:
+                      - generic [ref=f110e302]: 3 spans
+                      - generic [ref=f110e303]: "200"
+                - link "20:40:28 buho-console GET / tendencia 25 ms GET — 0% 3 spans 200" [ref=f110e304] [cursor=pointer]:
+                  - /url: /observability/apm/fb2f79b910509ce9c6ad957a8e5ccdbd?w=1h
+                  - generic [ref=f110e307]:
+                    - generic [ref=f110e308]: 20:40:28
+                    - generic [ref=f110e309]: buho-console
+                    - generic [ref=f110e310]: GET /
+                    - generic "Latency trend (same route)" [ref=f110e311]:
+                      - img "tendencia" [ref=f110e312]
+                    - generic [ref=f110e316]: 25 ms
+                    - generic [ref=f110e317]: GET
+                    - generic [ref=f110e318]: —
+                    - generic [ref=f110e319]: 0%
+                    - generic [ref=f110e320]:
+                      - generic [ref=f110e321]: 3 spans
+                      - generic [ref=f110e322]: "200"
+              - generic [ref=f110e323]:
+                - generic [ref=f110e324]:
+                  - text: Showing
+                  - strong [ref=f110e325]: "1"
+                  - text: –
+                  - strong [ref=f110e326]: "10"
+                  - text: of
+                  - strong [ref=f110e327]: "177"
+                  - text: · use Prev/Next to browse
+                - generic [ref=f110e328]:
+                  - generic [ref=f110e329]:
+                    - text: Per page
+                    - combobox "Per page" [ref=f110e330] [cursor=pointer]:
+                      - option "5"
+                      - option "10" [selected]
+                  - button "Prev" [disabled] [ref=f110e331]
+                  - generic [ref=f110e332]: 1 / 18
+                  - button "Next" [ref=f110e333] [cursor=pointer]
+  - alert [ref=f110e334]
+  - generic [aria-hidden] [ref=f110e335]: "0"

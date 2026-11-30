@@ -1,0 +1,76 @@
+- generic [active] [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - link "SCHEMALENS" [ref=f2e3] [cursor=pointer]:
+      - /url: /
+    - generic [ref=f2e4]: Database change
+    - generic [ref=f2e5]: v0.3.0
+  - generic [ref=f2e6]:
+    - generic [ref=f2e7]:
+      - generic [ref=f2e8]:
+        - heading "Change control" [level=1] [ref=f2e9]
+        - paragraph [ref=f2e10]: Changelog as code · history · checksums · CI-ready — Liquibase-class
+      - generic [ref=f2e11]:
+        - button "Refresh" [disabled] [ref=f2e12]
+        - button "Validate" [disabled] [ref=f2e13]
+        - button "Dry-run" [disabled] [ref=f2e14]
+        - button "Update" [disabled] [ref=f2e15]
+        - button "Rollback 1" [disabled] [ref=f2e16]
+    - generic [ref=f2e92]: "update-sql: 0 pending — see SQL preview / CLI --out"
+    - generic [ref=f2e40]:
+      - generic [ref=f2e41]:
+        - strong [ref=f2e42]: Target
+        - text: 127.0.0.1:55433/schemalens
+      - generic [ref=f2e43]:
+        - strong [ref=f2e44]: History schema
+        - text: schemalens
+      - generic [ref=f2e45]:
+        - strong [ref=f2e46]: Changelog
+        - generic "/home/iks/Projects/schemalens/examples/demo/changelog.yaml" [ref=f2e47]: …/examples/demo/changelog.yaml
+    - generic [ref=f2e17]:
+      - generic [ref=f2e18]:
+        - generic [ref=f2e19]: Total
+        - generic [ref=f2e20]: "6"
+        - generic [ref=f2e21]: changeSets in file
+      - generic [ref=f2e22]:
+        - generic [ref=f2e23]: Applied
+        - generic [ref=f2e24]: "6"
+        - generic [ref=f2e25]: in databasechangelog
+      - generic [ref=f2e26]:
+        - generic [ref=f2e27]: Pending
+        - generic [ref=f2e28]: "0"
+        - generic [ref=f2e29]: ready to update
+      - generic [ref=f2e30]:
+        - generic [ref=f2e31]: Drift
+        - generic [ref=f2e32]: "0"
+        - generic [ref=f2e33]: checksum mismatches
+    - generic [ref=f2e48]:
+      - generic [ref=f2e49]:
+        - strong [ref=f2e50]: Lock
+        - generic [ref=f2e51]: FREE
+      - generic [ref=f2e52]:
+        - strong [ref=f2e53]: Filter
+        - generic [ref=f2e54]: ctx=* · lbl=*
+      - generic [ref=f2e55]:
+        - strong [ref=f2e56]: Skipped
+        - text: "0"
+    - generic [ref=f2e34]:
+      - button "Overview" [ref=f2e35] [cursor=pointer]
+      - button "Changelog" [ref=f2e36] [cursor=pointer]
+      - button "History" [ref=f2e37] [cursor=pointer]
+      - button "Diff" [ref=f2e38] [cursor=pointer]
+      - button "Ops" [ref=f2e39] [cursor=pointer]
+    - generic [ref=f2e78]:
+      - generic [ref=f2e79]: Liquibase / Flyway ops
+      - generic [ref=f2e81]:
+        - generic [ref=f2e82]:
+          - button "update-sql" [disabled] [ref=f2e83]
+          - button "tag" [disabled] [ref=f2e84]
+          - button "rollback-to-tag" [disabled] [ref=f2e85]
+          - button "sync / baseline" [disabled] [ref=f2e86]
+          - button "repair" [disabled] [ref=f2e87]
+          - button "clear-checksums" [disabled] [ref=f2e88]
+          - button "unlock" [disabled] [ref=f2e89]
+        - paragraph [ref=f2e90]: "CLI aliases: migrate→update · info→status · baseline→sync · changelog-sync→sync"
+        - generic [ref=f2e91]: CREATE TABLE IF NOT EXISTS after_tag (id int PRIMARY KEY);
+  - button "Open Next.js Dev Tools" [ref=f2e73] [cursor=pointer]
+  - alert [ref=f2e77]

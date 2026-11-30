@@ -1,0 +1,175 @@
+- generic [ref=e1]:
+  - generic [ref=e2]: Console without authentication · set BUHO_AUTH_SECRET before exposing it
+  - generic [ref=e3]:
+    - banner [ref=e4]:
+      - generic [ref=e6]:
+        - generic [ref=e7]:
+          - button "Open menu" [ref=e8] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=e12] [cursor=pointer]:
+            - /url: /observability/services
+            - generic [ref=e16]:
+              - generic [ref=e17]: Búho
+              - generic [ref=e18]: v1.6.0
+          - navigation "Product space" [ref=e19]:
+            - link "Databases" [ref=e20] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=e21] [cursor=pointer]:
+              - /url: /observability/services
+        - button "Admin" [ref=e24] [cursor=pointer]
+      - navigation "Sections" [ref=e27]:
+        - link "Services" [ref=e28] [cursor=pointer]:
+          - /url: /observability/services
+        - link "Traces" [ref=e29] [cursor=pointer]:
+          - /url: /observability/apm/traces
+        - link "Add APM" [ref=e30] [cursor=pointer]:
+          - /url: /observability/apm/setup
+        - link "Probes" [ref=e31] [cursor=pointer]:
+          - /url: /observability/synthetics
+        - link "TLS" [ref=e32] [cursor=pointer]:
+          - /url: /observability/synthetics/tls
+        - link "Dependencies" [ref=e33] [cursor=pointer]:
+          - /url: /observability/apm/dependencies
+        - link "Metrics" [ref=e34] [cursor=pointer]:
+          - /url: /observability/metrics
+        - link "Logs" [ref=e35] [cursor=pointer]:
+          - /url: /observability/logs
+    - generic [ref=e36]:
+      - complementary [ref=e38]:
+        - generic [ref=e39]: Observability
+        - navigation "Observability navigation" [ref=e40]:
+          - link "Services" [ref=e41] [cursor=pointer]:
+            - /url: /observability/services
+          - link "Traces" [ref=e43] [cursor=pointer]:
+            - /url: /observability/apm/traces
+          - link "Add APM" [ref=e45] [cursor=pointer]:
+            - /url: /observability/apm/setup
+          - link "Probes" [ref=e47] [cursor=pointer]:
+            - /url: /observability/synthetics
+          - link "TLS" [ref=e49] [cursor=pointer]:
+            - /url: /observability/synthetics/tls
+          - link "Dependencies" [ref=e51] [cursor=pointer]:
+            - /url: /observability/apm/dependencies
+          - link "Metrics" [ref=e53] [cursor=pointer]:
+            - /url: /observability/metrics
+          - link "Logs" [ref=e55] [cursor=pointer]:
+            - /url: /observability/logs
+          - generic [ref=e57]:
+            - generic [ref=e58]: Security
+            - link "Dashboards" [ref=e59] [cursor=pointer]:
+              - /url: /observability/security/dashboards
+            - link "Rules" [ref=e61] [cursor=pointer]:
+              - /url: /observability/security/rules
+            - link "Alerts" [ref=e63] [cursor=pointer]:
+              - /url: /observability/security/alerts
+            - link "Findings" [ref=e65] [cursor=pointer]:
+              - /url: /observability/security/findings
+            - link "Cases" [ref=e67] [cursor=pointer]:
+              - /url: /observability/security/cases
+            - link "Explore" [ref=e69] [cursor=pointer]:
+              - /url: /observability/security/explore
+          - generic [ref=e71]: Ops
+          - link "App alerts" [ref=e72] [cursor=pointer]:
+            - /url: /observability/alerts
+          - link "SLOs" [ref=e74] [cursor=pointer]:
+            - /url: /observability/slos
+          - link "App cases" [ref=e76] [cursor=pointer]:
+            - /url: /observability/cases
+          - link "RPO" [ref=e78] [cursor=pointer]:
+            - /url: /observability/rpo
+          - generic [ref=e80]: Views
+          - link "Service map" [ref=e81] [cursor=pointer]:
+            - /url: /observability/map
+          - link "Maps" [ref=e83] [cursor=pointer]:
+            - /url: /observability/maps
+        - generic [ref=e85]: Services (probes)
+        - navigation [ref=e86]:
+          - link "orders-api 50" [ref=e87] [cursor=pointer]:
+            - /url: /observability/services/orders-api?tab=uptime
+            - generic [ref=e89]: orders-api
+            - generic [ref=e90]: "50"
+          - link "buho-console 100" [ref=e91] [cursor=pointer]:
+            - /url: /observability/services/buho-console?tab=uptime
+            - generic [ref=e93]: buho-console
+            - generic [ref=e94]: "100"
+          - link "httpbin-probe 100" [ref=e95] [cursor=pointer]:
+            - /url: /observability/services/httpbin-probe?tab=uptime
+            - generic [ref=e97]: httpbin-probe
+            - generic [ref=e98]: "100"
+      - main [ref=e99]:
+        - generic [ref=e100]:
+          - generic [ref=e101]:
+            - generic [ref=e102]:
+              - paragraph [ref=e103]: Observability · Probes
+              - heading "Probes" [level=1] [ref=e104]
+              - paragraph [ref=e105]: HTTP black-box checks · not APM
+            - generic [ref=e106]:
+              - link "Add APM" [ref=e107] [cursor=pointer]:
+                - /url: /observability/apm/setup
+              - link "Services · PROBES" [ref=e108] [cursor=pointer]:
+                - /url: /observability/services?lens=probes
+          - generic [ref=e109]:
+            - generic [ref=e110]:
+              - button "Add probe" [active] [ref=e111] [cursor=pointer]
+              - button "Live probes" [ref=e112] [cursor=pointer]
+            - generic [ref=e408]:
+              - generic [ref=e409]:
+                - generic [ref=e410]: Base URL
+                - textbox "Base URL" [ref=e411]:
+                  - /placeholder: http://127.0.0.1:3100
+                  - text: http://127.0.0.1:3100
+              - generic [ref=e412]:
+                - checkbox "Búho console path catalog (~30 routes)" [checked] [ref=e413]
+                - text: Búho console path catalog (~30 routes)
+              - generic [ref=e414]:
+                - generic [ref=e415]: Extra / custom paths (optional, one per line)
+                - textbox "Extra / custom paths (optional, one per line)" [ref=e416]:
+                  - /placeholder: "optional extras, one per line\ne.g. /api/health"
+              - button "Run analysis" [ref=e417] [cursor=pointer]
+              - paragraph [ref=e418]: Run analysis to probe the base URL (catalog + extras). Save to keep a continuous HTTP probe — this is not APM.
+            - generic [ref=e113]:
+              - textbox "Filter results · e.g. status:up path:/api" [ref=e419]
+              - generic [ref=e115]:
+                - strong [ref=e116]: "0"
+                - text: hits
+            - generic [ref=e117]:
+              - generic [ref=e118]: Latency distribution (this run)
+              - generic [ref=e120]: Run analysis to fill the histogram.
+            - generic [ref=e122]:
+              - complementary [ref=e123]:
+                - generic [ref=e124]: Fields
+                - generic [ref=e126]:
+                  - button "status:up" [ref=e127] [cursor=pointer]
+                  - button "status:down" [ref=e128] [cursor=pointer]
+                  - button "status:slow" [ref=e129] [cursor=pointer]
+                  - button "path:/api" [ref=e130] [cursor=pointer]
+                  - button "path:/admin" [ref=e131] [cursor=pointer]
+                  - button "clear" [ref=e132] [cursor=pointer]
+                  - generic [ref=e133]:
+                    - generic [ref=e134]: Depends on
+                    - generic [ref=e136]:
+                      - button "PostgreSQL datalake-local 127.0.0.1:5435 3" [ref=e137] [cursor=pointer]:
+                        - generic [ref=e142]:
+                          - generic [ref=e143]: PostgreSQL
+                          - generic [ref=e144]: datalake-local
+                          - generic [ref=e145]: 127.0.0.1:5435
+                        - generic [ref=e146]: "3"
+                      - generic [ref=e147]:
+                        - generic [ref=e148]: used by
+                        - generic [ref=e149]:
+                          - button "buho-console" [ref=e150] [cursor=pointer]
+                          - button "httpbin-probe" [ref=e157] [cursor=pointer]
+                          - button "orders-api" [ref=e164] [cursor=pointer]
+              - generic [ref=e171]:
+                - generic [ref=e172]:
+                  - generic [ref=e173]: Documents
+                  - generic [ref=e174]: Probe results · HTTP only
+                - generic [ref=e421]:
+                  - text: Click
+                  - strong [ref=e422]: Run analysis
+                  - text: to probe the base URL. For APM waterfalls use
+                  - link "Add APM" [ref=e423] [cursor=pointer]:
+                    - /url: /observability/apm/setup
+                  - text: .
+  - button "Open Next.js Dev Tools" [ref=e340] [cursor=pointer]
+  - alert [ref=e406]
+  - generic [aria-hidden] [ref=e407]: "0"

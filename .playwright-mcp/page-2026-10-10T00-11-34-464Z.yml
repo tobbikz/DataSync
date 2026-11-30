@@ -1,0 +1,14 @@
+- generic [ref=e1]:
+  - alert [ref=e14]
+  - generic [ref=e15]:
+    - generic [ref=e16]:
+      - generic [ref=e17]: Búho
+      - generic [ref=e18]: v0.1
+    - generic [ref=e20]:
+      - generic [ref=e21]: Username
+      - textbox [active] [ref=e22]
+      - generic [ref=e23]: Password
+      - textbox [ref=e24]
+      - paragraph [ref=e25]: Incorrect username or password.
+      - button "Sign in" [ref=e26] [cursor=pointer]
+    - paragraph [ref=e27]: "The session lasts 12 hours. Búho is not meant to expose this console to the internet: put it behind an internal network or a TLS proxy."

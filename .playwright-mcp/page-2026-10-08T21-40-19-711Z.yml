@@ -1,0 +1,236 @@
+- generic [ref=f108e2]:
+  - navigation [ref=f108e3]:
+    - generic [ref=f108e4]:
+      - generic [ref=f108e5]:
+        - link [ref=f108e8] [cursor=pointer]:
+          - /url: /
+          - img "Apache Superset" [ref=f108e10]
+        - menu [ref=f108e11]:
+          - menuitem [ref=f108e12] [cursor=pointer]:
+            - button "Dashboards" [ref=f108e14]
+          - menuitem [ref=f108e15] [cursor=pointer]:
+            - button "Charts" [ref=f108e17]
+          - menuitem [ref=f108e18] [cursor=pointer]:
+            - button "Datasets" [ref=f108e20]
+          - menuitem "down SQL" [ref=f108e21] [cursor=pointer]:
+            - img "down" [ref=f108e22]
+            - generic [ref=f108e25]: SQL
+      - menu [ref=f108e28]:
+        - menuitem [ref=f108e29] [cursor=pointer]:
+          - img "down" [ref=f108e30]
+          - img "plus" [ref=f108e34]
+        - menuitem [ref=f108e38] [cursor=pointer]:
+          - img "down" [ref=f108e39]
+          - img "format-painter" [ref=f108e43]
+        - menuitem "down Settings" [ref=f108e46] [cursor=pointer]:
+          - img "down" [ref=f108e47]
+          - generic [ref=f108e50]: Settings
+  - main [ref=f108e52]:
+    - generic [ref=f108e53]:
+      - generic [ref=f108e58]:
+        - generic [ref=f108e60]:
+          - generic [ref=f108e61]: Filters and controls
+          - button [ref=f108e62] [cursor=pointer]:
+            - img "setting" [ref=f108e63]
+          - button [ref=f108e66] [cursor=pointer]:
+            - img "vertical-align" [ref=f108e67]
+        - status "Loading" [ref=f108e71]
+        - generic [ref=f108e75]:
+          - button "Apply filters" [disabled] [ref=f108e76]
+          - button "Clear all" [ref=f108e78] [cursor=pointer]
+      - generic [ref=f108e82]:
+        - generic [ref=f108e83]:
+          - generic [ref=f108e84]:
+            - textbox "Dashboard title" [disabled] [ref=f108e85]:
+              - /placeholder: Add the name of the dashboard
+              - text: Brain · Usage & Performance
+            - generic [aria-hidden] [ref=f108e86]: Brain · Usage & Performance
+          - generic [ref=f108e87]:
+            - button [ref=f108e88] [cursor=pointer]:
+              - img "unstarred" [ref=f108e89]
+            - button "Refresh dashboard" [ref=f108e92] [cursor=pointer]:
+              - img "sync" [ref=f108e93]
+            - generic [ref=f108e96]:
+              - 'status "Auto-refresh status: idle" [ref=f108e98] [cursor=pointer]'
+              - button "Pause auto-refresh" [ref=f108e99] [cursor=pointer]:
+                - img "pause-circle" [ref=f108e100]
+            - button "check-circle Published" [ref=f108e104] [cursor=pointer]:
+              - img "check-circle" [ref=f108e105]
+              - generic [ref=f108e109]: Published
+            - generic [ref=f108e110]:
+              - generic [ref=f108e111]:
+                - img "user" [ref=f108e112]
+                - generic [ref=f108e115]: Admin User
+              - generic [ref=f108e116]:
+                - img "edit" [ref=f108e117]
+                - generic [ref=f108e120]: 8 seconds ago
+        - generic [ref=f108e121]:
+          - button "Edit dashboard" [ref=f108e124] [cursor=pointer]
+          - button "Menu actions trigger" [ref=f108e127] [cursor=pointer]:
+            - img "ellipsis" [ref=f108e128]
+      - tabpanel [ref=f108e139]:
+        - generic [ref=f108e141]:
+          - generic [ref=f108e147]:
+            - heading "Overview" [level=3] [ref=f108e148]
+            - paragraph [ref=f108e149]: Last 24h · latency winsorized at 250ms · 15‑minute grain
+          - generic [ref=f108e151]:
+            - generic [ref=f108e155]:
+              - generic [ref=f108e156]:
+                - link "Queries · 24h" [ref=f108e160] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=619
+                - button "More Options" [ref=f108e162] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e163]
+              - generic [ref=f108e169]:
+                - status "Loading" [ref=f108e170]
+                - generic [ref=f108e174]: Waiting on brain
+            - generic [ref=f108e178]:
+              - generic [ref=f108e179]:
+                - link "Hit rate · 24h" [ref=f108e183] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=620
+                - button "More Options" [ref=f108e185] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e186]
+              - generic [ref=f108e192]:
+                - status "Loading" [ref=f108e193]
+                - generic [ref=f108e197]: Waiting on brain
+            - generic [ref=f108e201]:
+              - generic [ref=f108e202]:
+                - link "Latency · 24h" [ref=f108e206] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=621
+                - button "More Options" [ref=f108e208] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e209]
+              - generic [ref=f108e215]:
+                - status "Loading" [ref=f108e216]
+                - generic [ref=f108e220]: Waiting on brain
+            - generic [ref=f108e224]:
+              - generic [ref=f108e225]:
+                - link "Documents" [ref=f108e229] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=622
+                - button "More Options" [ref=f108e231] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e232]
+              - generic [ref=f108e238]:
+                - status "Loading" [ref=f108e239]
+                - generic [ref=f108e243]: Waiting on brain
+            - generic [ref=f108e247]:
+              - generic [ref=f108e248]:
+                - link "Chunks" [ref=f108e252] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=623
+                - button "More Options" [ref=f108e254] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e255]
+              - generic [ref=f108e261]:
+                - status "Loading" [ref=f108e262]
+                - generic [ref=f108e266]: Waiting on brain
+            - generic [ref=f108e270]:
+              - generic [ref=f108e271]:
+                - link "Agents" [ref=f108e275] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=624
+                - button "More Options" [ref=f108e277] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e278]
+              - generic [ref=f108e284]:
+                - status "Loading" [ref=f108e285]
+                - generic [ref=f108e289]: Waiting on brain
+          - heading "Traffic & performance" [level=3] [ref=f108e296]
+          - generic [ref=f108e302]:
+            - generic [ref=f108e303]:
+              - link "Consult volume vs latency" [ref=f108e307] [cursor=pointer]:
+                - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=615
+              - button "More Options" [ref=f108e309] [cursor=pointer]:
+                - img "ellipsis" [ref=f108e310]
+            - generic [ref=f108e316]:
+              - status "Loading" [ref=f108e317]
+              - generic [ref=f108e321]: Waiting on brain
+          - generic [ref=f108e323]:
+            - generic [ref=f108e327]:
+              - generic [ref=f108e328]:
+                - link "Hit rate & avg hits" [ref=f108e332] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=613
+                - button "More Options" [ref=f108e334] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e335]
+              - generic [ref=f108e341]:
+                - status "Loading" [ref=f108e342]
+                - generic [ref=f108e346]: Waiting on brain
+            - generic [ref=f108e350]:
+              - generic [ref=f108e351]:
+                - link "Latency · avg vs p95" [ref=f108e355] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=614
+                - button "More Options" [ref=f108e357] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e358]
+              - generic [ref=f108e364]:
+                - status "Loading" [ref=f108e365]
+                - generic [ref=f108e369]: Waiting on brain
+          - heading "Who hits Brain" [level=3] [ref=f108e376]
+          - generic [ref=f108e378]:
+            - generic [ref=f108e382]:
+              - generic [ref=f108e383]:
+                - link "Consults by project" [ref=f108e387] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=628
+                - button "More Options" [ref=f108e389] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e390]
+              - generic [ref=f108e396]:
+                - status "Loading" [ref=f108e397]
+                - generic [ref=f108e401]: Waiting on brain
+            - generic [ref=f108e405]:
+              - generic [ref=f108e406]:
+                - link "Consults by role" [ref=f108e410] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=617
+                - button "More Options" [ref=f108e412] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e413]
+              - generic [ref=f108e419]:
+                - status "Loading" [ref=f108e420]
+                - generic [ref=f108e424]: Waiting on brain
+          - generic [ref=f108e426]:
+            - generic [ref=f108e430]:
+              - generic [ref=f108e431]:
+                - link "Consults · 15m" [ref=f108e435] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=612
+                - button "More Options" [ref=f108e437] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e438]
+              - generic [ref=f108e444]:
+                - status "Loading" [ref=f108e445]
+                - generic [ref=f108e449]: Waiting on brain
+            - generic [ref=f108e453]:
+              - generic [ref=f108e454]:
+                - link "Avg hits per consult" [ref=f108e458] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=627
+                - button "More Options" [ref=f108e460] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e461]
+              - generic [ref=f108e467]:
+                - status "Loading" [ref=f108e468]
+                - generic [ref=f108e472]: Waiting on brain
+          - generic [ref=f108e474]:
+            - generic [ref=f108e478]:
+              - generic [ref=f108e479]:
+                - link "Zero-hit consults" [ref=f108e483] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=618
+                - button "More Options" [ref=f108e485] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e486]
+              - generic [ref=f108e492]:
+                - status "Loading" [ref=f108e493]
+                - generic [ref=f108e497]: Waiting on brain
+            - generic [ref=f108e501]:
+              - generic [ref=f108e502]:
+                - link "Consults by project (stacked)" [ref=f108e506] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=616
+                - button "More Options" [ref=f108e508] [cursor=pointer]:
+                  - img "ellipsis" [ref=f108e509]
+              - generic [ref=f108e515]:
+                - status "Loading" [ref=f108e516]
+                - generic [ref=f108e520]: Waiting on brain
+          - heading "Detail" [level=3] [ref=f108e527]
+          - generic [ref=f108e533]:
+            - generic [ref=f108e534]:
+              - link "Latest consults" [ref=f108e538] [cursor=pointer]:
+                - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=625
+              - button "More Options" [ref=f108e540] [cursor=pointer]:
+                - img "ellipsis" [ref=f108e541]
+            - generic [ref=f108e547]:
+              - status "Loading" [ref=f108e548]
+              - generic [ref=f108e552]: Waiting on brain
+          - generic [ref=f108e558]:
+            - generic [ref=f108e559]:
+              - link "Delivery board" [ref=f108e563] [cursor=pointer]:
+                - /url: /explore/?dashboard_page_id=jcj8J31feTNLeVySzq9Ss&slice_id=626
+              - button "More Options" [ref=f108e565] [cursor=pointer]:
+                - img "ellipsis" [ref=f108e566]
+            - generic [ref=f108e572]:
+              - status "Loading" [ref=f108e573]
+              - generic [ref=f108e577]: Waiting on brain

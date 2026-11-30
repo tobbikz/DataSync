@@ -1,0 +1,601 @@
+- generic [ref=f106e2]:
+  - navigation [ref=f106e3]:
+    - generic [ref=f106e4]:
+      - generic [ref=f106e5]:
+        - link [ref=f106e8] [cursor=pointer]:
+          - /url: /
+          - img "Apache Superset" [ref=f106e10]
+        - menu [ref=f106e11]:
+          - menuitem [ref=f106e12] [cursor=pointer]:
+            - button "Dashboards" [ref=f106e14]
+          - menuitem [ref=f106e15] [cursor=pointer]:
+            - button "Charts" [ref=f106e17]
+          - menuitem [ref=f106e18] [cursor=pointer]:
+            - button "Datasets" [ref=f106e20]
+          - menuitem "down SQL" [ref=f106e21] [cursor=pointer]:
+            - img "down" [ref=f106e22]
+            - generic [ref=f106e25]: SQL
+      - menu [ref=f106e28]:
+        - menuitem [ref=f106e29] [cursor=pointer]:
+          - img "down" [ref=f106e30]
+          - img "plus" [ref=f106e34]
+        - menuitem [ref=f106e38] [cursor=pointer]:
+          - img "down" [ref=f106e39]
+          - img "format-painter" [ref=f106e43]
+        - menuitem "down Settings" [ref=f106e46] [cursor=pointer]:
+          - img "down" [ref=f106e47]
+          - generic [ref=f106e50]: Settings
+  - main [ref=f106e52]:
+    - generic [ref=f106e53]:
+      - generic [ref=f106e54]:
+        - generic [ref=f106e56]:
+          - generic [ref=f106e57]:
+            - generic [ref=f106e58]:
+              - textbox "Dashboard title" [disabled] [ref=f106e59]:
+                - /placeholder: Add the name of the dashboard
+                - text: Brain · RAG Ops
+              - generic [aria-hidden] [ref=f106e60]: Brain · RAG Ops
+            - generic [ref=f106e61]:
+              - button [ref=f106e62] [cursor=pointer]:
+                - img "unstarred" [ref=f106e63]
+              - button "Refresh dashboard" [ref=f106e66] [cursor=pointer]:
+                - img "sync" [ref=f106e67]
+              - button "check-circle Published" [ref=f106e71] [cursor=pointer]:
+                - img "check-circle" [ref=f106e72]
+                - generic [ref=f106e76]: Published
+              - generic [ref=f106e77]:
+                - generic [ref=f106e78]:
+                  - img "user" [ref=f106e79]
+                  - generic [ref=f106e82]: Admin User
+                - generic [ref=f106e83]:
+                  - img "edit" [ref=f106e84]
+                  - generic [ref=f106e87]: 7 minutes ago
+          - generic [ref=f106e88]:
+            - button "Edit dashboard" [ref=f106e91] [cursor=pointer]
+            - button "Menu actions trigger" [ref=f106e94] [cursor=pointer]:
+              - img "ellipsis" [ref=f106e95]
+        - generic [ref=f106e99]:
+          - button [ref=f106e683] [cursor=pointer]:
+            - img "setting" [ref=f106e684]
+          - generic [ref=f106e688]:
+            - generic [ref=f106e689]:
+              - generic [ref=f106e695]:
+                - generic [ref=f106e698]:
+                  - heading "Time range" [level=4] [ref=f106e699]
+                  - button "info-circle" [ref=f106e701] [cursor=pointer]
+                - button "Time range" [ref=f106e713] [cursor=pointer]:
+                  - generic [ref=f106e714]: No filter
+                  - img "calendar" [ref=f106e715]
+              - generic [ref=f106e723]:
+                - generic [ref=f106e726]:
+                  - heading "Query project" [level=4] [ref=f106e727]
+                  - button "info-circle" [ref=f106e729] [cursor=pointer]
+                - generic "NATIVE_FILTER-ed522ec37" [ref=f106e748] [cursor=pointer]:
+                  - generic [ref=f106e750]:
+                    - combobox "NATIVE_FILTER-ed522ec37" [ref=f106e754]
+                    - generic: 4 options
+              - generic [ref=f106e763]:
+                - generic [ref=f106e766]:
+                  - heading "Query role" [level=4] [ref=f106e767]
+                  - button "info-circle" [ref=f106e769] [cursor=pointer]
+                - generic "NATIVE_FILTER-a0ce3adfa" [ref=f106e788] [cursor=pointer]:
+                  - generic [ref=f106e790]:
+                    - combobox "NATIVE_FILTER-a0ce3adfa" [ref=f106e794]
+                    - generic: 5 options
+            - button "filter More filters 0 down" [ref=f106e798] [cursor=pointer]:
+              - img "filter" [ref=f106e800]
+              - generic [ref=f106e803]: More filters
+              - superscript [ref=f106e805]: "0"
+              - img "down" [ref=f106e806]
+          - generic [ref=f106e809]:
+            - button "Apply" [ref=f106e810] [cursor=pointer]
+            - button "Clear all" [ref=f106e813] [cursor=pointer]
+      - tabpanel [ref=f106e112]:
+        - generic [ref=f106e114]:
+          - generic [ref=f106e116]:
+            - generic [ref=f106e124]:
+              - link "Brain · Queries vs zero-hits (daily)" [ref=f106e128] [cursor=pointer]:
+                - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=629
+              - generic [ref=f106e129]:
+                - button "Applied filters (1)" [ref=f106e815] [cursor=pointer]:
+                  - img "filter" [ref=f106e816]
+                  - superscript [ref=f106e820]:
+                    - generic [ref=f106e821]: "1"
+                - button "More Options" [ref=f106e130] [cursor=pointer]:
+                  - img "ellipsis" [ref=f106e131]
+            - generic [ref=f106e150]:
+              - link "Brain · Hit rate % (daily)" [ref=f106e154] [cursor=pointer]:
+                - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=630
+              - generic [ref=f106e155]:
+                - button "Applied filters (1)" [ref=f106e829] [cursor=pointer]:
+                  - img "filter" [ref=f106e830]
+                  - superscript [ref=f106e834]:
+                    - generic [ref=f106e835]: "1"
+                - button "More Options" [ref=f106e156] [cursor=pointer]:
+                  - img "ellipsis" [ref=f106e157]
+          - generic [ref=f106e170]:
+            - generic [ref=f106e178]:
+              - link "Brain · Docs by project" [ref=f106e182] [cursor=pointer]:
+                - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=631
+              - generic [ref=f106e183]:
+                - button "Applied filters (1)" [ref=f106e843] [cursor=pointer]:
+                  - img "filter" [ref=f106e844]
+                  - superscript [ref=f106e848]:
+                    - generic [ref=f106e849]: "1"
+                - button "More Options" [ref=f106e184] [cursor=pointer]:
+                  - img "ellipsis" [ref=f106e185]
+            - generic [ref=f106e203]:
+              - generic [ref=f106e204]:
+                - link "Brain · Documents (health)" [ref=f106e208] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=632
+                - generic [ref=f106e209]:
+                  - button "Applied filters (1)" [ref=f106e857] [cursor=pointer]:
+                    - img "filter" [ref=f106e858]
+                    - superscript [ref=f106e862]:
+                      - generic [ref=f106e863]: "1"
+                  - button "More Options" [ref=f106e210] [cursor=pointer]:
+                    - img "ellipsis" [ref=f106e211]
+              - generic [ref=f106e214]: "497"
+          - generic [ref=f106e224]:
+            - generic [ref=f106e231]:
+              - generic [ref=f106e232]:
+                - link "Brain · Chunks embedded %" [ref=f106e236] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=633
+                - generic [ref=f106e237]:
+                  - button "Applied filters (1)" [ref=f106e871] [cursor=pointer]:
+                    - img "filter" [ref=f106e872]
+                    - superscript [ref=f106e876]:
+                      - generic [ref=f106e877]: "1"
+                  - button "More Options" [ref=f106e238] [cursor=pointer]:
+                    - img "ellipsis" [ref=f106e239]
+              - generic [ref=f106e242]: "97.39"
+            - generic [ref=f106e257]:
+              - generic [ref=f106e258]:
+                - link "Brain · Chunks (health)" [ref=f106e262] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=634
+                - generic [ref=f106e263]:
+                  - button "Applied filters (1)" [ref=f106e885] [cursor=pointer]:
+                    - img "filter" [ref=f106e886]
+                    - superscript [ref=f106e890]:
+                      - generic [ref=f106e891]: "1"
+                  - button "More Options" [ref=f106e264] [cursor=pointer]:
+                    - img "ellipsis" [ref=f106e265]
+              - generic [ref=f106e268]: 1.38k
+          - generic [ref=f106e278]:
+            - generic [ref=f106e285]:
+              - generic [ref=f106e286]:
+                - link "Brain · Agents (health)" [ref=f106e290] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=635
+                - generic [ref=f106e291]:
+                  - button "Applied filters (1)" [ref=f106e899] [cursor=pointer]:
+                    - img "filter" [ref=f106e900]
+                    - superscript [ref=f106e904]:
+                      - generic [ref=f106e905]: "1"
+                  - button "More Options" [ref=f106e292] [cursor=pointer]:
+                    - img "ellipsis" [ref=f106e293]
+              - generic [ref=f106e296]: "7"
+            - generic [ref=f106e311]:
+              - generic [ref=f106e312]:
+                - link "Brain · MCP tools (health)" [ref=f106e316] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=636
+                - generic [ref=f106e317]:
+                  - button "Applied filters (1)" [ref=f106e913] [cursor=pointer]:
+                    - img "filter" [ref=f106e914]
+                    - superscript [ref=f106e918]:
+                      - generic [ref=f106e919]: "1"
+                  - button "More Options" [ref=f106e318] [cursor=pointer]:
+                    - img "ellipsis" [ref=f106e319]
+              - generic [ref=f106e322]: "35"
+          - generic [ref=f106e332]:
+            - generic [ref=f106e339]:
+              - generic [ref=f106e340]:
+                - link "Brain · Active rules (health)" [ref=f106e344] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=637
+                - generic [ref=f106e345]:
+                  - button "Applied filters (1)" [ref=f106e927] [cursor=pointer]:
+                    - img "filter" [ref=f106e928]
+                    - superscript [ref=f106e932]:
+                      - generic [ref=f106e933]: "1"
+                  - button "More Options" [ref=f106e346] [cursor=pointer]:
+                    - img "ellipsis" [ref=f106e347]
+              - generic [ref=f106e350]: "5"
+            - generic [ref=f106e366]:
+              - link "Brain · Latency avg vs p95 (ms)" [ref=f106e370] [cursor=pointer]:
+                - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=638
+              - generic [ref=f106e371]:
+                - button "Applied filters (1)" [ref=f106e941] [cursor=pointer]:
+                  - img "filter" [ref=f106e942]
+                  - superscript [ref=f106e946]:
+                    - generic [ref=f106e947]: "1"
+                - button "More Options" [ref=f106e372] [cursor=pointer]:
+                  - img "ellipsis" [ref=f106e373]
+          - generic [ref=f106e386]:
+            - generic [ref=f106e393]:
+              - generic [ref=f106e394]:
+                - link "Brain · Zero-hit knowledge gaps" [ref=f106e398] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=639
+                - generic [ref=f106e399]:
+                  - button "Applied filters (1)" [ref=f106e955] [cursor=pointer]:
+                    - img "filter" [ref=f106e956]
+                    - superscript [ref=f106e960]:
+                      - generic [ref=f106e961]: "1"
+                  - button "More Options" [ref=f106e400] [cursor=pointer]:
+                    - img "ellipsis" [ref=f106e401]
+              - table [ref=f106e968]:
+                - row [ref=f106e974]:
+                  - columnheader "question" [ref=f106e975] [cursor=pointer]
+                  - columnheader "project_filter" [ref=f106e980] [cursor=pointer]
+                  - columnheader "role_filter" [ref=f106e985] [cursor=pointer]
+                  - columnheader "Times" [ref=f106e990] [cursor=pointer]
+                - rowgroup [ref=f106e1000]:
+                  - row [ref=f106e1001]:
+                    - cell "question" [ref=f106e1002] [cursor=pointer]: Probes vs APM TLS orquestador
+                    - cell "project_filter" [ref=f106e1003] [cursor=pointer]: buho
+                    - cell "role_filter" [ref=f106e1004] [cursor=pointer]: product
+                    - cell "Times" [ref=f106e1005]: "1"
+                  - row [ref=f106e1006]:
+                    - cell "question" [ref=f106e1007] [cursor=pointer]: What agent roles exist in Cerebro and the interview agent?
+                    - cell "project_filter" [ref=f106e1008] [cursor=pointer]: cerebro
+                    - cell "role_filter" [ref=f106e1009] [cursor=pointer]: N/A
+                    - cell "Times" [ref=f106e1010]: "1"
+            - generic [ref=f106e419]:
+              - generic [ref=f106e420]:
+                - link "Brain · Project board" [ref=f106e424] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=640
+                - generic [ref=f106e425]:
+                  - button "Applied filters (1)" [ref=f106e1011] [cursor=pointer]:
+                    - img "filter" [ref=f106e1012]
+                    - superscript [ref=f106e1016]:
+                      - generic [ref=f106e1017]: "1"
+                  - button "More Options" [ref=f106e426] [cursor=pointer]:
+                    - img "ellipsis" [ref=f106e427]
+              - table [ref=f106e1024]:
+                - row [ref=f106e1035]:
+                  - columnheader "slug" [ref=f106e1036] [cursor=pointer]
+                  - columnheader "title" [ref=f106e1041] [cursor=pointer]
+                  - columnheader "project_status" [ref=f106e1046] [cursor=pointer]
+                  - columnheader "Progress %" [ref=f106e1051] [cursor=pointer]
+                  - columnheader "Done" [ref=f106e1056] [cursor=pointer]
+                  - columnheader "In progress" [ref=f106e1061] [cursor=pointer]
+                  - columnheader "Blocked" [ref=f106e1066] [cursor=pointer]
+                  - columnheader "Todo" [ref=f106e1071] [cursor=pointer]
+                  - columnheader "Total" [ref=f106e1076] [cursor=pointer]
+                - rowgroup [ref=f106e1091]:
+                  - row [ref=f106e1092]:
+                    - cell "slug" [ref=f106e1093] [cursor=pointer]: cerebro
+                    - cell "title" [ref=f106e1094] [cursor=pointer]: Brain — Personal RAG + multi-agent state
+                    - cell "project_status" [ref=f106e1095] [cursor=pointer]: active
+                    - cell "Progress %" [ref=f106e1096]: "85.71"
+                    - cell "Done" [ref=f106e1097]: "30"
+                    - cell "In progress" [ref=f106e1098]: "2"
+                    - cell "Blocked" [ref=f106e1099]: "0"
+                    - cell "Todo" [ref=f106e1100]: "3"
+                    - cell "Total" [ref=f106e1101]: "35"
+                  - row [ref=f106e1102]:
+                    - cell "slug" [ref=f106e1103] [cursor=pointer]: buho
+                    - cell "title" [ref=f106e1104] [cursor=pointer]: Búho — DB monitor + Observability
+                    - cell "project_status" [ref=f106e1105] [cursor=pointer]: active
+                    - cell "Progress %" [ref=f106e1106]: "70"
+                    - cell "Done" [ref=f106e1107]: "8"
+                    - cell "In progress" [ref=f106e1108]: "0"
+                    - cell "Blocked" [ref=f106e1109]: "0"
+                    - cell "Todo" [ref=f106e1110]: "0"
+                    - cell "Total" [ref=f106e1111]: "8"
+          - generic [ref=f106e440]:
+            - generic [ref=f106e447]:
+              - generic [ref=f106e448]:
+                - link "Brain · Active constitution (rules)" [ref=f106e452] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=641
+                - generic [ref=f106e453]:
+                  - button "Applied filters (1)" [ref=f106e1112] [cursor=pointer]:
+                    - img "filter" [ref=f106e1113]
+                    - superscript [ref=f106e1117]:
+                      - generic [ref=f106e1118]: "1"
+                  - button "More Options" [ref=f106e454] [cursor=pointer]:
+                    - img "ellipsis" [ref=f106e455]
+              - table [ref=f106e1125]:
+                - row [ref=f106e1131]:
+                  - columnheader "slug" [ref=f106e1132] [cursor=pointer]
+                  - columnheader "title" [ref=f106e1137] [cursor=pointer]
+                  - columnheader "project" [ref=f106e1142] [cursor=pointer]
+                  - columnheader "Version" [ref=f106e1147] [cursor=pointer]
+                - rowgroup [ref=f106e1157]:
+                  - row [ref=f106e1158]:
+                    - cell "slug" [ref=f106e1159] [cursor=pointer]: ai-product-orchestrator
+                    - cell "title" [ref=f106e1160] [cursor=pointer]: AI Product Development Orchestrator
+                    - cell "project" [ref=f106e1161] [cursor=pointer]: cerebro
+                    - cell "Version" [ref=f106e1162]: "2"
+                  - row [ref=f106e1163]:
+                    - cell "slug" [ref=f106e1164] [cursor=pointer]: brain-first
+                    - cell "title" [ref=f106e1165] [cursor=pointer]: Brain First — ALWAYS consult before any action
+                    - cell "project" [ref=f106e1166] [cursor=pointer]: cerebro
+                    - cell "Version" [ref=f106e1167]: "1"
+                  - row [ref=f106e1168]:
+                    - cell "slug" [ref=f106e1169] [cursor=pointer]: cerebro-mcp-habit
+                    - cell "title" [ref=f106e1170] [cursor=pointer]: Cerebro MCP habit — context_pack / ask before inventing facts
+                    - cell "project" [ref=f106e1171] [cursor=pointer]: cerebro
+                    - cell "Version" [ref=f106e1172]: "1"
+                  - row [ref=f106e1173]:
+                    - cell "slug" [ref=f106e1174] [cursor=pointer]: brain-docs-always
+                    - cell "title" [ref=f106e1175] [cursor=pointer]: Brain docs — ALWAYS update Brain documentation
+                    - cell "project" [ref=f106e1176] [cursor=pointer]: cerebro
+                    - cell "Version" [ref=f106e1177]: "1"
+                  - row [ref=f106e1178]:
+                    - cell "slug" [ref=f106e1179] [cursor=pointer]: master-docs-consultation
+                    - cell "title" [ref=f106e1180] [cursor=pointer]: Master Docs Consultation — BI + pipelines (Superset/ECharts/Airflow/Kafka)
+                    - cell "project" [ref=f106e1181] [cursor=pointer]: cerebro
+                    - cell "Version" [ref=f106e1182]: "1"
+            - generic [ref=f106e473]:
+              - generic [ref=f106e474]:
+                - link "Brain · Agent roster" [ref=f106e478] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=642
+                - generic [ref=f106e479]:
+                  - button "Applied filters (1)" [ref=f106e1183] [cursor=pointer]:
+                    - img "filter" [ref=f106e1184]
+                    - superscript [ref=f106e1188]:
+                      - generic [ref=f106e1189]: "1"
+                  - button "More Options" [ref=f106e480] [cursor=pointer]:
+                    - img "ellipsis" [ref=f106e481]
+              - table [ref=f106e1196]:
+                - row [ref=f106e1203]:
+                  - columnheader "slug" [ref=f106e1204] [cursor=pointer]
+                  - columnheader "title" [ref=f106e1209] [cursor=pointer]
+                  - columnheader "layer" [ref=f106e1214] [cursor=pointer]
+                  - columnheader "summary" [ref=f106e1219] [cursor=pointer]
+                  - columnheader "status" [ref=f106e1224] [cursor=pointer]
+                - rowgroup [ref=f106e1235]:
+                  - row [ref=f106e1236]:
+                    - cell "slug" [ref=f106e1237] [cursor=pointer]: executor
+                    - cell "title" [ref=f106e1238] [cursor=pointer]: Executor Agent
+                    - cell "layer" [ref=f106e1239] [cursor=pointer]: execution
+                    - cell "summary" [ref=f106e1240] [cursor=pointer]: Implements one ticket at a time with a clear acceptance check.
+                    - cell "status" [ref=f106e1241] [cursor=pointer]: active
+                  - row [ref=f106e1242]:
+                    - cell "slug" [ref=f106e1243] [cursor=pointer]: orchestrator
+                    - cell "title" [ref=f106e1244] [cursor=pointer]: Orchestrator (PMO)
+                    - cell "layer" [ref=f106e1245] [cursor=pointer]: orchestration
+                    - cell "summary" [ref=f106e1246] [cursor=pointer]: Owns shared project state, task graph, routing, and acceptance. Does not write product code.
+                    - cell "status" [ref=f106e1247] [cursor=pointer]: active
+                  - row [ref=f106e1248]:
+                    - cell "slug" [ref=f106e1249] [cursor=pointer]: design
+                    - cell "title" [ref=f106e1250] [cursor=pointer]: Design / UX Agent
+                    - cell "layer" [ref=f106e1251] [cursor=pointer]: strategic
+                    - cell "summary" [ref=f106e1252] [cursor=pointer]: Flows, screens, interaction hierarchy — follows IKZ design system; no generic AI aesthetics.
+                    - cell "status" [ref=f106e1253] [cursor=pointer]: active
+                  - row [ref=f106e1254]:
+                    - cell "slug" [ref=f106e1255] [cursor=pointer]: interview
+                    - cell "title" [ref=f106e1256] [cursor=pointer]: GTM / Discovery Interview Agent
+                    - cell "layer" [ref=f106e1257] [cursor=pointer]: strategic
+                    - cell "summary" [ref=f106e1258] [cursor=pointer]: "Runs topic-param discovery interviews (any product/ICP/hypothesis). Captures structured answers; never invents customer quotes. Default kit: Buho GTM."
+                    - cell "status" [ref=f106e1259] [cursor=pointer]: active
+                  - row [ref=f106e1260]:
+                    - cell "slug" [ref=f106e1261] [cursor=pointer]: product
+                    - cell "title" [ref=f106e1262] [cursor=pointer]: Product Agent
+                    - cell "layer" [ref=f106e1263] [cursor=pointer]: strategic
+                    - cell "summary" [ref=f106e1264] [cursor=pointer]: Turns fuzzy intent into MVP scope, ICP, acceptance criteria, and non-goals.
+                    - cell "status" [ref=f106e1265] [cursor=pointer]: active
+                  - row [ref=f106e1266]:
+                    - cell "slug" [ref=f106e1267] [cursor=pointer]: tech
+                    - cell "title" [ref=f106e1268] [cursor=pointer]: Tech / Architecture Agent
+                    - cell "layer" [ref=f106e1269] [cursor=pointer]: strategic
+                    - cell "summary" [ref=f106e1270] [cursor=pointer]: Architecture, schemas, APIs, risk — grounded in repo + Postgres reality.
+                    - cell "status" [ref=f106e1271] [cursor=pointer]: active
+                  - row [ref=f106e1272]:
+                    - cell "slug" [ref=f106e1273] [cursor=pointer]: qa
+                    - cell "title" [ref=f106e1274] [cursor=pointer]: QA / Critic Agent
+                    - cell "layer" [ref=f106e1275] [cursor=pointer]: verification
+                    - cell "summary" [ref=f106e1276] [cursor=pointer]: Verifies done-ness with tests, Playwright, and evidence — never trust self-reports.
+                    - cell "status" [ref=f106e1277] [cursor=pointer]: active
+          - generic [ref=f106e494]:
+            - generic [ref=f106e501]:
+              - generic [ref=f106e502]:
+                - link "Brain · MCP tools catalog" [ref=f106e506] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=643
+                - button "More Options" [ref=f106e508] [cursor=pointer]:
+                  - img "ellipsis" [ref=f106e509]
+              - alert [ref=f106e1279]:
+                - img "close-circle" [ref=f106e1280]
+                - generic [ref=f106e1283]:
+                  - generic [ref=f106e1284]: Data error
+                  - generic [ref=f106e1285]: "An error occurred while rendering the visualization: Error: Item with key \"ag-grid-table\" is not registered."
+            - generic [ref=f106e527]:
+              - generic [ref=f106e528]:
+                - link "Brain · Decisions (ADRs)" [ref=f106e532] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=644
+                - generic [ref=f106e533]:
+                  - button "Applied filters (1)" [ref=f106e1288] [cursor=pointer]:
+                    - img "filter" [ref=f106e1289]
+                    - superscript [ref=f106e1293]:
+                      - generic [ref=f106e1294]: "1"
+                  - button "More Options" [ref=f106e534] [cursor=pointer]:
+                    - img "ellipsis" [ref=f106e535]
+              - table [ref=f106e1301]:
+                - row [ref=f106e1307]:
+                  - columnheader "slug" [ref=f106e1308] [cursor=pointer]
+                  - columnheader "title" [ref=f106e1313] [cursor=pointer]
+                  - columnheader "status" [ref=f106e1318] [cursor=pointer]
+                  - columnheader "project" [ref=f106e1323] [cursor=pointer]
+                - rowgroup [ref=f106e1333]:
+                  - row [ref=f106e1334]:
+                    - cell "slug" [ref=f106e1335] [cursor=pointer]: postgres-ssot
+                    - cell "title" [ref=f106e1336] [cursor=pointer]: Postgres cerebro is SSOT for all knowledge
+                    - cell "status" [ref=f106e1337] [cursor=pointer]: accepted
+                    - cell "project" [ref=f106e1338] [cursor=pointer]: cerebro
+                  - row [ref=f106e1339]:
+                    - cell "slug" [ref=f106e1340] [cursor=pointer]: cursor-mcp-habit-a22
+                    - cell "title" [ref=f106e1341] [cursor=pointer]: Cursor MCP habit + A22 entity graph
+                    - cell "status" [ref=f106e1342] [cursor=pointer]: accepted
+                    - cell "project" [ref=f106e1343] [cursor=pointer]: cerebro
+                  - row [ref=f106e1344]:
+                    - cell "slug" [ref=f106e1345] [cursor=pointer]: bi-master-docs-and-rag-ops-dashboard
+                    - cell "title" [ref=f106e1346] [cursor=pointer]: BI Master Docs in Brain + RAG Ops dashboard quality bar
+                    - cell "status" [ref=f106e1347] [cursor=pointer]: accepted
+                    - cell "project" [ref=f106e1348] [cursor=pointer]: cerebro
+                  - row [ref=f106e1349]:
+                    - cell "slug" [ref=f106e1350] [cursor=pointer]: max-brain-ollama-nomic
+                    - cell "title" [ref=f106e1351] [cursor=pointer]: "Max Brain: Ollama nomic 768 + rewrite + rerank + context packs"
+                    - cell "status" [ref=f106e1352] [cursor=pointer]: accepted
+                    - cell "project" [ref=f106e1353] [cursor=pointer]: cerebro
+                  - row [ref=f106e1354]:
+                    - cell "slug" [ref=f106e1355] [cursor=pointer]: brain-patterns-2026
+                    - cell "title" [ref=f106e1356] [cursor=pointer]: Adopt industry brain patterns without OpenAI lock-in
+                    - cell "status" [ref=f106e1357] [cursor=pointer]: accepted
+                    - cell "project" [ref=f106e1358] [cursor=pointer]: cerebro
+                  - row [ref=f106e1359]:
+                    - cell "slug" [ref=f106e1360] [cursor=pointer]: buho-golive-defer-features-2026-10-08
+                    - cell "title" [ref=f106e1361] [cursor=pointer]: "Buho go-live: defer non-critical features"
+                    - cell "status" [ref=f106e1362] [cursor=pointer]: accepted
+                    - cell "project" [ref=f106e1363] [cursor=pointer]: buho
+                  - row [ref=f106e1364]:
+                    - cell "slug" [ref=f106e1365] [cursor=pointer]: hybrid-384-rrf
+                    - cell "title" [ref=f106e1366] [cursor=pointer]: "Hybrid retrieval: FTS + vector(384) RRF"
+                    - cell "status" [ref=f106e1367] [cursor=pointer]: accepted
+                    - cell "project" [ref=f106e1368] [cursor=pointer]: cerebro
+                  - row [ref=f106e1369]:
+                    - cell "slug" [ref=f106e1370] [cursor=pointer]: gtm-interview-topic-param
+                    - cell "title" [ref=f106e1371] [cursor=pointer]: Interview agent is topic-param (any product), Buho kit is default pack
+                    - cell "status" [ref=f106e1372] [cursor=pointer]: accepted
+                    - cell "project" [ref=f106e1373] [cursor=pointer]: buho
+                  - row [ref=f106e1374]:
+                    - cell "slug" [ref=f106e1375] [cursor=pointer]: gtm-interview-topic-param
+                    - cell "title" [ref=f106e1376] [cursor=pointer]: Interview agent is topic-param (any product), Buho kit is default pack
+                    - cell "status" [ref=f106e1377] [cursor=pointer]: accepted
+                    - cell "project" [ref=f106e1378] [cursor=pointer]: cerebro
+                  - row [ref=f106e1379]:
+                    - cell "slug" [ref=f106e1380] [cursor=pointer]: buho-review-before-golive
+                    - cell "title" [ref=f106e1381] [cursor=pointer]: "Buho: full multi-team review before GO_LIVE"
+                    - cell "status" [ref=f106e1382] [cursor=pointer]: accepted
+                    - cell "project" [ref=f106e1383] [cursor=pointer]: buho
+                  - row [ref=f106e1384]:
+                    - cell "slug" [ref=f106e1385] [cursor=pointer]: cursor-rules-global-only
+                    - cell "title" [ref=f106e1386] [cursor=pointer]: Cursor rules live globally, not in app repos
+                    - cell "status" [ref=f106e1387] [cursor=pointer]: accepted
+                    - cell "project" [ref=f106e1388] [cursor=pointer]: cerebro
+                  - row [ref=f106e1389]:
+                    - cell "slug" [ref=f106e1390] [cursor=pointer]: always-consult-brain
+                    - cell "title" [ref=f106e1391] [cursor=pointer]: ALWAYS consult Brain before any action
+                    - cell "status" [ref=f106e1392] [cursor=pointer]: accepted
+                    - cell "project" [ref=f106e1393] [cursor=pointer]: cerebro
+                  - row [ref=f106e1394]:
+                    - cell "slug" [ref=f106e1395] [cursor=pointer]: brain-single-schema
+                    - cell "title" [ref=f106e1396] [cursor=pointer]: Database brain with single schema brain
+                    - cell "status" [ref=f106e1397] [cursor=pointer]: accepted
+                    - cell "project" [ref=f106e1398] [cursor=pointer]: cerebro
+                  - row [ref=f106e1399]:
+                    - cell "slug" [ref=f106e1400] [cursor=pointer]: dedicated-cerebro-db
+                    - cell "title" [ref=f106e1401] [cursor=pointer]: Cerebro uses its own Postgres database
+                    - cell "status" [ref=f106e1402] [cursor=pointer]: accepted
+                    - cell "project" [ref=f106e1403] [cursor=pointer]: cerebro
+                  - row [ref=f106e1404]:
+                    - cell "slug" [ref=f106e1405] [cursor=pointer]: single-principal-db
+                    - cell "title" [ref=f106e1406] [cursor=pointer]: "One principal Postgres database: datalake"
+                    - cell "status" [ref=f106e1407] [cursor=pointer]: accepted
+                    - cell "project" [ref=f106e1408] [cursor=pointer]: cerebro
+                  - row [ref=f106e1409]:
+                    - cell "slug" [ref=f106e1410] [cursor=pointer]: fts-before-pgvector
+                    - cell "title" [ref=f106e1411] [cursor=pointer]: FTS first on datalake; pgvector phase 2
+                    - cell "status" [ref=f106e1412] [cursor=pointer]: accepted
+                    - cell "project" [ref=f106e1413] [cursor=pointer]: cerebro
+                  - row [ref=f106e1414]:
+                    - cell "slug" [ref=f106e1415] [cursor=pointer]: start-small-not-20-agents
+                    - cell "title" [ref=f106e1416] [cursor=pointer]: Start with Project Brain + PMO, not 20 agents
+                    - cell "status" [ref=f106e1417] [cursor=pointer]: accepted
+                    - cell "project" [ref=f106e1418] [cursor=pointer]: cerebro
+          - generic [ref=f106e548]:
+            - generic [ref=f106e555]:
+              - generic [ref=f106e556]:
+                - link "Brain · Eval runs recall" [ref=f106e560] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=645
+                - generic [ref=f106e561]:
+                  - button "Applied filters (1)" [ref=f106e1419] [cursor=pointer]:
+                    - img "filter" [ref=f106e1420]
+                    - superscript [ref=f106e1424]:
+                      - generic [ref=f106e1425]: "1"
+                  - button "More Options" [ref=f106e562] [cursor=pointer]:
+                    - img "ellipsis" [ref=f106e563]
+              - table [ref=f106e1432]:
+                - row [ref=f106e1440]:
+                  - columnheader "model_note" [ref=f106e1441] [cursor=pointer]
+                  - columnheader "Run" [ref=f106e1446] [cursor=pointer]
+                  - columnheader "K" [ref=f106e1451] [cursor=pointer]
+                  - columnheader "Total" [ref=f106e1456] [cursor=pointer]
+                  - columnheader "Passed" [ref=f106e1461] [cursor=pointer]
+                  - columnheader "Recall@K" [ref=f106e1466] [cursor=pointer]
+                - rowgroup [ref=f106e1478]:
+                  - row [ref=f106e1479]:
+                    - cell "model_note" [ref=f106e1480] [cursor=pointer]: "{\"retrieval\": \"hybrid\", \"k\": 5}"
+                    - cell "Run" [ref=f106e1481]: "10"
+                    - cell "K" [ref=f106e1482]: "5"
+                    - cell "Total" [ref=f106e1483]: "30"
+                    - cell "Passed" [ref=f106e1484]: "30"
+                    - cell "Recall@K" [ref=f106e1485]: "1"
+            - generic [ref=f106e581]:
+              - generic [ref=f106e582]:
+                - link "Brain · Agent runs recent" [ref=f106e586] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=646
+                - button "More Options" [ref=f106e588] [cursor=pointer]:
+                  - img "ellipsis" [ref=f106e589]
+              - alert [ref=f106e1487]:
+                - img "close-circle" [ref=f106e1488]
+                - generic [ref=f106e1491]:
+                  - generic [ref=f106e1492]: Data error
+                  - generic [ref=f106e1493]: "An error occurred while rendering the visualization: Error: Item with key \"ag-grid-table\" is not registered."
+          - generic [ref=f106e602]:
+            - generic [ref=f106e609]:
+              - generic [ref=f106e610]:
+                - link "Brain · Ready tasks" [ref=f106e614] [cursor=pointer]:
+                  - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=647
+                - generic [ref=f106e615]:
+                  - button "Applied filters (1)" [ref=f106e1496] [cursor=pointer]:
+                    - img "filter" [ref=f106e1497]
+                    - superscript [ref=f106e1501]:
+                      - generic [ref=f106e1502]: "1"
+                  - button "More Options" [ref=f106e616] [cursor=pointer]:
+                    - img "ellipsis" [ref=f106e617]
+              - table [ref=f106e1509]:
+                - row [ref=f106e1516]:
+                  - columnheader "external_id" [ref=f106e1517] [cursor=pointer]
+                  - columnheader "project_slug" [ref=f106e1522] [cursor=pointer]
+                  - columnheader "role" [ref=f106e1527] [cursor=pointer]
+                  - columnheader "title" [ref=f106e1532] [cursor=pointer]
+                  - columnheader "status" [ref=f106e1537] [cursor=pointer]
+                - rowgroup [ref=f106e1548]:
+                  - row [ref=f106e1549]:
+                    - cell "external_id" [ref=f106e1550] [cursor=pointer]: B01
+                    - cell "project_slug" [ref=f106e1551] [cursor=pointer]: cerebro
+                    - cell "role" [ref=f106e1552] [cursor=pointer]: product
+                    - cell "title" [ref=f106e1553] [cursor=pointer]: Product Agent requirements→MVP JSON
+                    - cell "status" [ref=f106e1554] [cursor=pointer]: todo
+                  - row [ref=f106e1555]:
+                    - cell "external_id" [ref=f106e1556] [cursor=pointer]: E10
+                    - cell "project_slug" [ref=f106e1557] [cursor=pointer]: cerebro
+                    - cell "role" [ref=f106e1558] [cursor=pointer]: product
+                    - cell "title" [ref=f106e1559] [cursor=pointer]: Agro business unit economics per hectare
+                    - cell "status" [ref=f106e1560] [cursor=pointer]: todo
+                  - row [ref=f106e1561]:
+                    - cell "external_id" [ref=f106e1562] [cursor=pointer]: E12
+                    - cell "project_slug" [ref=f106e1563] [cursor=pointer]: cerebro
+                    - cell "role" [ref=f106e1564] [cursor=pointer]: product
+                    - cell "title" [ref=f106e1565] [cursor=pointer]: Business decisions as ADRs in Cerebro
+                    - cell "status" [ref=f106e1566] [cursor=pointer]: todo
+            - generic [ref=f106e636]:
+              - link "Brain · Coverage by project x kind" [ref=f106e640] [cursor=pointer]:
+                - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=648
+              - generic [ref=f106e641]:
+                - button "Applied filters (1)" [ref=f106e1567] [cursor=pointer]:
+                  - img "filter" [ref=f106e1568]
+                  - superscript [ref=f106e1572]:
+                    - generic [ref=f106e1573]: "1"
+                - button "More Options" [ref=f106e642] [cursor=pointer]:
+                  - img "ellipsis" [ref=f106e643]
+          - generic [ref=f106e663]:
+            - generic [ref=f106e664]:
+              - link "Brain · Query log (recent)" [ref=f106e668] [cursor=pointer]:
+                - /url: /explore/?dashboard_page_id=hsnoRgkZBu4JfMQWBdudV&slice_id=649
+              - button "More Options" [ref=f106e670] [cursor=pointer]:
+                - img "ellipsis" [ref=f106e671]
+            - alert [ref=f106e1582]:
+              - img "close-circle" [ref=f106e1583]
+              - generic [ref=f106e1586]:
+                - generic [ref=f106e1587]: Data error
+                - generic [ref=f106e1588]: "An error occurred while rendering the visualization: Error: Item with key \"ag-grid-table\" is not registered."

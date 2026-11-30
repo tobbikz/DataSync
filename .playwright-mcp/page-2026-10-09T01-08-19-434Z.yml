@@ -1,0 +1,596 @@
+- generic [active] [ref=f83e1]:
+  - generic [ref=f83e2]:
+    - banner [ref=f83e3]:
+      - generic [ref=f83e5]:
+        - generic [ref=f83e6]:
+          - button "Open menu" [ref=f83e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f83e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f83e15]:
+              - generic [ref=f83e16]: Búho
+              - generic [ref=f83e17]: v1.6.0
+          - navigation "Product space" [ref=f83e18]:
+            - link "Databases" [ref=f83e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f83e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f83e21]:
+          - button "Admin" [ref=f83e23] [cursor=pointer]
+          - generic [ref=f83e26]:
+            - generic [aria-hidden] [ref=f83e28]: T
+            - button "Sign out" [ref=f83e30] [cursor=pointer]
+      - navigation "Sections" [ref=f83e31]:
+        - link "Add database" [ref=f83e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f83e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f83e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f83e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f83e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f83e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f83e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f83e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f83e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f83e41]:
+      - complementary [ref=f83e43]:
+        - generic [ref=f83e44]: Instances
+        - navigation [ref=f83e45]:
+          - generic [ref=f83e46]:
+            - generic [ref=f83e47]: untagged
+            - link "mssql-lab 0" [ref=f83e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f83e50]: mssql-lab
+              - generic [ref=f83e51]: "0"
+            - link "oracle-lab 39" [ref=f83e52] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f83e54]: oracle-lab
+              - generic [ref=f83e55]: "39"
+            - link "maria-1 49" [ref=f83e56] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f83e58]: maria-1
+              - generic [ref=f83e59]: "49"
+          - generic [ref=f83e60]:
+            - generic [ref=f83e61]: prod
+            - link "brain 99" [ref=f83e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f83e64]: brain
+              - generic [ref=f83e65]: "99"
+      - button "Close navigation"
+      - main [ref=f83e66]:
+        - generic [ref=f83e67]:
+          - generic [ref=f83e68]:
+            - link "Fleet" [ref=f83e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f83e71]:
+              - generic [ref=f83e72]: /
+              - link "brain" [ref=f83e73] [cursor=pointer]:
+                - /url: /instances/6311
+            - generic [ref=f83e74]:
+              - generic [ref=f83e75]: /
+              - generic [ref=f83e76]: Flow
+          - generic [ref=f83e77]:
+            - button "Pause auto-refresh" [ref=f83e78] [cursor=pointer]
+            - button "Refresh now" [ref=f83e82] [cursor=pointer]
+        - generic [ref=f83e86]:
+          - generic [ref=f83e88]:
+            - heading "Flow · brain" [level=1] [ref=f83e89]
+            - paragraph [ref=f83e90]:
+              - text: "Which tables are taking the heat in this window — by rows, time, or calls. Attribution is approximate (from query text); PostgreSQL table counters below are the ground truth when they disagree. Full catalog map:"
+              - link "ORM" [ref=f83e91] [cursor=pointer]:
+                - /url: /instances/6311/orm
+              - text: .
+          - navigation "Instance sections" [ref=f83e92]:
+            - group "On-call" [ref=f83e93]:
+              - link "Overview" [ref=f83e95] [cursor=pointer]:
+                - /url: /instances/6311
+              - link "Analysis" [ref=f83e96] [cursor=pointer]:
+                - /url: /instances/6311/analysis
+              - link "Sessions" [ref=f83e97] [cursor=pointer]:
+                - /url: /instances/6311/sessions
+              - link "Locks" [ref=f83e98] [cursor=pointer]:
+                - /url: /instances/6311/locks
+              - link "Replication" [ref=f83e99] [cursor=pointer]:
+                - /url: /instances/6311/replication
+              - link "Log" [ref=f83e100] [cursor=pointer]:
+                - /url: /instances/6311/logs
+            - group "Workload" [ref=f83e101]:
+              - link "Queries" [ref=f83e103] [cursor=pointer]:
+                - /url: /instances/6311/queries
+              - link "Indexes" [ref=f83e104] [cursor=pointer]:
+                - /url: /instances/6311/indexes
+            - group "Model" [ref=f83e105]:
+              - link "Flow" [ref=f83e107] [cursor=pointer]:
+                - /url: /instances/6311/flow
+              - link "ORM" [ref=f83e108] [cursor=pointer]:
+                - /url: /instances/6311/orm
+            - group "Storage" [ref=f83e109]:
+              - link "Vacuum" [ref=f83e111] [cursor=pointer]:
+                - /url: /instances/6311/vacuum
+              - link "Capacity" [ref=f83e112] [cursor=pointer]:
+                - /url: /instances/6311/capacity
+              - link "Host" [ref=f83e113] [cursor=pointer]:
+                - /url: /instances/6311/host
+              - link "Backups" [ref=f83e114] [cursor=pointer]:
+                - /url: /instances/6311/backups
+              - link "Extensions" [ref=f83e115] [cursor=pointer]:
+                - /url: /instances/6311/extensions
+              - link "Inventory" [ref=f83e116] [cursor=pointer]:
+                - /url: /instances/6311/inventory
+          - generic [ref=f83e117]:
+            - generic [ref=f83e118]:
+              - generic [ref=f83e119]: Write heat
+              - generic [ref=f83e120]: 1 405
+              - generic [ref=f83e121]: attributed · 24 h
+            - generic [ref=f83e122]:
+              - generic [ref=f83e123]: Read heat
+              - generic [ref=f83e124]: 1 184
+              - generic [ref=f83e125]: attributed · 24 h
+            - generic [ref=f83e126]:
+              - generic [ref=f83e127]: Hot tables
+              - generic [ref=f83e128]: "14"
+              - generic [ref=f83e129]: with attributed traffic
+            - generic [ref=f83e130]:
+              - generic [ref=f83e131]: Attribution coverage
+              - generic [ref=f83e132]: 5%
+              - generic [ref=f83e133]: 31 / 164 queries
+          - generic [ref=f83e134]:
+            - strong [ref=f83e135]: Catalog-gated attribution.
+            - text: Crowns and heat only include tables inventoried on this instance · 41 lexical hit(s) outside the catalog were dropped (query-text guesses from other schemas/DBs).
+          - generic [ref=f83e136]:
+            - generic [ref=f83e137]:
+              - generic [ref=f83e138]: Where traffic lands · writes & reads
+              - generic [ref=f83e139]:
+                - link "Rows" [ref=f83e140] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=avg
+                - link "Time" [ref=f83e141] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=time&v=24h&calor=batch&cv=30d&agg=avg
+                - link "Calls" [ref=f83e142] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=calls&v=24h&calor=batch&cv=30d&agg=avg
+                - generic [ref=f83e143]: ·
+                - link "1 h" [ref=f83e144] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=1h&calor=batch&cv=30d&agg=avg
+                - link "6 h" [ref=f83e145] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=6h&calor=batch&cv=30d&agg=avg
+                - link "24 h" [ref=f83e146] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=avg
+                - link "7 d" [ref=f83e147] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=7d&calor=batch&cv=30d&agg=avg
+            - generic [ref=f83e148]:
+              - generic [ref=f83e149]:
+                - generic [ref=f83e150]:
+                  - generic [ref=f83e151]:
+                    - generic [ref=f83e152]:
+                      - button "By table" [ref=f83e153]
+                      - button "By schema" [ref=f83e154]
+                    - generic [ref=f83e155]: ·
+                    - generic [ref=f83e156]:
+                      - button "Switch to static map" [ref=f83e157]: Live
+                      - button "Enable zoom" [ref=f83e158]: Zoom
+                      - button "Enter fullscreen" [ref=f83e159]: Fullscreen
+                  - generic [ref=f83e160]:
+                    - generic [ref=f83e161] [cursor=pointer]
+                    - generic:
+                      - generic: Live · 5 min window · updated 0s ago
+                      - generic: 0/s
+                    - generic: No attributed traffic in this window.
+                - paragraph [ref=f83e162]:
+                  - strong [ref=f83e163]: WRITE
+                  - text: (green) Application → table;
+                  - strong [ref=f83e164]: READ
+                  - text: (blue) table →
+                  - strong [ref=f83e165]: WRITE
+                  - text: (green) and
+                  - strong [ref=f83e166]: READ
+                  - text: (blue) rates on APP and table chips. Hottest stay named; browse the long tail with
+                  - strong [ref=f83e167]: ← Hotter / Quieter →
+                  - text: or click
+                  - strong [ref=f83e168]: +N more →
+                  - text: ". Crowns: W↑ most written, R↑ most read, HOT most attacked (W+R). Group by schema to roll up tables."
+              - paragraph [ref=f83e169]: Green = writes, blue = reads. Live motion on by default (slower for 60 Hz); use Static / Zoom in the map toolbar. Coverage 5% — the rest could not be pinned to a table from the statement text.
+          - generic [ref=f83e170]:
+            - generic [ref=f83e171]:
+              - generic [ref=f83e172]:
+                - generic [ref=f83e173]: Hottest tables
+                - generic [ref=f83e174]: by rows · 24 h
+              - table [ref=f83e177]:
+                - rowgroup [ref=f83e178]:
+                  - row [ref=f83e179]:
+                    - columnheader "#" [ref=f83e180]
+                    - columnheader "Table" [ref=f83e181]
+                    - columnheader "Write" [ref=f83e182]
+                    - columnheader "Read" [ref=f83e183]
+                    - columnheader "Share" [ref=f83e184]
+                - rowgroup [ref=f83e185]:
+                  - row [ref=f83e186]:
+                    - cell "1" [ref=f83e187]
+                    - cell "brain.documents" [ref=f83e188]
+                    - cell "503" [ref=f83e189]
+                    - cell "505" [ref=f83e190]
+                    - cell "39.0%" [ref=f83e191]
+                  - row [ref=f83e192]:
+                    - cell "2" [ref=f83e193]
+                    - cell "brain.tag_dict" [ref=f83e194]
+                    - cell "703" [ref=f83e195]
+                    - cell "0" [ref=f83e196]
+                    - cell "27.2%" [ref=f83e197]
+                  - row [ref=f83e198]:
+                    - cell "3" [ref=f83e199]
+                    - cell "brain.links" [ref=f83e200]
+                    - cell "44" [ref=f83e201]
+                    - cell "498" [ref=f83e202]
+                    - cell "21.0%" [ref=f83e203]
+                  - row [ref=f83e204]:
+                    - cell "4" [ref=f83e205]
+                    - cell "brain.entities" [ref=f83e206]
+                    - cell "0" [ref=f83e207]
+                    - cell "121" [ref=f83e208]
+                    - cell "4.7%" [ref=f83e209]
+                  - row [ref=f83e210]:
+                    - cell "5" [ref=f83e211]
+                    - cell "brain.runs" [ref=f83e212]
+                    - cell "61" [ref=f83e213]
+                    - cell "0" [ref=f83e214]
+                    - cell "2.4%" [ref=f83e215]
+                  - row [ref=f83e216]:
+                    - cell "6" [ref=f83e217]
+                    - cell "brain.chunks" [ref=f83e218]
+                    - cell "37" [ref=f83e219]
+                    - cell "1" [ref=f83e220]
+                    - cell "1.5%" [ref=f83e221]
+                  - row [ref=f83e222]:
+                    - cell "7" [ref=f83e223]
+                    - cell "brain.rules" [ref=f83e224]
+                    - cell "0" [ref=f83e225]
+                    - cell "25" [ref=f83e226]
+                    - cell "1.0%" [ref=f83e227]
+                  - row [ref=f83e228]:
+                    - cell "8" [ref=f83e229]
+                    - cell "brain.sessions" [ref=f83e230]
+                    - cell "18" [ref=f83e231]
+                    - cell "0" [ref=f83e232]
+                    - cell "0.7%" [ref=f83e233]
+                  - row [ref=f83e234]:
+                    - cell "9" [ref=f83e235]
+                    - cell "brain.session_notes" [ref=f83e236]
+                    - cell "18" [ref=f83e237]
+                    - cell "0" [ref=f83e238]
+                    - cell "0.7%" [ref=f83e239]
+                  - row [ref=f83e240]:
+                    - cell "10" [ref=f83e241]
+                    - cell "brain.agent_roles" [ref=f83e242]
+                    - cell "0" [ref=f83e243]
+                    - cell "16" [ref=f83e244]
+                    - cell "0.6%" [ref=f83e245]
+                  - row [ref=f83e246]:
+                    - cell "11" [ref=f83e247]
+                    - cell "brain.model_routing" [ref=f83e248]
+                    - cell "0" [ref=f83e249]
+                    - cell "16" [ref=f83e250]
+                    - cell "0.6%" [ref=f83e251]
+                  - row [ref=f83e252]:
+                    - cell "12" [ref=f83e253]
+                    - cell "brain.queries" [ref=f83e254]
+                    - cell "15" [ref=f83e255]
+                    - cell "0" [ref=f83e256]
+                    - cell "0.6%" [ref=f83e257]
+                  - row [ref=f83e258]:
+                    - cell "13" [ref=f83e259]
+                    - cell "brain.projects" [ref=f83e260]
+                    - cell "0" [ref=f83e261]
+                    - cell "2" [ref=f83e262]
+                    - cell "0.1%" [ref=f83e263]
+                  - row [ref=f83e264]:
+                    - cell "14" [ref=f83e265]
+                    - cell "brain.decisions" [ref=f83e266]
+                    - cell "2" [ref=f83e267]
+                    - cell "0" [ref=f83e268]
+                    - cell "0.1%" [ref=f83e269]
+            - generic [ref=f83e270]:
+              - generic [ref=f83e271]: Traffic mix
+              - generic [ref=f83e274]:
+                - generic [ref=f83e275]:
+                  - generic [ref=f83e276]:
+                    - generic [ref=f83e277]: brain.documents
+                    - generic [ref=f83e278]: 1 008
+                  - generic [ref=f83e279]:
+                    - 'generic "insert: 1" [ref=f83e280]'
+                    - 'generic "update: 502" [ref=f83e281]'
+                    - 'generic "select: 505" [ref=f83e282]'
+                - generic [ref=f83e283]:
+                  - generic [ref=f83e284]:
+                    - generic [ref=f83e285]: brain.tag_dict
+                    - generic [ref=f83e286]: "703"
+                  - generic [ref=f83e287]:
+                    - 'generic "insert: 353" [ref=f83e288]'
+                    - 'generic "delete: 350" [ref=f83e289]'
+                - generic [ref=f83e290]:
+                  - generic [ref=f83e291]:
+                    - generic [ref=f83e292]: brain.links
+                    - generic [ref=f83e293]: "542"
+                  - generic [ref=f83e294]:
+                    - 'generic "insert: 23" [ref=f83e295]'
+                    - 'generic "update: 21" [ref=f83e296]'
+                    - 'generic "select: 498" [ref=f83e297]'
+                - generic [ref=f83e298]:
+                  - generic [ref=f83e299]:
+                    - generic [ref=f83e300]: brain.entities
+                    - generic [ref=f83e301]: "121"
+                  - 'generic "select: 121" [ref=f83e303]'
+                - generic [ref=f83e304]:
+                  - generic [ref=f83e305]:
+                    - generic [ref=f83e306]: brain.runs
+                    - generic [ref=f83e307]: "61"
+                  - 'generic "insert: 61" [ref=f83e309]'
+                - generic [ref=f83e310]:
+                  - generic [ref=f83e311]:
+                    - generic [ref=f83e312]: brain.chunks
+                    - generic [ref=f83e313]: "38"
+                  - generic [ref=f83e314]:
+                    - 'generic "insert: 20" [ref=f83e315]'
+                    - 'generic "delete: 17" [ref=f83e316]'
+                    - 'generic "select: 1" [ref=f83e317]'
+                - generic [ref=f83e318]:
+                  - generic [ref=f83e319]:
+                    - generic [ref=f83e320]: brain.rules
+                    - generic [ref=f83e321]: "25"
+                  - 'generic "select: 25" [ref=f83e323]'
+                - generic [ref=f83e324]:
+                  - generic [ref=f83e325]:
+                    - generic [ref=f83e326]: brain.sessions
+                    - generic [ref=f83e327]: "18"
+                  - 'generic "insert: 18" [ref=f83e329]'
+                - generic [ref=f83e330]:
+                  - generic [ref=f83e331]:
+                    - generic [ref=f83e332]: brain.session_notes
+                    - generic [ref=f83e333]: "18"
+                  - 'generic "insert: 18" [ref=f83e335]'
+                - generic [ref=f83e336]:
+                  - generic [ref=f83e337]:
+                    - generic [ref=f83e338]: brain.agent_roles
+                    - generic [ref=f83e339]: "16"
+                  - 'generic "select: 16" [ref=f83e341]'
+                - generic [ref=f83e342]:
+                  - generic [ref=f83e343]:
+                    - generic [ref=f83e344]: brain.model_routing
+                    - generic [ref=f83e345]: "16"
+                  - 'generic "select: 16" [ref=f83e347]'
+                - generic [ref=f83e348]:
+                  - generic [ref=f83e349]:
+                    - generic [ref=f83e350]: brain.queries
+                    - generic [ref=f83e351]: "15"
+                  - 'generic "insert: 15" [ref=f83e353]'
+                - generic [ref=f83e354]:
+                  - generic [ref=f83e355]:
+                    - generic [ref=f83e356]: brain.projects
+                    - generic [ref=f83e357]: "2"
+                  - 'generic "select: 2" [ref=f83e359]'
+                - generic [ref=f83e360]:
+                  - generic [ref=f83e361]:
+                    - generic [ref=f83e362]: brain.decisions
+                    - generic [ref=f83e363]: "2"
+                  - 'generic "insert: 2" [ref=f83e365]'
+                - generic [ref=f83e366]:
+                  - generic [ref=f83e367]: insert
+                  - generic [ref=f83e369]: copy
+                  - generic [ref=f83e371]: update
+                  - generic [ref=f83e373]: delete
+                  - generic [ref=f83e375]: truncate
+                  - generic [ref=f83e377]: select
+          - generic [ref=f83e379]:
+            - generic [ref=f83e380]:
+              - generic [ref=f83e381]: Engine counters (ground truth)
+              - generic [ref=f83e382]: window 24 h
+            - generic [ref=f83e383]:
+              - table [ref=f83e385]:
+                - rowgroup [ref=f83e386]:
+                  - row [ref=f83e387]:
+                    - columnheader "Table" [ref=f83e388]
+                    - columnheader "Inserted" [ref=f83e389]
+                    - columnheader "Updated" [ref=f83e390]
+                    - columnheader "HOT" [ref=f83e391]
+                    - columnheader "Deleted" [ref=f83e392]
+                    - columnheader "Seq scan" [ref=f83e393]
+                    - columnheader "Idx scan" [ref=f83e394]
+                - rowgroup [ref=f83e395]:
+                  - row [ref=f83e396]:
+                    - cell "brain.tag_dict" [ref=f83e397]
+                    - cell "2,103" [ref=f83e398]
+                    - cell "0" [ref=f83e399]
+                    - cell "·" [ref=f83e400]
+                    - cell "2,100" [ref=f83e401]
+                    - cell "6" [ref=f83e402]
+                    - cell "0" [ref=f83e403]
+                  - row [ref=f83e404]:
+                    - cell "brain.documents" [ref=f83e405]
+                    - cell "1" [ref=f83e406]
+                    - cell "3,012" [ref=f83e407]
+                    - cell "68%" [ref=f83e408]
+                    - cell "0" [ref=f83e410]
+                    - cell "40" [ref=f83e411]
+                    - cell "6,829" [ref=f83e412]
+                  - row [ref=f83e413]:
+                    - cell "brain.chunks" [ref=f83e414]
+                    - cell "282" [ref=f83e415]
+                    - cell "0" [ref=f83e416]
+                    - cell "·" [ref=f83e417]
+                    - cell "279" [ref=f83e418]
+                    - cell "22" [ref=f83e419]
+                    - cell "741" [ref=f83e420]
+                  - row [ref=f83e421]:
+                    - cell "brain.links" [ref=f83e422]
+                    - cell "95" [ref=f83e423]
+                    - cell "77" [ref=f83e424]
+                    - cell "0%" [ref=f83e425]
+                    - cell "88" [ref=f83e427]
+                    - cell "6" [ref=f83e428]
+                    - cell "3,018" [ref=f83e429]
+                  - row [ref=f83e430]:
+                    - cell "brain.agent_roles" [ref=f83e431]
+                    - cell "2" [ref=f83e432]
+                    - cell "164" [ref=f83e433]
+                    - cell "49%" [ref=f83e434]
+                    - cell "2" [ref=f83e436]
+                    - cell "26" [ref=f83e437]
+                    - cell "91" [ref=f83e438]
+                  - row [ref=f83e439]:
+                    - cell "brain.model_routing" [ref=f83e440]
+                    - cell "0" [ref=f83e441]
+                    - cell "151" [ref=f83e442]
+                    - cell "83%" [ref=f83e443]
+                    - cell "0" [ref=f83e445]
+                    - cell "104" [ref=f83e446]
+                    - cell "0" [ref=f83e447]
+                  - row [ref=f83e448]:
+                    - cell "brain.system_meta" [ref=f83e449]
+                    - cell "3" [ref=f83e450]
+                    - cell "142" [ref=f83e451]
+                    - cell "100%" [ref=f83e452]
+                    - cell "3" [ref=f83e454]
+                    - cell "42" [ref=f83e455]
+                    - cell "140" [ref=f83e456]
+                  - row [ref=f83e457]:
+                    - cell "brain.runs" [ref=f83e458]
+                    - cell "103" [ref=f83e459]
+                    - cell "0" [ref=f83e460]
+                    - cell "·" [ref=f83e461]
+                    - cell "0" [ref=f83e462]
+                    - cell "0" [ref=f83e463]
+                    - cell "0" [ref=f83e464]
+                  - row [ref=f83e465]:
+                    - cell "brain.sessions" [ref=f83e466]
+                    - cell "14" [ref=f83e467]
+                    - cell "44" [ref=f83e468]
+                    - cell "100%" [ref=f83e469]
+                    - cell "0" [ref=f83e471]
+                    - cell "115" [ref=f83e472]
+                    - cell "29" [ref=f83e473]
+                  - row [ref=f83e474]:
+                    - cell "brain.decisions" [ref=f83e475]
+                    - cell "5" [ref=f83e476]
+                    - cell "24" [ref=f83e477]
+                    - cell "54%" [ref=f83e478]
+                    - cell "0" [ref=f83e480]
+                    - cell "33" [ref=f83e481]
+                    - cell "12" [ref=f83e482]
+                  - row [ref=f83e483]:
+                    - cell "brain.session_notes" [ref=f83e484]
+                    - cell "29" [ref=f83e485]
+                    - cell "0" [ref=f83e486]
+                    - cell "·" [ref=f83e487]
+                    - cell "0" [ref=f83e488]
+                    - cell "4" [ref=f83e489]
+                    - cell "0" [ref=f83e490]
+                  - row [ref=f83e491]:
+                    - cell "brain.queries" [ref=f83e492]
+                    - cell "28" [ref=f83e493]
+                    - cell "0" [ref=f83e494]
+                    - cell "·" [ref=f83e495]
+                    - cell "0" [ref=f83e496]
+                    - cell "0" [ref=f83e497]
+                    - cell "0" [ref=f83e498]
+                  - row [ref=f83e499]:
+                    - cell "brain.mcp_servers" [ref=f83e500]
+                    - cell "0" [ref=f83e501]
+                    - cell "12" [ref=f83e502]
+                    - cell "100%" [ref=f83e503]
+                    - cell "0" [ref=f83e505]
+                    - cell "16" [ref=f83e506]
+                    - cell "0" [ref=f83e507]
+                  - row [ref=f83e508]:
+                    - cell "brain.rules" [ref=f83e509]
+                    - cell "1" [ref=f83e510]
+                    - cell "8" [ref=f83e511]
+                    - cell "50%" [ref=f83e512]
+                    - cell "0" [ref=f83e514]
+                    - cell "80" [ref=f83e515]
+                    - cell "4" [ref=f83e516]
+                  - row [ref=f83e517]:
+                    - cell "brain.events" [ref=f83e518]
+                    - cell "6" [ref=f83e519]
+                    - cell "0" [ref=f83e520]
+                    - cell "·" [ref=f83e521]
+                    - cell "0" [ref=f83e522]
+                    - cell "0" [ref=f83e523]
+                    - cell "0" [ref=f83e524]
+                  - row [ref=f83e525]:
+                    - cell "brain.sources" [ref=f83e526]
+                    - cell "0" [ref=f83e527]
+                    - cell "6" [ref=f83e528]
+                    - cell "100%" [ref=f83e529]
+                    - cell "0" [ref=f83e531]
+                    - cell "19" [ref=f83e532]
+                    - cell "0" [ref=f83e533]
+                  - row [ref=f83e534]:
+                    - cell "brain.tool_catalog" [ref=f83e535]
+                    - cell "0" [ref=f83e536]
+                    - cell "1" [ref=f83e537]
+                    - cell "100%" [ref=f83e538]
+                    - cell "0" [ref=f83e540]
+                    - cell "1" [ref=f83e541]
+                    - cell "0" [ref=f83e542]
+                  - row [ref=f83e543]:
+                    - cell "brain.agent_playbooks" [ref=f83e544]
+                    - cell "0" [ref=f83e545]
+                    - cell "0" [ref=f83e546]
+                    - cell "·" [ref=f83e547]
+                    - cell "0" [ref=f83e548]
+                    - cell "0" [ref=f83e549]
+                    - cell "0" [ref=f83e550]
+                  - row [ref=f83e551]:
+                    - cell "brain.entities" [ref=f83e552]
+                    - cell "0" [ref=f83e553]
+                    - cell "0" [ref=f83e554]
+                    - cell "·" [ref=f83e555]
+                    - cell "0" [ref=f83e556]
+                    - cell "61" [ref=f83e557]
+                    - cell "89" [ref=f83e558]
+                  - row [ref=f83e559]:
+                    - cell "brain.eval_agent_gold" [ref=f83e560]
+                    - cell "0" [ref=f83e561]
+                    - cell "0" [ref=f83e562]
+                    - cell "·" [ref=f83e563]
+                    - cell "0" [ref=f83e564]
+                    - cell "0" [ref=f83e565]
+                    - cell "0" [ref=f83e566]
+              - paragraph [ref=f83e567]: These do not depend on parsing SQL. If they disagree with the map above, trust them — attribution is lost with triggers, FK cascades, and statements that left pg_stat_statements. HOT below 50% usually means updates are rewriting indexes.
+          - generic [ref=f83e568]:
+            - generic [ref=f83e569]:
+              - generic [ref=f83e570]: When it is used · Query rate
+              - generic [ref=f83e571]:
+                - link "Query rate" [ref=f83e572] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=avg
+                - link "Writes" [ref=f83e573] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=escrituras&cv=30d&agg=avg
+                - link "Transactions" [ref=f83e574] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=transactions&cv=30d&agg=avg
+                - link "Connections" [ref=f83e575] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=connections&cv=30d&agg=avg
+                - link "CPU" [ref=f83e576] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=cpu&cv=30d&agg=avg
+                - link "Disk reads" [ref=f83e577] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=lecturas&cv=30d&agg=avg
+                - link "Blocked sessions" [ref=f83e578] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=bloqueos&cv=30d&agg=avg
+                - generic [ref=f83e579]: ·
+                - link "typical" [ref=f83e580] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=avg
+                - link "worst case" [ref=f83e581] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=max
+                - generic [ref=f83e582]: ·
+                - link "7 days" [ref=f83e583] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=7d&agg=avg
+                - link "30 days" [ref=f83e584] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=30d&agg=avg
+                - link "90 days" [ref=f83e585] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=90d&agg=avg
+                - link "1 year" [ref=f83e586] [cursor=pointer]:
+                  - /url: /instances/6311/flow?peso=rows&v=24h&calor=batch&cv=365d&agg=avg
+            - generic [ref=f83e587]: No hourly rollups yet for query rate. The first appears in the hour you start the collector.
+  - alert [ref=f83e589]

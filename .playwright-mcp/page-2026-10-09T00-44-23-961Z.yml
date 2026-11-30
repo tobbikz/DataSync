@@ -1,0 +1,303 @@
+- generic [active] [ref=f1e1]:
+  - generic [ref=f1e2]:
+    - banner [ref=f1e3]:
+      - generic [ref=f1e5]:
+        - generic [ref=f1e6]:
+          - button "Open menu" [ref=f1e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f1e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f1e15]:
+              - generic [ref=f1e16]: Búho
+              - generic [ref=f1e17]: v1.6.0
+          - navigation "Product space" [ref=f1e18]:
+            - link "Databases" [ref=f1e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f1e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f1e21]:
+          - button "Admin" [ref=f1e23] [cursor=pointer]
+          - generic [ref=f1e26]:
+            - generic [aria-hidden] [ref=f1e28]: T
+            - button "Sign out" [ref=f1e30] [cursor=pointer]
+      - navigation "Sections" [ref=f1e31]:
+        - link "Add database" [ref=f1e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f1e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f1e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f1e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f1e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f1e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f1e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f1e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f1e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f1e41]:
+      - complementary [ref=f1e43]:
+        - generic [ref=f1e44]: Instances
+        - navigation [ref=f1e45]:
+          - generic [ref=f1e46]:
+            - generic [ref=f1e47]: untagged
+            - link "mssql-lab 0" [ref=f1e48] [cursor=pointer]:
+              - /url: /instances/6324
+              - generic [ref=f1e50]: mssql-lab
+              - generic [ref=f1e51]: "0"
+            - link "maria-1 49" [ref=f1e52] [cursor=pointer]:
+              - /url: /instances/6323
+              - generic [ref=f1e54]: maria-1
+              - generic [ref=f1e55]: "49"
+            - link "oracle-lab 71" [ref=f1e56] [cursor=pointer]:
+              - /url: /instances/6338
+              - generic [ref=f1e58]: oracle-lab
+              - generic [ref=f1e59]: "71"
+          - generic [ref=f1e60]:
+            - generic [ref=f1e61]: prod
+            - link "brain 99" [ref=f1e62] [cursor=pointer]:
+              - /url: /instances/6311
+              - generic [ref=f1e64]: brain
+              - generic [ref=f1e65]: "99"
+      - button "Close navigation"
+      - main [ref=f1e66]:
+        - generic [ref=f1e67]:
+          - generic [ref=f1e68]:
+            - link "Fleet" [ref=f1e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f1e71]:
+              - generic [ref=f1e72]: /
+              - link "mssql-lab" [ref=f1e73] [cursor=pointer]:
+                - /url: /instances/6324
+            - generic [ref=f1e74]:
+              - generic [ref=f1e75]: /
+              - generic [ref=f1e76]: Indexes
+          - generic [ref=f1e77]:
+            - button "Pause auto-refresh" [ref=f1e78] [cursor=pointer]
+            - button "Refresh now" [ref=f1e82] [cursor=pointer]
+        - generic [ref=f1e86]:
+          - generic [ref=f1e88]:
+            - heading "Indexes · mssql-lab" [level=1] [ref=f1e89]
+            - paragraph [ref=f1e90]: Inventory from sys.indexes, dm_db_index_usage_stats, and partitions. Unused when seeks+scans+lookups=0 (excluding PK / unique clustered).
+          - navigation "Instance sections" [ref=f1e91]:
+            - group "On-call" [ref=f1e92]:
+              - link "Overview" [ref=f1e94] [cursor=pointer]:
+                - /url: /instances/6324
+              - link "Analysis" [ref=f1e95] [cursor=pointer]:
+                - /url: /instances/6324/analysis
+              - link "Sessions" [ref=f1e96] [cursor=pointer]:
+                - /url: /instances/6324/sessions
+              - link "Locks" [ref=f1e97] [cursor=pointer]:
+                - /url: /instances/6324/locks
+              - link "Replication" [ref=f1e98] [cursor=pointer]:
+                - /url: /instances/6324/replication
+              - link "Log" [ref=f1e99] [cursor=pointer]:
+                - /url: /instances/6324/logs
+            - group "Workload" [ref=f1e100]:
+              - link "Queries" [ref=f1e102] [cursor=pointer]:
+                - /url: /instances/6324/queries
+              - link "Procedures" [ref=f1e103] [cursor=pointer]:
+                - /url: /instances/6324/procedures
+              - link "Indexes" [ref=f1e104] [cursor=pointer]:
+                - /url: /instances/6324/indexes
+            - group "Model" [ref=f1e105]:
+              - link "Flow" [ref=f1e107] [cursor=pointer]:
+                - /url: /instances/6324/flow
+              - link "ORM" [ref=f1e108] [cursor=pointer]:
+                - /url: /instances/6324/orm
+            - group "Storage" [ref=f1e109]:
+              - link "Maintenance" [ref=f1e111] [cursor=pointer]:
+                - /url: /instances/6324/vacuum
+              - link "Capacity" [ref=f1e112] [cursor=pointer]:
+                - /url: /instances/6324/capacity
+              - link "Host" [ref=f1e113] [cursor=pointer]:
+                - /url: /instances/6324/host
+              - link "Backups" [ref=f1e114] [cursor=pointer]:
+                - /url: /instances/6324/backups
+              - link "Inventory" [ref=f1e115] [cursor=pointer]:
+                - /url: /instances/6324/inventory
+          - generic [ref=f1e116]:
+            - generic [ref=f1e117]:
+              - generic [ref=f1e118]: Indexes
+              - generic [ref=f1e119]: "3"
+              - generic [ref=f1e120]: total size 216 kB · 3m ago
+            - generic [ref=f1e121]:
+              - generic [ref=f1e122]: Unused
+              - generic [ref=f1e123]: "0"
+              - generic [ref=f1e124]: non-PK indexes with zero usage in dm_db_index_usage_stats
+            - generic [ref=f1e125]:
+              - generic [ref=f1e126]: Redundant
+              - generic [ref=f1e127]: "0"
+              - generic [ref=f1e128]: left prefix of another index on the same table
+            - generic [ref=f1e129]:
+              - generic [ref=f1e130]: Invalid
+              - generic [ref=f1e131]: "0"
+              - generic [ref=f1e132]: failed CREATE INDEX CONCURRENTLY — rebuild or drop
+            - generic [ref=f1e133]:
+              - generic [ref=f1e134]: Suggestions
+              - generic [ref=f1e135]: "0"
+              - generic [ref=f1e136]: from 0 ANALYZE plan(s)
+          - generic [ref=f1e137]:
+            - generic [ref=f1e138]:
+              - generic [ref=f1e139]: Existing indexes
+              - generic [ref=f1e140]: keep, drop, or rebuild
+            - generic [ref=f1e141]: "This inventory comes from SQL Server catalog DMVs: size, seeks/scans, uniqueness, and overlapping keys on the same table."
+          - generic [ref=f1e142]: No redundant, unused, or invalid indexes were found in the latest inventory.
+          - generic [ref=f1e143]:
+            - generic [ref=f1e144]: Index footprint by schema
+            - table [ref=f1e148]:
+              - rowgroup [ref=f1e149]:
+                - row [ref=f1e150]:
+                  - columnheader "Schema" [ref=f1e151]
+                  - columnheader "Indexes" [ref=f1e152]
+                  - columnheader "Flagged" [ref=f1e153]
+                  - columnheader "Total size" [ref=f1e154]
+              - rowgroup [ref=f1e155]:
+                - row [ref=f1e156]:
+                  - cell "dbo" [ref=f1e157]
+                  - cell "3" [ref=f1e158]
+                  - cell "0" [ref=f1e159]
+                  - cell "216 kB" [ref=f1e160]
+          - generic [ref=f1e161]:
+            - generic [ref=f1e162]:
+              - generic [ref=f1e163]: Largest index footprints by table
+              - generic [ref=f1e164]: top 12
+            - table [ref=f1e167]:
+              - rowgroup [ref=f1e168]:
+                - row [ref=f1e169]:
+                  - columnheader "Table" [ref=f1e170]
+                  - columnheader "Indexes" [ref=f1e171]
+                  - columnheader "Flagged" [ref=f1e172]
+                  - columnheader "Total size" [ref=f1e173]
+                  - columnheader "Total scans" [ref=f1e174]
+              - rowgroup [ref=f1e175]:
+                - row [ref=f1e176]:
+                  - cell "dbo.pedidos" [ref=f1e177]
+                  - cell "2" [ref=f1e178]
+                  - cell "0" [ref=f1e179]
+                  - cell "144 kB" [ref=f1e180]
+                  - cell "5" [ref=f1e181]
+                - row [ref=f1e182]:
+                  - cell "dbo.buho_traffic" [ref=f1e183]
+                  - cell "1" [ref=f1e184]
+                  - cell "0" [ref=f1e185]
+                  - cell "72.0 kB" [ref=f1e186]
+                  - cell "1" [ref=f1e187]
+          - generic [ref=f1e188]:
+            - generic [ref=f1e189]:
+              - generic [ref=f1e190]: All indexes
+              - generic [ref=f1e191]: as of 3m ago · size desc
+            - generic [ref=f1e192]:
+              - generic [ref=f1e193]:
+                - link "All statuses" [ref=f1e194] [cursor=pointer]:
+                  - /url: /instances/6324/indexes?sort=size&dir=desc
+                - link "Redundant" [ref=f1e195] [cursor=pointer]:
+                  - /url: /instances/6324/indexes?filter=redundant&sort=size&dir=desc
+                - link "Unused" [ref=f1e196] [cursor=pointer]:
+                  - /url: /instances/6324/indexes?filter=unused&sort=size&dir=desc
+                - link "Invalid" [ref=f1e197] [cursor=pointer]:
+                  - /url: /instances/6324/indexes?filter=invalid&sort=size&dir=desc
+                - link "Healthy" [ref=f1e198] [cursor=pointer]:
+                  - /url: /instances/6324/indexes?filter=ok&sort=size&dir=desc
+              - generic [ref=f1e199]:
+                - link "All schemas" [ref=f1e200] [cursor=pointer]:
+                  - /url: /instances/6324/indexes?sort=size&dir=desc
+                - link "dbo (3)" [ref=f1e201] [cursor=pointer]:
+                  - /url: /instances/6324/indexes?schema=dbo&sort=size&dir=desc
+              - generic [ref=f1e202]:
+                - generic [ref=f1e203]: Sort
+                - link "Size ↓" [ref=f1e204] [cursor=pointer]:
+                  - /url: /instances/6324/indexes?sort=size&dir=asc
+                - link "Scans" [ref=f1e205] [cursor=pointer]:
+                  - /url: /instances/6324/indexes?sort=scans&dir=desc
+                - link "Index" [ref=f1e206] [cursor=pointer]:
+                  - /url: /instances/6324/indexes?sort=name&dir=desc
+                - link "Table" [ref=f1e207] [cursor=pointer]:
+                  - /url: /instances/6324/indexes?sort=table&dir=desc
+              - generic [ref=f1e208]:
+                - textbox "Search index / table / definition…" [ref=f1e209]
+                - button "Search" [ref=f1e210] [cursor=pointer]
+              - paragraph [ref=f1e211]: Showing 3 of 3 index row(s).
+              - paragraph [ref=f1e212]: Filtered to 3 row(s) by search.
+              - generic [ref=f1e213]:
+                - table [ref=f1e215]:
+                  - rowgroup [ref=f1e216]:
+                    - row [ref=f1e217]:
+                      - columnheader "Index" [ref=f1e218]
+                      - columnheader "Table" [ref=f1e219]
+                      - columnheader "Columns" [ref=f1e220]
+                      - columnheader "Size" [ref=f1e221]
+                      - columnheader "Scans" [ref=f1e222]
+                      - columnheader "Status" [ref=f1e223]
+                  - rowgroup [ref=f1e224]:
+                    - row [ref=f1e225] [cursor=pointer]:
+                      - cell "▸PK__buho_tra__3213E83F0CBB78D3" [ref=f1e226]
+                      - cell "dbo.buho_traffic" [ref=f1e227]
+                      - cell "id" [ref=f1e228]
+                      - cell "72.0 kB" [ref=f1e229]
+                      - cell "1" [ref=f1e230]
+                      - cell "Healthy" [ref=f1e231]
+                    - row [ref=f1e233] [cursor=pointer]:
+                      - cell "▸PK__pedidos__3213E83F6A80D933" [ref=f1e234]
+                      - cell "dbo.pedidos" [ref=f1e235]
+                      - cell "id" [ref=f1e236]
+                      - cell "72.0 kB" [ref=f1e237]
+                      - cell "2" [ref=f1e238]
+                      - cell "Healthy" [ref=f1e239]
+                    - row [ref=f1e241] [cursor=pointer]:
+                      - cell "▸ix_status_region" [ref=f1e242]
+                      - cell "dbo.pedidos" [ref=f1e243]
+                      - cell "status, region" [ref=f1e244]
+                      - cell "72.0 kB" [ref=f1e245]
+                      - cell "3" [ref=f1e246]
+                      - cell "Healthy" [ref=f1e247]
+                - generic [ref=f1e249]:
+                  - generic [ref=f1e250]: Showing 1–3 of 3
+                  - generic [ref=f1e251]:
+                    - generic [ref=f1e252]:
+                      - text: Per page
+                      - combobox "Per page" [ref=f1e253] [cursor=pointer]:
+                        - option "25"
+                        - option "50" [selected]
+                        - option "100"
+                    - button "Prev" [disabled] [ref=f1e254]
+                    - generic [ref=f1e255]: 1 / 1
+                    - button "Next" [disabled] [ref=f1e256]
+          - generic [ref=f1e257]:
+            - generic [ref=f1e258]:
+              - generic [ref=f1e259]: Missing indexes (suggestions only)
+              - generic [ref=f1e260]: no plans yet
+            - generic [ref=f1e261]:
+              - generic [ref=f1e262]:
+                - generic [ref=f1e263]:
+                  - generic [ref=f1e264]: Rows discarded
+                  - generic [ref=f1e265]: "0"
+                  - generic [ref=f1e266]: read then thrown away in evidence nodes
+                - generic [ref=f1e267]:
+                  - generic [ref=f1e268]: Time in those nodes
+                  - generic [ref=f1e269]: 0s
+                  - generic [ref=f1e270]: observed — not promised savings
+                - generic [ref=f1e271]:
+                  - generic [ref=f1e272]: Plans analyzed
+                  - generic [ref=f1e273]: "0"
+                  - generic [ref=f1e274]: none yet
+                - generic [ref=f1e275]:
+                  - generic [ref=f1e276]: Suggestions
+                  - generic [ref=f1e277]: "0"
+                  - generic [ref=f1e278]: never auto-applied
+              - paragraph [ref=f1e279]:
+                - strong [ref=f1e280]: Búho never creates or drops indexes.
+                - text: "Each card is a hypothesis: what looked wasteful in an `ANALYZE` plan, a candidate DDL for you to review, and caveats before you run anything. Inventory above is about what already exists; this section is about possible additions."
+              - generic [ref=f1e281]:
+                - paragraph [ref=f1e282]: This section does not guess from pg_stat alone. It needs plans executed with ANALYZE so each filter reports how many rows it discarded. Estimated plans can be wrong by orders of magnitude.
+                - paragraph [ref=f1e283]:
+                  - text: "To populate it: open"
+                  - link "Queries" [ref=f1e284] [cursor=pointer]:
+                    - /url: /instances/6324/queries
+                  - text: ", pick expensive read-only statements, and request"
+                  - strong [ref=f1e285]: Executed with ANALYZE
+                  - text: . They always run inside a rolled-back transaction.
+  - alert [ref=f1e286]

@@ -1,0 +1,116 @@
+- generic [ref=f5e1]:
+  - banner [ref=f5e2]:
+    - link "SCHEMALENS" [ref=f5e3] [cursor=pointer]:
+      - /url: /
+    - navigation "Primary" [ref=f5e4]:
+      - button "Overview" [ref=f5e5] [cursor=pointer]
+      - button "Catalog" [ref=f5e6] [cursor=pointer]
+      - button "Topology / ORM" [active] [ref=f5e7] [cursor=pointer]
+      - button "Changelog" [ref=f5e8] [cursor=pointer]
+      - button "History" [ref=f5e9] [cursor=pointer]
+      - button "Diff" [ref=f5e10] [cursor=pointer]
+      - button "Ops" [ref=f5e11] [cursor=pointer]
+    - generic [ref=f5e12]:
+      - generic [ref=f5e13]: Target
+      - generic [ref=f5e14]: DEV
+      - generic "127.0.0.1:55433/schemalens" [ref=f5e46]
+    - generic [ref=f5e16]: v0.3.0
+  - generic [ref=f5e17]:
+    - generic [ref=f5e18]:
+      - generic [ref=f5e19]:
+        - heading "Change control" [level=1] [ref=f5e20]
+        - paragraph [ref=f5e21]: Promote schema safely · DEV → QA → STG → PROD · every changeSet needs rollback
+      - generic [ref=f5e22]:
+        - button "Refresh" [ref=f5e23] [cursor=pointer]
+        - button "Validate" [ref=f5e24] [cursor=pointer]
+        - button "Dry-run" [ref=f5e25] [cursor=pointer]
+        - button "Update" [disabled] [ref=f5e26]
+        - button "Rollback 1" [ref=f5e27] [cursor=pointer]
+    - region "Promotion pipeline" [ref=f5e47]:
+      - generic [ref=f5e48]:
+        - generic [ref=f5e49]: Promotion pipeline
+        - generic [ref=f5e50]: Each dot = environment · green applied · amber pending · red blocked · ring = this console target
+      - list [ref=f5e51]:
+        - listitem [ref=f5e52]:
+          - button "DEV applied" [ref=f5e53] [cursor=pointer]:
+            - generic [ref=f5e55]: DEV
+            - generic [ref=f5e56]: applied
+        - listitem [ref=f5e57]:
+          - button "QA 5 await approval" [ref=f5e59] [cursor=pointer]:
+            - generic [ref=f5e61]: QA
+            - generic [ref=f5e62]: 5 await approval
+        - listitem [ref=f5e63]:
+          - button "STG 5 await approval" [ref=f5e65] [cursor=pointer]:
+            - generic [ref=f5e67]: STG
+            - generic [ref=f5e68]: 5 await approval
+        - listitem [ref=f5e69]:
+          - button "PROD 5 await approval" [ref=f5e71] [cursor=pointer]:
+            - generic [ref=f5e73]: PROD
+            - generic [ref=f5e74]: 5 await approval
+    - generic [ref=f5e28]:
+      - generic [ref=f5e29]:
+        - generic [ref=f5e30]: Total
+        - generic [ref=f5e31]: "6"
+        - generic [ref=f5e32]: changeSets in file
+      - generic [ref=f5e33]:
+        - generic [ref=f5e34]: Applied
+        - generic [ref=f5e35]: "6"
+        - generic [ref=f5e36]: on this target
+      - generic [ref=f5e37]:
+        - generic [ref=f5e38]: Pending
+        - generic [ref=f5e39]: "0"
+        - generic [ref=f5e40]: waiting update
+      - generic [ref=f5e41]:
+        - generic [ref=f5e42]: Blocked
+        - generic [ref=f5e43]: "0"
+        - generic [ref=f5e44]: gates / drift
+    - generic [ref=f5e75]:
+      - generic [ref=f5e76]:
+        - generic [ref=f5e77]:
+          - text: Environments
+          - generic "Liquibase contexts — which envs a changeSet is allowed to run in" [ref=f5e78]: "?"
+        - generic [ref=f5e79]:
+          - button "All" [ref=f5e80] [cursor=pointer]
+          - button "DEV" [ref=f5e81] [cursor=pointer]
+          - button "QA" [ref=f5e82] [cursor=pointer]
+          - button "STG" [ref=f5e83] [cursor=pointer]
+          - button "PROD" [ref=f5e84] [cursor=pointer]
+        - paragraph [ref=f5e85]:
+          - text: Filters which changeSets count as pending here. Console target is
+          - strong [ref=f5e86]: DEV
+          - text: (set SCHEMALENS_ENV).
+      - generic [ref=f5e87]:
+        - generic [ref=f5e88]:
+          - text: Labels
+          - generic "Optional tags on changeSets (e.g. core, demo) — not environments" [ref=f5e89]: "?"
+        - generic [ref=f5e90]:
+          - button "Any" [ref=f5e91] [cursor=pointer]
+          - button "core" [ref=f5e92] [cursor=pointer]
+          - button "demo" [ref=f5e93] [cursor=pointer]
+          - button "extra" [ref=f5e94] [cursor=pointer]
+      - generic [ref=f5e95]:
+        - generic [ref=f5e96]: Changelog lock
+        - generic [ref=f5e97]: FREE
+        - generic [ref=f5e98]: tag release-1
+    - generic [ref=f5e99]:
+      - generic [ref=f5e100]:
+        - generic [ref=f5e101]: Topology / ORM — live graph
+        - button "Rescan" [ref=f5e102] [cursor=pointer]
+      - generic [ref=f5e104]:
+        - generic [ref=f5e105]:
+          - generic [ref=f5e106]: Center = database hub · 3 app tables · meta tables hidden · drag leaves · click for ORM
+          - img [ref=f5e108]:
+            - generic [ref=f5e114] [cursor=pointer]: schemalens
+            - generic [ref=f5e117]: app_meta
+            - generic [ref=f5e119]: extra_table
+            - generic [ref=f5e121]: flyway_sample
+        - complementary [ref=f5e123]:
+          - generic [ref=f5e124]: ORM · entity
+          - generic [ref=f5e125]: schemalens
+          - paragraph [ref=f5e126]: Central hub = this database. App tables orbit it. SchemaLens meta (databasechangelog, lock, env_release) is hidden from the graph.
+          - paragraph [ref=f5e127]: 3 application objects linked.
+          - generic [ref=f5e128]: Schemas
+          - list [ref=f5e129]:
+            - listitem [ref=f5e130]:
+              - generic [ref=f5e132]: schemalens
+  - alert [ref=f5e45]
