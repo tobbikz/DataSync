@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/BrandMark";
 import { LoginForm } from "@/components/LoginForm";
 
 export default function LoginPage() {
@@ -7,9 +8,7 @@ export default function LoginPage() {
         <div className="panel overflow-hidden">
           <div className="panel-header">
             <div className="flex items-center gap-2.5">
-              <div className="flex size-7 items-center justify-center bg-accent text-[11px] font-bold text-white">
-                DS
-              </div>
+              <BrandMark size={28} className="shrink-0" />
               <div>
                 <p className="text-[13px] font-semibold text-foreground">
                   DataSync

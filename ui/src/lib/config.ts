@@ -15,7 +15,7 @@ export function getDatasyncDbConfig(): DbConfig {
     return {
       host: process.env.DATASYNC_PG_HOST,
       port: Number(process.env.DATASYNC_PG_PORT ?? "5432"),
-      database: process.env.DATASYNC_PG_DATABASE ?? "datasync",
+      database: process.env.DATASYNC_PG_DATABASE ?? "datalake",
       user: process.env.DATASYNC_PG_USER ?? "",
       password: process.env.DATASYNC_PG_PASSWORD ?? "",
       sslmode: process.env.DATASYNC_PG_SSLMODE,

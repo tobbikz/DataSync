@@ -252,8 +252,9 @@ void rebalance_cb(rd_kafka_t* rk, rd_kafka_resp_err_t err,
         }
         rd_kafka_assign(rk, nullptr);
         if (ctx) {
+            // Expected on every restart/rebalance — Debug only (DATASYNC_LOG_DEBUG).
             log_write(ctx->log_pg, {
-                .level = LogLevel::Warning,
+                .level = LogLevel::Debug,
                 .component = "cdc_kafka_apply",
                 .message = "kafka partitions revoked, committed offsets",
                 .batch_id = ctx->batch_id,
@@ -268,7 +269,7 @@ void rebalance_cb(rd_kafka_t* rk, rd_kafka_resp_err_t err,
         rd_kafka_assign(rk, partitions);
         if (ctx) {
             log_write(ctx->log_pg, {
-                .level = LogLevel::Info,
+                .level = LogLevel::Debug,
                 .component = "cdc_kafka_apply",
                 .message = "kafka partitions assigned",
                 .batch_id = ctx->batch_id,
@@ -346,9 +347,6 @@ void finalize_slice_table_lag(
         if (const auto fit = slice_flush_stats.find(lake_key); fit != slice_flush_stats.end()) {
             merged = fit->second;
         }
-        if (state.events_seen_in_slice <= 0 && !merged.has_flush) {
-            continue;
-        }
 
         if (merged.has_flush && !merged.kafka_topic.empty()) {
             state.kafka_topic = merged.kafka_topic;
@@ -364,7 +362,14 @@ void finalize_slice_table_lag(
             state.kafka_offset = std::max(state.kafka_offset, lit->second);
         }
 
-        if (!state.kafka_topic.empty() && state.kafka_partition >= 0 && state.kafka_offset >= 0) {
+        const bool has_cursor =
+            !state.kafka_topic.empty() && state.kafka_partition >= 0 && state.kafka_offset >= 0;
+        // Idle tables still get a Kafka lag scan so apply_lag stays 0 when caught up.
+        if (state.events_seen_in_slice <= 0 && !merged.has_flush && !has_cursor) {
+            continue;
+        }
+
+        if (has_cursor) {
             if (const auto cached = part_lag_cache.find(tp); cached != part_lag_cache.end()) {
                 state.partition_lag = cached->second;
             } else {
@@ -374,6 +379,15 @@ void finalize_slice_table_lag(
             }
             state.table_lag = state.partition_lag < 0 ? 0 : state.partition_lag;
             state.lag_scan_complete = state.partition_lag >= 0;
+            if (state.lag_scan_complete) {
+                sync_apply_position_lag_from_kafka(
+                    app_pg, meta.catalog_id, state.partition_lag, apply_staleness_seconds);
+            }
+        }
+
+        // Skip empty idle slices in batch_stats — lag was already synced above.
+        if (state.events_seen_in_slice <= 0 && !merged.has_flush) {
+            continue;
         }
 
         if (const auto ps = parse_skipped_by_table.find(lake_key); ps != parse_skipped_by_table.end()) {
@@ -757,7 +771,7 @@ int run_kafka_apply_native_cli(
         const auto idx_stats = backfill_mirror_apply_pk_indexes(app_pg, lake_pg, conn_id);
         if (idx_stats.indexes_created > 0 || idx_stats.errors > 0) {
             log_write(log_pg, {
-                .level = idx_stats.errors > 0 ? LogLevel::Warning : LogLevel::Info,
+                .level = idx_stats.errors > 0 ? LogLevel::Warning : LogLevel::Debug,
                 .component = "cdc_kafka_apply",
                 .message = "mirror apply PK index backfill",
                 .batch_id = batch_id,
@@ -1235,9 +1249,8 @@ int run_kafka_apply_native_cli(
             }
         }
 
-        if (events_seen > 0) {
-            refresh_apply_position_health(app_pg, conn_id, staleness);
-        }
+        // Clear idle wall-clock noise first; finalize re-applies lag only when Kafka is behind.
+        refresh_apply_position_health(app_pg, conn_id, staleness);
         finalize_slice_table_lag(
             app_pg,
             rk,
@@ -1265,27 +1278,29 @@ int run_kafka_apply_native_cli(
         stats["stop_reason"] = stop_reason;
         stats["duration_ms"] = duration_ms;
 
-        log_write(log_pg, {
-            .level = (errors > 0 || parse_skipped > 0) ? LogLevel::Warning : LogLevel::Info,
-            .component = "cdc_kafka_apply",
-            .message = errors > 0 ? "kafka-apply completed with errors"
-                : (parse_skipped > 0 ? "kafka-apply completed with parse skips" : "kafka-apply completed"),
-            .batch_id = batch_id,
-            .conn_id = conn_id,
-            .source_schema = std::nullopt,
-            .source_table = std::nullopt,
-            .context = {
-                {"worker_id", worker_id},
-                {"worker_count", worker_count},
-                {"stop_reason", stop_reason},
-                {"events_seen", events_seen},
-                {"events_applied", events_applied},
-                {"parse_skipped", parse_skipped},
-                {"duration_ms", duration_ms},
-                {"errors", errors},
-                {"lag_kind", "partition"},
-            },
-        });
+        if (errors > 0 || parse_skipped > 0 || events_applied > 0) {
+            log_write(log_pg, {
+                .level = (errors > 0 || parse_skipped > 0) ? LogLevel::Warning : LogLevel::Info,
+                .component = "cdc_kafka_apply",
+                .message = errors > 0 ? "kafka-apply completed with errors"
+                    : (parse_skipped > 0 ? "kafka-apply completed with parse skips" : "kafka-apply completed"),
+                .batch_id = batch_id,
+                .conn_id = conn_id,
+                .source_schema = std::nullopt,
+                .source_table = std::nullopt,
+                .context = {
+                    {"worker_id", worker_id},
+                    {"worker_count", worker_count},
+                    {"stop_reason", stop_reason},
+                    {"events_seen", events_seen},
+                    {"events_applied", events_applied},
+                    {"parse_skipped", parse_skipped},
+                    {"duration_ms", duration_ms},
+                    {"errors", errors},
+                    {"lag_kind", "partition"},
+                },
+            });
+        }
 
     } catch (const std::exception& ex) {
         log_write(log_pg, {

@@ -54,6 +54,14 @@ constexpr int kApplyEmptyPollQuietThreshold = 3;
 constexpr int kApplyMaxTableStalenessSeconds = 900;
 constexpr int kApplyInactiveSeconds = 3600;
 constexpr int kApplyBatchStatsRetentionDays = 3;
+/**
+ * Skip epm on tiny slices (1 event / 6ms → fake "10000/min").
+ * Lab flushes are often <10ms even for dozens of rows, so we require a minimum
+ * event count and floor duration when computing the rate (not a hard reject).
+ */
+constexpr long long kEventsPerMinuteMinEvents = 10;
+constexpr long long kEventsPerMinuteDurationFloorMs = 1000;
+
 /** Longer than stats/logs on purpose: a Friday failure must survive until Monday triage. */
 constexpr int kApplyDlqRetentionDays = 30;
 /**

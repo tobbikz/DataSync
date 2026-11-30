@@ -43,6 +43,17 @@ bool log_write(PGconn* pg, const LogEvent& event) {
         return false;
     }
 
+    // Debug is for local tracing — do not fill cdc_catalog.logs unless opted in.
+    if (event.level == LogLevel::Debug) {
+        static const bool persist_debug = [] {
+            const char* env = std::getenv("DATASYNC_LOG_DEBUG");
+            return env != nullptr && env[0] != '\0' && env[0] != '0';
+        }();
+        if (!persist_debug) {
+            return true;
+        }
+    }
+
     // Designated initializers without .context can yield json array [{}] — coerce to object.
     const nlohmann::json& ctx =
         event.context.is_object() ? event.context : nlohmann::json::object();

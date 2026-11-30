@@ -44,7 +44,7 @@ void emit_or_stderr(PGconn* pg, const LogEvent& event) {
 
 int run_discover(const AppConfig& cfg, PGconn* log_pg, const std::string& batch_id) {
     emit_or_stderr(log_pg, {
-        .level = LogLevel::Info,
+        .level = LogLevel::Debug,
         .component = "catalog",
         .message = "discover started",
         .batch_id = batch_id,
@@ -91,7 +91,7 @@ int run_discover(const AppConfig& cfg, PGconn* log_pg, const std::string& batch_
 
     if (failures == 0) {
         emit_or_stderr(log_pg, {
-            .level = LogLevel::Info,
+            .level = LogLevel::Debug,
             .component = "catalog",
             .message = "discover completed",
             .batch_id = batch_id,

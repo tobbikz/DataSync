@@ -53,10 +53,38 @@ export const chartTooltip = {
   contentStyle: {
     background: CHART.surface,
     border: `1px solid ${CHART.border}`,
-    borderRadius: "2px",
+    borderRadius: "10px",
     fontSize: "11px",
     fontFamily: "var(--font-jetbrains), monospace",
     color: CHART.foreground,
+    boxShadow: "0 4px 12px rgba(20, 22, 25, 0.08)",
   },
   labelStyle: { color: CHART.muted, fontWeight: 500 },
 };
+
+/** Catalog / status pie slices — RAG-aware when status maps, else blues. */
+export function statusFill(status: string, index = 0): string {
+  const key = status.toLowerCase();
+  if (key === "success" || key === "green" || key === "healthy" || key === "ready") {
+    return CHART.rag.GREEN;
+  }
+  if (
+    key === "warning" ||
+    key === "amber" ||
+    key === "cdc_in_progress" ||
+    key === "needs_full_load" ||
+    key.includes("progress")
+  ) {
+    return CHART.rag.AMBER;
+  }
+  if (
+    key === "error" ||
+    key === "failed" ||
+    key === "red" ||
+    key === "quarantined" ||
+    key.includes("fail")
+  ) {
+    return CHART.rag.RED;
+  }
+  return CHART.blues[index % CHART.blues.length];
+}

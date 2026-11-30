@@ -1418,7 +1418,7 @@ TableLoadOutcome load_one_table(
         log_fl(
             log_pg,
             log_mtx,
-            LogLevel::Warning,
+            LogLevel::Info,
             batch_id,
             "table full load copied; cdc enable deferred (daemon will retry onboard)",
             {},

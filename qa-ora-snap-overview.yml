@@ -1,0 +1,123 @@
+- generic [active] [ref=f241e1]:
+  - generic [ref=f241e2]:
+    - banner [ref=f241e3]:
+      - generic [ref=f241e5]:
+        - generic [ref=f241e6]:
+          - button "Open menu" [ref=f241e7] [cursor=pointer]
+          - link "Búho v1.6.0" [ref=f241e11] [cursor=pointer]:
+            - /url: /
+            - generic [ref=f241e15]
+          - navigation "Product space" [ref=f241e18]:
+            - link "Databases" [ref=f241e19] [cursor=pointer]:
+              - /url: /
+            - link "Observability" [ref=f241e20] [cursor=pointer]:
+              - /url: /observability/services
+        - generic [ref=f241e21]:
+          - button "Admin" [ref=f241e23] [cursor=pointer]
+          - generic [ref=f241e26]:
+            - generic [aria-hidden] [ref=f241e28]: T
+            - button "Sign out" [ref=f241e30] [cursor=pointer]
+      - navigation "Sections" [ref=f241e31]:
+        - link "Add database" [ref=f241e32] [cursor=pointer]:
+          - /url: /admin/instances
+        - link "Overview" [ref=f241e33] [cursor=pointer]:
+          - /url: /
+        - link "Checks" [ref=f241e34] [cursor=pointer]:
+          - /url: /checks
+        - link "Alerts" [ref=f241e35] [cursor=pointer]:
+          - /url: /alerts
+        - link "Events" [ref=f241e36] [cursor=pointer]:
+          - /url: /events
+        - link "Flow" [ref=f241e37] [cursor=pointer]:
+          - /url: /flow
+        - link "Report" [ref=f241e38] [cursor=pointer]:
+          - /url: /report
+        - link "Estate" [ref=f241e39] [cursor=pointer]:
+          - /url: /estate
+        - link "Cluster" [ref=f241e40] [cursor=pointer]:
+          - /url: /cluster
+    - generic [ref=f241e41]:
+      - complementary [ref=f241e43]:
+        - generic [ref=f241e44]: Instances
+        - navigation [ref=f241e45]:
+          - generic [ref=f241e46]:
+            - generic [ref=f241e47]: untagged
+            - link "mssql-lab 0" [ref=f241e48] [cursor=pointer]:
+              - /url: /instances/6324
+            - link "maria-1 49" [ref=f241e52] [cursor=pointer]:
+              - /url: /instances/6323
+            - link "oracle-lab 71" [ref=f241e56] [cursor=pointer]:
+              - /url: /instances/6338
+          - generic [ref=f241e60]:
+            - generic [ref=f241e61]: prod
+            - link "brain 99" [ref=f241e62] [cursor=pointer]:
+              - /url: /instances/6311
+      - button "Close navigation"
+      - main [ref=f241e66]:
+        - generic [ref=f241e67]:
+          - generic [ref=f241e68]:
+            - link "Fleet" [ref=f241e70] [cursor=pointer]:
+              - /url: /
+            - generic [ref=f241e71]
+          - generic [ref=f241e74]:
+            - button "Pause auto-refresh" [ref=f241e75] [cursor=pointer]
+            - button "Refresh now" [ref=f241e79] [cursor=pointer]
+        - generic [ref=f241e83]:
+          - generic [ref=f241e84]:
+            - generic [ref=f241e85]
+            - generic [ref=f241e99]
+          - navigation "Instance sections" [ref=f241e105]:
+            - group "On-call" [ref=f241e106]
+            - group "Workload" [ref=f241e114]
+            - group "Model" [ref=f241e119]
+            - group "Storage" [ref=f241e123]
+          - generic [ref=f241e130]:
+            - generic [ref=f241e131]
+            - generic [ref=f241e134]
+            - generic [ref=f241e138]
+            - generic [ref=f241e142]
+            - generic [ref=f241e146]
+          - generic [ref=f241e150]:
+            - generic [ref=f241e151]
+            - generic [ref=f241e154]
+            - generic [ref=f241e158]
+            - generic [ref=f241e162]
+            - generic [ref=f241e166]
+          - generic [ref=f241e170]:
+            - generic [ref=f241e171]
+            - generic [ref=f241e175]
+            - generic [ref=f241e179]
+            - generic [ref=f241e183]
+            - generic [ref=f241e187]
+          - generic [ref=f241e191]:
+            - generic [ref=f241e192]
+            - generic [ref=f241e247]
+          - generic [ref=f241e311]:
+            - generic [ref=f241e312]
+            - application [ref=f241e318]
+          - generic [ref=f241e363]:
+            - generic [ref=f241e364]
+            - generic [ref=f241e369]
+          - generic [ref=f241e442]:
+            - generic [ref=f241e443]
+            - generic [ref=f241e500]
+            - generic [ref=f241e555]
+            - generic [ref=f241e612]
+            - generic [ref=f241e669]
+            - generic [ref=f241e720]
+            - generic [ref=f241e787]
+            - generic [ref=f241e844]
+            - generic [ref=f241e895]
+          - generic [ref=f241e946]:
+            - generic [ref=f241e947]
+            - generic [ref=f241e1063]
+            - generic [ref=f241e1081]
+            - generic [ref=f241e1105]
+            - generic [ref=f241e1110]
+            - generic [ref=f241e1115]
+            - generic [ref=f241e1131]
+          - generic [ref=f241e1159]:
+            - generic [ref=f241e1160]
+            - table [ref=f241e1163]
+  - alert [ref=f241e1190]
+  - generic [aria-hidden] [ref=f241e1191]: 2.00/s

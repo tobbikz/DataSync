@@ -53,7 +53,7 @@ void ensure_cdc_catalog_schema(PGconn* pg) {
     }
 
     log_write(pg, {
-        .level = LogLevel::Info,
+        .level = reset ? LogLevel::Info : LogLevel::Debug,
         .component = "schema_migrate",
         .message = reset ? "cdc_catalog schema reset and migrated" : "cdc_catalog schema ensured",
         .context = {{"source", "embedded"}, {"files", applied}, {"reset", reset}},
@@ -69,7 +69,7 @@ void ensure_lake_schema(PGconn* pg) {
     exec_schema_sql(pg, sql, "lake/010_helpers.sql");
 
     log_write(pg, {
-        .level = LogLevel::Info,
+        .level = LogLevel::Debug,
         .component = "schema_migrate",
         .message = "lake schema ensured",
         .context = {{"source", "embedded"}},

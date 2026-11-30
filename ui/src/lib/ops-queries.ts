@@ -78,7 +78,17 @@ export const OPS_CAPTURE_LAG_SQL = `
     cp.conn_id,
     cp.status::text AS capture_status,
     cp.capture_lag_seconds,
-    CASE WHEN cp.status <> 'healthy'::cdc_catalog.cdc_health_status THEN 1 ELSE 0 END AS is_unhealthy
+    CASE WHEN cp.status <> 'healthy'::cdc_catalog.cdc_health_status THEN 1 ELSE 0 END AS is_unhealthy,
+    cp.binlog_file,
+    cp.binlog_position,
+    LEFT(cp.gtid_set, 120) AS gtid_set,
+    cp.kafka_connect_name,
+    cp.server_uuid,
+    cp.last_event_ts,
+    cp.last_error,
+    cp.updated_at,
+    cp.last_failed_source_schema,
+    cp.last_failed_source_table
   FROM cdc_catalog.capture_position cp
   ORDER BY cp.capture_lag_seconds DESC NULLS LAST
 `;
@@ -119,13 +129,18 @@ export const OPS_RECENT_ERRORS_SQL = `
 
 export const OPS_APPLY_TAIL_SQL = `
   SELECT
-    logged_at, conn_id, source_schema, source_table,
+    logged_at, conn_id, source_schema, source_table, batch_id,
     apply_health_rag, events_total, events_inserts, events_updates, events_deletes,
-    duration_ms, kafka_consumer_lag, capture_lag_seconds, health_reason
+    events_seen_in_slice, events_per_minute, duration_ms,
+    kafka_consumer_lag, kafka_partition_lag, capture_lag_seconds,
+    apply_lag_seconds, seconds_since_last_apply,
+    is_stale, is_inactive, is_quarantined, lag_scan_complete,
+    slice_kind, reconcile_row_delta, apply_position_status,
+    health_reason, event_loss_status
   FROM cdc_catalog.apply_batch_stats
   WHERE logged_at >= now() - interval '1 day'
   ORDER BY logged_at DESC
-  LIMIT 30
+  LIMIT 40
 `;
 
 export const OPS_PIPELINE_TABLES_SQL = `
@@ -271,9 +286,151 @@ export const OPS_DLQ_TAIL_SQL = `
     reason,
     error_sqlstate,
     LEFT(error_message, 240) AS error_message,
-    status
+    status,
+    retry_count,
+    kafka_topic,
+    kafka_partition,
+    kafka_offset,
+    gtid,
+    batch_id,
+    first_seen_at,
+    resolved_at,
+    resolved_by
   FROM cdc_catalog.apply_dlq
   WHERE status = 'parked'
   ORDER BY logged_at DESC
-  LIMIT 25
+  LIMIT 40
+`;
+
+export const OPS_FULL_LOAD_CHECKPOINT_SQL = `
+  SELECT
+    fl.catalog_id,
+    c.conn_id,
+    c.source_schema,
+    c.source_table,
+    fl.worker_id,
+    fl.batch_id,
+    fl.phase,
+    fl.rows_loaded,
+    fl.source_rows,
+    LEFT(fl.last_pk::text, 80) AS last_pk,
+    LEFT(fl.slice_begin::text, 60) AS slice_begin,
+    LEFT(fl.slice_end::text, 60) AS slice_end,
+    fl.updated_at,
+    CASE
+      WHEN fl.source_rows IS NULL OR fl.source_rows = 0 THEN NULL
+      ELSE ROUND((fl.rows_loaded::numeric / fl.source_rows::numeric) * 100, 1)
+    END AS pct_complete
+  FROM cdc_catalog.full_load_checkpoint fl
+  JOIN cdc_catalog.catalog c ON c.catalog_id = fl.catalog_id
+  ORDER BY fl.updated_at DESC
+  LIMIT 50
+`;
+
+export const OPS_SLICE_QUALITY_SQL = `
+  SELECT
+    COUNT(*)::int AS slices_24h,
+    COUNT(*) FILTER (WHERE is_stale)::int AS stale_slices,
+    COUNT(*) FILTER (WHERE is_inactive)::int AS inactive_slices,
+    COUNT(*) FILTER (WHERE NOT lag_scan_complete)::int AS lag_scan_incomplete,
+    COALESCE(SUM(events_seen_in_slice), 0)::bigint AS events_seen,
+    COALESCE(SUM(events_total), 0)::bigint AS events_applied,
+    COALESCE(SUM(ABS(COALESCE(reconcile_row_delta, 0))), 0)::bigint AS reconcile_abs,
+    COALESCE(
+      AVG(events_per_minute) FILTER (
+        WHERE events_per_minute > 0 AND events_total >= 10
+      ),
+      0
+    )::bigint AS epm_avg,
+    COUNT(DISTINCT slice_kind)::int AS slice_kinds
+  FROM cdc_catalog.apply_batch_stats
+  WHERE logged_at >= now() - interval '24 hours'
+`;
+
+export const OPS_ENGINE_CHECKPOINTS_SQL = `
+  SELECT * FROM (
+    SELECT
+      'mongo'::text AS engine,
+      conn_id,
+      (database || '.' || collection) AS object_name,
+      updated_at
+    FROM cdc_catalog.cdc_mongo_resume
+    UNION ALL
+    SELECT
+      'mssql'::text AS engine,
+      conn_id,
+      (database || '.' || schema_name || '.' || table_name) AS object_name,
+      updated_at
+    FROM cdc_catalog.cdc_mssql_lsn
+  ) t
+  ORDER BY updated_at DESC NULLS LAST
+  LIMIT 40
+`;
+
+/** Hourly Kafka lag / apply lag from live apply_batch_stats (MV may be stale empty). */
+export const OPS_KAFKA_HOURLY_SQL = `
+  SELECT
+    date_trunc('hour', logged_at) AS event_ts,
+    conn_id,
+    MAX(kafka_consumer_lag)::bigint AS kafka_consumer_lag_max,
+    MAX(COALESCE(kafka_partition_lag, 0))::bigint AS kafka_partition_lag_max,
+    -- Only real backlog: ignore idle wall-clock apply_lag when Kafka is caught up.
+    COALESCE(
+      ROUND(
+        AVG(apply_lag_seconds) FILTER (
+          WHERE COALESCE(kafka_consumer_lag, 0) > 0
+             OR COALESCE(kafka_partition_lag, 0) > 0
+        )
+      )::int,
+      0
+    ) AS apply_lag_seconds_avg,
+    ROUND(AVG(capture_lag_seconds))::int AS capture_lag_seconds_avg,
+    SUM(events_total)::bigint AS events_total
+  FROM cdc_catalog.apply_batch_stats
+  WHERE logged_at >= now() - interval '3 days'
+  GROUP BY 1, 2
+  ORDER BY 1 ASC, 2 ASC
+`;
+
+export const OPS_APPLY_POSITIONS_SQL = `
+  SELECT
+    ap.conn_id,
+    ap.source_schema,
+    ap.source_table,
+    ap.kafka_topic,
+    ap.kafka_partition,
+    ap.kafka_offset,
+    ap.apply_lag_seconds,
+    ap.status::text AS status,
+    ap.last_applied_at,
+    ap.last_error,
+    CASE
+      WHEN ap.last_applied_at IS NULL THEN NULL
+      ELSE EXTRACT(EPOCH FROM (now() - ap.last_applied_at))::bigint
+    END AS seconds_since_apply
+  FROM cdc_catalog.apply_position ap
+  ORDER BY ap.conn_id, ap.source_schema, ap.source_table
+`;
+
+export const OPS_EVENTS_THROUGHPUT_SQL = `
+  SELECT
+    date_trunc('hour', logged_at) AS event_ts,
+    SUM(events_total)::bigint AS events_total,
+    SUM(events_inserts)::bigint AS events_inserts,
+    SUM(events_updates)::bigint AS events_updates,
+    SUM(events_deletes)::bigint AS events_deletes,
+    ROUND(
+      AVG(events_per_minute) FILTER (
+        WHERE events_per_minute > 0 AND events_total >= 10
+      )
+    )::bigint AS events_per_minute_avg,
+    ROUND(AVG(duration_ms))::bigint AS duration_ms_avg,
+    MAX(kafka_consumer_lag)::bigint AS kafka_consumer_lag_max,
+    SUM(parse_skipped)::bigint AS parse_skipped,
+    SUM(dedup_skipped)::bigint AS dedup_skipped,
+    SUM(dropped_unrecoverable)::bigint AS dropped_unrecoverable
+  FROM cdc_catalog.apply_batch_stats
+  WHERE logged_at >= now() - interval '3 days'
+  GROUP BY 1
+  ORDER BY 1 ASC
 `;

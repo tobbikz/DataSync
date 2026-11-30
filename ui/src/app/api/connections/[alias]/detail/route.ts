@@ -5,6 +5,7 @@ import {
   CONNECTION_CATALOG_SUMMARY_SQL,
   CONNECTION_HOURLY_METRICS_SQL,
   CONNECTION_RECENT_EVENTS_SQL,
+  CONNECTION_TABLES_SQL,
 } from "@/lib/connection-detail-query";
 import { query } from "@/lib/db";
 
@@ -31,7 +32,7 @@ export async function GET(_request: Request, { params }: RouteParams) {
     SELECT alias, db_engine::text, host, port, db_name, username, active,
            created_at, updated_at
     FROM cdc_catalog.connections
-    WHERE alias = $1
+    WHERE lower(alias) = lower($1)
   `,
     [alias],
   );
@@ -45,7 +46,8 @@ export async function GET(_request: Request, { params }: RouteParams) {
     return NextResponse.json({ error: "Connection not found" }, { status: 404 });
   }
 
-  const [catalog, hourly, capture, recent] = await Promise.all([
+  const connId = row.alias;
+  const [catalog, hourly, capture, recent, tables] = await Promise.all([
     query<{
       tables_total: number;
       tables_active: number;
@@ -53,21 +55,35 @@ export async function GET(_request: Request, { params }: RouteParams) {
       needs_full_load: number;
       success: number;
       failed: number;
-    }>(CONNECTION_CATALOG_SUMMARY_SQL, [alias]),
+    }>(CONNECTION_CATALOG_SUMMARY_SQL, [connId]),
     query<{
       bucket: string;
       events: string;
       kafka_lag: string;
       apply_lag: number;
-    }>(CONNECTION_HOURLY_METRICS_SQL, [alias]),
+    }>(CONNECTION_HOURLY_METRICS_SQL, [connId]),
     query<{
       status: string;
       capture_lag_seconds: number | null;
-    }>(CONNECTION_CAPTURE_SQL, [alias]),
-    query<{ events_5m: string }>(CONNECTION_RECENT_EVENTS_SQL, [alias]),
+      binlog_file: string | null;
+      binlog_position: string | null;
+      gtid_set: string | null;
+      last_error: string | null;
+      updated_at: string | null;
+    }>(CONNECTION_CAPTURE_SQL, [connId]),
+    query<{ events_5m: string }>(CONNECTION_RECENT_EVENTS_SQL, [connId]),
+    query<{
+      source_schema: string;
+      source_table: string;
+      status: string;
+      active: boolean;
+      cdc_enabled: boolean;
+      needs_full_load: boolean;
+      has_pk: boolean;
+    }>(CONNECTION_TABLES_SQL, [connId]),
   ]);
 
-  if (!catalog.ok || !hourly.ok || !capture.ok || !recent.ok) {
+  if (!catalog.ok || !hourly.ok || !capture.ok || !recent.ok || !tables.ok) {
     return NextResponse.json({ error: "Database unavailable" }, { status: 503 });
   }
 
@@ -94,6 +110,7 @@ export async function GET(_request: Request, { params }: RouteParams) {
     },
     catalog: summary,
     capture: capture.rows[0] ?? null,
+    tables: tables.rows,
     hourly: hourly.rows.map((h) => ({
       bucket: h.bucket,
       events: Number(h.events),

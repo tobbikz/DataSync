@@ -1,19 +1,25 @@
 import { NextResponse } from "next/server";
 import {
   OPS_APPLY_DURATION_HOURLY_SQL,
+  OPS_APPLY_POSITIONS_SQL,
   OPS_APPLY_TAIL_SQL,
   OPS_CAPTURE_LAG_SQL,
   OPS_CATALOG_STATUS_SQL,
   OPS_DLQ_TAIL_SQL,
+  OPS_ENGINE_CHECKPOINTS_SQL,
   OPS_ENGINE_MIX_SQL,
   OPS_ERRORS_BY_COMPONENT_SQL,
   OPS_EVENT_LOSS_MIX_SQL,
   OPS_EVENTS_HOURLY_SQL,
+  OPS_EVENTS_THROUGHPUT_SQL,
+  OPS_FULL_LOAD_CHECKPOINT_SQL,
   OPS_GAP_EVENTS_SQL,
+  OPS_KAFKA_HOURLY_SQL,
   OPS_KPIS_SQL,
   OPS_PIPELINE_TABLES_SQL,
   OPS_QUARANTINE_BY_CONN_SQL,
   OPS_RECENT_ERRORS_SQL,
+  OPS_SLICE_QUALITY_SQL,
   OPS_TOP_LAG_TABLES_SQL,
 } from "@/lib/ops-queries";
 import { query, mutate } from "@/lib/db";
@@ -51,6 +57,12 @@ export async function GET(request: Request) {
     eventLossMix,
     topLagTables,
     dlqTail,
+    kafkaHourly,
+    applyPositions,
+    eventsThroughput,
+    fullLoadCheckpoints,
+    sliceQuality,
+    engineCheckpoints,
   ] = await Promise.all([
     query(OPS_KPIS_SQL),
     query(OPS_EVENTS_HOURLY_SQL),
@@ -67,6 +79,12 @@ export async function GET(request: Request) {
     query(OPS_EVENT_LOSS_MIX_SQL),
     query(OPS_TOP_LAG_TABLES_SQL),
     query(OPS_DLQ_TAIL_SQL),
+    query(OPS_KAFKA_HOURLY_SQL),
+    query(OPS_APPLY_POSITIONS_SQL),
+    query(OPS_EVENTS_THROUGHPUT_SQL),
+    query(OPS_FULL_LOAD_CHECKPOINT_SQL),
+    query(OPS_SLICE_QUALITY_SQL),
+    query(OPS_ENGINE_CHECKPOINTS_SQL),
   ]);
 
   if (!kpis.ok) {
@@ -74,6 +92,7 @@ export async function GET(request: Request) {
   }
 
   const k = kpis.rows[0] ?? {};
+  const sq = sliceQuality.ok ? (sliceQuality.rows[0] ?? {}) : {};
 
   return NextResponse.json({
     kpis: {
@@ -110,6 +129,22 @@ export async function GET(request: Request) {
     eventLossMix: eventLossMix.ok ? eventLossMix.rows : [],
     topLagTables: topLagTables.ok ? topLagTables.rows : [],
     dlqTail: dlqTail.ok ? dlqTail.rows : [],
+    kafkaHourly: kafkaHourly.ok ? kafkaHourly.rows : [],
+    applyPositions: applyPositions.ok ? applyPositions.rows : [],
+    eventsThroughput: eventsThroughput.ok ? eventsThroughput.rows : [],
+    fullLoadCheckpoints: fullLoadCheckpoints.ok ? fullLoadCheckpoints.rows : [],
+    sliceQuality: {
+      slices24h: Number(sq.slices_24h ?? 0),
+      staleSlices: Number(sq.stale_slices ?? 0),
+      inactiveSlices: Number(sq.inactive_slices ?? 0),
+      lagScanIncomplete: Number(sq.lag_scan_incomplete ?? 0),
+      eventsSeen: Number(sq.events_seen ?? 0),
+      eventsApplied: Number(sq.events_applied ?? 0),
+      reconcileAbs: Number(sq.reconcile_abs ?? 0),
+      epmAvg: Number(sq.epm_avg ?? 0),
+      sliceKinds: Number(sq.slice_kinds ?? 0),
+    },
+    engineCheckpoints: engineCheckpoints.ok ? engineCheckpoints.rows : [],
     refreshed: refresh,
   });
 }

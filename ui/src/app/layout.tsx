@@ -18,6 +18,7 @@ const jetbrains = JetBrains_Mono({
 export const metadata: Metadata = {
   title: "DataSync — Control Plane",
   description: "CDC pipeline operations console",
+  applicationName: "DataSync",
 };
 
 export default function RootLayout({

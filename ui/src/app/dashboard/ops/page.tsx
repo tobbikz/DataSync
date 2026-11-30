@@ -1,11 +1,5 @@
-import { Suspense } from "react";
-import { OpsDashboard } from "@/components/OpsDashboard";
-import { PanelSkeleton } from "@/components/DashboardShell";
+import { redirect } from "next/navigation";
 
 export default function OpsPage() {
-  return (
-    <Suspense fallback={<PanelSkeleton rows={6} />}>
-      <OpsDashboard />
-    </Suspense>
-  );
+  redirect("/dashboard");
 }

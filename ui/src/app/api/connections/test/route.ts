@@ -36,7 +36,7 @@ export async function POST(request: Request) {
       `
       SELECT db_engine::text, host, port, db_name, username, password, extras
       FROM cdc_catalog.connections
-      WHERE alias = $1
+      WHERE lower(alias) = lower($1)
     `,
       [alias],
     );

@@ -1,10 +1,38 @@
 # Dev OLTP engines for local CDC / type-coercion testing (host network).
 # Usage: docker compose -f docker-compose.dev-engines.yml up -d
+# MariaDB only: docker compose -f docker-compose.dev-engines.yml up -d mariadb-test
 # See Obsidian: Dev Testing MSSQL.md, Dev Testing MongoDB.md
 
 name: datasync-dev-engines
 
 services:
+  mariadb-test:
+    container_name: datasync-mariadb-test
+    image: mariadb:11.4
+    network_mode: host
+    environment:
+      MARIADB_ROOT_PASSWORD: "${MARIADB_ROOT_PASSWORD:-DataSync_Dev1!}"
+      MARIADB_DATABASE: lab
+      MARIADB_USER: datasync
+      MARIADB_PASSWORD: "${MARIADB_PASSWORD:-DataSync_Dev1!}"
+    command:
+      - --server-id=11
+      - --log-bin=datasync-bin
+      - --binlog-format=ROW
+      - --binlog-row-image=FULL
+      - --binlog-expire-logs-seconds=604800
+      - --gtid-domain-id=1
+    volumes:
+      - datasync-mariadb-test-data:/var/lib/mysql
+      - ./dev-engines/mariadb/init.sql:/docker-entrypoint-initdb.d/01-lab.sql:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 20s
+
   mssql-test:
     container_name: datasync-mssql-test
     image: mcr.microsoft.com/mssql/server:2022-latest
@@ -43,5 +71,6 @@ services:
       start_period: 30s
 
 volumes:
+  datasync-mariadb-test-data:
   datasync-mssql-test-data:
   datasync-mongodb-test-data:

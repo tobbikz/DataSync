@@ -1,9 +1,10 @@
 "use client";
 
-import { Fragment, Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { PageMeta } from "./DashboardShell";
 import { Pagination } from "./Pagination";
+import { StatCard } from "./StatCard";
 import { usePolling } from "@/lib/use-polling";
 import { PAGE_SIZE } from "@/lib/pagination";
 
@@ -14,6 +15,9 @@ interface LogRow {
   component: string;
   message: string;
   conn_id: string | null;
+  batch_id?: string | null;
+  source_schema?: string | null;
+  source_table?: string | null;
 }
 
 interface LogsResponse {
@@ -21,28 +25,47 @@ interface LogsResponse {
   total: number;
   page: number;
   limit: number;
+  summary?: {
+    info: number;
+    warning: number;
+    error: number;
+    debug: number;
+  };
 }
+
+const LEVEL_FILTERS = [
+  { id: "", label: "All" },
+  { id: "info", label: "Info" },
+  { id: "warning", label: "Warning" },
+  { id: "error", label: "Error" },
+] as const;
 
 function levelDotClass(level: string) {
-  if (level === "error") return "level-dot--error";
-  if (level === "warning") return "level-dot--warning";
-  if (level === "info") return "level-dot--info";
-  return "level-dot--debug";
+  if (level === "error") return "status-dot--error";
+  if (level === "warning") return "status-dot--warn";
+  if (level === "info") return "status-dot--ok";
+  return "status-dot--idle";
 }
 
-function rowStateClass(level: string, expanded: boolean) {
-  if (expanded) return "is-expanded";
-  if (level === "error") return "is-error";
-  if (level === "warning") return "is-warning";
-  return "";
+function levelTone(level: string): "success" | "warning" | "error" | "neutral" {
+  if (level === "error") return "error";
+  if (level === "warning") return "warning";
+  if (level === "info") return "success";
+  return "neutral";
 }
 
 function formatTime(iso: string) {
-  const d = new Date(iso);
-  return d.toLocaleTimeString(undefined, {
+  return new Date(iso).toLocaleTimeString(undefined, {
     hour: "2-digit",
     minute: "2-digit",
     second: "2-digit",
+  });
+}
+
+function formatDay(iso: string) {
+  return new Date(iso).toLocaleDateString(undefined, {
+    month: "short",
+    day: "numeric",
   });
 }
 
@@ -50,7 +73,7 @@ function formatSource(log: LogRow) {
   return log.conn_id ? `${log.component} · ${log.conn_id}` : log.component;
 }
 
-function truncate(text: string, max = 120) {
+function truncate(text: string, max = 140) {
   if (text.length <= max) return text;
   return `${text.slice(0, max)}…`;
 }
@@ -82,6 +105,7 @@ function LogsTableInner() {
 
   const items = data?.items ?? [];
   const total = data?.total ?? 0;
+  const summary = data?.summary ?? { info: 0, warning: 0, error: 0, debug: 0 };
 
   useEffect(() => {
     refresh();
@@ -108,59 +132,99 @@ function LogsTableInner() {
 
   return (
     <>
-      <PageMeta label="Logs" />
+      <PageMeta
+        label="Logs"
+        meta={
+          <span className="text-[11px] text-foreground-muted">
+            {total.toLocaleString()} event{total === 1 ? "" : "s"}
+          </span>
+        }
+      />
 
-      <div className="panel overflow-hidden">
-        <div className="panel-header py-2">
-          <div>
-            <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-              Control plane events
-            </p>
-            <p className="mt-0.5 text-[11px] text-foreground-secondary">
-              Click a row to expand the full message and metadata.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-1.5">
-            {["", "info", "warning", "error"].map((l) => (
-              <button
-                key={l || "all"}
-                type="button"
-                onClick={() => setLevel(l)}
-                className={
-                  level === l
-                    ? "btn-primary py-1 text-[10px]"
-                    : "btn-secondary py-1 text-[10px]"
-                }
-              >
-                {l || "all"}
-              </button>
-            ))}
+      <div className="space-y-5">
+        <div className="space-y-2.5">
+          <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-muted">
+            Pulse — last 24 hours
+          </p>
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <StatCard
+              compact
+              label="Errors"
+              value={String(summary.error)}
+              deltaTone={summary.error > 0 ? "error" : "success"}
+            />
+            <StatCard
+              compact
+              label="Warnings"
+              value={String(summary.warning)}
+              deltaTone={summary.warning > 0 ? "warning" : "success"}
+            />
+            <StatCard compact label="Info" value={String(summary.info)} deltaTone="neutral" />
+            <StatCard compact label="Debug" value={String(summary.debug)} deltaTone="neutral" />
           </div>
         </div>
 
-        {items.length === 0 ? (
-          <p className="py-10 text-center font-mono text-[11px] text-foreground-muted">
-            no log entries
-          </p>
-        ) : (
-          <div className="resource-list resource-list--logs max-h-[calc(100vh-14rem)] overflow-y-auto">
-            <div className="resource-list-head">
-              <span>When</span>
-              <span>Level</span>
-              <span>Event</span>
+        <div className="space-y-4">
+          <div className="flex flex-wrap items-end justify-between gap-3 px-0.5">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-muted">
+                Stream — control plane events
+              </p>
+              <p className="mt-1 text-[12px] text-foreground-secondary">
+                Click a row to expand conn and message.
+              </p>
             </div>
-            {items.map((log) => {
-              const key = rowKey(log);
-              const isOpen = expanded === key;
-              const isHighlighted = highlightId === key;
+            <div className="flex flex-wrap items-center gap-1.5">
+              {LEVEL_FILTERS.map((f) => (
+                <button
+                  key={f.id || "all"}
+                  type="button"
+                  onClick={() => setLevel(f.id)}
+                  className={
+                    level === f.id
+                      ? "btn-primary py-1 text-[10px]"
+                      : "btn-secondary py-1 text-[10px]"
+                  }
+                >
+                  {f.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
-              return (
-                <Fragment key={key}>
+          {items.length === 0 ? (
+            <div className="panel px-6 py-14 text-center">
+              <p className="text-[13px] font-medium text-foreground">No log entries</p>
+              <p className="mt-1 text-[12px] text-foreground-muted">
+                Try another level filter or wait for the next daemon cycle.
+              </p>
+            </div>
+          ) : (
+            <div className="grid gap-3">
+              {items.map((log) => {
+                const key = rowKey(log);
+                const isOpen = expanded === key;
+                const isHighlighted = highlightId === key;
+                const table =
+                  log.source_schema && log.source_table
+                    ? `${log.source_schema}.${log.source_table}`
+                    : null;
+
+                return (
                   <div
+                    key={key}
                     ref={isHighlighted ? highlightRef : undefined}
                     role="button"
                     tabIndex={0}
-                    className={`resource-row group cursor-pointer ${rowStateClass(log.level, isOpen)} ${isHighlighted ? "ring-1 ring-inset ring-accent/40 bg-accent-subtle/30" : ""}`}
+                    className={`panel group cursor-pointer px-4 py-4 transition-[box-shadow,border-color,transform] duration-150 hover:-translate-y-px hover:border-accent/35 hover:shadow-md sm:px-5 ${
+                      isOpen ? "border-accent/40 shadow-md" : ""
+                    } ${isHighlighted ? "border-accent/50 bg-accent-subtle/25" : ""} ${
+                      !isOpen && log.level === "error"
+                        ? "border-error/25 bg-error-subtle/30"
+                        : !isOpen && log.level === "warning"
+                          ? "border-warning/25 bg-warning-subtle/25"
+                          : ""
+                    }`}
                     onClick={() => toggleRow(key)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter" || e.key === " ") {
@@ -169,68 +233,95 @@ function LogsTableInner() {
                       }
                     }}
                   >
-                    <div className="resource-row__mono text-[11px] leading-none">
-                      <span className="mr-1.5 font-mono text-[10px] text-foreground-muted">
-                        {isOpen ? "▾" : "▸"}
-                      </span>
-                      <time>{formatTime(log.logged_at)}</time>
+                    <div className="flex flex-wrap items-start justify-between gap-3">
+                      <div className="flex min-w-0 flex-1 items-start gap-3.5">
+                        <div className="mt-0.5 flex size-11 shrink-0 items-center justify-center rounded-xl bg-surface-muted">
+                          <span className={`status-dot ${levelDotClass(log.level)}`} aria-hidden />
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span
+                              className={`inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wide ${
+                                levelTone(log.level) === "error"
+                                  ? "text-error"
+                                  : levelTone(log.level) === "warning"
+                                    ? "text-warning"
+                                    : "text-foreground-muted"
+                              }`}
+                            >
+                              {log.level}
+                            </span>
+                            <span className="text-[11px] text-foreground-muted">·</span>
+                            <p className="truncate font-mono text-[12px] text-foreground-secondary">
+                              {formatSource(log)}
+                            </p>
+                          </div>
+                          <p className="mt-1.5 text-[13px] leading-snug text-foreground">
+                            {isOpen ? log.message : truncate(log.message)}
+                          </p>
+                          {table ? (
+                            <p className="mt-1 font-mono text-[11px] text-foreground-muted">
+                              {table}
+                            </p>
+                          ) : null}
+                        </div>
+                      </div>
+
+                      <div className="flex shrink-0 flex-col items-end gap-1 text-right">
+                        <time className="font-mono text-[12px] tabular-nums text-foreground-secondary">
+                          {formatTime(log.logged_at)}
+                        </time>
+                        <span className="text-[11px] text-foreground-muted">
+                          {formatDay(log.logged_at)}
+                        </span>
+                        <span className="text-[11px] text-foreground-muted group-hover:text-accent">
+                          {isOpen ? "Collapse" : "Expand →"}
+                        </span>
+                      </div>
                     </div>
 
-                    <div className="flex items-start gap-1.5 pt-px">
-                      <span
-                        className={`status-dot mt-0.5 ${levelDotClass(log.level)}`}
-                      />
-                      <span className="text-[10px] uppercase tracking-wide text-foreground-muted">
-                        {log.level}
-                      </span>
-                    </div>
-
-                    <div className="min-w-0">
-                      <div className="resource-row__sub text-[11px] leading-none">
-                        {formatSource(log)}
+                    {isOpen ? (
+                      <div
+                        className="mt-4 border-t border-border/70 pt-4"
+                        onClick={(e) => e.stopPropagation()}
+                      >
+                        <div className="space-y-2.5 rounded-xl bg-surface-muted/70 px-3.5 py-3">
+                          {log.conn_id ? (
+                            <div>
+                              <p className="text-[10px] font-semibold uppercase tracking-wide text-foreground-muted">
+                                Conn
+                              </p>
+                              <p className="mt-1 font-mono text-[12px] font-medium text-foreground">
+                                {log.conn_id}
+                              </p>
+                            </div>
+                          ) : null}
+                          <div>
+                            <p className="text-[10px] font-semibold uppercase tracking-wide text-foreground-muted">
+                              Message
+                            </p>
+                            <p className="mt-1.5 whitespace-pre-wrap font-mono text-[12px] leading-relaxed text-foreground">
+                              {log.message}
+                            </p>
+                          </div>
+                        </div>
                       </div>
-                      <div className="mt-1 text-[12px] leading-snug text-foreground">
-                        {isOpen ? log.message : truncate(log.message)}
-                      </div>
-                    </div>
+                    ) : null}
                   </div>
+                );
+              })}
+            </div>
+          )}
 
-                  {isOpen ? (
-                    <div className="resource-row-detail border-b border-border/60">
-                      <dl className="grid gap-2 font-mono text-[11px] sm:grid-cols-2">
-                        <div>
-                          <dt className="text-foreground-muted">log_id</dt>
-                          <dd>{log.log_id}</dd>
-                        </div>
-                        <div>
-                          <dt className="text-foreground-muted">logged_at</dt>
-                          <dd>{log.logged_at}</dd>
-                        </div>
-                        <div>
-                          <dt className="text-foreground-muted">component</dt>
-                          <dd>{log.component}</dd>
-                        </div>
-                        <div>
-                          <dt className="text-foreground-muted">conn_id</dt>
-                          <dd>{log.conn_id ?? "—"}</dd>
-                        </div>
-                      </dl>
-                      <p className="mt-3 whitespace-pre-wrap font-mono text-[11px] leading-relaxed text-foreground">
-                        {log.message}
-                      </p>
-                    </div>
-                  ) : null}
-                </Fragment>
-              );
-            })}
+          <div className="panel overflow-hidden">
+            <Pagination
+              page={page}
+              total={total}
+              pageSize={PAGE_SIZE}
+              onPageChange={setPage}
+            />
           </div>
-        )}
-
-        {total > PAGE_SIZE ? (
-          <div className="border-t border-border px-3 py-2">
-            <Pagination page={page} total={total} pageSize={PAGE_SIZE} onPageChange={setPage} />
-          </div>
-        ) : null}
+        </div>
       </div>
     </>
   );
@@ -238,7 +329,17 @@ function LogsTableInner() {
 
 export function LogsTable() {
   return (
-    <Suspense fallback={<p className="p-4 font-mono text-[11px] text-foreground-muted">loading logs…</p>}>
+    <Suspense
+      fallback={
+        <div className="space-y-3">
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            {[1, 2, 3, 4].map((i) => (
+              <div key={i} className="panel h-[72px] animate-pulse bg-surface-muted" />
+            ))}
+          </div>
+        </div>
+      }
+    >
       <LogsTableInner />
     </Suspense>
   );

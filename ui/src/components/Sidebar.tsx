@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { usePolling } from "@/lib/use-polling";
+import { BrandMark } from "./BrandMark";
 
 interface Overview {
   errors24h: number;
@@ -10,25 +11,13 @@ interface Overview {
 
 const nav = [
   {
-    href: "/dashboard/ops",
-    label: "Ops",
+    href: "/dashboard",
+    label: "Home",
+    exact: true,
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M3 3v18h18" />
-        <path d="M7 16l4-8 4 5 4-9" />
-      </svg>
-    ),
-  },
-  {
-    href: "/dashboard/flow",
-    label: "Flow",
-    icon: (
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <circle cx="5" cy="12" r="2" />
-        <circle cx="12" cy="6" r="2" />
-        <circle cx="19" cy="12" r="2" />
-        <circle cx="12" cy="18" r="2" />
-        <path d="M7 12h3M14 12h3M12 8v3M12 13v3" />
+        <path d="M3 10.5 12 3l9 7.5" />
+        <path d="M5 10v10h14V10" />
       </svg>
     ),
   },
@@ -49,6 +38,28 @@ const nav = [
     icon: (
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <path d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+      </svg>
+    ),
+  },
+  {
+    href: "/dashboard/kafka",
+    label: "Kafka",
+    icon: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M4 7h16" />
+        <path d="M4 12h16" />
+        <path d="M4 17h10" />
+        <circle cx="18" cy="17" r="2" />
+      </svg>
+    ),
+  },
+  {
+    href: "/dashboard/events",
+    label: "Events",
+    icon: (
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3 3v18h18" />
+        <path d="M7 16l4-8 4 5 4-9" />
       </svg>
     ),
   },
@@ -83,9 +94,7 @@ export function Sidebar() {
   return (
     <aside className="flex h-screen w-[220px] shrink-0 flex-col border-r border-border bg-surface">
       <div className="flex items-center gap-2.5 border-b border-border px-4 py-3.5">
-        <div className="flex size-7 items-center justify-center bg-accent text-[11px] font-bold text-white">
-          DS
-        </div>
+        <BrandMark size={28} className="shrink-0" />
         <div>
           <p className="text-[13px] font-semibold leading-none text-foreground">
             DataSync
@@ -101,16 +110,17 @@ export function Sidebar() {
           Operations
         </p>
         {nav.map((item) => {
-          const active =
-            pathname === item.href || pathname.startsWith(`${item.href}/`);
+          const active = item.exact
+            ? pathname === item.href
+            : pathname === item.href || pathname.startsWith(`${item.href}/`);
           return (
             <Link
               key={item.href}
               href={item.href}
-              className={`mb-px flex items-center gap-2.5 px-2 py-2 text-[12px] font-medium transition-colors ${
+              className={`mb-0.5 flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-[12px] font-medium transition-colors ${
                 active
-                  ? "border-l-2 border-accent bg-accent-subtle pl-[6px] text-accent"
-                  : "border-l-2 border-transparent pl-[6px] text-foreground-secondary hover:bg-surface-muted hover:text-foreground"
+                  ? "bg-accent-subtle text-accent"
+                  : "text-foreground-secondary hover:bg-surface-muted hover:text-foreground"
               }`}
             >
               <span className={active ? "text-accent" : "text-foreground-muted"}>

@@ -1,0 +1,5 @@
+# Local only: Riptide already binds host :3000. DataSync UI uses :3010.
+services:
+  ui:
+    environment:
+      PORT: "3010"

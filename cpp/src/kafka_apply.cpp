@@ -375,11 +375,13 @@ TableHealthSnapshot fetch_table_health_by_catalog_id(
     const char* capt_val = PQgetvalue(res, 0, 5);
     out.capture_lag_seconds = capt_val ? std::atoi(capt_val) : 0;
     out.is_quarantined = out.apply_status == "quarantined";
+    // Quiet tables (old last_applied_at) are not stale — only explicit lagging/stale/gap.
     if (out.apply_status == "stale" || out.apply_status == "lagging" || out.apply_status == "gap_detected") {
         out.is_stale = true;
-    } else if (out.seconds_since_last_apply >= 0 && out.seconds_since_last_apply > staleness_seconds) {
-        out.is_stale = true;
+    } else {
+        out.is_stale = false;
     }
+    (void)staleness_seconds;
     out.apply_health_rag = derive_apply_health_rag(out, BatchStatsMetrics{}, "ok");
     PQclear(res);
     return out;
@@ -981,10 +983,13 @@ void update_apply_position(
 }
 
 long long events_per_minute(long long events_total, long long duration_ms) {
-    if (events_total <= 0) {
+    // Need a meaningful batch; floor duration so sub-second flushes don't explode the rate.
+    if (events_total < pipeline_defaults::kEventsPerMinuteMinEvents) {
         return 0;
     }
-    const long long ms = duration_ms > 0 ? duration_ms : 1;
+    const long long ms = std::max(
+        duration_ms,
+        pipeline_defaults::kEventsPerMinuteDurationFloorMs);
     return (events_total * 60'000LL) / ms;
 }
 
@@ -2589,6 +2594,26 @@ void record_slice_table_lag_stats(
     }
     TableHealthSnapshot health = fetch_table_health_by_catalog_id(
         app_pg, catalog_id, apply_staleness_seconds, apply_inactive_seconds);
+    // Prefer live Kafka partition lag over frozen wall-clock apply_lag.
+    if (state.lag_scan_complete) {
+        if (state.partition_lag > 0) {
+            health.apply_lag_seconds =
+                health.seconds_since_last_apply > 0 ? health.seconds_since_last_apply : 1;
+            health.is_stale =
+                health.seconds_since_last_apply > apply_staleness_seconds || health.is_stale;
+            if (health.apply_status != "quarantined" && health.apply_status != "failed" &&
+                health.apply_status != "gap_detected") {
+                health.apply_status =
+                    health.seconds_since_last_apply > apply_staleness_seconds ? "stale" : "lagging";
+            }
+        } else {
+            health.apply_lag_seconds = 0;
+            health.is_stale = false;
+            if (health.apply_status == "stale" || health.apply_status == "lagging") {
+                health.apply_status = "healthy";
+            }
+        }
+    }
     ApplyOpCounts counts;
     long long duration_ms = 0;
     std::string topic = state.kafka_topic;

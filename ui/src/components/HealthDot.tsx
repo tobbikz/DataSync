@@ -1,3 +1,26 @@
+export function healthWord(rag: string) {
+  if (rag === "GREEN") return "Green";
+  if (rag === "AMBER") return "Warning";
+  if (rag === "RED") return "Red";
+  return rag || "Unknown";
+}
+
+export function healthTone(rag: string) {
+  if (rag === "GREEN") return "text-success";
+  if (rag === "AMBER") return "text-warning";
+  if (rag === "RED") return "text-error";
+  return "text-foreground-muted";
+}
+
+export function HealthLabel({ rag }: { rag: string }) {
+  return (
+    <span className={`inline-flex items-center gap-1.5 font-medium ${healthTone(rag)}`}>
+      <HealthDot rag={rag} />
+      {healthWord(rag)}
+    </span>
+  );
+}
+
 export function HealthDot({ rag }: { rag: string }) {
   const tone =
     rag === "GREEN"

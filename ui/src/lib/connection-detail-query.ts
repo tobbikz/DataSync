@@ -31,7 +31,30 @@ export const CONNECTION_RECENT_EVENTS_SQL = `
 `;
 
 export const CONNECTION_CAPTURE_SQL = `
-  SELECT status::text, capture_lag_seconds
+  SELECT
+    status::text,
+    capture_lag_seconds,
+    binlog_file,
+    binlog_position,
+    gtid_set,
+    last_error,
+    updated_at
   FROM cdc_catalog.capture_position
   WHERE conn_id = $1
+  ORDER BY updated_at DESC NULLS LAST
+  LIMIT 1
+`;
+
+export const CONNECTION_TABLES_SQL = `
+  SELECT
+    source_schema,
+    source_table,
+    status::text AS status,
+    active,
+    cdc_enabled,
+    needs_full_load,
+    has_pk
+  FROM cdc_catalog.catalog
+  WHERE conn_id = $1
+  ORDER BY source_schema, source_table
 `;

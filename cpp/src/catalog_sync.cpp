@@ -670,9 +670,10 @@ CatalogSyncStats run_mssql_catalog_sync(
         stats.tables_pruned = prune_missing_objects(tx, conn_id, "mssql", keys);
     }
 
+    // Routine discover success is Debug — Info only when catalog rows were pruned.
     log_checkpoint(
         log_pg,
-        LogLevel::Info,
+        LogLevel::Debug,
         batch_id,
         conn_id,
         "catalog upsert and prune completed",
@@ -680,7 +681,7 @@ CatalogSyncStats run_mssql_catalog_sync(
 
     log_checkpoint(
         log_pg,
-        LogLevel::Info,
+        LogLevel::Debug,
         batch_id,
         conn_id,
         "pk sync completed",
@@ -692,7 +693,7 @@ CatalogSyncStats run_mssql_catalog_sync(
 
     log_checkpoint(
         log_pg,
-        LogLevel::Info,
+        stats.tables_pruned > 0 ? LogLevel::Info : LogLevel::Debug,
         batch_id,
         conn_id,
         "discover conn completed",
@@ -809,9 +810,10 @@ CatalogSyncStats run_catalog_sync(
         }
     }
 
+    // Routine discover success is Debug — Info only when catalog rows were pruned.
     log_checkpoint(
         log_pg,
-        LogLevel::Info,
+        LogLevel::Debug,
         batch_id,
         conn_id,
         "catalog upsert and prune completed",
@@ -820,7 +822,7 @@ CatalogSyncStats run_catalog_sync(
     if (sync_pk) {
         log_checkpoint(
             log_pg,
-            LogLevel::Info,
+            LogLevel::Debug,
             batch_id,
             conn_id,
             "pk sync completed",
@@ -833,7 +835,7 @@ CatalogSyncStats run_catalog_sync(
 
     log_checkpoint(
         log_pg,
-        LogLevel::Info,
+        stats.tables_pruned > 0 ? LogLevel::Info : LogLevel::Debug,
         batch_id,
         conn_id,
         "discover conn completed",
@@ -858,7 +860,7 @@ CatalogSyncStats sync_mariadb_catalog(
     const std::string& batch_id) {
     log_checkpoint(
         log_pg,
-        LogLevel::Info,
+        LogLevel::Debug,
         batch_id,
         source.conn_id,
         "discover conn started",
@@ -893,7 +895,7 @@ CatalogSyncStats sync_mariadb_catalog(
     const auto discovered = fetch_mariadb_objects(mariadb.handle, source.db_name);
     log_checkpoint(
         log_pg,
-        LogLevel::Info,
+        LogLevel::Debug,
         batch_id,
         source.conn_id,
         "mariadb tables scanned",
@@ -923,7 +925,7 @@ CatalogSyncStats sync_mssql_catalog(
 #else
     log_checkpoint(
         log_pg,
-        LogLevel::Info,
+        LogLevel::Debug,
         batch_id,
         source.conn_id,
         "discover conn started",
@@ -970,7 +972,7 @@ CatalogSyncStats sync_mssql_catalog(
     }
     log_checkpoint(
         log_pg,
-        LogLevel::Info,
+        LogLevel::Debug,
         batch_id,
         source.conn_id,
         "mssql cdc tables scanned",
@@ -1000,7 +1002,7 @@ CatalogSyncStats sync_mongo_catalog(
 #else
     log_checkpoint(
         log_pg,
-        LogLevel::Info,
+        LogLevel::Debug,
         batch_id,
         source.conn_id,
         "discover conn started",
@@ -1035,7 +1037,7 @@ CatalogSyncStats sync_mongo_catalog(
     const auto discovered = fetch_mongo_objects(mongo, source.db_name);
     log_checkpoint(
         log_pg,
-        LogLevel::Info,
+        LogLevel::Debug,
         batch_id,
         source.conn_id,
         "mongo collections scanned",

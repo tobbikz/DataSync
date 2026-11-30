@@ -9,11 +9,11 @@ export function DashboardShell({
   children: React.ReactNode;
 }) {
   return (
-    <main className="flex min-h-0 flex-1 flex-col px-6 py-4">
-      <div className="shrink-0 pb-4">
+    <main className="flex min-h-0 flex-1 flex-col px-7 py-6">
+      <div className="shrink-0 pb-5">
         <SystemHealth />
       </div>
-      <div className="flex min-h-0 flex-1 flex-col space-y-4">{children}</div>
+      <div className="flex min-h-0 flex-1 flex-col space-y-6">{children}</div>
     </main>
   );
 }

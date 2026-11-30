@@ -291,23 +291,6 @@ int run_conn_capture_slice(
     const std::string& batch_id) {
     const std::string db_engine = conn_engine(cfg, conn_id);
 
-    const KafkaBootstrapResolved kafka = resolve_kafka_bootstrap();
-    log_write(log_pg, {
-        .level = LogLevel::Info,
-        .component = "cdc_kafka_daemon",
-        .message = "conn capture started",
-        .batch_id = batch_id,
-        .conn_id = conn_id,
-        .source_schema = std::nullopt,
-        .source_table = std::nullopt,
-        .context = {
-            {"db_engine", db_engine},
-            {"kafka_bootstrap", kafka.bootstrap},
-            {"kafka_bootstrap_source", kafka.source},
-            {"topic_prefix", topic_prefix_for_conn(conn_id)},
-        },
-    });
-
     int errors = 0;
     if (db_engine == "mssql") {
         try {
@@ -365,16 +348,18 @@ int run_conn_capture_slice(
         }
     }
 
-    log_write(log_pg, {
-        .level = errors ? LogLevel::Warning : LogLevel::Info,
-        .component = "cdc_kafka_daemon",
-        .message = errors ? "conn capture completed with errors" : "conn capture completed",
-        .batch_id = batch_id,
-        .conn_id = conn_id,
-        .source_schema = std::nullopt,
-        .source_table = std::nullopt,
-        .context = {{"db_engine", db_engine}, {"errors", errors}},
-    });
+    if (errors) {
+        log_write(log_pg, {
+            .level = LogLevel::Warning,
+            .component = "cdc_kafka_daemon",
+            .message = "conn capture completed with errors",
+            .batch_id = batch_id,
+            .conn_id = conn_id,
+            .source_schema = std::nullopt,
+            .source_table = std::nullopt,
+            .context = {{"db_engine", db_engine}, {"errors", errors}},
+        });
+    }
     return errors;
 }
 
@@ -386,22 +371,6 @@ PreApplyCycleResult run_pre_apply_cycle(
     int daemon_round) {
     const auto cycle_start = std::chrono::steady_clock::now();
     const std::string db_engine = conn_engine(cfg, conn_id);
-
-    log_write(log_pg, {
-        .level = LogLevel::Info,
-        .component = "cdc_kafka_daemon",
-        .message = "pre-apply cycle started",
-        .batch_id = batch_id,
-        .conn_id = conn_id,
-        .source_schema = std::nullopt,
-        .source_table = std::nullopt,
-        .context = {
-            {"db_engine", db_engine},
-            {"phase", "pre_apply"},
-            {"daemon_round", daemon_round},
-            {"ddl_sync_mode", "incremental"},
-        },
-    });
 
     PreApplyCycleResult result;
     if (db_engine == "mssql") {
@@ -421,15 +390,17 @@ PreApplyCycleResult run_pre_apply_cycle(
                                         std::chrono::steady_clock::now() - cycle_start)
                                         .count();
 
-    log_write(log_pg, {
-        .level = result.errors > 0 ? LogLevel::Warning : LogLevel::Info,
-        .component = "cdc_kafka_daemon",
-        .message = result.errors > 0 ? "pre-apply cycle completed with errors" : "pre-apply cycle completed",
-        .batch_id = batch_id,
-        .conn_id = conn_id,
-        .source_schema = std::nullopt,
-        .source_table = std::nullopt,
-        .context = result.payload,
-    });
+    if (result.errors > 0) {
+        log_write(log_pg, {
+            .level = LogLevel::Warning,
+            .component = "cdc_kafka_daemon",
+            .message = "pre-apply cycle completed with errors",
+            .batch_id = batch_id,
+            .conn_id = conn_id,
+            .source_schema = std::nullopt,
+            .source_table = std::nullopt,
+            .context = result.payload,
+        });
+    }
     return result;
 }

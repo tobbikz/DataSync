@@ -450,7 +450,7 @@ bool try_recover_stale_full_load_lock(
     slot->child_pid.store(-1);
     if (log_pg) {
         log_write(log_pg, {
-            .level = LogLevel::Info,
+            .level = LogLevel::Debug,
             .component = "cdc_daemon",
             .message = "stale full-load conn lock recovered (no live subprocess)",
             .batch_id = batch_id,

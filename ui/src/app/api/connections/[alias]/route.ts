@@ -32,7 +32,7 @@ export async function GET(_request: Request, { params }: RouteParams) {
     SELECT alias, db_engine::text, host, port, db_name, username, password,
            extras, active, created_at, updated_at
     FROM cdc_catalog.connections
-    WHERE alias = $1
+    WHERE lower(alias) = lower($1)
   `,
     [alias],
   );
@@ -100,7 +100,7 @@ export async function PATCH(request: Request, { params }: RouteParams) {
     `
     SELECT alias, db_engine::text, host, port, db_name, username, password, extras, active
     FROM cdc_catalog.connections
-    WHERE alias = $1
+    WHERE lower(alias) = lower($1)
   `,
     [alias],
   );
@@ -187,7 +187,7 @@ export async function PATCH(request: Request, { params }: RouteParams) {
         extras = $7::jsonb,
         active = $8,
         updated_at = now()
-    WHERE alias = $1
+    WHERE lower(alias) = lower($1)
     RETURNING alias
   `,
     [
@@ -240,7 +240,7 @@ export async function DELETE(_request: Request, { params }: RouteParams) {
   }
 
   const deleted = await mutate<{ alias: string }>(
-    `DELETE FROM cdc_catalog.connections WHERE alias = $1 RETURNING alias`,
+    `DELETE FROM cdc_catalog.connections WHERE lower(alias) = lower($1) RETURNING alias`,
     [alias],
   );
 

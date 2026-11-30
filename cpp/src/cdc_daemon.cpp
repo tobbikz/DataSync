@@ -212,7 +212,7 @@ void spawn_apply_worker_pool(
         PgConn pg(worker_cfg.datasync.conn_string());
         if (pg.raw) {
             log_write(pg.raw, {
-                .level = LogLevel::Info,
+                .level = LogLevel::Debug,
                 .component = "cdc_daemon",
                 .message = "apply worker loops started",
                 .batch_id = make_batch_id(),
@@ -335,17 +335,6 @@ int run_one_cycle(
     int daemon_round) {
     const std::string batch_id = make_batch_id();
     const std::string db_engine = conn_engine(cfg, conn_id);
-
-    log_write(log_pg, {
-        .level = LogLevel::Info,
-        .component = "cdc_daemon",
-        .message = "daemon cycle started",
-        .batch_id = batch_id,
-        .conn_id = conn_id,
-        .source_schema = std::nullopt,
-        .source_table = std::nullopt,
-        .context = {{"db_engine", db_engine}},
-    });
 
     if (!full_load_subprocess_running(conn_id)) {
         const int checkpoints_cleared = clear_stale_copy_checkpoints_blocking_cdc(
@@ -520,28 +509,30 @@ int run_one_cycle(
         });
     }
 
-    log_write(log_pg, {
-        .level = cycle_errors ? LogLevel::Warning : LogLevel::Info,
-        .component = "cdc_daemon",
-        .message = cycle_errors ? "daemon cycle completed with errors" : "daemon cycle completed",
-        .batch_id = batch_id,
-        .conn_id = conn_id,
-        .source_schema = std::nullopt,
-        .source_table = std::nullopt,
-        .context = {
-            {"db_engine", db_engine},
-            {"pre_apply_exit", pre_rc},
-            {"apply_exit", apply_rc},
-            {"apply_mode", sync_apply ? "sync" : "background"},
-            {"full_load_pending", pending_before},
-            {"full_load_conn_busy", conn_full_load_busy},
-            {"full_load_subprocess_active", full_load_subprocess_active},
-            {"capture_gate_active", capture_gate_active},
-            {"onboard_gate_active", onboard_gate_active},
-            {"full_load_spawned", full_load_spawned},
-            {"errors", cycle_errors},
-        },
-    });
+    if (cycle_errors) {
+        log_write(log_pg, {
+            .level = LogLevel::Warning,
+            .component = "cdc_daemon",
+            .message = "daemon cycle completed with errors",
+            .batch_id = batch_id,
+            .conn_id = conn_id,
+            .source_schema = std::nullopt,
+            .source_table = std::nullopt,
+            .context = {
+                {"db_engine", db_engine},
+                {"pre_apply_exit", pre_rc},
+                {"apply_exit", apply_rc},
+                {"apply_mode", sync_apply ? "sync" : "background"},
+                {"full_load_pending", pending_before},
+                {"full_load_conn_busy", conn_full_load_busy},
+                {"full_load_subprocess_active", full_load_subprocess_active},
+                {"capture_gate_active", capture_gate_active},
+                {"onboard_gate_active", onboard_gate_active},
+                {"full_load_spawned", full_load_spawned},
+                {"errors", cycle_errors},
+            },
+        });
+    }
 
     return cycle_errors == 0 ? 0 : 1;
 }
@@ -787,7 +778,7 @@ void run_startup_full_load_sweep(
     const std::vector<std::string>& conn_ids,
     int& exit_code) {
     log_write(log_pg, {
-        .level = LogLevel::Info,
+        .level = LogLevel::Debug,
         .component = "cdc_daemon",
         .message = "daemon startup full-load sweep started",
         .batch_id = make_batch_id(),
@@ -819,7 +810,7 @@ void run_startup_full_load_sweep(
         }
     }
     log_write(log_pg, {
-        .level = LogLevel::Info,
+        .level = LogLevel::Debug,
         .component = "cdc_daemon",
         .message = "daemon startup full-load sweep completed",
         .batch_id = make_batch_id(),
@@ -831,17 +822,27 @@ void run_startup_full_load_sweep(
 
 std::vector<std::string> wait_for_daemon_connections(PGconn* log_pg, AppConfig& cfg) {
     auto conn_ids = reload_daemon_conn_ids(log_pg, cfg);
+    int wait_cycles = 0;
     while (conn_ids.empty() && !g_shutdown.load()) {
-        log_write(log_pg, {
-            .level = LogLevel::Warning,
-            .component = "cdc_daemon",
-            .message = "daemon waiting for active cdc_catalog.connections",
-            .batch_id = make_batch_id(),
-            .conn_id = std::nullopt,
-            .source_schema = std::nullopt,
-            .source_table = std::nullopt,
-            .context = {{"hint", "add sources to config.json and restart container, or INSERT connections"}},
-        });
+        // Idle boot is expected until sources exist — Info by default, throttle spam.
+        // Escalate to Warning only after ~10 minutes with still-empty connections.
+        if (wait_cycles == 0 || wait_cycles % 10 == 0) {
+            const bool escalate = wait_cycles >= 20;
+            log_write(log_pg, {
+                .level = escalate ? LogLevel::Warning : LogLevel::Info,
+                .component = "cdc_daemon",
+                .message = "daemon waiting for active cdc_catalog.connections",
+                .batch_id = make_batch_id(),
+                .conn_id = std::nullopt,
+                .source_schema = std::nullopt,
+                .source_table = std::nullopt,
+                .context =
+                    {{"hint", "add sources to config.json and restart container, or INSERT connections"},
+                     {"wait_cycles", wait_cycles},
+                     {"wait_seconds", wait_cycles * 30}},
+            });
+        }
+        ++wait_cycles;
         sleep_interruptible(30);
         conn_ids = reload_daemon_conn_ids(log_pg, cfg);
     }
@@ -872,7 +873,7 @@ int run_cdc_daemon(AppConfig& cfg, PGconn* log_pg, bool once) {
         clear_stale_cdc_in_progress(log_pg, conn_id, db_engine);
         try_recover_stale_full_load_lock(log_pg, conn_id, batch_id);
         log_write(log_pg, {
-            .level = LogLevel::Info,
+            .level = LogLevel::Debug,
             .component = "cdc_daemon",
             .message = "stale in_progress flags cleared",
             .batch_id = batch_id,

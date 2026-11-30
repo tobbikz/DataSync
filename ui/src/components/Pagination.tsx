@@ -16,25 +16,25 @@ export function Pagination({
   const end = Math.min(page * pageSize, total);
 
   return (
-    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-border px-4 py-2">
-      <span className="font-mono text-[10px] text-foreground-muted">
-        {total === 0 ? "0 rows" : `${start}–${end} of ${total}`}
+    <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5">
+      <span className="text-[12px] text-foreground-muted">
+        {total === 0 ? "0 sources" : `${start}–${end} of ${total}`}
       </span>
-      <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-2">
         <button
           type="button"
-          className="btn-secondary py-1 text-[10px]"
+          className="btn-secondary"
           disabled={page <= 1}
           onClick={() => onPageChange(page - 1)}
         >
           Prev
         </button>
-        <span className="font-mono text-[10px] text-foreground-muted">
+        <span className="min-w-12 text-center font-mono text-[11px] text-foreground-muted">
           {page} / {pages}
         </span>
         <button
           type="button"
-          className="btn-secondary py-1 text-[10px]"
+          className="btn-secondary"
           disabled={page >= pages}
           onClick={() => onPageChange(page + 1)}
         >

@@ -275,8 +275,21 @@ void mark_catalog_cdc_failed(PGconn* pg, long long catalog_id, const std::string
 /** Set apply_position.status=quarantined (skips further apply until manual reset). */
 void quarantine_apply_position(PGconn* pg, long long catalog_id, const std::string& reason);
 
-/** Refresh apply_position lag seconds and stale/lagging status from last_applied_at. */
+/**
+ * Clear idle wall-clock "apply lag" noise and false stale/lagging status.
+ * Real lag is written by sync_apply_position_lag_from_kafka when partition lag > 0.
+ */
 int refresh_apply_position_health(PGconn* pg, const std::string& conn_id, int staleness_seconds);
+
+/**
+ * Set apply_lag_seconds / status from Kafka partition lag.
+ * Caught up (lag<=0) → apply_lag=0 + healthy. Behind → age since last_applied_at.
+ */
+void sync_apply_position_lag_from_kafka(
+    PGconn* pg,
+    long long catalog_id,
+    long long kafka_partition_lag,
+    int staleness_seconds);
 
 void clear_stale_full_load_in_progress(
     PGconn* pg,

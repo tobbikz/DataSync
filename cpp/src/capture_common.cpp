@@ -1384,32 +1384,21 @@ void quarantine_apply_position(PGconn* pg, long long catalog_id, const std::stri
 }
 
 int refresh_apply_position_health(PGconn* pg, const std::string& conn_id, int staleness_seconds) {
-    if (staleness_seconds <= 0) {
-        staleness_seconds = pipeline_defaults::kApplyMaxTableStalenessSeconds;
-    }
-    const int lagging_seconds = std::max(1, staleness_seconds / 2);
-    const std::string stale = std::to_string(staleness_seconds);
-    const std::string lagging = std::to_string(lagging_seconds);
-    const char* vals[] = {conn_id.c_str(), stale.c_str(), lagging.c_str()};
+    (void)staleness_seconds;
+    // Idle tables must not look "laggy" just because last_applied_at is old.
+    // Wall-clock since last event is seconds_since_apply (reporting), not apply lag.
+    const char* vals[] = {conn_id.c_str()};
     PGresult* res = PQexecParams(
         pg,
         R"(
         UPDATE cdc_catalog.apply_position ap
-        SET apply_lag_seconds = GREATEST(
-                0,
-                extract(epoch FROM (now() - ap.last_applied_at))::integer
-            ),
+        SET apply_lag_seconds = 0,
             status = CASE
                 WHEN ap.status IN (
                     'quarantined'::cdc_catalog.cdc_health_status,
                     'failed'::cdc_catalog.cdc_health_status,
                     'gap_detected'::cdc_catalog.cdc_health_status
                 ) THEN ap.status
-                WHEN ap.last_applied_at IS NULL THEN ap.status
-                WHEN extract(epoch FROM (now() - ap.last_applied_at)) > $2::integer
-                    THEN 'stale'::cdc_catalog.cdc_health_status
-                WHEN extract(epoch FROM (now() - ap.last_applied_at)) > $3::integer
-                    THEN 'lagging'::cdc_catalog.cdc_health_status
                 WHEN ap.status IN (
                     'stale'::cdc_catalog.cdc_health_status,
                     'lagging'::cdc_catalog.cdc_health_status
@@ -1424,7 +1413,7 @@ int refresh_apply_position_health(PGconn* pg, const std::string& conn_id, int st
           AND c.cdc_enabled = true
           AND c.needs_full_load = false
         )",
-        3,
+        1,
         nullptr,
         vals,
         nullptr,
@@ -1441,6 +1430,54 @@ int refresh_apply_position_health(PGconn* pg, const std::string& conn_id, int st
         PQclear(res);
     }
     return updated;
+}
+
+void sync_apply_position_lag_from_kafka(
+    PGconn* pg,
+    long long catalog_id,
+    long long kafka_partition_lag,
+    int staleness_seconds) {
+    if (!pg || catalog_id <= 0) {
+        return;
+    }
+    if (staleness_seconds <= 0) {
+        staleness_seconds = pipeline_defaults::kApplyMaxTableStalenessSeconds;
+    }
+    const int lagging_seconds = std::max(1, staleness_seconds / 2);
+    const std::string cid = std::to_string(catalog_id);
+    const std::string part_lag = std::to_string(kafka_partition_lag);
+    const std::string stale = std::to_string(staleness_seconds);
+    const std::string lagging = std::to_string(lagging_seconds);
+    const char* vals[] = {cid.c_str(), part_lag.c_str(), stale.c_str(), lagging.c_str()};
+    pg_exec_params_simple(
+        pg,
+        R"(
+        UPDATE cdc_catalog.apply_position ap
+        SET apply_lag_seconds = CASE
+                WHEN $2::bigint <= 0 THEN 0
+                ELSE GREATEST(
+                    1,
+                    COALESCE(extract(epoch FROM (now() - ap.last_applied_at))::integer, 1)
+                )
+            END,
+            status = CASE
+                WHEN ap.status IN (
+                    'quarantined'::cdc_catalog.cdc_health_status,
+                    'failed'::cdc_catalog.cdc_health_status,
+                    'gap_detected'::cdc_catalog.cdc_health_status
+                ) THEN ap.status
+                WHEN $2::bigint <= 0 THEN 'healthy'::cdc_catalog.cdc_health_status
+                WHEN COALESCE(extract(epoch FROM (now() - ap.last_applied_at))::integer, 0) > $3::integer
+                    THEN 'stale'::cdc_catalog.cdc_health_status
+                WHEN COALESCE(extract(epoch FROM (now() - ap.last_applied_at))::integer, 0) > $4::integer
+                    THEN 'lagging'::cdc_catalog.cdc_health_status
+                ELSE 'lagging'::cdc_catalog.cdc_health_status
+            END,
+            updated_at = now()
+        WHERE ap.catalog_id = $1::bigint
+        )",
+        4,
+        vals);
 }
 
 void clear_stale_full_load_in_progress(
@@ -1663,92 +1700,13 @@ ApplySkipReasonCounts fetch_apply_skip_reasons(
 }
 
 void log_cdc_skip_no_tables(
-    PGconn* pg,
-    const std::string& component,
-    const std::string& pipeline,
-    const std::string& batch_id,
-    const std::string& conn_id,
-    const std::string& db_engine) {
-    const ApplySkipReasonCounts reasons = fetch_apply_skip_reasons(pg, conn_id, db_engine);
-
-    nlohmann::json catalog_sample = nlohmann::json::array();
-    const char* sample_vals[] = {conn_id.c_str(), db_engine.c_str()};
-    PGresult* sample_res = PQexecParams(
-        pg,
-        R"(
-        SELECT source_schema, source_table, active, cdc_enabled, needs_full_load, has_pk,
-               status::text AS status,
-               (active AND cdc_enabled AND NOT needs_full_load AND has_pk
-                AND status NOT IN ('skipped', 'disabled')) AS capture_ready
-        FROM cdc_catalog.catalog
-        WHERE conn_id = $1
-          AND db_engine = $2::cdc_catalog.db_engine
-        ORDER BY capture_ready DESC, updated_at DESC
-        LIMIT 8
-        )",
-        2,
-        nullptr,
-        sample_vals,
-        nullptr,
-        nullptr,
-        0);
-    if (sample_res && PQresultStatus(sample_res) == PGRES_TUPLES_OK) {
-        for (int i = 0; i < PQntuples(sample_res); ++i) {
-            catalog_sample.push_back({
-                {"schema", PQgetvalue(sample_res, i, 0)},
-                {"table", PQgetvalue(sample_res, i, 1)},
-                {"active", PQgetvalue(sample_res, i, 2)},
-                {"cdc_enabled", PQgetvalue(sample_res, i, 3)},
-                {"needs_full_load", PQgetvalue(sample_res, i, 4)},
-                {"has_pk", PQgetvalue(sample_res, i, 5)},
-                {"status", PQgetvalue(sample_res, i, 6)},
-                {"capture_ready", PQgetvalue(sample_res, i, 7)},
-            });
-        }
-    }
-    if (sample_res) {
-        PQclear(sample_res);
-    }
-
-    std::string hint = "capture requires active=true, cdc_enabled=true, needs_full_load=false, has_pk=true, status not skipped/disabled";
-    if (reasons.active_total == 0 && !catalog_sample.empty()) {
-        const bool any_active = std::any_of(
-            catalog_sample.begin(),
-            catalog_sample.end(),
-            [](const nlohmann::json& row) {
-                const auto it = row.find("active");
-                return it != row.end() && it->is_string() && *it == "t";
-            });
-        if (!any_active) {
-            hint = "rows exist but active=false on all — run: UPDATE cdc_catalog.catalog SET active=true WHERE ...";
-        }
-    } else if (reasons.apply_ready == 0 && reasons.needs_full_load > 0) {
-        hint = "needs_full_load still true — run full-load or UPDATE needs_full_load=false after load";
-    } else if (reasons.apply_ready == 0 && reasons.cdc_disabled > 0) {
-        hint = "cdc_enabled=false — enable CDC after full-load completes";
-    }
-
-    log_write(pg, {
-        .level = LogLevel::Info,
-        .component = component,
-        .message = pipeline + " skipped: no tables",
-        .batch_id = batch_id,
-        .conn_id = conn_id,
-        .source_schema = std::nullopt,
-        .source_table = std::nullopt,
-        .context = {
-            {"pipeline", pipeline},
-            {"db_engine", db_engine},
-            {"hint", hint},
-            {"active_total", reasons.active_total},
-            {"needs_full_load", reasons.needs_full_load},
-            {"cdc_disabled", reasons.cdc_disabled},
-            {"no_pk", reasons.no_pk},
-            {"skipped_status", reasons.skipped_status},
-            {"capture_ready", reasons.apply_ready},
-            {"catalog_sample", catalog_sample},
-        },
-    });
+    PGconn* /*pg*/,
+    const std::string& /*component*/,
+    const std::string& /*pipeline*/,
+    const std::string& /*batch_id*/,
+    const std::string& /*conn_id*/,
+    const std::string& /*db_engine*/) {
+    // Idle "no tables" is expected every cycle — do not log.
 }
 
 ApplyPositionObjectKey apply_position_object_key(
@@ -2349,8 +2307,9 @@ static FullLoadKafkaResetStats execute_kafka_onboard_reset(
             }
         }
         if (!reset_ok) {
+            // Intentional safety path after the offset-reset Warning above — not a second alert.
             log_write(pg, {
-                .level = LogLevel::Warning,
+                .level = LogLevel::Info,
                 .component = "cdc_catalog_onboard",
                 .message = "full-load kafka reset aborted: dedup preserved",
                 .batch_id = batch_id,
@@ -2633,20 +2592,7 @@ bool onboard_table_after_full_load(
     const auto stats =
         reset_kafka_apply_after_full_load_table(pg, conn_id, db_engine, catalog_id, batch_id);
     if (stats.errors > 0 && stats.topics_reset == 0) {
-        log_write(pg, {
-            .level = LogLevel::Error,
-            .component = "cdc_catalog_onboard",
-            .message = "table full-load kafka skip failed; cdc enable deferred",
-            .batch_id = batch_id,
-            .conn_id = conn_id,
-            .source_schema = source_schema,
-            .source_table = source_table,
-            .context = {
-                {"db_engine", db_engine},
-                {"catalog_id", catalog_id},
-                {"kafka_errors", stats.errors},
-            },
-        });
+        // No extra log: offset-reset already Warning'd; full-load path logs deferred Info.
         return false;
     }
     const bool enabled = enable_cdc_after_full_load_table(
@@ -2954,21 +2900,6 @@ void ensure_capture_kafka_topics(
         });
         throw;
     }
-    log_write(pg, {
-        .level = LogLevel::Info,
-        .component = component,
-        .message = "capture kafka topics ready",
-        .batch_id = batch_id,
-        .conn_id = conn_id,
-        .source_schema = std::nullopt,
-        .source_table = std::nullopt,
-        .context = {
-            {"topic_count", static_cast<int>(topics.size())},
-            {"kafka_bootstrap", rcfg.bootstrap},
-            {"topic_mode", rcfg.topic_mode},
-            {"topic_partitions", rcfg.topic_partitions},
-        },
-    });
 }
 
 void ensure_kafka_topics_exist(

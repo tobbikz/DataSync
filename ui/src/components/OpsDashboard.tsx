@@ -1,29 +1,38 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
-import Link from "next/link";
+import { useState } from "react";
 import {
   Bar,
   BarChart,
-  CartesianGrid,
-  Cell,
   Legend,
   Line,
   LineChart,
-  Pie,
-  PieChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
 } from "recharts";
 import { StatCard } from "./StatCard";
-import { Badge } from "./Badge";
 import { usePolling } from "@/lib/use-polling";
 import { PageMeta } from "./DashboardShell";
-import { CHART, chartAxisTick, chartGrid, chartGridHorizontal, chartTooltip } from "@/lib/chart-theme";
-import { isMainOpsTab } from "@/lib/ops-nav";
+import { CHART, chartAxisTick, chartTooltip } from "@/lib/chart-theme";
+import type { OpsView } from "@/lib/ops-nav";
+import {
+  ApplySliceTailPanel,
+  CaptureDetailPanel,
+  DlqPanel,
+  EngineCheckpointsPanel,
+  FullLoadPanel,
+  GapEventsPanel,
+  SliceQualityStrip,
+  TableHealthPanel,
+  TopicPositionsPanel,
+  type CaptureLagRow,
+  type DlqRow,
+  type EngineCheckpointRow,
+  type FullLoadRow,
+  type SliceQuality,
+} from "./OpsDataPanels";
 
 interface OpsPayload {
   kpis: {
@@ -54,12 +63,7 @@ interface OpsPayload {
     events_updates: string;
     events_deletes: string;
   }[];
-  captureLag: {
-    conn_id: string;
-    capture_status: string;
-    capture_lag_seconds: number;
-    is_unhealthy: number;
-  }[];
+  captureLag: CaptureLagRow[];
   catalogStatus: { status: string; count: number }[];
   engineMix: { db_engine: string; count: number }[];
   errorsByComponent: { component: string; error_count: number }[];
@@ -76,14 +80,29 @@ interface OpsPayload {
     conn_id: string;
     source_schema: string;
     source_table: string;
+    batch_id?: string;
     apply_health_rag: string;
     events_total: string;
     events_inserts: string;
     events_updates: string;
     events_deletes: string;
+    events_seen_in_slice?: string | number;
+    events_per_minute?: string | number;
     duration_ms: string;
     kafka_consumer_lag: string;
+    kafka_partition_lag?: string | number | null;
+    capture_lag_seconds?: string | number;
+    apply_lag_seconds?: string | number;
+    seconds_since_last_apply?: string | number;
+    is_stale?: boolean;
+    is_inactive?: boolean;
+    is_quarantined?: boolean;
+    lag_scan_complete?: boolean;
+    slice_kind?: string;
+    reconcile_row_delta?: string | number | null;
+    apply_position_status?: string | null;
     health_reason: string;
+    event_loss_status?: string;
   }[];
   gapEvents: {
     gap_id: number;
@@ -107,6 +126,24 @@ interface OpsPayload {
   }[];
   quarantineByConn: { conn_id: string; quarantined: number }[];
   eventLossMix: { status: string; count: number }[];
+  pipelineTables: {
+    conn_id: string;
+    source_schema: string;
+    source_table: string;
+    status: string;
+    cdc_enabled: boolean;
+    needs_full_load: boolean;
+    events_24h?: string | number;
+    events_5m?: string | number;
+    events_inserts_5m?: string | number;
+    events_updates_5m?: string | number;
+    events_deletes_5m?: string | number;
+    kafka_topic?: string | null;
+    kafka_partition?: number | null;
+    kafka_consumer_lag: string | number;
+    capture_status: string | null;
+    apply_lag_seconds?: number | null;
+  }[];
   topLagTables: {
     conn_id: string;
     source_schema: string;
@@ -114,34 +151,75 @@ interface OpsPayload {
     kafka_consumer_lag: string;
     apply_health_rag: string;
   }[];
-  dlqTail: {
-    dlq_id: number;
-    logged_at: string;
+  dlqTail: DlqRow[];
+  kafkaHourly: {
+    event_ts: string;
+    conn_id: string;
+    kafka_consumer_lag_max: string | number;
+    kafka_partition_lag_max: string | number;
+    apply_lag_seconds_avg: string | number;
+    capture_lag_seconds_avg: string | number;
+    events_total: string | number;
+  }[];
+  applyPositions: {
     conn_id: string;
     source_schema: string;
     source_table: string;
-    op: string;
-    reason: string;
-    error_sqlstate: string | null;
-    error_message: string;
+    kafka_topic: string;
+    kafka_partition: number;
+    kafka_offset: number;
+    apply_lag_seconds: number;
     status: string;
+    last_applied_at: string | null;
+    last_error: string | null;
+    seconds_since_apply: number | null;
   }[];
+  eventsThroughput: {
+    event_ts: string;
+    events_total: string | number;
+    events_inserts: string | number;
+    events_updates: string | number;
+    events_deletes: string | number;
+    events_per_minute_avg: string | number | null;
+    duration_ms_avg: string | number;
+    kafka_consumer_lag_max: string | number;
+    parse_skipped: string | number;
+    dedup_skipped: string | number;
+    dropped_unrecoverable: string | number;
+  }[];
+  fullLoadCheckpoints?: FullLoadRow[];
+  sliceQuality?: SliceQuality;
+  engineCheckpoints?: EngineCheckpointRow[];
 }
 
-const MAIN_TABS = [
-  { id: "health", label: "Health" },
-  { id: "catalog", label: "Catalog" },
-  { id: "kafka", label: "Kafka" },
-  { id: "events", label: "Events" },
-  { id: "logs", label: "Logs" },
-] as const;
+function liveHealth(row: {
+  status: string;
+  needs_full_load: boolean;
+  cdc_enabled: boolean;
+  kafka_consumer_lag: string | number;
+  capture_status: string | null;
+}): "GREEN" | "AMBER" | "RED" {
+  const lag = Number(row.kafka_consumer_lag ?? 0);
+  if (row.status === "error" || row.status === "failed" || row.status === "quarantined") {
+    return "RED";
+  }
+  if (
+    row.needs_full_load ||
+    lag >= 1000 ||
+    (row.capture_status != null && row.capture_status !== "healthy")
+  ) {
+    return "AMBER";
+  }
+  if (row.status === "success" || row.cdc_enabled) return "GREEN";
+  return "AMBER";
+}
 
 const EVENTS_SUBTABS = [
   { id: "overview", label: "Overview" },
   { id: "slices", label: "Apply slices" },
+  { id: "exceptions", label: "Exceptions" },
 ] as const;
 
-type MainTab = (typeof MAIN_TABS)[number]["id"];
 type EventsSubTab = (typeof EVENTS_SUBTABS)[number]["id"];
 
 function fmtTs(ts: string) {
@@ -197,53 +275,6 @@ function EmptyChart({ label }: { label: string }) {
   );
 }
 
-function DmlPills({
-  inserts,
-  updates,
-  deletes,
-}: {
-  inserts: number;
-  updates: number;
-  deletes: number;
-}) {
-  return (
-    <div className="flex flex-wrap items-center gap-1">
-      {inserts > 0 ? (
-        <span className="inline-flex items-center gap-0.5 rounded border border-success/30 bg-success-subtle px-1.5 py-0.5 text-[10px] font-semibold text-success">
-          +{inserts} I
-        </span>
-      ) : null}
-      {updates > 0 ? (
-        <span className="inline-flex items-center gap-0.5 rounded border border-accent/30 bg-accent-subtle px-1.5 py-0.5 text-[10px] font-semibold text-accent">
-          ~{updates} U
-        </span>
-      ) : null}
-      {deletes > 0 ? (
-        <span className="inline-flex items-center gap-0.5 rounded border border-error/30 bg-error-subtle px-1.5 py-0.5 text-[10px] font-semibold text-error">
-          −{deletes} D
-        </span>
-      ) : null}
-      {inserts === 0 && updates === 0 && deletes === 0 ? (
-        <span className="text-foreground-muted">—</span>
-      ) : null}
-    </div>
-  );
-}
-
-function buildEventSeries(data: OpsPayload["eventsHourly"]) {
-  const byHour = new Map<string, Record<string, number | string>>();
-  for (const row of data) {
-    const hour = fmtTs(row.event_ts);
-    const bucket = byHour.get(hour) ?? { hour, total: 0 };
-    bucket.total = Number(bucket.total) + Number(row.events_total ?? 0);
-    bucket[row.conn_id] = Number(bucket[row.conn_id] ?? 0) + Number(row.events_total ?? 0);
-    byHour.set(hour, bucket);
-  }
-  const series = Array.from(byHour.values()).slice(-48);
-  const connIds = [...new Set(data.map((r) => r.conn_id))].slice(0, 6);
-  return { series, connIds };
-}
-
 function buildIudSeries(data: OpsPayload["eventsHourly"]) {
   const acc = new Map<string, { hour: string; inserts: number; updates: number; deletes: number }>();
   for (const row of data) {
@@ -265,24 +296,13 @@ function buildEventsByConn(data: OpsPayload["eventsHourly"]) {
   return Array.from(acc.entries()).map(([conn, events]) => ({ conn, events }));
 }
 
-export function OpsDashboard() {
-  const searchParams = useSearchParams();
-  const tabFromUrl = searchParams.get("tab");
-  const initialTab: MainTab = isMainOpsTab(tabFromUrl) ? tabFromUrl : "health";
-  const [mainTab, setMainTab] = useState<MainTab>(initialTab);
+export function OpsDashboard({ view }: { view: OpsView }) {
   const [eventsSubTab, setEventsSubTab] = useState<EventsSubTab>("overview");
-  const [expandedLogId, setExpandedLogId] = useState<number | null>(null);
 
-  const { data, loading } = usePolling<OpsPayload>(
+  const { data } = usePolling<OpsPayload>(
     () => fetch("/api/ops").then((r) => r.json()),
     60_000,
   );
-
-  useEffect(() => {
-    if (isMainOpsTab(tabFromUrl)) {
-      setMainTab(tabFromUrl);
-    }
-  }, [tabFromUrl]);
 
   if (!data?.kpis) {
     return (
@@ -296,15 +316,40 @@ export function OpsDashboard() {
     );
   }
 
-  const { series: eventSeries, connIds } = buildEventSeries(data.eventsHourly);
   const stackedEvents = buildIudSeries(data.eventsHourly);
   const eventsByConn = buildEventsByConn(data.eventsHourly);
 
-  const ragMix = [
-    { name: "GREEN", value: data.kpis.applyGreen },
-    { name: "AMBER", value: data.kpis.applyAmber },
-    { name: "RED", value: data.kpis.applyRed },
-  ].filter((r) => r.value > 0);
+  const liveRows = (data.pipelineTables ?? []).map((row) => ({
+    ...row,
+    rag: liveHealth(row),
+  }));
+  const liveGreen = liveRows.filter((row) => row.rag === "GREEN").length;
+  const liveWarning = liveRows.filter((row) => row.rag === "AMBER").length;
+  const liveRed = liveRows.filter((row) => row.rag === "RED").length;
+
+  const messages24h = liveRows.reduce((sum, r) => sum + Number(r.events_24h ?? 0), 0);
+  const messages5m = liveRows.reduce((sum, r) => sum + Number(r.events_5m ?? 0), 0);
+  const tablesWithLag = liveRows.filter((r) => Number(r.kafka_consumer_lag ?? 0) > 0).length;
+  const kafkaTopics = new Set(
+    liveRows.map((r) => r.kafka_topic).filter((t): t is string => Boolean(t)),
+  ).size;
+  const lagByTable = liveRows
+    .map((r) => ({
+      table: `${r.source_schema}.${r.source_table}`,
+      lag: Number(r.kafka_consumer_lag ?? 0),
+    }))
+    .sort((a, b) => b.lag - a.lag)
+    .slice(0, 12);
+
+  const events3dTotal = eventsByConn.reduce((sum, r) => sum + r.events, 0);
+  const events3dIud = stackedEvents.reduce(
+    (acc, r) => ({
+      inserts: acc.inserts + r.inserts,
+      updates: acc.updates + r.updates,
+      deletes: acc.deletes + r.deletes,
+    }),
+    { inserts: 0, updates: 0, deletes: 0 },
+  );
 
   const redSlices = data.applyTail.filter((r) => r.apply_health_rag === "RED").length;
   const eventsInView = data.applyTail.reduce(
@@ -324,526 +369,461 @@ export function OpsDashboard() {
     0,
   );
 
+  const positions = data.applyPositions ?? [];
+  const maxApplyLag = positions.reduce((m, p) => Math.max(m, Number(p.apply_lag_seconds ?? 0)), 0);
+  // Stale = real apply backlog status — not "quiet table, last event was hours ago".
+  const staleApply = positions.filter((p) => {
+    const status = String(p.status ?? "").toLowerCase();
+    return status === "stale" || status === "lagging" || Number(p.apply_lag_seconds ?? 0) > 0;
+  }).length;
+  const kafkaLagSeries = (() => {
+    const byHour = new Map<string, { hour: string; consumer: number; partition: number; apply: number; events: number }>();
+    for (const row of data.kafkaHourly ?? []) {
+      const hour = fmtTs(row.event_ts);
+      const cur = byHour.get(hour) ?? { hour, consumer: 0, partition: 0, apply: 0, events: 0 };
+      cur.consumer = Math.max(cur.consumer, Number(row.kafka_consumer_lag_max ?? 0));
+      cur.partition = Math.max(cur.partition, Number(row.kafka_partition_lag_max ?? 0));
+      cur.apply = Math.max(cur.apply, Number(row.apply_lag_seconds_avg ?? 0));
+      cur.events += Number(row.events_total ?? 0);
+      byHour.set(hour, cur);
+    }
+    return Array.from(byHour.values()).slice(-48);
+  })();
+  /** Consumer lag msgs over time — one series per conn_id. */
+  const kafkaLagByConn = (() => {
+    const byHour = new Map<string, Record<string, string | number>>();
+    const conns = new Set<string>();
+    for (const row of data.kafkaHourly ?? []) {
+      const hour = fmtTs(row.event_ts);
+      const conn = row.conn_id || "unknown";
+      conns.add(conn);
+      const cur = byHour.get(hour) ?? { hour };
+      cur[conn] = Math.max(Number(cur[conn] ?? 0), Number(row.kafka_consumer_lag_max ?? 0));
+      byHour.set(hour, cur);
+    }
+    return {
+      series: Array.from(byHour.values()).slice(-48),
+      conns: Array.from(conns).sort(),
+    };
+  })();
+  const lagByConnNow = (() => {
+    const m = new Map<string, number>();
+    for (const row of liveRows) {
+      const lag = Number(row.kafka_consumer_lag ?? 0);
+      m.set(row.conn_id, (m.get(row.conn_id) ?? 0) + lag);
+    }
+    return Array.from(m.entries())
+      .map(([conn, lag]) => ({ conn, lag }))
+      .sort((a, b) => b.lag - a.lag || a.conn.localeCompare(b.conn));
+  })();
+  const throughputSeries = (data.eventsThroughput ?? []).slice(-48).map((r) => ({
+    hour: fmtTs(r.event_ts),
+    events: Number(r.events_total ?? 0),
+    epm: Number(r.events_per_minute_avg ?? 0),
+    lag: Number(r.kafka_consumer_lag_max ?? 0),
+    duration: Number(r.duration_ms_avg ?? 0),
+    parse: Number(r.parse_skipped ?? 0),
+    dedup: Number(r.dedup_skipped ?? 0),
+  }));
+  const parseSkipped3d = throughputSeries.reduce((s, r) => s + r.parse, 0);
+  const dedupSkipped3d = throughputSeries.reduce((s, r) => s + r.dedup, 0);
+  const peakEpm = throughputSeries.reduce((m, r) => Math.max(m, r.epm), 0);
+
   return (
     <>
-      <PageMeta label="DataSync Ops" />
+      <PageMeta label={view === "kafka" ? "Kafka" : "Events"} />
 
-      <div className="panel overflow-hidden">
-        <TabBar tabs={MAIN_TABS} active={mainTab} onChange={setMainTab} />
-
-        <div className="p-4">
-          {mainTab === "health" ? (
-            <div className="space-y-4">
-              {(data.gapEvents?.length ?? 0) > 0 ? (
-                <section className="panel overflow-hidden">
-                  <div className="panel-header py-2">
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-                      Gap events (recent)
-                    </p>
-                    <p className="font-mono text-[10px] text-foreground-muted">
-                      cdc_catalog.gap_events · automated playbook audit
-                    </p>
-                  </div>
-                  <div className="overflow-x-auto">
-                    <table className="w-full font-mono text-[11px]">
-                      <thead>
-                        <tr className="border-b border-border text-left text-foreground-muted">
-                          <th className="px-3 py-2">When</th>
-                          <th className="px-3 py-2">Conn</th>
-                          <th className="px-3 py-2">Side</th>
-                          <th className="px-3 py-2">Kind</th>
-                          <th className="px-3 py-2">Remediation</th>
-                          <th className="px-3 py-2">Detail</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {data.gapEvents.map((row) => (
-                          <tr key={row.gap_id} className="border-b border-border/60">
-                            <td className="px-3 py-2 whitespace-nowrap">
-                              {new Date(row.detected_at).toLocaleString(undefined, {
-                                month: "short",
-                                day: "numeric",
-                                hour: "2-digit",
-                                minute: "2-digit",
-                              })}
-                            </td>
-                            <td className="px-3 py-2">{row.conn_id}</td>
-                            <td className="px-3 py-2">{row.gap_side}</td>
-                            <td className="px-3 py-2">{row.gap_kind}</td>
-                            <td className="px-3 py-2">
-                              <Badge tone={row.resolved_at ? "success" : "warning"}>
-                                {row.remediation}
-                              </Badge>
-                            </td>
-                            <td className="max-w-xs truncate px-3 py-2 text-foreground-secondary">
-                              {row.detail ?? "—"}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </section>
-              ) : null}
-
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                <StatCard label="CDC ready tables" value={String(data.kpis.cdcReady)} />
-                <StatCard label="Apply GREEN" value={String(data.kpis.applyGreen)} />
-                <StatCard label="Apply AMBER" value={String(data.kpis.applyAmber)} />
-                <StatCard label="Apply RED" value={String(data.kpis.applyRed)} />
+      <div className="space-y-1">
+          {view === "kafka" ? (
+            <div className="space-y-6">
+              <div className="space-y-2.5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-muted">
+                  Consumer — lag and health
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                  <StatCard compact label="Green" value={String(liveGreen)} deltaTone="success" />
+                  <StatCard
+                    compact
+                    label="Warning"
+                    value={String(liveWarning)}
+                    deltaTone={liveWarning > 0 ? "warning" : "success"}
+                  />
+                  <StatCard
+                    compact
+                    label="Red"
+                    value={String(liveRed)}
+                    deltaTone={liveRed > 0 ? "error" : "success"}
+                  />
+                  <StatCard
+                    compact
+                    label="Total Kafka lag"
+                    value={String(data.kpis.totalKafkaLag)}
+                    deltaTone={data.kpis.totalKafkaLag > 0 ? "warning" : "success"}
+                  />
+                </div>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                <StatCard
-                  label="Drop unrecoverable (24h)"
-                  value={String(data.kpis.droppedUnrecoverable24h ?? 0)}
-                  deltaTone={(data.kpis.droppedUnrecoverable24h ?? 0) > 0 ? "warning" : "success"}
-                />
-                <StatCard
-                  label="Parse skipped (24h)"
-                  value={String(data.kpis.parseSkipped24h ?? 0)}
-                  deltaTone={(data.kpis.parseSkipped24h ?? 0) > 0 ? "warning" : undefined}
-                />
-                <StatCard
-                  label="Dedup skipped (24h)"
-                  value={String(data.kpis.dedupSkipped24h ?? 0)}
-                />
-                <StatCard
-                  label="Event-loss tables"
-                  value={String(data.kpis.eventLossTables ?? 0)}
-                  deltaTone={(data.kpis.eventLossTables ?? 0) > 0 ? "warning" : "success"}
-                />
-                <StatCard
-                  label="Capture unhealthy"
-                  value={String(data.kpis.captureUnhealthy ?? 0)}
-                  deltaTone={(data.kpis.captureUnhealthy ?? 0) > 0 ? "warning" : "success"}
-                />
-                <StatCard label="Max capture lag (s)" value={String(data.kpis.maxCaptureLag ?? 0)} />
-                <StatCard
-                  label="Quarantined tables"
-                  value={String(data.kpis.quarantinedTables ?? 0)}
-                  deltaTone={(data.kpis.quarantinedTables ?? 0) > 0 ? "warning" : "success"}
-                />
-                <StatCard
-                  label="DLQ parked"
-                  value={String(data.kpis.dlqParked ?? 0)}
-                  deltaTone={(data.kpis.dlqParked ?? 0) > 0 ? "warning" : "success"}
-                />
+              <div className="space-y-2.5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-muted">
+                  Throughput & position
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                  <StatCard compact label="Msgs 24h" value={String(messages24h)} deltaTone="neutral" />
+                  <StatCard
+                    compact
+                    label="Msgs 5m"
+                    value={String(messages5m)}
+                    deltaTone={messages5m > 0 ? "success" : "neutral"}
+                  />
+                  <StatCard compact label="Topics" value={String(kafkaTopics)} deltaTone="neutral" />
+                  <StatCard
+                    compact
+                    label="Max apply lag"
+                    value={`${maxApplyLag}s`}
+                    deltaTone={maxApplyLag > 60 ? "warning" : "success"}
+                  />
+                  <StatCard
+                    compact
+                    label="Tables with lag"
+                    value={String(tablesWithLag)}
+                    deltaTone={tablesWithLag > 0 ? "warning" : "success"}
+                  />
+                  <StatCard
+                    compact
+                    label="Stale apply (>15m)"
+                    value={String(staleApply)}
+                    deltaTone={staleApply > 0 ? "warning" : "success"}
+                  />
+                  <StatCard
+                    compact
+                    label="Positions"
+                    value={String(positions.length)}
+                    deltaTone="neutral"
+                  />
+                  <StatCard
+                    compact
+                    label="Partitions"
+                    value={String(new Set(positions.map((p) => `${p.kafka_topic}:${p.kafka_partition}`)).size)}
+                    deltaTone="neutral"
+                  />
+                </div>
               </div>
 
-              <div className="grid gap-3 xl:grid-cols-3">
-                <section className="panel">
-                  <div className="panel-header py-2">
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-                      Event loss mix
-                    </p>
-                  </div>
-                  <div className="panel-body h-44">
-                    {(data.eventLossMix?.length ?? 0) > 0 ? (
-                      <ResponsiveContainer width="100%" height="100%">
-                        <PieChart>
-                          <Pie data={data.eventLossMix} dataKey="count" nameKey="status" innerRadius={36} outerRadius={64}>
-                            {(data.eventLossMix ?? []).map((_, i) => (
-                              <Cell key={i} fill={CHART.blues[i % CHART.blues.length]} />
-                            ))}
-                          </Pie>
-                          <Tooltip {...chartTooltip} />
-                        </PieChart>
-                      </ResponsiveContainer>
-                    ) : (
-                      <EmptyChart label="no event-loss samples" />
-                    )}
-                  </div>
-                </section>
-
-                <section className="panel xl:col-span-2">
-                  <div className="panel-header flex flex-wrap items-center justify-between gap-2 py-2">
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-                      Quarantine by conn
-                    </p>
-                    <Link href="/dashboard/catalog?quarantined=true" className="table-action text-[11px]">
-                      Open catalog →
-                    </Link>
-                  </div>
-                  <div className="panel-body h-44">
-                    {(data.quarantineByConn?.length ?? 0) > 0 ? (
-                      <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={data.quarantineByConn} layout="vertical" margin={{ left: 8 }}>
-                          <CartesianGrid {...chartGridHorizontal} />
-                          <XAxis type="number" tick={chartAxisTick} />
-                          <YAxis type="category" dataKey="conn_id" width={72} tick={chartAxisTick} />
-                          <Tooltip {...chartTooltip} />
-                          <Bar dataKey="quarantined" fill={CHART.rag.RED} />
-                        </BarChart>
-                      </ResponsiveContainer>
-                    ) : (
-                      <EmptyChart label="no quarantined tables" />
-                    )}
-                  </div>
-                </section>
+              <div className="space-y-2.5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-muted">
+                  Kafka lag by connection — now
+                </p>
+                <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                  {lagByConnNow.length > 0 ? (
+                    lagByConnNow.map((row) => (
+                      <StatCard
+                        key={row.conn}
+                        compact
+                        label={row.conn}
+                        value={`${row.lag} msgs`}
+                        deltaTone={row.lag > 0 ? "warning" : "success"}
+                      />
+                    ))
+                  ) : (
+                    <StatCard compact label="No connections" value="—" deltaTone="neutral" />
+                  )}
+                </div>
               </div>
 
-              {(data.dlqTail?.length ?? 0) > 0 ? (
-                <section className="panel overflow-hidden">
-                  <div className="panel-header py-2">
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-                      Apply DLQ (parked)
-                    </p>
-                    <p className="font-mono text-[10px] text-foreground-muted">
-                      cdc_catalog.apply_dlq · bad rows parked without quarantining the table
-                    </p>
-                  </div>
-                  <div className="overflow-x-auto">
-                    <table className="w-full font-mono text-[11px]">
-                      <thead>
-                        <tr className="border-b border-border text-left text-foreground-muted">
-                          <th className="px-3 py-2">When</th>
-                          <th className="px-3 py-2">Table</th>
-                          <th className="px-3 py-2">Op</th>
-                          <th className="px-3 py-2">Reason</th>
-                          <th className="px-3 py-2">Error</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {(data.dlqTail ?? []).map((row) => (
-                          <tr key={row.dlq_id} className="border-b border-border/60">
-                            <td className="px-3 py-2 whitespace-nowrap">{fmtTs(row.logged_at)}</td>
-                            <td className="px-3 py-2">
-                              {row.conn_id} · {row.source_schema}.{row.source_table}
-                            </td>
-                            <td className="px-3 py-2">{row.op}</td>
-                            <td className="px-3 py-2">{row.reason}</td>
-                            <td className="max-w-md truncate px-3 py-2 text-foreground-secondary" title={row.error_message}>
-                              {row.error_sqlstate ? `${row.error_sqlstate}: ` : ""}
-                              {row.error_message}
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                </section>
-              ) : null}
-
-              <div className="grid gap-3 xl:grid-cols-2">
-                <section className="panel">
-                  <div className="panel-header py-2">
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-                      Events / hour by conn
-                    </p>
-                  </div>
-                  <div className="panel-body h-52">
-                    {eventSeries.length > 0 ? (
-                      <ResponsiveContainer width="100%" height="100%">
-                        <LineChart data={eventSeries}>
-                          <CartesianGrid {...chartGrid} />
-                          <XAxis dataKey="hour" tick={chartAxisTick} />
-                          <YAxis tick={chartAxisTick} />
-                          <Tooltip {...chartTooltip} />
-                          <Legend wrapperStyle={{ fontSize: 10 }} />
-                          {connIds.map((conn, i) => (
-                            <Line
-                              key={conn}
-                              type="monotone"
-                              dataKey={conn}
-                              stroke={CHART.series[i % CHART.series.length]}
-                              dot={false}
-                              strokeWidth={1.5}
-                            />
-                          ))}
-                        </LineChart>
-                      </ResponsiveContainer>
-                    ) : (
-                      <EmptyChart label="no events in range" />
-                    )}
-                  </div>
-                </section>
-
-                <section className="panel">
-                  <div className="panel-header py-2">
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-                      Events I/U/D stacked
-                    </p>
-                  </div>
-                  <div className="panel-body h-52">
-                    {stackedEvents.length > 0 ? (
-                      <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={stackedEvents}>
-                          <CartesianGrid {...chartGrid} />
-                          <XAxis dataKey="hour" tick={chartAxisTick} />
-                          <YAxis tick={chartAxisTick} />
-                          <Tooltip {...chartTooltip} />
-                          <Legend wrapperStyle={{ fontSize: 10 }} />
-                          <Bar dataKey="inserts" stackId="dml" fill={CHART.dml.insert} />
-                          <Bar dataKey="updates" stackId="dml" fill={CHART.dml.update} />
-                          <Bar dataKey="deletes" stackId="dml" fill={CHART.dml.delete} />
-                        </BarChart>
-                      </ResponsiveContainer>
-                    ) : (
-                      <EmptyChart label="no DML volume" />
-                    )}
-                  </div>
-                </section>
-              </div>
-
-              <div className="grid gap-3 xl:grid-cols-3">
-                <section className="panel">
-                  <div className="panel-header py-2">
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-                      RAG mix now
-                    </p>
-                  </div>
-                  <div className="panel-body h-44">
-                    {ragMix.length > 0 ? (
-                      <ResponsiveContainer width="100%" height="100%">
-                        <PieChart>
-                          <Pie data={ragMix} dataKey="value" nameKey="name" innerRadius={36} outerRadius={64}>
-                            {ragMix.map((entry) => (
-                              <Cell
-                                key={entry.name}
-                                fill={
-                                  CHART.ragChart[entry.name as keyof typeof CHART.ragChart] ??
-                                  CHART.ragChart.UNKNOWN
-                                }
+              <div className="space-y-2.5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-muted">
+                  Trends — lag and volume
+                </p>
+                <div className="grid gap-4 xl:grid-cols-2">
+                  <section className="panel">
+                    <div className="panel-header py-2">
+                      <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
+                        Consumer lag by conn (msgs)
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-foreground-secondary">
+                        One line per connection — Kafka backlog over time
+                      </p>
+                    </div>
+                    <div className="panel-body h-56">
+                      {kafkaLagByConn.series.length > 0 && kafkaLagByConn.conns.length > 0 ? (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <LineChart data={kafkaLagByConn.series}>
+                            <XAxis dataKey="hour" tick={chartAxisTick} axisLine={false} tickLine={false} />
+                            <YAxis tick={chartAxisTick} axisLine={false} tickLine={false} />
+                            <Tooltip {...chartTooltip} />
+                            <Legend wrapperStyle={{ fontSize: 10 }} />
+                            {kafkaLagByConn.conns.map((conn, i) => (
+                              <Line
+                                key={conn}
+                                type="monotone"
+                                dataKey={conn}
+                                name={conn}
+                                stroke={CHART.series[i % CHART.series.length]}
+                                dot={false}
+                                strokeWidth={1.5}
                               />
                             ))}
-                          </Pie>
-                          <Tooltip {...chartTooltip} />
-                        </PieChart>
-                      </ResponsiveContainer>
-                    ) : (
-                      <EmptyChart label="no health samples" />
-                    )}
-                  </div>
-                </section>
+                          </LineChart>
+                        </ResponsiveContainer>
+                      ) : (
+                        <EmptyChart label="no lag samples yet" />
+                      )}
+                    </div>
+                  </section>
 
-                <section className="panel xl:col-span-2">
-                  <div className="panel-header py-2">
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-                      Capture lag by conn
-                    </p>
-                  </div>
-                  <div className="panel-body h-44">
-                    {data.captureLag.length > 0 ? (
-                      <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={data.captureLag} layout="vertical" margin={{ left: 8 }}>
-                          <CartesianGrid {...chartGridHorizontal} />
-                          <XAxis type="number" tick={chartAxisTick} />
-                          <YAxis type="category" dataKey="conn_id" width={72} tick={chartAxisTick} />
-                          <Tooltip {...chartTooltip} />
-                          <Bar dataKey="capture_lag_seconds" fill={CHART.accent} />
-                        </BarChart>
-                      </ResponsiveContainer>
-                    ) : (
-                      <EmptyChart label="no capture positions" />
-                    )}
-                  </div>
-                </section>
-              </div>
-            </div>
-          ) : null}
-
-          {mainTab === "catalog" ? (
-            <div className="space-y-4">
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                <StatCard label="Active CDC ready" value={String(data.kpis.cdcReady)} deltaTone="success" />
-                <StatCard label="CDC in progress" value={String(data.kpis.cdcInProgress)} />
-                <StatCard label="Needs full load" value={String(data.kpis.needsFullLoad)} deltaTone="warning" />
-                <StatCard label="Connections" value={String(data.kpis.connections)} />
+                  <section className="panel">
+                    <div className="panel-header py-2">
+                      <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
+                        Apply lag (s) & events / hour
+                      </p>
+                      <p className="mt-0.5 text-[11px] text-foreground-secondary">
+                        Apply lag only when Kafka has backlog
+                      </p>
+                    </div>
+                    <div className="panel-body h-56">
+                      {kafkaLagSeries.length > 0 ? (
+                        <ResponsiveContainer width="100%" height="100%">
+                          <LineChart data={kafkaLagSeries}>
+                            <XAxis dataKey="hour" tick={chartAxisTick} axisLine={false} tickLine={false} />
+                            <YAxis tick={chartAxisTick} axisLine={false} tickLine={false} />
+                            <Tooltip {...chartTooltip} />
+                            <Legend wrapperStyle={{ fontSize: 10 }} />
+                            <Line type="monotone" dataKey="apply" name="apply lag s" stroke={CHART.warning} dot={false} strokeWidth={1.5} />
+                            <Line type="monotone" dataKey="events" name="events" stroke={CHART.accent} dot={false} strokeWidth={1.5} />
+                            <Line type="monotone" dataKey="consumer" name="consumer lag" stroke={CHART.series[2]} dot={false} strokeWidth={1.5} />
+                          </LineChart>
+                        </ResponsiveContainer>
+                      ) : (
+                        <EmptyChart label="no apply samples yet" />
+                      )}
+                    </div>
+                  </section>
+                </div>
               </div>
 
-              <div className="grid gap-3 xl:grid-cols-2">
+              <div className="space-y-2.5">
+                <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-muted">
+                  Lag by table
+                </p>
                 <section className="panel">
                   <div className="panel-header py-2">
                     <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-                      Catalog status mix
+                      Consumer lag (msgs)
                     </p>
                   </div>
-                  <div className="panel-body h-52">
-                    {data.catalogStatus.length > 0 ? (
+                  <div className="panel-body h-48">
+                    {lagByTable.some((r) => r.lag > 0) ? (
                       <ResponsiveContainer width="100%" height="100%">
-                        <PieChart>
-                          <Pie data={data.catalogStatus} dataKey="count" nameKey="status" innerRadius={40} outerRadius={72}>
-                            {data.catalogStatus.map((_, i) => (
-                              <Cell key={i} fill={CHART.blues[i % CHART.blues.length]} />
-                            ))}
-                          </Pie>
+                        <BarChart data={lagByTable.filter((r) => r.lag > 0)} layout="vertical" margin={{ left: 8 }}>
+                          <XAxis type="number" tick={chartAxisTick} axisLine={false} tickLine={false} />
+                          <YAxis
+                            type="category"
+                            dataKey="table"
+                            width={120}
+                            tick={chartAxisTick}
+                            axisLine={false}
+                            tickLine={false}
+                          />
                           <Tooltip {...chartTooltip} />
-                        </PieChart>
-                      </ResponsiveContainer>
-                    ) : (
-                      <EmptyChart label="no catalog rows" />
-                    )}
-                  </div>
-                </section>
-
-                <section className="panel">
-                  <div className="panel-header py-2">
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-                      Engine mix
-                    </p>
-                  </div>
-                  <div className="panel-body h-52">
-                    {data.engineMix.length > 0 ? (
-                      <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={data.engineMix}>
-                          <CartesianGrid {...chartGrid} />
-                          <XAxis dataKey="db_engine" tick={chartAxisTick} />
-                          <YAxis tick={chartAxisTick} />
-                          <Tooltip {...chartTooltip} />
-                          <Bar dataKey="count" fill={CHART.accent} />
+                          <Bar dataKey="lag" fill={CHART.accent} radius={[0, 6, 6, 0]} />
                         </BarChart>
                       </ResponsiveContainer>
                     ) : (
-                      <EmptyChart label="no engines" />
+                      <EmptyChart label="all consumers caught up — lag 0 is healthy" />
                     )}
                   </div>
                 </section>
               </div>
 
-              <section className="panel">
-                <div className="panel-header py-2">
-                  <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-                    Catalog status funnel
-                  </p>
-                </div>
-                <div className="panel-body h-48">
-                  {data.catalogStatus.length > 0 ? (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart data={data.catalogStatus} layout="vertical" margin={{ left: 16 }}>
-                        <CartesianGrid {...chartGridHorizontal} />
-                        <XAxis type="number" tick={chartAxisTick} />
-                        <YAxis type="category" dataKey="status" width={120} tick={chartAxisTick} />
-                        <Tooltip {...chartTooltip} />
-                        <Bar dataKey="count" fill={CHART.accent} />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  ) : (
-                    <EmptyChart label="no catalog data" />
-                  )}
-                </div>
-              </section>
+              <CaptureDetailPanel rows={data.captureLag ?? []} />
+
+              <EngineCheckpointsPanel rows={data.engineCheckpoints ?? []} />
+
+              {(data.fullLoadCheckpoints?.length ?? 0) > 0 ? (
+                <FullLoadPanel rows={data.fullLoadCheckpoints!} />
+              ) : null}
+
+              <TopicPositionsPanel rows={positions} />
+
+              <TableHealthPanel
+                rows={liveRows}
+                subtitle="Green = caught up · Warning = lag or load pending · Msgs = applied volume"
+                rich
+              />
             </div>
           ) : null}
 
-          {mainTab === "kafka" ? (
+          {view === "events" ? (
             <div className="space-y-4">
-              <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                <StatCard label="Total Kafka lag" value={String(data.kpis.totalKafkaLag)} deltaTone="warning" />
-                <StatCard label="Apply RED" value={String(data.kpis.applyRed)} deltaTone="warning" />
-                <StatCard label="Connections" value={String(data.kpis.connections)} />
-              </div>
-
-              <section className="panel">
-                <div className="panel-header flex flex-wrap items-center justify-between gap-2 py-2">
-                  <div>
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-                      Kafka consumer lag by table
-                    </p>
-                    <p className="mt-0.5 text-[11px] text-foreground-secondary">
-                      Latest health sample per table with lag &gt; 0 (Superset parity).
-                    </p>
-                  </div>
-                  <Link href="/dashboard/flow?view=kafka" className="table-action text-[11px]">
-                    View Kafka flow →
-                  </Link>
-                </div>
-                <div className="panel-body h-56">
-                  {(data.topLagTables?.length ?? 0) > 0 || data.applyTail.length > 0 ? (
-                    <ResponsiveContainer width="100%" height="100%">
-                      <BarChart
-                        data={
-                          (data.topLagTables?.length ?? 0) > 0
-                            ? (data.topLagTables ?? []).map((r) => ({
-                                label: r.source_table,
-                                lag: Number(r.kafka_consumer_lag),
-                              }))
-                            : [...data.applyTail]
-                                .sort(
-                                  (a, b) =>
-                                    Number(b.kafka_consumer_lag) - Number(a.kafka_consumer_lag),
-                                )
-                                .slice(0, 12)
-                                .map((r) => ({
-                                  label: `${r.source_table}`,
-                                  lag: Number(r.kafka_consumer_lag),
-                                }))
-                        }
-                        layout="vertical"
-                        margin={{ left: 8 }}
-                      >
-                        <CartesianGrid {...chartGridHorizontal} />
-                        <XAxis type="number" tick={chartAxisTick} />
-                        <YAxis type="category" dataKey="label" width={88} tick={chartAxisTick} />
-                        <Tooltip {...chartTooltip} />
-                        <Bar dataKey="lag" fill={CHART.accent} />
-                      </BarChart>
-                    </ResponsiveContainer>
-                  ) : (
-                    <EmptyChart label="no lag samples" />
-                  )}
-                </div>
-              </section>
-            </div>
-          ) : null}
-
-          {mainTab === "events" ? (
-            <div className="space-y-4">
-              <TabBar tabs={EVENTS_SUBTABS} active={eventsSubTab} onChange={setEventsSubTab} nested />
+              <TabBar tabs={EVENTS_SUBTABS} active={eventsSubTab} onChange={setEventsSubTab} />
 
               {eventsSubTab === "overview" ? (
-                <div className="space-y-4 pt-2">
-                  <div className="grid gap-3 xl:grid-cols-2">
+                <div className="space-y-6 pt-3">
+                  <div className="space-y-2.5">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-muted">
+                      Volume — last 3 days
+                    </p>
+                    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                      <StatCard compact label="Events total" value={String(events3dTotal)} deltaTone="neutral" />
+                      <StatCard compact label="Inserts" value={String(events3dIud.inserts)} deltaTone="success" />
+                      <StatCard compact label="Updates" value={String(events3dIud.updates)} deltaTone="neutral" />
+                      <StatCard compact label="Deletes" value={String(events3dIud.deletes)} deltaTone="warning" />
+                      <StatCard compact label="Peak events/min" value={String(peakEpm)} deltaTone="neutral" />
+                      <StatCard
+                        compact
+                        label="Parse skipped"
+                        value={String(parseSkipped3d)}
+                        deltaTone={parseSkipped3d > 0 ? "warning" : "success"}
+                      />
+                      <StatCard
+                        compact
+                        label="Dedup skipped"
+                        value={String(dedupSkipped3d)}
+                        deltaTone="neutral"
+                      />
+                      <StatCard
+                        compact
+                        label="Dropped 24h"
+                        value={String(data.kpis.droppedUnrecoverable24h ?? 0)}
+                        deltaTone={(data.kpis.droppedUnrecoverable24h ?? 0) > 0 ? "warning" : "success"}
+                      />
+                    </div>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-muted">
+                      Trends — by conn, cost, and lag
+                    </p>
+                    <div className="grid gap-4 xl:grid-cols-2">
+                      <section className="panel">
+                        <div className="panel-header py-2">
+                          <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
+                            Events total by conn
+                          </p>
+                        </div>
+                        <div className="panel-body h-52">
+                          {eventsByConn.length > 0 ? (
+                            <ResponsiveContainer width="100%" height="100%">
+                              <BarChart data={eventsByConn}>
+                                <XAxis dataKey="conn" tick={chartAxisTick} axisLine={false} tickLine={false} />
+                                <YAxis tick={chartAxisTick} axisLine={false} tickLine={false} />
+                                <Tooltip {...chartTooltip} />
+                                <Bar dataKey="events" fill={CHART.accent} radius={[6, 6, 0, 0]} />
+                              </BarChart>
+                            </ResponsiveContainer>
+                          ) : (
+                            <EmptyChart label="no events" />
+                          )}
+                        </div>
+                      </section>
+
+                      <section className="panel">
+                        <div className="panel-header py-2">
+                          <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
+                            Apply duration avg / hour
+                          </p>
+                        </div>
+                        <div className="panel-body h-52">
+                          {(data.applyDurationHourly?.length ?? 0) > 0 ? (
+                            <ResponsiveContainer width="100%" height="100%">
+                              <LineChart
+                                data={(data.applyDurationHourly ?? []).slice(-48).map((r) => ({
+                                  hour: fmtTs(r.event_ts),
+                                  avg: Number(r.avg_duration_ms),
+                                  max: Number(r.max_duration_ms),
+                                }))}
+                              >
+                                <XAxis dataKey="hour" tick={chartAxisTick} axisLine={false} tickLine={false} />
+                                <YAxis tick={chartAxisTick} axisLine={false} tickLine={false} />
+                                <Tooltip {...chartTooltip} />
+                                <Legend wrapperStyle={{ fontSize: 10 }} />
+                                <Line type="monotone" dataKey="avg" name="avg ms" stroke={CHART.accent} dot={false} strokeWidth={1.5} />
+                                <Line type="monotone" dataKey="max" name="max ms" stroke={CHART.series[2]} dot={false} strokeWidth={1.5} />
+                              </LineChart>
+                            </ResponsiveContainer>
+                          ) : (
+                            <EmptyChart label="no apply duration samples" />
+                          )}
+                        </div>
+                      </section>
+                    </div>
+
+                    <div className="grid gap-4 xl:grid-cols-2">
+                      <section className="panel">
+                        <div className="panel-header py-2">
+                          <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
+                            Events / hour & consumer lag
+                          </p>
+                        </div>
+                        <div className="panel-body h-52">
+                          {throughputSeries.length > 0 ? (
+                            <ResponsiveContainer width="100%" height="100%">
+                              <LineChart data={throughputSeries}>
+                                <XAxis dataKey="hour" tick={chartAxisTick} axisLine={false} tickLine={false} />
+                                <YAxis tick={chartAxisTick} axisLine={false} tickLine={false} />
+                                <Tooltip {...chartTooltip} />
+                                <Legend wrapperStyle={{ fontSize: 10 }} />
+                                <Line type="monotone" dataKey="events" name="events" stroke={CHART.accent} dot={false} strokeWidth={1.5} />
+                                <Line type="monotone" dataKey="lag" name="kafka lag" stroke={CHART.warning} dot={false} strokeWidth={1.5} />
+                              </LineChart>
+                            </ResponsiveContainer>
+                          ) : (
+                            <EmptyChart label="no throughput samples" />
+                          )}
+                        </div>
+                      </section>
+
+                      <section className="panel">
+                        <div className="panel-header py-2">
+                          <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
+                            Events / min (avg) & duration
+                          </p>
+                        </div>
+                        <div className="panel-body h-52">
+                          {throughputSeries.length > 0 ? (
+                            <ResponsiveContainer width="100%" height="100%">
+                              <LineChart data={throughputSeries}>
+                                <XAxis dataKey="hour" tick={chartAxisTick} axisLine={false} tickLine={false} />
+                                <YAxis tick={chartAxisTick} axisLine={false} tickLine={false} />
+                                <Tooltip {...chartTooltip} />
+                                <Legend wrapperStyle={{ fontSize: 10 }} />
+                                <Line type="monotone" dataKey="epm" name="events/min" stroke={CHART.accent} dot={false} strokeWidth={1.5} />
+                                <Line type="monotone" dataKey="duration" name="avg ms" stroke={CHART.series[2]} dot={false} strokeWidth={1.5} />
+                              </LineChart>
+                            </ResponsiveContainer>
+                          ) : (
+                            <EmptyChart label="no rate samples" />
+                          )}
+                        </div>
+                      </section>
+                    </div>
+                  </div>
+
+                  <div className="space-y-2.5">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-muted">
+                      DML mix — I / U / D over time
+                    </p>
                     <section className="panel">
                       <div className="panel-header py-2">
                         <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-                          Events total by conn
+                          Events I/U/D stacked
                         </p>
                       </div>
                       <div className="panel-body h-52">
-                        {eventsByConn.length > 0 ? (
+                        {stackedEvents.length > 0 ? (
                           <ResponsiveContainer width="100%" height="100%">
-                            <BarChart data={eventsByConn}>
-                              <CartesianGrid {...chartGrid} />
-                              <XAxis dataKey="conn" tick={chartAxisTick} />
-                              <YAxis tick={chartAxisTick} />
+                            <BarChart data={stackedEvents}>
+                              <XAxis dataKey="hour" tick={chartAxisTick} axisLine={false} tickLine={false} />
+                              <YAxis tick={chartAxisTick} axisLine={false} tickLine={false} />
                               <Tooltip {...chartTooltip} />
-                              <Bar dataKey="events" fill={CHART.accent} />
+                              <Legend wrapperStyle={{ fontSize: 10 }} />
+                              <Bar dataKey="inserts" stackId="dml" fill={CHART.dml.insert} />
+                              <Bar dataKey="updates" stackId="dml" fill={CHART.dml.update} />
+                              <Bar dataKey="deletes" stackId="dml" fill={CHART.dml.delete} />
                             </BarChart>
                           </ResponsiveContainer>
                         ) : (
-                          <EmptyChart label="no events" />
-                        )}
-                      </div>
-                    </section>
-
-                    <section className="panel">
-                      <div className="panel-header py-2">
-                        <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-                          Apply duration avg / hour
-                        </p>
-                      </div>
-                      <div className="panel-body h-52">
-                        {(data.applyDurationHourly?.length ?? 0) > 0 ? (
-                          <ResponsiveContainer width="100%" height="100%">
-                            <LineChart
-                              data={(data.applyDurationHourly ?? []).slice(-48).map((r) => ({
-                                hour: fmtTs(r.event_ts),
-                                avg: Number(r.avg_duration_ms),
-                                max: Number(r.max_duration_ms),
-                              }))}
-                            >
-                              <CartesianGrid {...chartGrid} />
-                              <XAxis dataKey="hour" tick={chartAxisTick} />
-                              <YAxis tick={chartAxisTick} />
-                              <Tooltip {...chartTooltip} />
-                              <Legend wrapperStyle={{ fontSize: 10 }} />
-                              <Line type="monotone" dataKey="avg" name="avg ms" stroke={CHART.accent} dot={false} strokeWidth={1.5} />
-                              <Line type="monotone" dataKey="max" name="max ms" stroke={CHART.series[2]} dot={false} strokeWidth={1.5} />
-                            </LineChart>
-                          </ResponsiveContainer>
-                        ) : (
-                          <EmptyChart label="no apply duration samples" />
+                          <EmptyChart label="no DML volume" />
                         )}
                       </div>
                     </section>
@@ -852,156 +832,67 @@ export function OpsDashboard() {
               ) : null}
 
               {eventsSubTab === "slices" ? (
-                <div className="space-y-4 pt-2">
-                  <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-6">
-                    <StatCard label="Events in view" value={String(eventsInView)} />
-                    <StatCard label="Inserts" value={String(insertsInView)} deltaTone="success" />
-                    <StatCard label="Updates" value={String(updatesInView)} />
-                    <StatCard label="Deletes" value={String(deletesInView)} deltaTone="warning" />
-                    <StatCard label="RED slices" value={String(redSlices)} deltaTone="warning" />
-                    <StatCard label="Slices loaded" value={String(data.applyTail.length)} />
+                <div className="space-y-6 pt-3">
+                  <SliceQualityStrip quality={data.sliceQuality} />
+
+                  <div className="space-y-2.5">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.08em] text-foreground-muted">
+                      Apply slices — recent batches
+                    </p>
+                    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-6">
+                      <StatCard compact label="Events in view" value={String(eventsInView)} deltaTone="neutral" />
+                      <StatCard compact label="Inserts" value={String(insertsInView)} deltaTone="success" />
+                      <StatCard compact label="Updates" value={String(updatesInView)} deltaTone="neutral" />
+                      <StatCard compact label="Deletes" value={String(deletesInView)} deltaTone="warning" />
+                      <StatCard
+                        compact
+                        label="RED slices"
+                        value={String(redSlices)}
+                        deltaTone={redSlices > 0 ? "error" : "success"}
+                      />
+                      <StatCard compact label="Slices loaded" value={String(data.applyTail.length)} deltaTone="neutral" />
+                    </div>
                   </div>
 
-                  <section className="panel overflow-hidden">
-                    <div className="panel-header py-2">
-                      <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-                        Apply slice tail
-                      </p>
-                      <p className="mt-0.5 text-[11px] text-foreground-secondary">
-                        DML breakdown per apply batch — inserts, updates, deletes.
-                      </p>
-                    </div>
-                    <div className="overflow-x-auto">
-                      <table className="w-full font-mono text-[11px]">
-                        <thead className="border-b border-border text-left text-foreground-muted">
-                          <tr>
-                            <th className="px-3 py-2">Time</th>
-                            <th className="px-3 py-2">Table</th>
-                            <th className="px-3 py-2">RAG</th>
-                            <th className="px-3 py-2">Total</th>
-                            <th className="px-3 py-2">DML</th>
-                            <th className="px-3 py-2">Duration</th>
-                            <th className="px-3 py-2">Lag</th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {data.applyTail.map((row, i) => {
-                            const ins = Number(row.events_inserts ?? 0);
-                            const upd = Number(row.events_updates ?? 0);
-                            const del = Number(row.events_deletes ?? 0);
-                            return (
-                              <tr key={`${row.logged_at}-${i}`} className="border-b border-border/60">
-                                <td className="px-3 py-1.5 text-foreground-muted">{fmtTs(row.logged_at)}</td>
-                                <td className="px-3 py-1.5">
-                                  {row.conn_id} · {row.source_schema}.{row.source_table}
-                                </td>
-                                <td className="px-3 py-1.5" style={{ color: CHART.rag[row.apply_health_rag as keyof typeof CHART.rag] ?? CHART.rag.UNKNOWN }}>
-                                  {row.apply_health_rag}
-                                </td>
-                                <td className="px-3 py-1.5 font-semibold">{row.events_total}</td>
-                                <td className="px-3 py-1.5">
-                                  <DmlPills inserts={ins} updates={upd} deletes={del} />
-                                </td>
-                                <td className="px-3 py-1.5">{row.duration_ms} ms</td>
-                                <td className="px-3 py-1.5">{row.kafka_consumer_lag}</td>
-                              </tr>
-                            );
-                          })}
-                        </tbody>
-                      </table>
-                      {data.applyTail.length === 0 ? (
-                        <EmptyChart label="no apply slices in last 24h" />
-                      ) : null}
-                    </div>
-                  </section>
+                  <ApplySliceTailPanel rows={data.applyTail} />
+                </div>
+              ) : null}
+
+              {eventsSubTab === "exceptions" ? (
+                <div className="space-y-6 pt-3">
+                  <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                    <StatCard
+                      compact
+                      label="DLQ parked"
+                      value={String(data.kpis.dlqParked)}
+                      deltaTone={data.kpis.dlqParked > 0 ? "error" : "success"}
+                    />
+                    <StatCard
+                      compact
+                      label="Needs full load"
+                      value={String(data.kpis.needsFullLoad)}
+                      deltaTone={data.kpis.needsFullLoad > 0 ? "warning" : "success"}
+                    />
+                    <StatCard
+                      compact
+                      label="Quarantined"
+                      value={String(data.kpis.quarantinedTables)}
+                      deltaTone={data.kpis.quarantinedTables > 0 ? "error" : "success"}
+                    />
+                    <StatCard
+                      compact
+                      label="Capture unhealthy"
+                      value={String(data.kpis.captureUnhealthy)}
+                      deltaTone={data.kpis.captureUnhealthy > 0 ? "warning" : "success"}
+                    />
+                  </div>
+                  <DlqPanel rows={data.dlqTail ?? []} />
+                  <FullLoadPanel rows={data.fullLoadCheckpoints ?? []} />
+                  <GapEventsPanel rows={data.gapEvents ?? []} />
                 </div>
               ) : null}
             </div>
           ) : null}
-
-          {mainTab === "logs" ? (
-            <div className="space-y-4">
-              <div className="grid gap-3 sm:grid-cols-2">
-                <StatCard label="Errors (24h)" value={String(data.kpis.errors24h)} deltaTone="warning" />
-                <StatCard label="Components with errors" value={String(data.errorsByComponent.length)} />
-              </div>
-
-              <div className="grid gap-3 xl:grid-cols-2">
-                <section className="panel">
-                  <div className="panel-header py-2">
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-                      Errors by component
-                    </p>
-                  </div>
-                  <div className="panel-body h-52">
-                    {data.errorsByComponent.length > 0 ? (
-                      <ResponsiveContainer width="100%" height="100%">
-                        <BarChart data={data.errorsByComponent}>
-                          <CartesianGrid {...chartGrid} />
-                          <XAxis dataKey="component" tick={chartAxisTick} />
-                          <YAxis tick={chartAxisTick} />
-                          <Tooltip {...chartTooltip} />
-                          <Bar dataKey="error_count" fill={CHART.accent} />
-                        </BarChart>
-                      </ResponsiveContainer>
-                    ) : (
-                      <EmptyChart label="no errors" />
-                    )}
-                  </div>
-                </section>
-
-                <section className="panel overflow-hidden">
-                  <div className="panel-header py-2">
-                    <p className="text-[11px] font-medium uppercase tracking-wide text-foreground-muted">
-                      Recent errors
-                    </p>
-                  </div>
-                  <div className="max-h-64 overflow-y-auto px-3 pb-3">
-                    {data.recentErrors.length === 0 ? (
-                      <EmptyChart label="no alerts" />
-                    ) : (
-                      data.recentErrors.map((log) => {
-                        const open = expandedLogId === log.log_id;
-                        return (
-                          <div key={log.log_id} className="border-b border-border last:border-0">
-                            <button
-                              type="button"
-                              onClick={() =>
-                                setExpandedLogId((prev) =>
-                                  prev === log.log_id ? null : log.log_id,
-                                )
-                              }
-                              className="w-full py-2 text-left font-mono text-[11px] transition-colors hover:bg-surface-muted/60"
-                            >
-                              <span className="mr-1 text-foreground-muted">{open ? "▾" : "▸"}</span>
-                              <span className="text-foreground-muted">{fmtTs(log.logged_at)}</span>{" "}
-                              <Badge tone={log.level === "error" ? "error" : "warning"}>{log.level}</Badge>{" "}
-                              <span className="text-foreground-secondary">{log.component}</span>
-                              {!open ? (
-                                <span className="text-foreground-muted"> — {log.message}</span>
-                              ) : null}
-                            </button>
-                            {open ? (
-                              <div className="space-y-1.5 border-l-2 border-border pb-2 pl-3 font-mono text-[11px]">
-                                {log.conn_id ? (
-                                  <p className="text-foreground-muted">conn {log.conn_id}</p>
-                                ) : null}
-                                <p className="whitespace-pre-wrap leading-relaxed text-foreground">
-                                  {log.message}
-                                </p>
-                                <p className="text-[10px] text-foreground-muted">log_id {log.log_id}</p>
-                              </div>
-                            ) : null}
-                          </div>
-                        );
-                      })
-                    )}
-                  </div>
-                </section>
-              </div>
-            </div>
-          ) : null}
-        </div>
       </div>
     </>
   );

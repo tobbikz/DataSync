@@ -334,28 +334,6 @@ MariaDbCaptureStats run_mariadb_kafka_capture_slice(
 
     const CaptureRuntimeConfig rcfg =
         load_mariadb_capture_runtime(conn_id, &cfg.cdc);
-    const KafkaBootstrapResolved kafka = resolve_kafka_bootstrap();
-
-    log_write(log_pg, {
-        .level = LogLevel::Info,
-        .component = "cdc_kafka_capture",
-        .message = "capture slice started",
-        .batch_id = batch_id,
-        .conn_id = conn_id,
-        .source_schema = std::nullopt,
-        .source_table = std::nullopt,
-        .context = {
-            {"worker_id", worker_id},
-            {"worker_count", worker_count},
-            {"kafka_bootstrap", kafka.bootstrap},
-            {"kafka_bootstrap_source", kafka.source},
-            {"topic_prefix", rcfg.topic_prefix},
-            {"topic_mode", rcfg.topic_mode},
-            {"topic_buckets", rcfg.topic_buckets},
-            {"max_seconds", rcfg.max_seconds},
-            {"max_events", rcfg.max_events},
-        },
-    });
 
     // One binlog cursor per conn: serialize capture per connection.
     static std::map<std::string, std::unique_ptr<std::mutex>> g_mariadb_capture_mutexes;
@@ -391,19 +369,6 @@ MariaDbCaptureStats run_mariadb_kafka_capture_slice(
         catalog_tables_json.push_back(tbl.source_schema + "." + tbl.source_table);
     }
 
-    log_write(log_pg, {
-        .level = LogLevel::Info,
-        .component = "cdc_kafka_capture",
-        .message = "capture tables selected",
-        .batch_id = batch_id,
-        .conn_id = conn_id,
-        .source_schema = std::nullopt,
-        .source_table = std::nullopt,
-        .context = {
-            {"table_count", static_cast<int>(tables.size())},
-        },
-    });
-
     std::set<long long> cdc_active_catalog_ids;
     std::set<long long> cdc_in_progress_ids;
     std::string slice_fail_schema;
@@ -428,20 +393,6 @@ MariaDbCaptureStats run_mariadb_kafka_capture_slice(
         log_pg, "cdc_kafka_capture", batch_id, conn_id, rcfg, table_pairs);
 
     CapturePosition start_pos = read_capture_position(log_pg, conn_id);
-    log_write(log_pg, {
-        .level = LogLevel::Info,
-        .component = "cdc_kafka_capture",
-        .message = "capture binlog resume",
-        .batch_id = batch_id,
-        .conn_id = conn_id,
-        .source_schema = std::nullopt,
-        .source_table = std::nullopt,
-        .context = {
-            {"binlog_file", start_pos.binlog_file},
-            {"binlog_position", start_pos.binlog_position},
-            {"server_uuid", start_pos.server_uuid},
-        },
-    });
     const std::string live_uuid = mariadb_server_uuid(mariadb.handle);
     if (!start_pos.server_uuid.empty() && !live_uuid.empty() && start_pos.server_uuid != live_uuid) {
         if (mariadb_legacy_server_identity(start_pos.server_uuid) ||
@@ -495,16 +446,6 @@ MariaDbCaptureStats run_mariadb_kafka_capture_slice(
         }
     }
 
-    log_write(log_pg, {
-        .level = LogLevel::Info,
-        .component = "cdc_kafka_capture",
-        .message = "capture kafka producer connecting",
-        .batch_id = batch_id,
-        .conn_id = conn_id,
-        .source_schema = std::nullopt,
-        .source_table = std::nullopt,
-        .context = {{"kafka_bootstrap", rcfg.bootstrap}, {"kafka_bootstrap_source", kafka.source}},
-    });
     KafkaProducer producer(
         rcfg.bootstrap,
         rcfg.linger_ms,
@@ -541,26 +482,6 @@ MariaDbCaptureStats run_mariadb_kafka_capture_slice(
         });
         throw std::runtime_error("mariadb-binlog not found in PATH");
     }
-
-    const MasterStatusLite master_now = fetch_master_status(mariadb.handle);
-    log_write(log_pg, {
-        .level = LogLevel::Info,
-        .component = "cdc_kafka_capture",
-        .message = "capture binlog cli ready",
-        .batch_id = batch_id,
-        .conn_id = conn_id,
-        .source_schema = std::nullopt,
-        .source_table = std::nullopt,
-        .context = {
-            {"binlog_cli", binlog_cli},
-            {"resume_file", start_pos.binlog_file},
-            {"resume_position", start_pos.binlog_position},
-            {"master_file", master_now.file},
-            {"master_position", master_now.position},
-            {"mariadb_host", source->host},
-            {"mariadb_port", source->port},
-        },
-    });
 
     BinlogPosition binlog_start{start_pos.binlog_file, start_pos.binlog_position};
     bool first_kafka_publish_logged = false;
@@ -917,21 +838,6 @@ MariaDbCaptureStats run_mariadb_kafka_capture_slice(
                 lagging_idle_chunks += 1;
                 const int quiet_exit = rcfg.quiet_exit_lagging_chunks > 0 ? rcfg.quiet_exit_lagging_chunks : 3;
                 if (lagging_idle_chunks >= quiet_exit) {
-                    log_write(log_pg, {
-                        .level = LogLevel::Info,
-                        .component = "cdc_kafka_capture",
-                        .message = "capture slice exiting after lagging idle chunks",
-                        .batch_id = batch_id,
-                        .conn_id = conn_id,
-                        .source_schema = std::nullopt,
-                        .source_table = std::nullopt,
-                        .context = {
-                            {"lagging_idle_chunks", lagging_idle_chunks},
-                            {"quiet_exit_lagging_chunks", quiet_exit},
-                            {"binlog_file", read_stats.last_file},
-                            {"binlog_position", read_stats.last_position},
-                        },
-                    });
                     break;
                 }
                 std::this_thread::sleep_for(std::chrono::milliseconds(100));
@@ -939,29 +845,26 @@ MariaDbCaptureStats run_mariadb_kafka_capture_slice(
                 lagging_idle_chunks = 0;
             }
 
-            log_write(log_pg, {
-                .level = cli_failed ? LogLevel::Error : LogLevel::Info,
-                .component = "cdc_kafka_capture",
-                .message = cli_failed ? "capture binlog cli failed"
-                                     : (caught_up ? "capture binlog caught up with master"
-                                                  : (lagging ? "capture binlog draining lag"
-                                                             : "capture binlog idle")),
-                .batch_id = batch_id,
-                .conn_id = conn_id,
-                .source_schema = std::nullopt,
-                .source_table = std::nullopt,
-                .context = {
-                    {"binlog_file", read_stats.last_file},
-                    {"binlog_position", read_stats.last_position},
-                    {"events_total", read_stats.events},
-                    {"cli_exit_code", chunk.exit_code},
-                    {"master_file", master_chunk.file},
-                    {"master_position", master_chunk.position},
-                    {"caught_up", caught_up},
-                    {"lagging", lagging},
-                    {"stderr", chunk.stderr_tail.substr(0, 500)},
-                },
-            });
+            if (cli_failed) {
+                log_write(log_pg, {
+                    .level = LogLevel::Error,
+                    .component = "cdc_kafka_capture",
+                    .message = "capture binlog cli failed",
+                    .batch_id = batch_id,
+                    .conn_id = conn_id,
+                    .source_schema = std::nullopt,
+                    .source_table = std::nullopt,
+                    .context = {
+                        {"binlog_file", read_stats.last_file},
+                        {"binlog_position", read_stats.last_position},
+                        {"events_total", read_stats.events},
+                        {"cli_exit_code", chunk.exit_code},
+                        {"master_file", master_chunk.file},
+                        {"master_position", master_chunk.position},
+                        {"stderr", chunk.stderr_tail.substr(0, 500)},
+                    },
+                });
+            }
             if (cli_failed) {
                 const std::string cli_err = chunk.stderr_tail.substr(0, 2000);
                 if (is_mariadb_binlog_purged_error(cli_err)) {
@@ -1008,23 +911,6 @@ MariaDbCaptureStats run_mariadb_kafka_capture_slice(
         if (chunk.events > 0) {
             lagging_idle_chunks = 0;
         }
-        log_write(log_pg, {
-            .level = LogLevel::Info,
-            .component = "cdc_kafka_capture",
-            .message = "capture binlog chunk processed",
-            .batch_id = batch_id,
-            .conn_id = conn_id,
-            .source_schema = std::nullopt,
-            .source_table = std::nullopt,
-            .context = {
-                {"chunk_events", chunk.events},
-                {"chunk_upserts", chunk.upserts},
-                {"chunk_deletes", chunk.deletes},
-                {"binlog_file", read_stats.last_file},
-                {"binlog_position", read_stats.last_position},
-                {"events_total", read_stats.events},
-            },
-        });
         last_heartbeat = std::chrono::steady_clock::now();
     }
 
@@ -1125,33 +1011,35 @@ MariaDbCaptureStats run_mariadb_kafka_capture_slice(
         });
     }
 
-    log_write(log_pg, {
-        .level = LogLevel::Info,
-        .component = "cdc_kafka_capture",
-        .message = "capture slice completed",
-        .batch_id = batch_id,
-        .conn_id = conn_id,
-        .source_schema = std::nullopt,
-        .source_table = std::nullopt,
-        .context = {
-            {"events_published", stats.events_published},
-            {"binlog_events_read", read_stats.events},
-            {"watched_binlog_events", watched_binlog_events},
-            {"unwatched_binlog_events", unwatched_binlog_events},
-            {"schema_mismatch_events", schema_mismatch_events},
-            {"utf8_skipped_events", utf8_skipped_events},
-            {"case_fold_resolved_events", case_fold_resolved_events},
-            {"schema_mismatch_samples", mismatch_samples},
-            {"catalog_tables", catalog_tables_json},
-            {"ddl_recorded", stats.ddl_recorded},
-            {"binlog_file", stats.binlog_file},
-            {"binlog_position", stats.binlog_position},
-            {"duration_ms", stats.duration_ms},
-            {"kafka_bootstrap", rcfg.bootstrap},
-            {"topic_prefix", rcfg.topic_prefix},
-            {"tables_watched", static_cast<int>(wanted.size())},
-        },
-    });
+    if (stats.events_published > 0) {
+        log_write(log_pg, {
+            .level = LogLevel::Info,
+            .component = "cdc_kafka_capture",
+            .message = "capture slice completed",
+            .batch_id = batch_id,
+            .conn_id = conn_id,
+            .source_schema = std::nullopt,
+            .source_table = std::nullopt,
+            .context = {
+                {"events_published", stats.events_published},
+                {"binlog_events_read", read_stats.events},
+                {"watched_binlog_events", watched_binlog_events},
+                {"unwatched_binlog_events", unwatched_binlog_events},
+                {"schema_mismatch_events", schema_mismatch_events},
+                {"utf8_skipped_events", utf8_skipped_events},
+                {"case_fold_resolved_events", case_fold_resolved_events},
+                {"schema_mismatch_samples", mismatch_samples},
+                {"catalog_tables", catalog_tables_json},
+                {"ddl_recorded", stats.ddl_recorded},
+                {"binlog_file", stats.binlog_file},
+                {"binlog_position", stats.binlog_position},
+                {"duration_ms", stats.duration_ms},
+                {"kafka_bootstrap", rcfg.bootstrap},
+                {"topic_prefix", rcfg.topic_prefix},
+                {"tables_watched", static_cast<int>(wanted.size())},
+            },
+        });
+    }
 
     return stats;
     } catch (const std::exception& ex) {
