@@ -1073,6 +1073,103 @@ AS $$
   END;
 $$;
 
+-- Range bounds live in pg_class.relpartbound as CONST bytes (microseconds since
+-- 2000-01-01 UTC). Coverage reads those bytes. It does not parse the TimeZone
+-- or DateStyle rendering returned by pg_get_expr().
+CREATE OR REPLACE FUNCTION lake.partition_range_datum_ts(p_datum text)
+RETURNS timestamptz
+LANGUAGE plpgsql
+IMMUTABLE
+AS $$
+DECLARE
+    kind integer;
+    raw text;
+    parts text[];
+    i integer;
+    b integer;
+    acc numeric := 0;
+    scale numeric := 1;
+    micros bigint;
+BEGIN
+    IF p_datum IS NULL THEN
+        RETURN NULL;
+    END IF;
+    kind := NULLIF(substring(p_datum from ':kind (-?[0-9]+)'), '')::integer;
+    IF kind IS DISTINCT FROM 0 THEN
+        RETURN NULL;
+    END IF;
+    raw := substring(p_datum from ':constvalue [0-9]+ \[([^\]]+)\]');
+    IF raw IS NULL OR btrim(raw) = '' THEN
+        RETURN NULL;
+    END IF;
+    parts := regexp_split_to_array(btrim(raw), E'\\s+');
+    IF parts IS NULL OR coalesce(array_length(parts, 1), 0) < 1 THEN
+        RETURN NULL;
+    END IF;
+    FOR i IN 1..array_length(parts, 1) LOOP
+        b := parts[i]::integer;
+        IF b < 0 THEN
+            b := b + 256;
+        END IF;
+        acc := acc + (b * scale);
+        scale := scale * 256;
+    END LOOP;
+    IF acc >= 9223372036854775808::numeric THEN
+        acc := acc - 18446744073709551616::numeric;
+    END IF;
+    micros := acc::bigint;
+    RETURN (TIMESTAMP '2000-01-01 00:00:00' AT TIME ZONE 'UTC')
+        + (micros * INTERVAL '1 microsecond');
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION lake.partition_covers_timestamptz(p_child oid, p_ts timestamptz)
+RETURNS boolean
+LANGUAGE plpgsql
+STABLE
+AS $$
+DECLARE
+    raw text;
+    lower_node text;
+    upper_node text;
+    lower_kind integer;
+    upper_kind integer;
+    lower_ts timestamptz;
+    upper_ts timestamptz;
+BEGIN
+    IF p_child IS NULL OR p_ts IS NULL THEN
+        RETURN false;
+    END IF;
+    SELECT c.relpartbound::text
+      INTO raw
+      FROM pg_class c
+     WHERE c.oid = p_child
+       AND c.relispartition;
+    IF raw IS NULL OR raw LIKE '%:is_default true%' OR raw NOT LIKE '%:strategy r%' THEN
+        RETURN false;
+    END IF;
+    lower_node := substring(raw from ':lowerdatums \((.*)\) :upperdatums');
+    upper_node := substring(raw from ':upperdatums \((.*)\) :location');
+    lower_kind := NULLIF(substring(lower_node from ':kind (-?[0-9]+)'), '')::integer;
+    upper_kind := NULLIF(substring(upper_node from ':kind (-?[0-9]+)'), '')::integer;
+    -- kind -1 = MINVALUE, 1 = MAXVALUE, 0 = finite bound.
+    IF lower_kind IS DISTINCT FROM -1 THEN
+        lower_ts := lake.partition_range_datum_ts(lower_node);
+        IF lower_ts IS NULL OR p_ts < lower_ts THEN
+            RETURN false;
+        END IF;
+    END IF;
+    IF upper_kind = 1 THEN
+        RETURN true;
+    END IF;
+    upper_ts := lake.partition_range_datum_ts(upper_node);
+    IF upper_ts IS NULL THEN
+        RETURN false;
+    END IF;
+    RETURN p_ts < upper_ts;
+END;
+$$;
+
 -- Old bootstrap returned integer; current returns void.
 DROP FUNCTION IF EXISTS lake.ensure_monthly_partitions(text, text, integer);
 CREATE OR REPLACE FUNCTION lake.ensure_monthly_partitions(
@@ -1126,14 +1223,7 @@ BEGIN
               JOIN pg_class c ON c.oid = i.inhrelid
              WHERE i.inhparent = parent_oid
                AND c.relispartition
-               AND bounds.month_start >= (
-                     substring(pg_get_expr(c.relpartbound, c.oid)
-                       from 'FROM \(''([^'']+)''\)')::timestamptz
-                   )
-               AND bounds.month_start < (
-                     substring(pg_get_expr(c.relpartbound, c.oid)
-                       from 'TO \(''([^'']+)''\)')::timestamptz
-                   )
+               AND lake.partition_covers_timestamptz(c.oid, bounds.month_start)
         ) INTO covered;
 
         IF covered THEN
@@ -1169,14 +1259,7 @@ BEGIN
           JOIN pg_class c ON c.oid = i.inhrelid
          WHERE i.inhparent = parent_oid
            AND c.relispartition
-           AND bounds.month_start >= (
-                 substring(pg_get_expr(c.relpartbound, c.oid)
-                   from 'FROM \(''([^'']+)''\)')::timestamptz
-               )
-           AND bounds.month_start < (
-                 substring(pg_get_expr(c.relpartbound, c.oid)
-                   from 'TO \(''([^'']+)''\)')::timestamptz
-               )
+           AND lake.partition_covers_timestamptz(c.oid, bounds.month_start)
     ) INTO covered;
 
     IF NOT covered THEN

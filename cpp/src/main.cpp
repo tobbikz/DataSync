@@ -486,6 +486,10 @@ int main(int argc, char** argv) {
                 apply_flags);
         }
         if (command == "daemon") {
+            // Container entrypoint already runs lake-schema-only. Reapply here so
+            // `DataSync daemon` still replaces lake helpers when the binary is started directly.
+            PgConn lake_pg(cfg.datalake.conn_string());
+            ensure_lake_schema(lake_pg.raw);
             return run_cdc_daemon(cfg, log_pg.raw, once);
         }
         print_usage(argv[0]);
