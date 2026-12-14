@@ -90,7 +90,7 @@ docker build --target test -t datasync-tests:local .
 
 - **Capture** — MariaDB binlog, SQL Server CDC/change tracking path, Mongo change streams → Kafka
 - **Apply** — Kafka → PostgreSQL lake with dedup, quarantine, optional reselect
-- **Full load** — sliced bulk load with checkpoints and onboard-pending
+- **Full load** — sliced bulk load with checkpoints and onboard-pending; hung children are killed when copy checkpoints stall, and the previous lake snapshot is kept until verify
 - **DDL sync** — keep lake schemas aligned with sources
 - **Daemon** — continuous capture + apply loop (`DataSync daemon`)
 

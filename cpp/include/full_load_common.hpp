@@ -54,6 +54,29 @@ TruncateResult truncate_lake_table_verified(
     const std::string& table,
     int max_retries = 3);
 
+/** Previous lake snapshot kept until a non-resume full load verifies. */
+struct LakeTableSnapshot {
+    bool preserved{false};
+    std::string schema;
+    std::string table;
+    std::string prev_table;
+};
+
+/**
+ * Rename the live lake table aside so truncate/copy cannot leave the mirror empty.
+ * No-op when the table does not exist yet.
+ */
+LakeTableSnapshot preserve_lake_table_snapshot(
+    PGconn* pg,
+    const std::string& schema,
+    const std::string& table);
+
+/** Drop the aside snapshot after copy + verify succeed. */
+void drop_lake_table_snapshot(PGconn* pg, const LakeTableSnapshot& snapshot);
+
+/** Drop the failed replacement and rename the aside snapshot back. */
+void restore_lake_table_snapshot(PGconn* pg, const LakeTableSnapshot& snapshot);
+
 struct RowCountVerifyRequest {
     long long source_rows_live{-1};
     long long lake_rows{-1};

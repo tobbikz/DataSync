@@ -30,6 +30,15 @@ bool full_load_conn_busy(const std::string& conn_id);
 /** True when a DataSync full-load subprocess for conn_id is alive (see /proc cmdline). */
 bool full_load_subprocess_running(const std::string& conn_id);
 
+/**
+ * Kill a live full-load child whose copy checkpoints have not moved within
+ * kFullLoadCopyNoProgressMinutes. Returns true when a hung child was terminated.
+ */
+bool recover_hung_full_load_subprocess(
+    PGconn* pg,
+    const std::string& conn_id,
+    const std::string& batch_id);
+
 /** Main + stream branch table counts for capture gate decisions. */
 struct CaptureBranchCounts {
     int main_branch{0};

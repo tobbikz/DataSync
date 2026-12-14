@@ -19,6 +19,7 @@
 #include "snapshot_signal.hpp"
 
 #include <algorithm>
+#include <atomic>
 #include <chrono>
 #include <cstdlib>
 #include <exception>
@@ -710,6 +711,64 @@ long long copy_rows_parallel(
         }
     };
 
+    std::atomic<bool> copy_done{false};
+    std::thread watchdog([&]() {
+        long long last_rows = -1;
+        auto last_progress = std::chrono::steady_clock::now();
+        while (!copy_done.load()) {
+            std::this_thread::sleep_for(std::chrono::seconds(15));
+            if (copy_done.load()) {
+                break;
+            }
+            const std::string cid = std::to_string(target.catalog_id);
+            const char* vals[] = {cid.c_str()};
+            PgConn watch_pg(cfg.datasync.conn_string());
+            PGresult* res = PQexecParams(
+                watch_pg.raw,
+                "SELECT COALESCE(SUM(rows_loaded), 0)::bigint FROM cdc_catalog.full_load_checkpoint"
+                " WHERE catalog_id = $1::bigint AND phase = 'copy'",
+                1,
+                nullptr,
+                vals,
+                nullptr,
+                nullptr,
+                0);
+            long long rows = last_rows;
+            if (res && PQresultStatus(res) == PGRES_TUPLES_OK && PQntuples(res) > 0) {
+                rows = std::atoll(PQgetvalue(res, 0, 0));
+            }
+            if (res) {
+                PQclear(res);
+            }
+            if (rows > last_rows) {
+                last_rows = rows;
+                last_progress = std::chrono::steady_clock::now();
+                continue;
+            }
+            const auto idle = std::chrono::steady_clock::now() - last_progress;
+            if (idle >= std::chrono::minutes(pipeline_defaults::kFullLoadCopyNoProgressMinutes)) {
+                log_fl(
+                    log_pg,
+                    log_mtx,
+                    LogLevel::Error,
+                    snapshot_id,
+                    "full-load copy stalled; exiting child",
+                    {{"workers", worker_count},
+                     {"checkpoint_rows", last_rows},
+                     {"no_progress_minutes", pipeline_defaults::kFullLoadCopyNoProgressMinutes}},
+                    target.conn_id,
+                    target.source_schema,
+                    target.source_table);
+                mark_catalog_failed(
+                    watch_pg.raw,
+                    target.catalog_id,
+                    target.conn_id,
+                    "copy stalled: checkpoints stopped advancing");
+                std::_Exit(1);
+            }
+        }
+    });
+
     if (worker_count == 1) {
         auto ctx = checkpoint_for_worker(0);
         const long long rows = copy_rows_keyset(
@@ -727,6 +786,10 @@ long long copy_rows_parallel(
             &ctx,
             incremental,
             signal_pg);
+        copy_done.store(true);
+        if (watchdog.joinable()) {
+            watchdog.join();
+        }
         fail_if_only_skips(rows);
         return rows;
     }
@@ -766,6 +829,10 @@ long long copy_rows_parallel(
 
     for (auto& thread : threads) {
         thread.join();
+    }
+    copy_done.store(true);
+    if (watchdog.joinable()) {
+        watchdog.join();
     }
 
     long long total_rows = 0;
@@ -1087,6 +1154,7 @@ TableLoadOutcome load_one_table(
         }
     };
 
+    full_load::LakeTableSnapshot lake_snapshot;
     try {
     // F08: open GTID watermark on source before chunked copy.
     std::string gtid_open;
@@ -1159,6 +1227,11 @@ TableLoadOutcome load_one_table(
         clear_full_load_checkpoints(app_pg.raw, target.catalog_id);
         full_load::clear_lake_copy_positions(lake_pg.raw, target.catalog_id);
         if (!incremental) {
+        lake_snapshot = full_load::preserve_lake_table_snapshot(
+            lake_pg.raw, target.source_schema, target.source_table);
+        ensure_lake_table_base(
+            lake_pg.raw, target.source_schema, target.source_table, cols, partition_months);
+        ensure_mirror_apply_pk_index(lake_pg.raw, target.source_schema, target.source_table, pk_cols);
         const auto trunc = full_load::truncate_lake_table_verified(
             lake_pg.raw,
             target.source_schema,
@@ -1177,6 +1250,7 @@ TableLoadOutcome load_one_table(
                 target.conn_id,
                 target.source_schema,
                 target.source_table);
+            full_load::restore_lake_table_snapshot(lake_pg.raw, lake_snapshot);
             release_lock();
             mark_catalog_failed(
                 app_pg.raw,
@@ -1359,6 +1433,7 @@ TableLoadOutcome load_one_table(
             target.conn_id,
             target.source_schema,
             target.source_table);
+        full_load::restore_lake_table_snapshot(lake_pg.raw, lake_snapshot);
         release_lock();
         mark_catalog_failed(
             app_pg.raw,
@@ -1367,6 +1442,7 @@ TableLoadOutcome load_one_table(
             "row count verify failed: " + verify.message);
         return TableLoadOutcome::Failed;
     }
+    full_load::drop_lake_table_snapshot(lake_pg.raw, lake_snapshot);
 
     const long long history_rows = full_load::seed_scd2_history(
         app_pg.raw, lake_pg.raw, target.catalog_id, target.source_schema, target.source_table, pk_cols);
@@ -1435,6 +1511,8 @@ TableLoadOutcome load_one_table(
             target.conn_id,
             target.source_schema,
             target.source_table);
+        full_load::restore_lake_table_snapshot(lake_pg.raw, lake_snapshot);
+        mark_catalog_failed(app_pg.raw, target.catalog_id, target.conn_id, ex.what());
         release_lock();
         throw;
     } catch (...) {
@@ -1448,6 +1526,8 @@ TableLoadOutcome load_one_table(
             target.conn_id,
             target.source_schema,
             target.source_table);
+        full_load::restore_lake_table_snapshot(lake_pg.raw, lake_snapshot);
+        mark_catalog_failed(app_pg.raw, target.catalog_id, target.conn_id, "unknown exception");
         release_lock();
         throw;
     }

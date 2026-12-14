@@ -1548,20 +1548,26 @@ void clear_stale_full_load_in_progress(
 void reset_full_load_in_progress_for_conn(
     PGconn* pg,
     const std::string& conn_id,
-    const std::string& db_engine) {
-    const char* vals[] = {conn_id.c_str(), db_engine.c_str()};
+    const std::string& db_engine,
+    const std::string& reason) {
+    const std::string err = reason.empty()
+                                ? "full-load reset: child exited before table finished"
+                                : reason.substr(0, 950);
+    const char* vals[] = {conn_id.c_str(), db_engine.c_str(), err.c_str()};
     pg_exec_params_simple(
         pg,
         R"(
         UPDATE cdc_catalog.catalog
         SET status = 'pending',
+            last_error = COALESCE(NULLIF(last_error, ''), $3),
+            last_error_at = COALESCE(last_error_at, now()),
             updated_at = now()
         WHERE conn_id = $1
           AND db_engine = $2::cdc_catalog.db_engine
           AND status = 'full_load_in_progress'
           AND needs_full_load = true
         )",
-        2,
+        3,
         vals);
 }
 

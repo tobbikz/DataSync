@@ -26,6 +26,7 @@ UI (default): http://127.0.0.1:3000 · Kafka: `127.0.0.1:9092`.
 4. Onboard tables → **full-load** one small table end-to-end
 5. Confirm rows in the lake + catalog health / lag look sane
 6. Leave the **daemon** running; watch apply / quarantine / logs
+7. If a full-load child stays alive with frozen `full_load_checkpoint.updated_at`, the daemon kills it after 8 minutes and records `last_error`. Schema ensure skips `020`/`021` when the catalog is already current so a wraparound vacuum on `apply_dedup` does not keep `catalog` exclusively locked.
 
 ## 3. Source prep (per engine)
 

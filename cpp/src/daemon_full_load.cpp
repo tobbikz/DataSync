@@ -13,6 +13,7 @@
 #include "pipeline_defaults.hpp"
 
 #include <dirent.h>
+#include <fcntl.h>
 
 #include <sys/wait.h>
 #include <unistd.h>
@@ -98,13 +99,98 @@ bool cmdline_contains_full_load_for_conn(const std::string& conn_id) {
     return found;
 }
 
-bool full_load_subprocess_alive_for_conn(const std::string& conn_id) {
+pid_t full_load_subprocess_pid_for_conn(const std::string& conn_id) {
     const auto slot = conn_full_load_slot(conn_id);
     const pid_t tracked = slot->child_pid.load();
     if (tracked > 0 && kill(tracked, 0) == 0) {
-        return true;
+        return tracked;
     }
-    return cmdline_contains_full_load_for_conn(conn_id);
+    DIR* dir = opendir("/proc");
+    if (!dir) {
+        return -1;
+    }
+    pid_t found = -1;
+    for (dirent* ent = readdir(dir); ent != nullptr; ent = readdir(dir)) {
+        if (!ent->d_name || ent->d_name[0] < '0' || ent->d_name[0] > '9') {
+            continue;
+        }
+        const std::string cmdline_path = std::string("/proc/") + ent->d_name + "/cmdline";
+        std::ifstream in(cmdline_path, std::ios::binary);
+        if (!in) {
+            continue;
+        }
+        std::string cmdline((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+        if (cmdline.find("full-load") == std::string::npos || cmdline.find(conn_id) == std::string::npos) {
+            continue;
+        }
+        found = static_cast<pid_t>(std::atoi(ent->d_name));
+        break;
+    }
+    closedir(dir);
+    return found;
+}
+
+bool full_load_subprocess_alive_for_conn(const std::string& conn_id) {
+    return full_load_subprocess_pid_for_conn(conn_id) > 0 ||
+           cmdline_contains_full_load_for_conn(conn_id);
+}
+
+struct CopyProgressSnapshot {
+    bool has_checkpoint{false};
+    int age_minutes{0};
+    std::string last_updated;
+};
+
+CopyProgressSnapshot copy_progress_for_conn(PGconn* pg, const std::string& conn_id) {
+    CopyProgressSnapshot out;
+    if (!pg || conn_id.empty()) {
+        return out;
+    }
+    const char* vals[] = {conn_id.c_str()};
+    PGresult* res = PQexecParams(
+        pg,
+        R"(
+        SELECT COALESCE(MAX(cp.updated_at)::text, ''),
+               COALESCE(EXTRACT(EPOCH FROM (now() - MAX(cp.updated_at))) / 60, 0)::int
+        FROM cdc_catalog.full_load_checkpoint cp
+        JOIN cdc_catalog.catalog c ON c.catalog_id = cp.catalog_id
+        WHERE c.conn_id = $1
+          AND cp.phase = 'copy'
+        )",
+        1,
+        nullptr,
+        vals,
+        nullptr,
+        nullptr,
+        0);
+    if (res && PQresultStatus(res) == PGRES_TUPLES_OK && PQntuples(res) > 0) {
+        out.last_updated = PQgetvalue(res, 0, 0);
+        out.has_checkpoint = !out.last_updated.empty();
+        out.age_minutes = std::atoi(PQgetvalue(res, 0, 1));
+    }
+    if (res) {
+        PQclear(res);
+    }
+    return out;
+}
+
+bool copy_progress_stale(PGconn* pg, const std::string& conn_id) {
+    const CopyProgressSnapshot snap = copy_progress_for_conn(pg, conn_id);
+    return snap.has_checkpoint &&
+           snap.age_minutes >= pipeline_defaults::kFullLoadCopyNoProgressMinutes;
+}
+
+void terminate_full_load_pid(pid_t pid) {
+    if (pid <= 0) {
+        return;
+    }
+    kill(pid, SIGTERM);
+    std::this_thread::sleep_for(std::chrono::seconds(2));
+    if (kill(pid, 0) == 0) {
+        kill(pid, SIGKILL);
+    }
+    int status = 0;
+    waitpid(pid, &status, WNOHANG);
 }
 
 struct SpawnWaitResult {
@@ -116,7 +202,10 @@ struct SpawnWaitResult {
 SpawnWaitResult spawn_wait_with_timeout(
     const std::vector<std::string>& args,
     int timeout_seconds,
-    ConnFullLoadSlot* slot) {
+    ConnFullLoadSlot* slot,
+    PGconn* log_pg,
+    const std::string& conn_id,
+    std::string* stderr_tail) {
     SpawnWaitResult out;
     if (args.empty()) {
         return out;
@@ -129,13 +218,37 @@ SpawnWaitResult spawn_wait_with_timeout(
     }
     argv.push_back(nullptr);
 
+    int errpipe[2] = {-1, -1};
+    if (pipe(errpipe) != 0) {
+        errpipe[0] = errpipe[1] = -1;
+    }
+
     const pid_t pid = fork();
     if (pid < 0) {
+        if (errpipe[0] >= 0) {
+            close(errpipe[0]);
+            close(errpipe[1]);
+        }
         return out;
     }
     if (pid == 0) {
+        if (errpipe[1] >= 0) {
+            dup2(errpipe[1], STDERR_FILENO);
+            close(errpipe[0]);
+            close(errpipe[1]);
+        }
         execvp(argv[0], argv.data());
         _exit(127);
+    }
+
+    if (errpipe[1] >= 0) {
+        close(errpipe[1]);
+    }
+    if (errpipe[0] >= 0) {
+        const int flags = fcntl(errpipe[0], F_GETFL, 0);
+        if (flags >= 0) {
+            fcntl(errpipe[0], F_SETFL, flags | O_NONBLOCK);
+        }
     }
 
     out.child_pid = pid;
@@ -148,11 +261,31 @@ SpawnWaitResult spawn_wait_with_timeout(
                               ? std::chrono::steady_clock::time_point::max()
                               : (std::chrono::steady_clock::now() +
                                  std::chrono::seconds(timeout_seconds));
+    auto last_progress_check = std::chrono::steady_clock::now();
+
+    auto drain_stderr = [&]() {
+        if (errpipe[0] < 0 || !stderr_tail) {
+            return;
+        }
+        char buf[512];
+        for (;;) {
+            const ssize_t n = read(errpipe[0], buf, sizeof(buf));
+            if (n <= 0) {
+                break;
+            }
+            stderr_tail->append(buf, static_cast<std::size_t>(n));
+            if (stderr_tail->size() > 4000) {
+                stderr_tail->erase(0, stderr_tail->size() - 4000);
+            }
+        }
+    };
 
     for (;;) {
+        drain_stderr();
         int status = 0;
         const pid_t got = waitpid(pid, &status, WNOHANG);
         if (got == pid) {
+            drain_stderr();
             if (WIFEXITED(status)) {
                 out.exit_code = WEXITSTATUS(status);
             } else {
@@ -164,22 +297,32 @@ SpawnWaitResult spawn_wait_with_timeout(
             break;
         }
 
-        if (!wait_forever && std::chrono::steady_clock::now() >= deadline) {
+        const auto now = std::chrono::steady_clock::now();
+        if (!wait_forever && now >= deadline) {
             out.timed_out = true;
-            kill(pid, SIGTERM);
-            std::this_thread::sleep_for(std::chrono::seconds(2));
-            if (kill(pid, 0) == 0) {
-                kill(pid, SIGKILL);
-            }
-            int status = 0;
+            terminate_full_load_pid(pid);
             waitpid(pid, &status, 0);
             out.exit_code = 124;
             break;
         }
 
+        if (log_pg && now - last_progress_check >= std::chrono::seconds(30)) {
+            last_progress_check = now;
+            if (copy_progress_stale(log_pg, conn_id)) {
+                out.timed_out = true;
+                terminate_full_load_pid(pid);
+                waitpid(pid, &status, 0);
+                out.exit_code = 124;
+                break;
+            }
+        }
+
         std::this_thread::sleep_for(std::chrono::seconds(1));
     }
 
+    if (errpipe[0] >= 0) {
+        close(errpipe[0]);
+    }
     if (slot) {
         slot->child_pid.store(-1);
     }
@@ -211,6 +354,7 @@ bool full_load_subprocess_running(const std::string& conn_id) {
 namespace {
 
 bool legacy_full_load_gate_blocks(PGconn* pg, const std::string& conn_id) {
+    recover_hung_full_load_subprocess(pg, conn_id, "");
     if (full_load_subprocess_running(conn_id)) {
         return true;
     }
@@ -331,6 +475,7 @@ int clear_stale_copy_checkpoints_blocking_cdc(
     if (!pg || conn_id.empty()) {
         return 0;
     }
+    recover_hung_full_load_subprocess(pg, conn_id, batch_id);
     if (full_load_subprocess_running(conn_id)) {
         return 0;
     }
@@ -415,11 +560,112 @@ int clear_stale_copy_checkpoints_blocking_cdc(
     return cleared;
 }
 
+bool recover_hung_full_load_subprocess(
+    PGconn* pg,
+    const std::string& conn_id,
+    const std::string& batch_id) {
+    if (!pg || conn_id.empty() || !full_load_subprocess_running(conn_id)) {
+        return false;
+    }
+    const char* vals[] = {conn_id.c_str()};
+    PGresult* res = PQexecParams(
+        pg,
+        R"(
+        SELECT COALESCE(MAX(cp.updated_at)::text, ''),
+               COALESCE(EXTRACT(EPOCH FROM (now() - MAX(cp.updated_at))) / 60, 0)::int
+        FROM cdc_catalog.full_load_checkpoint cp
+        JOIN cdc_catalog.catalog c ON c.catalog_id = cp.catalog_id
+        WHERE c.conn_id = $1
+          AND cp.phase = 'copy'
+        )",
+        1,
+        nullptr,
+        vals,
+        nullptr,
+        nullptr,
+        0);
+    std::string last_updated;
+    int age_minutes = 0;
+    bool has_checkpoint = false;
+    if (res && PQresultStatus(res) == PGRES_TUPLES_OK && PQntuples(res) > 0) {
+        last_updated = PQgetvalue(res, 0, 0);
+        has_checkpoint = !last_updated.empty();
+        age_minutes = std::atoi(PQgetvalue(res, 0, 1));
+    }
+    if (res) {
+        PQclear(res);
+    }
+    if (!has_checkpoint || age_minutes < pipeline_defaults::kFullLoadCopyNoProgressMinutes) {
+        return false;
+    }
+
+    pid_t pid = -1;
+    DIR* dir = opendir("/proc");
+    if (dir) {
+        for (dirent* ent = readdir(dir); ent != nullptr; ent = readdir(dir)) {
+            if (!ent->d_name || ent->d_name[0] < '0' || ent->d_name[0] > '9') {
+                continue;
+            }
+            const std::string cmdline_path = std::string("/proc/") + ent->d_name + "/cmdline";
+            std::ifstream in(cmdline_path, std::ios::binary);
+            if (!in) {
+                continue;
+            }
+            std::string cmdline((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
+            if (cmdline.find("full-load") != std::string::npos &&
+                cmdline.find(conn_id) != std::string::npos) {
+                pid = static_cast<pid_t>(std::atoi(ent->d_name));
+                break;
+            }
+        }
+        closedir(dir);
+    }
+
+    log_write(pg, {
+        .level = LogLevel::Warning,
+        .component = "cdc_daemon",
+        .message = "hung full-load child killed; copy checkpoints stopped advancing",
+        .batch_id = batch_id,
+        .conn_id = conn_id,
+        .source_schema = std::nullopt,
+        .source_table = std::nullopt,
+        .context = {
+            {"child_pid", static_cast<long long>(pid)},
+            {"last_checkpoint_at", last_updated},
+            {"age_minutes", age_minutes},
+            {"no_progress_minutes", pipeline_defaults::kFullLoadCopyNoProgressMinutes},
+        },
+    });
+    if (pid > 0) {
+        kill(pid, SIGTERM);
+        std::this_thread::sleep_for(std::chrono::seconds(2));
+        if (kill(pid, 0) == 0) {
+            kill(pid, SIGKILL);
+        }
+        int status = 0;
+        waitpid(pid, &status, WNOHANG);
+    }
+    return true;
+}
+
 bool try_recover_stale_full_load_lock(
     PGconn* log_pg,
     const std::string& conn_id,
     const std::string& batch_id) {
-    if (full_load_subprocess_alive_for_conn(conn_id)) {
+    recover_hung_full_load_subprocess(log_pg, conn_id, batch_id);
+    if (full_load_subprocess_running(conn_id)) {
+        if (log_pg) {
+            log_write(log_pg, {
+                .level = LogLevel::Warning,
+                .component = "cdc_daemon",
+                .message = "full-load gate held by live child",
+                .batch_id = batch_id,
+                .conn_id = conn_id,
+                .source_schema = std::nullopt,
+                .source_table = std::nullopt,
+                .context = {{"subprocess_running", true}},
+            });
+        }
         return false;
     }
 
@@ -510,6 +756,7 @@ DaemonFullLoadOutcome run_daemon_full_load_isolated(
 
     outcome.ran = true;
 
+    recover_hung_full_load_subprocess(log_pg, conn_id, batch_id);
     if (!full_load_subprocess_running(conn_id)) {
         reset_full_load_in_progress_for_conn(log_pg, conn_id, db_engine);
     }
@@ -545,15 +792,25 @@ DaemonFullLoadOutcome run_daemon_full_load_isolated(
     const auto slot = conn_full_load_slot(conn_id);
     const int timeout_minutes = pipeline_defaults::kFullLoadDaemonSubprocessTimeoutMinutes;
     const int timeout_seconds = timeout_minutes <= 0 ? 0 : timeout_minutes * 60;
+    std::string stderr_tail;
     const SpawnWaitResult spawn = spawn_wait_with_timeout(
         args,
         timeout_seconds,
-        slot.get());
+        slot.get(),
+        log_pg,
+        conn_id,
+        &stderr_tail);
     outcome.exit_code = spawn.exit_code;
 
     if (spawn.timed_out) {
         recover_full_load_for_checkpoint_resume(log_pg, conn_id, db_engine, batch_id);
-        reset_full_load_in_progress_for_conn(log_pg, conn_id, db_engine);
+        reset_full_load_in_progress_for_conn(
+            log_pg, conn_id, db_engine, "full-load child timed out or copy stalled");
+        clear_stale_copy_checkpoints_blocking_cdc(
+            log_pg,
+            conn_id,
+            pipeline_defaults::kFullLoadCopyNoProgressMinutes,
+            batch_id);
         log_write(log_pg, {
             .level = LogLevel::Warning,
             .component = "cdc_daemon",
@@ -567,12 +824,20 @@ DaemonFullLoadOutcome run_daemon_full_load_isolated(
                 {"timeout_minutes", timeout_minutes},
                 {"timeout_disabled", timeout_minutes <= 0},
                 {"child_pid", static_cast<long long>(spawn.child_pid)},
+                {"stderr_tail", stderr_tail},
                 {"phase", "full_load"},
             },
         });
         if (outcome.exit_code == 0) {
             outcome.exit_code = 124;
         }
+    } else if (outcome.exit_code != 0) {
+        reset_full_load_in_progress_for_conn(
+            log_pg,
+            conn_id,
+            db_engine,
+            "full-load child exit_code=" + std::to_string(outcome.exit_code) +
+                (stderr_tail.empty() ? "" : ("; stderr=" + stderr_tail.substr(0, 400))));
     }
 
     outcome.pending_after = count_full_load_pending(log_pg, conn_id, db_engine);
@@ -606,6 +871,7 @@ DaemonFullLoadOutcome run_daemon_full_load_isolated(
             {"tables_loaded", outcome.tables_loaded},
             {"exit_code", outcome.exit_code},
             {"timed_out", spawn.timed_out},
+            {"stderr_tail", stderr_tail},
             {"phase", "full_load"},
         },
     });
