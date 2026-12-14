@@ -916,7 +916,22 @@ bool temp_staging_matches_lake_columns(
               AND a.attname <> '_cdc_stg_kafka_offset'),
           (SELECT count(*)::int
              FROM information_schema.columns
-            WHERE table_schema = $2 AND table_name = $3)
+            WHERE table_schema = $2 AND table_name = $3),
+          (SELECT count(*)::int
+             FROM pg_attribute a
+             JOIN pg_class c ON c.oid = a.attrelid
+             JOIN pg_namespace n ON n.oid = c.relnamespace
+             JOIN pg_attribute lake_a ON lake_a.attname = a.attname
+             JOIN pg_class lake_c ON lake_c.oid = lake_a.attrelid
+             JOIN pg_namespace lake_n ON lake_n.oid = lake_c.relnamespace
+            WHERE c.relname = $1
+              AND n.nspname LIKE 'pg_temp_%'
+              AND a.attnum > 0 AND NOT a.attisdropped
+              AND a.attname <> '_cdc_stg_kafka_offset'
+              AND lake_n.nspname = $2
+              AND lake_c.relname = $3
+              AND lake_a.attnum > 0 AND NOT lake_a.attisdropped
+              AND a.atttypid = lake_a.atttypid)
         )",
         3,
         nullptr,
@@ -928,7 +943,8 @@ bool temp_staging_matches_lake_columns(
     if (res && PQresultStatus(res) == PGRES_TUPLES_OK && PQntuples(res) > 0) {
         const int stg = std::atoi(PQgetvalue(res, 0, 0));
         const int lake = std::atoi(PQgetvalue(res, 0, 1));
-        match = stg == lake && lake > 0;
+        const int same_type = std::atoi(PQgetvalue(res, 0, 2));
+        match = stg == lake && lake > 0 && same_type == lake;
     }
     if (res) {
         PQclear(res);
@@ -1256,7 +1272,44 @@ void insert_from_staging(
         from_clause = "(SELECT DISTINCT ON (" + dedup_pk_sql.str() + ") " + insert_cols.str() + " FROM " + staging +
                       " ORDER BY " + order_pk.str() + ", " + tie_breaker + ") AS deduped";
     }
-    const std::string sql = "INSERT INTO " + fq + " (" + insert_cols.str() + ") SELECT " + insert_cols.str() +
+    // Cast through the lake column type so a text staging value cannot land in bigint.
+    std::ostringstream typed_select;
+    {
+        const char* type_vals[] = {fq.c_str()};
+        PGresult* type_res = PQexecParams(
+            pg,
+            "SELECT a.attname, format_type(a.atttypid, a.atttypmod) "
+            "FROM pg_attribute a "
+            "WHERE a.attrelid = to_regclass($1) AND a.attnum > 0 AND NOT a.attisdropped",
+            1,
+            nullptr,
+            type_vals,
+            nullptr,
+            nullptr,
+            0);
+        std::map<std::string, std::string> types;
+        if (type_res && PQresultStatus(type_res) == PGRES_TUPLES_OK) {
+            for (int i = 0; i < PQntuples(type_res); ++i) {
+                types[PQgetvalue(type_res, i, 0)] = PQgetvalue(type_res, i, 1);
+            }
+        }
+        if (type_res) {
+            PQclear(type_res);
+        }
+        for (std::size_t i = 0; i < all_cols.size(); ++i) {
+            if (i) {
+                typed_select << ", ";
+            }
+            const std::string ident = pg_ident(all_cols[i]);
+            const auto it = types.find(all_cols[i]);
+            if (it == types.end() || it->second.empty()) {
+                typed_select << ident;
+            } else {
+                typed_select << ident << "::" << it->second;
+            }
+        }
+    }
+    const std::string sql = "INSERT INTO " + fq + " (" + insert_cols.str() + ") SELECT " + typed_select.str() +
                             " FROM " + from_clause;
     pg_exec(pg, sql);
 }

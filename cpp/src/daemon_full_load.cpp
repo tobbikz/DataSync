@@ -28,6 +28,7 @@
 #include <memory>
 #include <optional>
 #include <signal.h>
+#include <stdexcept>
 #include <string>
 #include <thread>
 #include <utility>
@@ -801,6 +802,32 @@ DaemonFullLoadOutcome run_daemon_full_load_isolated(
         conn_id,
         &stderr_tail);
     outcome.exit_code = spawn.exit_code;
+
+    if (spawn.timed_out || outcome.exit_code != 0) {
+        try {
+            PgConn lake(cfg.datalake.conn_string());
+            const int restored = full_load::restore_abandoned_lake_snapshots(log_pg, lake.raw, conn_id);
+            if (restored > 0) {
+                log_write(log_pg, {
+                    .level = LogLevel::Warning,
+                    .component = "cdc_daemon",
+                    .message = "restored lake snapshots after full-load child stopped",
+                    .batch_id = batch_id,
+                    .conn_id = conn_id,
+                    .context = {{"restored", restored}, {"exit_code", outcome.exit_code}},
+                });
+            }
+        } catch (const std::exception& ex) {
+            log_write(log_pg, {
+                .level = LogLevel::Warning,
+                .component = "cdc_daemon",
+                .message = "lake snapshot restore after full-load stop failed",
+                .batch_id = batch_id,
+                .conn_id = conn_id,
+                .context = {{"error", ex.what()}},
+            });
+        }
+    }
 
     if (spawn.timed_out) {
         recover_full_load_for_checkpoint_resume(log_pg, conn_id, db_engine, batch_id);

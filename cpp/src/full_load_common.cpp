@@ -142,7 +142,7 @@ TruncateResult truncate_lake_table_verified(
 namespace {
 
 bool lake_relation_exists(PGconn* pg, const std::string& schema, const std::string& table) {
-    const std::string qualified = schema + "." + table;
+    const std::string qualified = pg_ident(schema) + "." + pg_ident(table);
     const char* vals[] = {qualified.c_str()};
     PGresult* res = PQexecParams(
         pg,
@@ -223,6 +223,43 @@ void drop_lake_table_snapshot(PGconn* pg, const LakeTableSnapshot& snapshot) {
     if (res) {
         PQclear(res);
     }
+}
+
+int restore_abandoned_lake_snapshots(PGconn* catalog_pg, PGconn* lake_pg, const std::string& conn_id) {
+    if (!catalog_pg || !lake_pg || conn_id.empty()) {
+        return 0;
+    }
+    const char* vals[] = {conn_id.c_str()};
+    PGresult* res = PQexecParams(
+        catalog_pg,
+        "SELECT source_schema, source_table FROM cdc_catalog.catalog WHERE conn_id = $1",
+        1,
+        nullptr,
+        vals,
+        nullptr,
+        nullptr,
+        0);
+    int restored = 0;
+    if (res && PQresultStatus(res) == PGRES_TUPLES_OK) {
+        for (int i = 0; i < PQntuples(res); ++i) {
+            const std::string schema = PQgetvalue(res, i, 0);
+            const std::string table = PQgetvalue(res, i, 1);
+            LakeTableSnapshot snap;
+            snap.schema = schema;
+            snap.table = table;
+            snap.prev_table = snapshot_prev_name(table);
+            if (!lake_relation_exists(lake_pg, schema, snap.prev_table)) {
+                continue;
+            }
+            snap.preserved = true;
+            restore_lake_table_snapshot(lake_pg, snap);
+            restored += 1;
+        }
+    }
+    if (res) {
+        PQclear(res);
+    }
+    return restored;
 }
 
 void restore_lake_table_snapshot(PGconn* pg, const LakeTableSnapshot& snapshot) {

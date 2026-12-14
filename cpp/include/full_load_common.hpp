@@ -77,6 +77,12 @@ void drop_lake_table_snapshot(PGconn* pg, const LakeTableSnapshot& snapshot);
 /** Drop the failed replacement and rename the aside snapshot back. */
 void restore_lake_table_snapshot(PGconn* pg, const LakeTableSnapshot& snapshot);
 
+/**
+ * After a child is killed, rename any leftover *_dsflprev table back over the
+ * replacement. The child cannot restore once the daemon SIGKILLs it.
+ */
+int restore_abandoned_lake_snapshots(PGconn* catalog_pg, PGconn* lake_pg, const std::string& conn_id);
+
 struct RowCountVerifyRequest {
     long long source_rows_live{-1};
     long long lake_rows{-1};

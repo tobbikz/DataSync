@@ -683,8 +683,9 @@ std::string catalog_pending_cdc_enable_sql(const std::string& alias) {
     const std::string p = alias.empty() ? "" : alias + ".";
     return " AND " + p + "needs_full_load = false"
            " AND NOT " + p + "cdc_enabled"
-           " AND " + p + "status NOT IN ('skipped', 'disabled')"
-           " AND " + p + "last_full_load_at IS NOT NULL";
+           " AND " + p + "status NOT IN ('skipped', 'disabled', 'failed')"
+           " AND " + p + "last_full_load_at IS NOT NULL"
+           " AND (" + p + "last_error_at IS NULL OR " + p + "last_error_at <= " + p + "last_full_load_at)";
 }
 
 bool engine_meta_has_stream_bookmark(const std::string& engine_meta_text) {
@@ -1225,8 +1226,9 @@ bool enable_cdc_after_full_load_table(
           AND has_pk = true
           AND needs_full_load = false
           AND NOT cdc_enabled
-          AND status NOT IN ('skipped', 'disabled')
+          AND status NOT IN ('skipped', 'disabled', 'failed')
           AND last_full_load_at IS NOT NULL
+          AND (last_error_at IS NULL OR last_error_at <= last_full_load_at)
         )",
         1,
         nullptr,
