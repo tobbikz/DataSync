@@ -588,6 +588,12 @@ long long copy_rows_keyset(
     return total_rows;
 }
 
+void mark_catalog_failed(
+    PGconn* pg,
+    long long catalog_id,
+    const std::string& conn_id,
+    const std::string& error);
+
 long long copy_rows_parallel(
     const AppConfig& cfg,
     const MariaDbSource& source,
