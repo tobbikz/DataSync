@@ -348,6 +348,7 @@ int run_one_cycle(
         .context = {{"db_engine", db_engine}},
     });
 
+    recover_hung_full_load_subprocess(log_pg, conn_id, batch_id);
     if (!full_load_subprocess_running(conn_id)) {
         const int checkpoints_cleared = clear_stale_copy_checkpoints_blocking_cdc(
             log_pg,
@@ -370,10 +371,16 @@ int run_one_cycle(
 
     const int pending_before = count_full_load_pending(log_pg, conn_id, db_engine);
     if (pending_before > 0) {
+        recover_hung_full_load_subprocess(log_pg, conn_id, batch_id);
         try_recover_stale_full_load_lock(log_pg, conn_id, batch_id);
         recover_full_load_for_checkpoint_resume(log_pg, conn_id, db_engine, batch_id);
         if (!full_load_subprocess_running(conn_id)) {
             reset_full_load_in_progress_for_conn(log_pg, conn_id, db_engine);
+            clear_stale_copy_checkpoints_blocking_cdc(
+                log_pg,
+                conn_id,
+                pipeline_defaults::kFullLoadCopyNoProgressMinutes,
+                batch_id);
         }
         if (db_engine == "mssql") {
             clear_stale_full_load_in_progress(
@@ -871,6 +878,7 @@ int run_cdc_daemon(AppConfig& cfg, PGconn* log_pg, bool once) {
         const std::string db_engine = conn_engine(cfg, conn_id);
         clear_stale_full_load_in_progress(log_pg, conn_id, db_engine, 30);
         clear_stale_cdc_in_progress(log_pg, conn_id, db_engine);
+        recover_hung_full_load_subprocess(log_pg, conn_id, batch_id);
         try_recover_stale_full_load_lock(log_pg, conn_id, batch_id);
         log_write(log_pg, {
             .level = LogLevel::Info,

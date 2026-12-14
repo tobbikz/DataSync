@@ -100,8 +100,10 @@ constexpr int kFullLoadFailedCooldownMinutes = 240;
 constexpr int kFullLoadSourceSleepMs = 0;
 constexpr int kFullLoadStaleInProgressMinutes = 30;
 constexpr int kMssqlFullLoadStaleInProgressMinutes = 10;
+/** Copy checkpoints older than this while a child is alive mean the load is hung. */
+constexpr int kFullLoadCopyNoProgressMinutes = 8;
 /** Max wall time for daemon fork+exec `DataSync full-load --conn-id` subprocess (0 = disabled). */
-constexpr int kFullLoadDaemonSubprocessTimeoutMinutes = 0;
+constexpr int kFullLoadDaemonSubprocessTimeoutMinutes = 240;
 constexpr int kPgFullLoadReconnectMaxAttempts = 0;
 constexpr int kPgFullLoadReconnectBaseMs = 500;
 constexpr int kPgFullLoadReconnectMaxMs = 60000;

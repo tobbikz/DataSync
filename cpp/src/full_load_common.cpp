@@ -141,6 +141,115 @@ TruncateResult truncate_lake_table_verified(
 
 namespace {
 
+bool lake_relation_exists(PGconn* pg, const std::string& schema, const std::string& table) {
+    const std::string qualified = schema + "." + table;
+    const char* vals[] = {qualified.c_str()};
+    PGresult* res = PQexecParams(
+        pg,
+        "SELECT to_regclass($1) IS NOT NULL",
+        1,
+        nullptr,
+        vals,
+        nullptr,
+        nullptr,
+        0);
+    bool found = false;
+    if (res && PQresultStatus(res) == PGRES_TUPLES_OK && PQntuples(res) > 0) {
+        found = PQgetvalue(res, 0, 0)[0] == 't';
+    }
+    if (res) {
+        PQclear(res);
+    }
+    return found;
+}
+
+std::string snapshot_prev_name(const std::string& table) {
+    constexpr std::size_t kPgIdentMax = 63;
+    const std::string suffix = "_dsflprev";
+    if (table.size() + suffix.size() <= kPgIdentMax) {
+        return table + suffix;
+    }
+    return table.substr(0, kPgIdentMax - suffix.size()) + suffix;
+}
+
+}  // namespace
+
+LakeTableSnapshot preserve_lake_table_snapshot(
+    PGconn* pg,
+    const std::string& schema,
+    const std::string& table) {
+    LakeTableSnapshot snap;
+    snap.schema = schema;
+    snap.table = table;
+    snap.prev_table = snapshot_prev_name(table);
+    if (!pg || schema.empty() || table.empty()) {
+        return snap;
+    }
+    if (lake_relation_exists(pg, schema, snap.prev_table)) {
+        const std::string drop_prev =
+            "DROP TABLE IF EXISTS " + pg_ident(schema) + "." + pg_ident(snap.prev_table) + " CASCADE";
+        PGresult* drop_res = PQexec(pg, drop_prev.c_str());
+        if (drop_res) {
+            PQclear(drop_res);
+        }
+    }
+    if (!lake_relation_exists(pg, schema, table)) {
+        return snap;
+    }
+    const std::string rename_sql =
+        "ALTER TABLE " + pg_ident(schema) + "." + pg_ident(table) +
+        " RENAME TO " + pg_ident(snap.prev_table);
+    PGresult* res = PQexec(pg, rename_sql.c_str());
+    if (!res || PQresultStatus(res) != PGRES_COMMAND_OK) {
+        const std::string err = pg ? PQerrorMessage(pg) : "null connection";
+        if (res) {
+            PQclear(res);
+        }
+        throw std::runtime_error("preserve lake snapshot failed: " + err);
+    }
+    PQclear(res);
+    snap.preserved = true;
+    return snap;
+}
+
+void drop_lake_table_snapshot(PGconn* pg, const LakeTableSnapshot& snapshot) {
+    if (!pg || !snapshot.preserved) {
+        return;
+    }
+    const std::string sql =
+        "DROP TABLE IF EXISTS " + pg_ident(snapshot.schema) + "." + pg_ident(snapshot.prev_table) +
+        " CASCADE";
+    PGresult* res = PQexec(pg, sql.c_str());
+    if (res) {
+        PQclear(res);
+    }
+}
+
+void restore_lake_table_snapshot(PGconn* pg, const LakeTableSnapshot& snapshot) {
+    if (!pg || !snapshot.preserved) {
+        return;
+    }
+    const std::string drop_new =
+        "DROP TABLE IF EXISTS " + pg_ident(snapshot.schema) + "." + pg_ident(snapshot.table) +
+        " CASCADE";
+    PGresult* drop_res = PQexec(pg, drop_new.c_str());
+    if (drop_res) {
+        PQclear(drop_res);
+    }
+    if (!lake_relation_exists(pg, snapshot.schema, snapshot.prev_table)) {
+        return;
+    }
+    const std::string rename_sql =
+        "ALTER TABLE " + pg_ident(snapshot.schema) + "." + pg_ident(snapshot.prev_table) +
+        " RENAME TO " + pg_ident(snapshot.table);
+    PGresult* res = PQexec(pg, rename_sql.c_str());
+    if (res) {
+        PQclear(res);
+    }
+}
+
+namespace {
+
 bool within_row_count_tolerance(long long reference_rows, long long actual_rows) {
     if (reference_rows < 0 || actual_rows < 0) {
         return true;

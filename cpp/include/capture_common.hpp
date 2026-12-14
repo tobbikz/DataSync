@@ -303,7 +303,8 @@ void clear_stale_full_load_in_progress(
 void reset_full_load_in_progress_for_conn(
     PGconn* pg,
     const std::string& conn_id,
-    const std::string& db_engine);
+    const std::string& db_engine,
+    const std::string& reason = {});
 
 int clear_stale_cdc_in_progress(
     PGconn* pg,

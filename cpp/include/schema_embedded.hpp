@@ -321,14 +321,34 @@ CREATE TABLE IF NOT EXISTS cdc_catalog.full_load_checkpoint (
 );
 
 -- Upgrade path from minimal bootstrap schema.
-ALTER TABLE cdc_catalog.catalog ADD COLUMN IF NOT EXISTS source_database text NOT NULL DEFAULT '';
-ALTER TABLE cdc_catalog.catalog ADD COLUMN IF NOT EXISTS discovered_at timestamptz NOT NULL DEFAULT now();
-ALTER TABLE cdc_catalog.catalog ADD COLUMN IF NOT EXISTS last_cdc_at timestamptz;
-ALTER TABLE cdc_catalog.catalog ADD COLUMN IF NOT EXISTS last_error_at timestamptz;
-ALTER TABLE cdc_catalog.catalog ADD COLUMN IF NOT EXISTS last_error text;
-ALTER TABLE cdc_catalog.catalog ADD COLUMN IF NOT EXISTS capture_during_full_load boolean NOT NULL DEFAULT false;
-ALTER TABLE cdc_catalog.catalog ADD COLUMN IF NOT EXISTS scd2_enabled boolean NOT NULL DEFAULT false;
-ALTER TABLE cdc_catalog.catalog ADD COLUMN IF NOT EXISTS snapshot_mode text NOT NULL DEFAULT 'when_needed';
+-- Skip no-op ALTERs: ADD COLUMN IF NOT EXISTS still takes AccessExclusiveLock.
+DO $$
+BEGIN
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'cdc_catalog' AND table_name = 'catalog' AND column_name = 'source_database') THEN
+    ALTER TABLE cdc_catalog.catalog ADD COLUMN source_database text NOT NULL DEFAULT '';
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'cdc_catalog' AND table_name = 'catalog' AND column_name = 'discovered_at') THEN
+    ALTER TABLE cdc_catalog.catalog ADD COLUMN discovered_at timestamptz NOT NULL DEFAULT now();
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'cdc_catalog' AND table_name = 'catalog' AND column_name = 'last_cdc_at') THEN
+    ALTER TABLE cdc_catalog.catalog ADD COLUMN last_cdc_at timestamptz;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'cdc_catalog' AND table_name = 'catalog' AND column_name = 'last_error_at') THEN
+    ALTER TABLE cdc_catalog.catalog ADD COLUMN last_error_at timestamptz;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'cdc_catalog' AND table_name = 'catalog' AND column_name = 'last_error') THEN
+    ALTER TABLE cdc_catalog.catalog ADD COLUMN last_error text;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'cdc_catalog' AND table_name = 'catalog' AND column_name = 'capture_during_full_load') THEN
+    ALTER TABLE cdc_catalog.catalog ADD COLUMN capture_during_full_load boolean NOT NULL DEFAULT false;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'cdc_catalog' AND table_name = 'catalog' AND column_name = 'scd2_enabled') THEN
+    ALTER TABLE cdc_catalog.catalog ADD COLUMN scd2_enabled boolean NOT NULL DEFAULT false;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM information_schema.columns WHERE table_schema = 'cdc_catalog' AND table_name = 'catalog' AND column_name = 'snapshot_mode') THEN
+    ALTER TABLE cdc_catalog.catalog ADD COLUMN snapshot_mode text NOT NULL DEFAULT 'when_needed';
+  END IF;
+END $$;
 DO $$ BEGIN
   ALTER TABLE cdc_catalog.catalog
     ADD CONSTRAINT catalog_snapshot_mode_chk
@@ -386,6 +406,11 @@ CREATE INDEX IF NOT EXISTS notifications_unacked_idx
   ON cdc_catalog.notifications (created_at DESC)
   WHERE acked_at IS NULL;
 
+)cdc020";
+}
+
+inline std::string_view k021_apply_dedup() {
+    return R"cdc021(
 -- A07: idempotent apply ledger by event_id (best-effort EOS within house PK upsert).
 CREATE TABLE IF NOT EXISTS cdc_catalog.apply_dedup (
   catalog_id bigint NOT NULL REFERENCES cdc_catalog.catalog (catalog_id) ON DELETE CASCADE,
@@ -435,8 +460,16 @@ CREATE INDEX IF NOT EXISTS lineage_events_created_idx
 DROP INDEX IF EXISTS cdc_catalog.idx_catalog_hot;
 -- The matview below still selects hot on databases upgrading from before it was removed,
 -- and it is recreated further down anyway.
-DROP MATERIALIZED VIEW IF EXISTS cdc_catalog.mv_tab_catalog CASCADE;
-ALTER TABLE cdc_catalog.catalog DROP COLUMN IF EXISTS hot;
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = 'cdc_catalog' AND table_name = 'catalog' AND column_name = 'hot'
+  ) THEN
+    DROP MATERIALIZED VIEW IF EXISTS cdc_catalog.mv_tab_catalog CASCADE;
+    ALTER TABLE cdc_catalog.catalog DROP COLUMN hot;
+  END IF;
+END $$;
 
 ALTER TABLE cdc_catalog.apply_batch_stats ADD COLUMN IF NOT EXISTS events_inserts bigint NOT NULL DEFAULT 0;
 ALTER TABLE cdc_catalog.apply_batch_stats ADD COLUMN IF NOT EXISTS events_updates bigint NOT NULL DEFAULT 0;
@@ -527,7 +560,7 @@ CREATE TABLE IF NOT EXISTS cdc_catalog.gap_events (
 COMMENT ON TABLE cdc_catalog.gap_events IS
   'Audit trail for binlog/GTID/offset gaps and automated remediation playbook.';
 
-)cdc020";
+)cdc021";
 }
 
 inline std::string_view k030_indexes() {
@@ -980,6 +1013,7 @@ inline std::vector<Script> cdc_catalog_scripts() {
         {"000_reset.sql", k000_reset(), true},
         {"010_enums.sql", k010_enums(), false},
         {"020_tables.sql", k020_tables(), false},
+        {"021_apply_dedup.sql", k021_apply_dedup(), false},
         {"030_indexes.sql", k030_indexes(), false},
         {"040_functions.sql", k040_functions(), false},
         {"050_views.sql", k050_views(), false},
