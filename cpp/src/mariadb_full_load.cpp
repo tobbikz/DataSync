@@ -1198,13 +1198,16 @@ TableLoadOutcome load_one_table(
     }
 
     std::vector<FullLoadCheckpoint> resume_checkpoints;
+    // Non-incremental COPY uses a fresh _dl_load_timestamp; resume without truncate
+    // duplicates business keys under the lake composite PK (verify: lake >> source).
     const bool resume_copy = full_load::should_resume_from_copy_checkpoint(
         app_pg.raw,
         lake_pg.raw,
         target.catalog_id,
         target.source_schema,
         target.source_table,
-        resume_checkpoints);
+        resume_checkpoints,
+        /*allow_resume=*/incremental);
 
     const MariaDbRetryOptions retry_pre = mariadb_retry_options();
     long long source_rows = fetch_mariadb_row_count(
