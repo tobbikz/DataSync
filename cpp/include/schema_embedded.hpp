@@ -1042,14 +1042,16 @@ CREATE TABLE IF NOT EXISTS lake.full_load_position (
 );
 
 -- CREATE OR REPLACE cannot change OUT/return types (prod had start_date/end_date date).
+-- Calendar month as UTC midnights. Do not cast date→timestamptz via session TimeZone:
+-- DataSync sets TimeZone UTC, SQL Lab often uses America/Bogota, and the two disagree.
 DROP FUNCTION IF EXISTS lake.month_bounds(date);
 CREATE OR REPLACE FUNCTION lake.month_bounds(p_month date)
 RETURNS TABLE(month_start timestamptz, month_end timestamptz)
 LANGUAGE sql
 IMMUTABLE
 AS $$
-  SELECT date_trunc('month', p_month::timestamptz)::timestamptz,
-         (date_trunc('month', p_month::timestamptz) + interval '1 month')::timestamptz;
+  SELECT timezone('UTC', date_trunc('month', p_month::timestamp)),
+         timezone('UTC', date_trunc('month', p_month::timestamp) + interval '1 month');
 $$;
 
 -- Safe child name for a monthly partition of parent p_table.
@@ -1216,14 +1218,18 @@ BEGIN
         SELECT * INTO bounds FROM lake.month_bounds(month_cursor);
         part_name := lake.monthly_partition_name(parent_relname, parent_oid, month_cursor);
 
-        -- Skip CREATE when any existing child already covers this month (legacy truncated names).
+        -- Skip CREATE when the expected child exists or any child covers month_start.
+        -- Name match covers legacy/session cases where bound text parsing is not enough.
         SELECT EXISTS (
             SELECT 1
               FROM pg_inherits i
               JOIN pg_class c ON c.oid = i.inhrelid
              WHERE i.inhparent = parent_oid
                AND c.relispartition
-               AND lake.partition_covers_timestamptz(c.oid, bounds.month_start)
+               AND (
+                    c.relname = part_name
+                    OR lake.partition_covers_timestamptz(c.oid, bounds.month_start)
+                   )
         ) INTO covered;
 
         IF covered THEN
@@ -1253,13 +1259,17 @@ BEGIN
 
     -- Fail loud if current month still has no covering partition after ensure.
     SELECT * INTO bounds FROM lake.month_bounds(anchor);
+    part_name := lake.monthly_partition_name(parent_relname, parent_oid, anchor);
     SELECT EXISTS (
         SELECT 1
           FROM pg_inherits i
           JOIN pg_class c ON c.oid = i.inhrelid
          WHERE i.inhparent = parent_oid
            AND c.relispartition
-           AND lake.partition_covers_timestamptz(c.oid, bounds.month_start)
+           AND (
+                c.relname = part_name
+                OR lake.partition_covers_timestamptz(c.oid, bounds.month_start)
+               )
     ) INTO covered;
 
     IF NOT covered THEN
