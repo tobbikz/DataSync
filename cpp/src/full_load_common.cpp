@@ -849,7 +849,8 @@ bool should_resume_from_copy_checkpoint(
     long long catalog_id,
     const std::string& lake_schema,
     const std::string& lake_table,
-    std::vector<FullLoadCheckpoint>& checkpoints_out) {
+    std::vector<FullLoadCheckpoint>& checkpoints_out,
+    bool allow_resume) {
     checkpoints_out = load_full_load_checkpoints(app_pg, catalog_id);
     if (checkpoints_out.empty()) {
         return false;
@@ -864,13 +865,20 @@ bool should_resume_from_copy_checkpoint(
     if (!has_copy) {
         return false;
     }
+    if (!allow_resume) {
+        // Full replace: drop stale copy progress so the caller truncates and starts clean.
+        clear_full_load_checkpoints(app_pg, catalog_id);
+        clear_lake_copy_positions(lake_pg, catalog_id);
+        checkpoints_out.clear();
+        return false;
+    }
     if (!lake_table_has_rows(lake_pg, lake_schema, lake_table)) {
         clear_full_load_checkpoints(app_pg, catalog_id);
         clear_lake_copy_positions(lake_pg, catalog_id);
         checkpoints_out.clear();
         return false;
     }
-    // Never invalidate resumable copy checkpoints when lake already has rows (resume uses last_pk).
+    // Incremental only: keep resumable copy checkpoints when lake already has rows.
     return true;
 }
 

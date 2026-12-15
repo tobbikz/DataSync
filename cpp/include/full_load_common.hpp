@@ -218,13 +218,19 @@ void save_copy_slice_plan(
 std::vector<PkSlice> slice_plan_from_checkpoints(
     const std::vector<FullLoadCheckpoint>& checkpoints);
 
+/**
+ * Resume only when allow_resume is true (incremental snapshots).
+ * Full-replace loads must not resume: COPY stamps a new _dl_load_timestamp and the
+ * lake composite PK would keep duplicate business keys if truncate is skipped.
+ */
 bool should_resume_from_copy_checkpoint(
     PGconn* app_pg,
     PGconn* lake_pg,
     long long catalog_id,
     const std::string& lake_schema,
     const std::string& lake_table,
-    std::vector<FullLoadCheckpoint>& checkpoints_out);
+    std::vector<FullLoadCheckpoint>& checkpoints_out,
+    bool allow_resume);
 
 void log(
     PGconn* log_pg,

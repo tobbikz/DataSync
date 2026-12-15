@@ -1157,6 +1157,27 @@ TableLoadOutcome load_one_table(
     };
 
     try {
+    // S03: incremental snapshot_mode / engine_meta.snapshot_kind skips truncate + may resume.
+    const bool incremental = [&]() {
+        const std::string cid = std::to_string(target.catalog_id);
+        const char* vals[] = {cid.c_str()};
+        PGresult* res = PQexecParams(
+            app_pg.raw,
+            "SELECT COALESCE(snapshot_mode,''), COALESCE(engine_meta->>'snapshot_kind','')"
+            " FROM cdc_catalog.catalog WHERE catalog_id = $1::bigint",
+            1, nullptr, vals, nullptr, nullptr, 0);
+        bool inc = false;
+        if (res && PQresultStatus(res) == PGRES_TUPLES_OK && PQntuples(res) > 0) {
+            const std::string mode = PQgetvalue(res, 0, 0);
+            const std::string kind = PQgetvalue(res, 0, 1);
+            inc = (mode == "incremental" || kind == "incremental");
+        }
+        if (res) {
+            PQclear(res);
+        }
+        return inc;
+    }();
+
     std::vector<FullLoadCheckpoint> resume_checkpoints;
     const bool resume_copy = full_load::should_resume_from_copy_checkpoint(
         app_pg.raw,
@@ -1164,7 +1185,8 @@ TableLoadOutcome load_one_table(
         target.catalog_id,
         pg_schema,
         pg_table,
-        resume_checkpoints);
+        resume_checkpoints,
+        /*allow_resume=*/incremental);
 
     const MssqlRetryOptions retry_pre = mssql_retry_options();
     const long long source_rows =
@@ -1225,26 +1247,6 @@ TableLoadOutcome load_one_table(
         }
         clear_full_load_checkpoints(app_pg.raw, target.catalog_id);
         full_load::clear_lake_copy_positions(lake_pg.raw, target.catalog_id);
-        // S03: incremental snapshot_mode / engine_meta.snapshot_kind skips truncate.
-        const bool incremental = [&]() {
-            const std::string cid = std::to_string(target.catalog_id);
-            const char* vals[] = {cid.c_str()};
-            PGresult* res = PQexecParams(
-                app_pg.raw,
-                "SELECT COALESCE(snapshot_mode,''), COALESCE(engine_meta->>'snapshot_kind','')"
-                " FROM cdc_catalog.catalog WHERE catalog_id = $1::bigint",
-                1, nullptr, vals, nullptr, nullptr, 0);
-            bool inc = false;
-            if (res && PQresultStatus(res) == PGRES_TUPLES_OK && PQntuples(res) > 0) {
-                const std::string mode = PQgetvalue(res, 0, 0);
-                const std::string kind = PQgetvalue(res, 0, 1);
-                inc = (mode == "incremental" || kind == "incremental");
-            }
-            if (res) {
-                PQclear(res);
-            }
-            return inc;
-        }();
         if (incremental) {
             log_fl(
                 log_pg,
