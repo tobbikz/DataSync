@@ -31,8 +31,9 @@ bool full_load_conn_busy(const std::string& conn_id);
 bool full_load_subprocess_running(const std::string& conn_id);
 
 /**
- * Kill a live full-load child whose copy checkpoints have not moved within
- * kFullLoadCopyNoProgressMinutes. Returns true when a hung child was terminated.
+ * Kill a live full-load child when copy checkpoints (or pre-copy in_progress)
+ * are idle for kFullLoadCopyNoProgressMinutes. Clears checkpoints and re-queues
+ * in-progress tables so the conn gate opens. Returns true when a child was killed.
  */
 bool recover_hung_full_load_subprocess(
     PGconn* pg,
