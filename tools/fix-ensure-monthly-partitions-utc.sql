@@ -1,10 +1,14 @@
--- Hotfix for lake.ensure_monthly_partitions / lake.month_bounds.
--- Apply on the DataLake DB (datalake) as a role that can REPLACE lake functions.
--- Does not drop partitions or recreate QMetrics tables.
+-- Hotfix for lake.ensure_monthly_partitions (DataLake / datalake).
+-- Root cause: full-load renames parent → *_dsflprev but partition children keep
+-- names like calls_logs_2026_12. ensure then CREATE IF NOT EXISTS no-ops and the
+-- new parent stays empty → RAISE no partition covering.
+-- This function uses p_<parent_oid>_<YYYYMM> when the classic name is taken by a
+-- non-child. Pair with the C++ preserve_lake_table_snapshot child-rename fix on
+-- the next DataSync binary for clean classic names after snapshot.
+-- Does not drop QMetrics data partitions.
 
 CREATE SCHEMA IF NOT EXISTS lake;
 
--- Calendar month as UTC midnights (independent of session TimeZone / DateStyle).
 DROP FUNCTION IF EXISTS lake.month_bounds(date);
 CREATE OR REPLACE FUNCTION lake.month_bounds(p_month date)
 RETURNS TABLE(month_start timestamptz, month_end timestamptz)
@@ -167,6 +171,22 @@ BEGIN
             CONTINUE;
         END IF;
 
+        IF EXISTS (
+            SELECT 1
+              FROM pg_class c
+              JOIN pg_namespace n ON n.oid = c.relnamespace
+             WHERE n.nspname = p_schema
+               AND c.relname = part_name
+               AND NOT EXISTS (
+                     SELECT 1
+                       FROM pg_inherits i
+                      WHERE i.inhrelid = c.oid
+                        AND i.inhparent = parent_oid
+                   )
+        ) THEN
+            part_name := 'p_' || parent_oid::text || '_' || to_char(month_cursor, 'YYYYMM');
+        END IF;
+
         BEGIN
             EXECUTE format(
                 'CREATE TABLE IF NOT EXISTS %I.%I PARTITION OF %s FOR VALUES FROM (%L) TO (%L)',
@@ -198,6 +218,7 @@ BEGIN
            AND c.relispartition
            AND (
                 c.relname = part_name
+                OR c.relname = ('p_' || parent_oid::text || '_' || to_char(anchor, 'YYYYMM'))
                 OR lake.partition_covers_timestamptz(c.oid, bounds.month_start)
                )
     ) INTO covered;
@@ -210,7 +231,7 @@ BEGIN
 END;
 $$;
 
--- Smoke (same call shape DataSync uses). Expect no exception.
+-- Smoke under the same call shape DataSync uses.
 SELECT lake.ensure_monthly_partitions('QMetrics', 'calls_logs', 3);
 SELECT lake.ensure_monthly_partitions('QMetrics', 'agents', 3);
 SELECT lake.ensure_monthly_partitions('QMetrics', 'agents_20260116', 3);
