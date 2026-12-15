@@ -100,8 +100,9 @@ constexpr int kFullLoadFailedCooldownMinutes = 240;
 constexpr int kFullLoadSourceSleepMs = 0;
 constexpr int kFullLoadStaleInProgressMinutes = 30;
 constexpr int kMssqlFullLoadStaleInProgressMinutes = 10;
-/** Copy checkpoints older than this while a child is alive mean the load is hung. */
-constexpr int kFullLoadCopyNoProgressMinutes = 8;
+/** Copy checkpoints older than this while a child is alive mean the load is hung.
+ *  Keep short: one stalled table holds the whole conn full-load gate. */
+constexpr int kFullLoadCopyNoProgressMinutes = 3;
 /** Max wall time for daemon fork+exec `DataSync full-load --conn-id` subprocess (0 = disabled). */
 constexpr int kFullLoadDaemonSubprocessTimeoutMinutes = 240;
 constexpr int kPgFullLoadReconnectMaxAttempts = 0;

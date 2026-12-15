@@ -139,6 +139,7 @@ bool full_load_subprocess_alive_for_conn(const std::string& conn_id) {
 struct CopyProgressSnapshot {
     bool has_checkpoint{false};
     int age_minutes{0};
+    int in_progress_age_minutes{0};
     std::string last_updated;
 };
 
@@ -151,12 +152,25 @@ CopyProgressSnapshot copy_progress_for_conn(PGconn* pg, const std::string& conn_
     PGresult* res = PQexecParams(
         pg,
         R"(
-        SELECT COALESCE(MAX(cp.updated_at)::text, ''),
-               COALESCE(EXTRACT(EPOCH FROM (now() - MAX(cp.updated_at))) / 60, 0)::int
-        FROM cdc_catalog.full_load_checkpoint cp
-        JOIN cdc_catalog.catalog c ON c.catalog_id = cp.catalog_id
-        WHERE c.conn_id = $1
-          AND cp.phase = 'copy'
+        SELECT
+          COALESCE((
+            SELECT MAX(cp.updated_at)::text
+              FROM cdc_catalog.full_load_checkpoint cp
+              JOIN cdc_catalog.catalog c ON c.catalog_id = cp.catalog_id
+             WHERE c.conn_id = $1 AND cp.phase = 'copy'
+          ), ''),
+          COALESCE((
+            SELECT EXTRACT(EPOCH FROM (now() - MAX(cp.updated_at))) / 60
+              FROM cdc_catalog.full_load_checkpoint cp
+              JOIN cdc_catalog.catalog c ON c.catalog_id = cp.catalog_id
+             WHERE c.conn_id = $1 AND cp.phase = 'copy'
+          ), 0)::int,
+          COALESCE((
+            SELECT EXTRACT(EPOCH FROM (now() - MAX(c.updated_at))) / 60
+              FROM cdc_catalog.catalog c
+             WHERE c.conn_id = $1
+               AND c.status = 'full_load_in_progress'::cdc_catalog.replication_status
+          ), 0)::int
         )",
         1,
         nullptr,
@@ -168,6 +182,7 @@ CopyProgressSnapshot copy_progress_for_conn(PGconn* pg, const std::string& conn_
         out.last_updated = PQgetvalue(res, 0, 0);
         out.has_checkpoint = !out.last_updated.empty();
         out.age_minutes = std::atoi(PQgetvalue(res, 0, 1));
+        out.in_progress_age_minutes = std::atoi(PQgetvalue(res, 0, 2));
     }
     if (res) {
         PQclear(res);
@@ -177,8 +192,12 @@ CopyProgressSnapshot copy_progress_for_conn(PGconn* pg, const std::string& conn_
 
 bool copy_progress_stale(PGconn* pg, const std::string& conn_id) {
     const CopyProgressSnapshot snap = copy_progress_for_conn(pg, conn_id);
-    return snap.has_checkpoint &&
-           snap.age_minutes >= pipeline_defaults::kFullLoadCopyNoProgressMinutes;
+    const int stall = pipeline_defaults::kFullLoadCopyNoProgressMinutes;
+    if (snap.has_checkpoint && snap.age_minutes >= stall) {
+        return true;
+    }
+    // Truncate/ensure hang: in progress but no copy checkpoint yet.
+    return !snap.has_checkpoint && snap.in_progress_age_minutes >= stall;
 }
 
 void terminate_full_load_pid(pid_t pid) {
@@ -568,64 +587,72 @@ bool recover_hung_full_load_subprocess(
     if (!pg || conn_id.empty() || !full_load_subprocess_running(conn_id)) {
         return false;
     }
-    const char* vals[] = {conn_id.c_str()};
+    const int stall_min = pipeline_defaults::kFullLoadCopyNoProgressMinutes;
+    const std::string stall_str = std::to_string(stall_min);
+    const char* vals[] = {conn_id.c_str(), stall_str.c_str()};
+    // Stall if copy checkpoints stopped, or the load never left truncate/ensure
+    // (full_load_in_progress with no fresh copy checkpoint).
     PGresult* res = PQexecParams(
         pg,
         R"(
-        SELECT COALESCE(MAX(cp.updated_at)::text, ''),
-               COALESCE(EXTRACT(EPOCH FROM (now() - MAX(cp.updated_at))) / 60, 0)::int
-        FROM cdc_catalog.full_load_checkpoint cp
-        JOIN cdc_catalog.catalog c ON c.catalog_id = cp.catalog_id
-        WHERE c.conn_id = $1
-          AND cp.phase = 'copy'
+        SELECT
+          COALESCE((
+            SELECT MAX(cp.updated_at)::text
+              FROM cdc_catalog.full_load_checkpoint cp
+              JOIN cdc_catalog.catalog c ON c.catalog_id = cp.catalog_id
+             WHERE c.conn_id = $1 AND cp.phase = 'copy'
+          ), '') AS last_copy_at,
+          COALESCE((
+            SELECT EXTRACT(EPOCH FROM (now() - MAX(cp.updated_at))) / 60
+              FROM cdc_catalog.full_load_checkpoint cp
+              JOIN cdc_catalog.catalog c ON c.catalog_id = cp.catalog_id
+             WHERE c.conn_id = $1 AND cp.phase = 'copy'
+          ), 0)::int AS copy_age_min,
+          COALESCE((
+            SELECT EXTRACT(EPOCH FROM (now() - MAX(c.updated_at))) / 60
+              FROM cdc_catalog.catalog c
+             WHERE c.conn_id = $1
+               AND c.status = 'full_load_in_progress'::cdc_catalog.replication_status
+          ), 0)::int AS in_progress_age_min,
+          EXISTS (
+            SELECT 1 FROM cdc_catalog.full_load_checkpoint cp
+            JOIN cdc_catalog.catalog c ON c.catalog_id = cp.catalog_id
+            WHERE c.conn_id = $1 AND cp.phase = 'copy'
+          ) AS has_copy_checkpoint
         )",
-        1,
+        2,
         nullptr,
         vals,
         nullptr,
         nullptr,
         0);
     std::string last_updated;
-    int age_minutes = 0;
+    int copy_age_min = 0;
+    int in_progress_age_min = 0;
     bool has_checkpoint = false;
     if (res && PQresultStatus(res) == PGRES_TUPLES_OK && PQntuples(res) > 0) {
         last_updated = PQgetvalue(res, 0, 0);
-        has_checkpoint = !last_updated.empty();
-        age_minutes = std::atoi(PQgetvalue(res, 0, 1));
+        copy_age_min = std::atoi(PQgetvalue(res, 0, 1));
+        in_progress_age_min = std::atoi(PQgetvalue(res, 0, 2));
+        has_checkpoint = PQgetvalue(res, 0, 3)[0] == 't';
     }
     if (res) {
         PQclear(res);
     }
-    if (!has_checkpoint || age_minutes < pipeline_defaults::kFullLoadCopyNoProgressMinutes) {
+
+    const bool copy_stalled = has_checkpoint && copy_age_min >= stall_min;
+    const bool pre_copy_stalled = !has_checkpoint && in_progress_age_min >= stall_min;
+    if (!copy_stalled && !pre_copy_stalled) {
         return false;
     }
 
-    pid_t pid = -1;
-    DIR* dir = opendir("/proc");
-    if (dir) {
-        for (dirent* ent = readdir(dir); ent != nullptr; ent = readdir(dir)) {
-            if (!ent->d_name || ent->d_name[0] < '0' || ent->d_name[0] > '9') {
-                continue;
-            }
-            const std::string cmdline_path = std::string("/proc/") + ent->d_name + "/cmdline";
-            std::ifstream in(cmdline_path, std::ios::binary);
-            if (!in) {
-                continue;
-            }
-            std::string cmdline((std::istreambuf_iterator<char>(in)), std::istreambuf_iterator<char>());
-            if (cmdline.find("full-load") != std::string::npos &&
-                cmdline.find(conn_id) != std::string::npos) {
-                pid = static_cast<pid_t>(std::atoi(ent->d_name));
-                break;
-            }
-        }
-        closedir(dir);
-    }
-
+    const pid_t pid = full_load_subprocess_pid_for_conn(conn_id);
     log_write(pg, {
         .level = LogLevel::Warning,
         .component = "cdc_daemon",
-        .message = "hung full-load child killed; copy checkpoints stopped advancing",
+        .message = copy_stalled
+            ? "hung full-load child killed; copy checkpoints stopped advancing"
+            : "hung full-load child killed; full_load_in_progress with no copy progress",
         .batch_id = batch_id,
         .conn_id = conn_id,
         .source_schema = std::nullopt,
@@ -633,19 +660,82 @@ bool recover_hung_full_load_subprocess(
         .context = {
             {"child_pid", static_cast<long long>(pid)},
             {"last_checkpoint_at", last_updated},
-            {"age_minutes", age_minutes},
-            {"no_progress_minutes", pipeline_defaults::kFullLoadCopyNoProgressMinutes},
+            {"copy_age_minutes", copy_age_min},
+            {"in_progress_age_minutes", in_progress_age_min},
+            {"no_progress_minutes", stall_min},
+            {"pre_copy_stall", pre_copy_stalled},
         },
     });
-    if (pid > 0) {
-        kill(pid, SIGTERM);
-        std::this_thread::sleep_for(std::chrono::seconds(2));
-        if (kill(pid, 0) == 0) {
-            kill(pid, SIGKILL);
-        }
-        int status = 0;
-        waitpid(pid, &status, WNOHANG);
+    terminate_full_load_pid(pid);
+    {
+        const auto slot = conn_full_load_slot(conn_id);
+        slot->child_pid.store(-1);
     }
+
+    // Free the conn gate: drop stale copy rows and re-queue in-progress tables.
+    PGresult* clear_res = PQexecParams(
+        pg,
+        R"(
+        WITH doomed AS (
+            SELECT c.catalog_id
+              FROM cdc_catalog.catalog c
+             WHERE c.conn_id = $1
+               AND (
+                    c.status = 'full_load_in_progress'::cdc_catalog.replication_status
+                    OR EXISTS (
+                        SELECT 1 FROM cdc_catalog.full_load_checkpoint cp
+                         WHERE cp.catalog_id = c.catalog_id AND cp.phase = 'copy'
+                    )
+                   )
+        ),
+        del AS (
+            DELETE FROM cdc_catalog.full_load_checkpoint cp
+             USING doomed d
+             WHERE cp.catalog_id = d.catalog_id
+            RETURNING cp.catalog_id
+        ),
+        reset AS (
+            UPDATE cdc_catalog.catalog c
+               SET status = 'pending'::cdc_catalog.replication_status,
+                   needs_full_load = true,
+                   last_error = 'full-load child killed: copy stalled / no progress',
+                   last_error_at = now(),
+                   updated_at = now()
+              FROM doomed d
+             WHERE c.catalog_id = d.catalog_id
+               AND c.status = 'full_load_in_progress'::cdc_catalog.replication_status
+            RETURNING c.catalog_id
+        )
+        SELECT
+          (SELECT COUNT(*)::int FROM del) AS checkpoints_cleared,
+          (SELECT COUNT(*)::int FROM reset) AS tables_reset
+        )",
+        1,
+        nullptr,
+        vals,
+        nullptr,
+        nullptr,
+        0);
+    int checkpoints_cleared = 0;
+    int tables_reset = 0;
+    if (clear_res && PQresultStatus(clear_res) == PGRES_TUPLES_OK && PQntuples(clear_res) > 0) {
+        checkpoints_cleared = std::atoi(PQgetvalue(clear_res, 0, 0));
+        tables_reset = std::atoi(PQgetvalue(clear_res, 0, 1));
+    }
+    if (clear_res) {
+        PQclear(clear_res);
+    }
+    log_write(pg, {
+        .level = LogLevel::Info,
+        .component = "cdc_daemon",
+        .message = "hung full-load cleanup: checkpoints cleared and tables re-queued",
+        .batch_id = batch_id,
+        .conn_id = conn_id,
+        .context = {
+            {"checkpoints_cleared", checkpoints_cleared},
+            {"tables_reset", tables_reset},
+        },
+    });
     return true;
 }
 
@@ -656,6 +746,7 @@ bool try_recover_stale_full_load_lock(
     recover_hung_full_load_subprocess(log_pg, conn_id, batch_id);
     if (full_load_subprocess_running(conn_id)) {
         if (log_pg) {
+            const CopyProgressSnapshot snap = copy_progress_for_conn(log_pg, conn_id);
             log_write(log_pg, {
                 .level = LogLevel::Warning,
                 .component = "cdc_daemon",
@@ -664,7 +755,14 @@ bool try_recover_stale_full_load_lock(
                 .conn_id = conn_id,
                 .source_schema = std::nullopt,
                 .source_table = std::nullopt,
-                .context = {{"subprocess_running", true}},
+                .context = {
+                    {"subprocess_running", true},
+                    {"child_pid", static_cast<long long>(full_load_subprocess_pid_for_conn(conn_id))},
+                    {"copy_age_minutes", snap.age_minutes},
+                    {"in_progress_age_minutes", snap.in_progress_age_minutes},
+                    {"has_copy_checkpoint", snap.has_checkpoint},
+                    {"no_progress_minutes", pipeline_defaults::kFullLoadCopyNoProgressMinutes},
+                },
             });
         }
         return false;
