@@ -172,6 +172,82 @@ std::string snapshot_prev_name(const std::string& table) {
     return table.substr(0, kPgIdentMax - suffix.size()) + suffix;
 }
 
+std::string strip_snapshot_prev_suffix(const std::string& name) {
+    constexpr const char* kSuffix = "_dsflprev";
+    constexpr std::size_t kSuffixLen = 9;
+    if (name.size() > kSuffixLen && name.compare(name.size() - kSuffixLen, kSuffixLen, kSuffix) == 0) {
+        return name.substr(0, name.size() - kSuffixLen);
+    }
+    return name;
+}
+
+void rename_lake_relation(
+    PGconn* pg,
+    const std::string& schema,
+    const std::string& from,
+    const std::string& to) {
+    if (from == to) {
+        return;
+    }
+    if (lake_relation_exists(pg, schema, to)) {
+        const std::string drop_sql =
+            "DROP TABLE IF EXISTS " + pg_ident(schema) + "." + pg_ident(to) + " CASCADE";
+        PGresult* drop_res = PQexec(pg, drop_sql.c_str());
+        if (drop_res) {
+            PQclear(drop_res);
+        }
+    }
+    const std::string rename_sql =
+        "ALTER TABLE " + pg_ident(schema) + "." + pg_ident(from) +
+        " RENAME TO " + pg_ident(to);
+    PGresult* res = PQexec(pg, rename_sql.c_str());
+    if (!res || PQresultStatus(res) != PGRES_COMMAND_OK) {
+        const std::string err = pg ? PQerrorMessage(pg) : "null connection";
+        if (res) {
+            PQclear(res);
+        }
+        throw std::runtime_error("rename lake relation failed: " + err);
+    }
+    PQclear(res);
+}
+
+std::vector<std::string> list_partition_children(
+    PGconn* pg,
+    const std::string& schema,
+    const std::string& table) {
+    std::vector<std::string> out;
+    const char* vals[] = {schema.c_str(), table.c_str()};
+    PGresult* res = PQexecParams(
+        pg,
+        R"(
+        SELECT c.relname
+          FROM pg_class p
+          JOIN pg_namespace n ON n.oid = p.relnamespace
+          JOIN pg_inherits i ON i.inhparent = p.oid
+          JOIN pg_class c ON c.oid = i.inhrelid
+         WHERE n.nspname = $1
+           AND p.relname = $2
+           AND c.relispartition
+         ORDER BY c.relname
+        )",
+        2,
+        nullptr,
+        vals,
+        nullptr,
+        nullptr,
+        0);
+    if (res && PQresultStatus(res) == PGRES_TUPLES_OK) {
+        out.reserve(static_cast<std::size_t>(PQntuples(res)));
+        for (int i = 0; i < PQntuples(res); ++i) {
+            out.emplace_back(PQgetvalue(res, i, 0));
+        }
+    }
+    if (res) {
+        PQclear(res);
+    }
+    return out;
+}
+
 }  // namespace
 
 LakeTableSnapshot preserve_lake_table_snapshot(
@@ -196,18 +272,13 @@ LakeTableSnapshot preserve_lake_table_snapshot(
     if (!lake_relation_exists(pg, schema, table)) {
         return snap;
     }
-    const std::string rename_sql =
-        "ALTER TABLE " + pg_ident(schema) + "." + pg_ident(table) +
-        " RENAME TO " + pg_ident(snap.prev_table);
-    PGresult* res = PQexec(pg, rename_sql.c_str());
-    if (!res || PQresultStatus(res) != PGRES_COMMAND_OK) {
-        const std::string err = pg ? PQerrorMessage(pg) : "null connection";
-        if (res) {
-            PQclear(res);
-        }
-        throw std::runtime_error("preserve lake snapshot failed: " + err);
+    // Partition children keep their relname across parent RENAME. Full-load then creates a
+    // new parent and ensure_monthly_partitions hits CREATE IF NOT EXISTS on those names, so
+    // the new parent stays empty and raises "no partition covering". Move children aside first.
+    for (const auto& child : list_partition_children(pg, schema, table)) {
+        rename_lake_relation(pg, schema, child, snapshot_prev_name(child));
     }
-    PQclear(res);
+    rename_lake_relation(pg, schema, table, snap.prev_table);
     snap.preserved = true;
     return snap;
 }
@@ -276,12 +347,12 @@ void restore_lake_table_snapshot(PGconn* pg, const LakeTableSnapshot& snapshot) 
     if (!lake_relation_exists(pg, snapshot.schema, snapshot.prev_table)) {
         return;
     }
-    const std::string rename_sql =
-        "ALTER TABLE " + pg_ident(snapshot.schema) + "." + pg_ident(snapshot.prev_table) +
-        " RENAME TO " + pg_ident(snapshot.table);
-    PGresult* res = PQexec(pg, rename_sql.c_str());
-    if (res) {
-        PQclear(res);
+    rename_lake_relation(pg, snapshot.schema, snapshot.prev_table, snapshot.table);
+    for (const auto& child : list_partition_children(pg, snapshot.schema, snapshot.table)) {
+        const std::string original = strip_snapshot_prev_suffix(child);
+        if (original != child) {
+            rename_lake_relation(pg, snapshot.schema, child, original);
+        }
     }
 }
 

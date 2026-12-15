@@ -1236,6 +1236,24 @@ BEGIN
             CONTINUE;
         END IF;
 
+        -- Full-load snapshot renames the parent but leaves child relnames in the schema.
+        -- CREATE IF NOT EXISTS then no-ops on those names and the new parent stays empty.
+        IF EXISTS (
+            SELECT 1
+              FROM pg_class c
+              JOIN pg_namespace n ON n.oid = c.relnamespace
+             WHERE n.nspname = p_schema
+               AND c.relname = part_name
+               AND NOT EXISTS (
+                     SELECT 1
+                       FROM pg_inherits i
+                      WHERE i.inhrelid = c.oid
+                        AND i.inhparent = parent_oid
+                   )
+        ) THEN
+            part_name := 'p_' || parent_oid::text || '_' || to_char(month_cursor, 'YYYYMM');
+        END IF;
+
         BEGIN
             EXECUTE format(
                 'CREATE TABLE IF NOT EXISTS %I.%I PARTITION OF %s FOR VALUES FROM (%L) TO (%L)',
@@ -1268,6 +1286,7 @@ BEGIN
            AND c.relispartition
            AND (
                 c.relname = part_name
+                OR c.relname = ('p_' || parent_oid::text || '_' || to_char(anchor, 'YYYYMM'))
                 OR lake.partition_covers_timestamptz(c.oid, bounds.month_start)
                )
     ) INTO covered;
