@@ -89,7 +89,7 @@ docker build --target test -t datasync-tests:local .
 ### Pipeline
 
 - **Capture** — MariaDB binlog, SQL Server CDC/change tracking path, Mongo change streams → Kafka
-- **Apply** — Kafka → PostgreSQL lake with dedup, quarantine, optional reselect
+- **Apply** — Kafka → PostgreSQL lake with dedup, quarantine, optional reselect. Each table batch uses TEMP staging (`cdc_stg_*`) and then `DISCARD TEMP` so a long-lived lake session cannot pin `relfrozenxid`
 - **Full load** — sliced bulk load with checkpoints and onboard-pending; hung children are killed when copy checkpoints stall, and the previous lake snapshot is kept until verify, including mixed-case schema names. A killed child restores any leftover `*_dsflprev` table
 - **DDL sync** — keep lake schemas aligned with sources
 - **Daemon** — continuous capture + apply loop (`DataSync daemon`)
