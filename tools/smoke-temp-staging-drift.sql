@@ -67,4 +67,16 @@ FROM STDIN WITH (FORMAT csv);
 \.
 
 SELECT id, agent, agent_account FROM cdc_stg_lab_src_demo_events;
+
+-- After a batch the apply session must drop TEMP heaps (DISCARD TEMP).
+DISCARD TEMP;
+SELECT NOT EXISTS (
+  SELECT 1
+  FROM pg_class c
+  JOIN pg_namespace n ON n.oid = c.relnamespace
+  WHERE n.nspname LIKE 'pg_temp_%'
+    AND c.relname LIKE 'cdc_stg_%'
+    AND c.relkind = 'r'
+) AS temps_discarded;
+
 SELECT 'temp_staging_drift_smoke_ok' AS status;

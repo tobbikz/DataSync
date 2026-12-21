@@ -952,6 +952,37 @@ bool temp_staging_matches_lake_columns(
     return match;
 }
 
+/** Drop every TEMP object on this lake session. Autovacuum cannot freeze another
+ *  backend's temp tables, so a long-lived apply connection that keeps `cdc_stg_*`
+ *  alive pins `relfrozenxid` for the whole database. */
+void discard_session_temp_tables(PGconn* pg) {
+    if (!pg || PQstatus(pg) != CONNECTION_OK) {
+        return;
+    }
+    const PGTransactionStatusType txn = PQtransactionStatus(pg);
+    if (txn == PQTRANS_INTRANS || txn == PQTRANS_INERROR || txn == PQTRANS_ACTIVE) {
+        PGresult* rb = PQexec(pg, "ROLLBACK");
+        if (rb) {
+            PQclear(rb);
+        }
+    }
+    if (PQstatus(pg) != CONNECTION_OK || PQtransactionStatus(pg) != PQTRANS_IDLE) {
+        return;
+    }
+    PGresult* res = PQexec(pg, "DISCARD TEMP");
+    if (res) {
+        PQclear(res);
+    }
+}
+
+struct DiscardLakeTempsGuard {
+    PGconn* pg;
+    explicit DiscardLakeTempsGuard(PGconn* lake_pg) : pg(lake_pg) {}
+    ~DiscardLakeTempsGuard() { discard_session_temp_tables(pg); }
+    DiscardLakeTempsGuard(const DiscardLakeTempsGuard&) = delete;
+    DiscardLakeTempsGuard& operator=(const DiscardLakeTempsGuard&) = delete;
+};
+
 void ensure_temp_table_like(
     PGconn* pg,
     const std::string& staging_name,
@@ -961,6 +992,8 @@ void ensure_temp_table_like(
     // TEMP heap is already unlogged (PG rejects UNLOGGED TEMP). Reuse + TRUNCATE when
     // the lake shape is unchanged; DROP + recreate after mid-session ADD COLUMN so COPY
     // does not fail with "column X of relation cdc_stg_* does not exist".
+    // The apply loop DISCARDs TEMP after each table batch so these heaps do not
+    // outlive the transaction that created them.
     const std::string staging = pg_ident(staging_name);
     const std::string fq = pg_ident(schema) + "." + pg_ident(table);
     if (pg_temp_rel_exists(pg, staging_name)) {
@@ -2035,6 +2068,7 @@ json apply_events_batch(
         }
     }
 
+    discard_session_temp_tables(lake_pg);
     const std::vector<TableKey> table_order = sort_lake_tables_by_fk_level(lake_pg, by_table);
     for (const TableKey& key : table_order) {
         auto it = by_table.find(key);
@@ -2042,6 +2076,7 @@ json apply_events_batch(
             continue;
         }
         auto& items = it->second;
+        DiscardLakeTempsGuard discard_temps(lake_pg);
         TableBatchMeta meta;
         meta.schema_name = key.first;
         meta.table_name = key.second;
