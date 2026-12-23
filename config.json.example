@@ -33,6 +33,7 @@
     "include_source_query": true,
     "schema_events": true,
     "content_routing": [],
-    "message_filter_exclude_ops": []
+    "message_filter_exclude_ops": [],
+    "lake_analyze": true
   }
 }

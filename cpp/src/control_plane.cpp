@@ -106,6 +106,7 @@ bool reload_cdc_tuning(AppConfig& cfg, const std::string& config_path) {
     set_bool("openlineage", next.openlineage);
     set_bool("include_source_query", next.include_source_query);
     set_bool("schema_events", next.schema_events);
+    set_bool("lake_analyze", next.lake_analyze);
     if (j.contains("content_routing") && j["content_routing"].is_array()) {
         if (j["content_routing"] != next.content_routing) {
             next.content_routing = j["content_routing"];

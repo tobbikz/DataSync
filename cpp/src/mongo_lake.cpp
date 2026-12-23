@@ -1,5 +1,6 @@
 #include "mongo_lake.hpp"
 
+#include "lake_analyze.hpp"
 #include "lake_columns.hpp"
 #include "mssql_lake.hpp"
 
@@ -329,7 +330,8 @@ int sync_mongo_column_types(
     PGconn* pg,
     const std::string& pg_schema,
     const std::string& pg_table,
-    const std::map<std::string, std::string>& source_cols) {
+    const std::map<std::string, std::string>& source_cols,
+    PGconn* catalog_pg) {
     if (!pg_lake_table_exists(pg, pg_schema, pg_table)) {
         return 0;
     }
@@ -362,6 +364,7 @@ int sync_mongo_column_types(
     PQclear(res);
 
     int widened = 0;
+    std::vector<std::string> changed_cols;
     const std::string fq = pg_ident(pg_schema) + "." + pg_ident(pg_table);
     for (const auto& [name, inferred_type] : source_cols) {
         if (name == "mongo_id") {
@@ -384,7 +387,9 @@ int sync_mongo_column_types(
             "ALTER TABLE " + fq + " ALTER COLUMN " + pg_ident(name) + " TYPE " + inferred_type +
                 " USING " + using_expr);
         widened += 1;
+        changed_cols.push_back(name);
     }
+    lake_analyze_changed_columns(pg, catalog_pg, pg_schema, pg_table, changed_cols);
     return widened;
 }
 
@@ -438,7 +443,8 @@ MongoLakeDdlSyncResult sync_mongo_lake_columns_from_collection(
     mongoc_collection_t* coll,
     const std::string& pg_schema,
     const std::string& pg_table,
-    std::size_t sample_limit) {
+    std::size_t sample_limit,
+    PGconn* catalog_pg) {
     MongoLakeDdlSyncResult result;
     if (!pg_lake_table_exists(lake_pg, pg_schema, pg_table)) {
         return result;
@@ -446,7 +452,7 @@ MongoLakeDdlSyncResult sync_mongo_lake_columns_from_collection(
     const auto sample = sample_flattened_mongo_docs(coll, sample_limit);
     const auto pg_cols = infer_schema_from_flat_rows(sample, sample_limit);
     result.columns_added = sync_missing_mongo_columns(lake_pg, pg_schema, pg_table, pg_cols);
-    result.columns_widened = sync_mongo_column_types(lake_pg, pg_schema, pg_table, pg_cols);
+    result.columns_widened = sync_mongo_column_types(lake_pg, pg_schema, pg_table, pg_cols, catalog_pg);
     return result;
 }
 

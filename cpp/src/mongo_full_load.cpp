@@ -3,6 +3,7 @@
 #include "capture_common.hpp"
 #include "full_load_checkpoint.hpp"
 #include "full_load_common.hpp"
+#include "lake_analyze.hpp"
 #include "lake_apply_index.hpp"
 #include "mongo_conn.hpp"
 #include "mongo_preflight.hpp"
@@ -453,7 +454,7 @@ long long copy_collection_batches(
             // Exclusive: ALTER TABLE must not run while any worker holds a COPY open.
             std::unique_lock<std::shared_mutex> ddl(schema.ddl_mtx);
             sync_missing_mongo_columns(pg, pg_schema, pg_table, cols_after_merge);
-            sync_mongo_column_types(pg, pg_schema, pg_table, cols_after_merge);
+            sync_mongo_column_types(pg, pg_schema, pg_table, cols_after_merge, log_pg);
             std::lock_guard<std::mutex> meta(schema.meta_mtx);
             schema.all_cols = {"mongo_id"};
             for (const auto& [name, _] : schema.pg_cols) {
@@ -844,7 +845,7 @@ bool load_one_collection(
     int columns_widened = 0;
     if (ddl_sync) {
         columns_added = sync_missing_mongo_columns(lake_pg.raw, pg_schema, pg_table, pg_cols);
-        columns_widened = sync_mongo_column_types(lake_pg.raw, pg_schema, pg_table, pg_cols);
+        columns_widened = sync_mongo_column_types(lake_pg.raw, pg_schema, pg_table, pg_cols, app_pg.raw);
     }
 
     log_fl(
@@ -1070,6 +1071,7 @@ bool load_one_collection(
     }
 
     mark_catalog_success(app_pg.raw, target.catalog_id);
+    lake_analyze_after_full_load(lake_pg.raw, app_pg.raw, pg_schema, pg_table);
     clear_full_load_checkpoints(app_pg.raw, target.catalog_id);
     full_load::clear_lake_copy_positions(lake_pg.raw, target.catalog_id);
 
