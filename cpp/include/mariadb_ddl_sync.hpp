@@ -31,7 +31,8 @@ DdlSyncResult sync_mariadb_ddl_after_truncate(
     const std::string& schema,
     const std::string& table,
     const std::vector<MariaDbColumn>& cols,
-    const std::vector<std::string>& pk_cols = {});
+    const std::vector<std::string>& pk_cols = {},
+    PGconn* catalog_pg = nullptr);
 
 // CDC DDL replay: sync columns only (create lake table if missing). No indexes/FKs.
 // catalog_pg/catalog_id let ambiguous drift (possible rename) flag the table for a reload.

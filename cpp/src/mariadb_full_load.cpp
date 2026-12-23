@@ -4,6 +4,7 @@
 #include "column_policy.hpp"
 #include "full_load_checkpoint.hpp"
 #include "full_load_common.hpp"
+#include "lake_analyze.hpp"
 #include "lake_apply_index.hpp"
 #include "mariadb_binlog.hpp"
 #include "mariadb_conn.hpp"
@@ -1128,13 +1129,20 @@ TableLoadOutcome load_one_table(
     const int partition_months =
         pipeline_defaults::kLakePartitionMonthsAhead;
 
-    migrate_lake_table_schema(lake_pg.raw, target.source_schema, target.source_table, cols);
+    {
+        const auto migration =
+            migrate_lake_table_schema(lake_pg.raw, target.source_schema, target.source_table, cols);
+        lake_analyze_changed_columns(
+            lake_pg.raw, app_pg.raw, target.source_schema, target.source_table, migration.migrated_columns);
+    }
     ensure_lake_table_base(lake_pg.raw, target.source_schema, target.source_table, cols, partition_months);
     ensure_mirror_apply_pk_index(lake_pg.raw, target.source_schema, target.source_table, pk_cols);
 
     // F01 schema_only: DDL/lake shape only, no row copy.
     if (target.snapshot_mode == "schema_only") {
         mark_catalog_success(app_pg.raw, target.catalog_id);
+        lake_analyze_after_full_load(
+            lake_pg.raw, app_pg.raw, target.source_schema, target.source_table);
         log_fl(
             log_pg,
             log_mtx,
@@ -1318,7 +1326,13 @@ TableLoadOutcome load_one_table(
     }
 
     const DdlSyncResult ddl = sync_mariadb_ddl_after_truncate(
-        lake_pg.raw, mariadb.handle, target.source_schema, target.source_table, cols, pk_cols);
+        lake_pg.raw,
+        mariadb.handle,
+        target.source_schema,
+        target.source_table,
+        cols,
+        pk_cols,
+        app_pg.raw);
 
     merge_lake_column_nullability(lake_pg.raw, target.source_schema, target.source_table, cols);
 
@@ -1469,6 +1483,8 @@ TableLoadOutcome load_one_table(
     }
 
     mark_catalog_success(app_pg.raw, target.catalog_id);
+    lake_analyze_after_full_load(
+        lake_pg.raw, app_pg.raw, target.source_schema, target.source_table);
     clear_full_load_checkpoints(app_pg.raw, target.catalog_id);
     full_load::clear_lake_copy_positions(lake_pg.raw, target.catalog_id);
 

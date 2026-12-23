@@ -27,6 +27,7 @@ UI (default): http://127.0.0.1:3000 · Kafka: `127.0.0.1:9092`.
 5. Confirm rows in the lake + catalog health / lag look sane
 6. Leave the **daemon** running; watch apply / quarantine / logs
 7. If a full-load child stays alive with frozen `full_load_checkpoint.updated_at`, the daemon kills it after 8 minutes and records `last_error`. Schema ensure skips `020`/`021` when the catalog is already current so a wraparound vacuum on `apply_dedup` does not keep `catalog` exclusively locked. Apply workers `DISCARD TEMP` after each lake table batch so leftover `cdc_stg_*` heaps cannot hold back freeze on the lake.
+8. Leave `cdc.lake_analyze` at true unless you must pause statistics maintenance. After each successful full load the daemon ANALYZEs the lake table (2 minute cap). A committed `ALTER COLUMN ... TYPE` ANALYZEs only the changed columns. An hourly background thread ANALYZEs partitioned parents that have rows but missing or stale statistics (7 days), one table at a time, and skips a failed table for 24 hours. Set `"lake_analyze": false` in the `cdc` block to disable all of that. Autovacuum still analyzes ordinary tables and leaf partitions; it never analyzes partitioned parents.
 
 ## 3. Source prep (per engine)
 

@@ -1,5 +1,6 @@
 #include "mariadb_ddl_sync.hpp"
 
+#include "lake_analyze.hpp"
 #include "lake_columns.hpp"
 #include "mariadb_schema.hpp"
 #include "pipeline_defaults.hpp"
@@ -287,7 +288,8 @@ int sync_binary_column_types(
     PGconn* pg,
     const std::string& schema,
     const std::string& table,
-    const std::vector<MariaDbColumn>& cols) {
+    const std::vector<MariaDbColumn>& cols,
+    std::vector<std::string>& changed_cols) {
     int changed = 0;
     for (const auto& col : cols) {
         if (!pg_column_exists(pg, schema, table, col.name)) {
@@ -309,6 +311,7 @@ int sync_binary_column_types(
                 " IS NULL THEN NULL::bytea ELSE decode(encode(convert_to(" + ident +
                 ", 'SQL_ASCII'), 'hex'), 'hex') END)");
             changed += 1;
+            changed_cols.push_back(col.name);
             continue;
         }
         if (current != "bytea") {
@@ -321,6 +324,7 @@ int sync_binary_column_types(
             pg,
             "ALTER TABLE " + fq + " ALTER COLUMN " + ident + " TYPE text USING encode(" + ident + ", 'escape')");
         changed += 1;
+        changed_cols.push_back(col.name);
     }
     return changed;
 }
@@ -508,7 +512,8 @@ int sync_integer_column_types(
     PGconn* pg,
     const std::string& schema,
     const std::string& table,
-    const std::vector<MariaDbColumn>& cols) {
+    const std::vector<MariaDbColumn>& cols,
+    std::vector<std::string>& changed_cols) {
     int changed = 0;
     for (const auto& col : cols) {
         if (col.pg_type != "BIGINT") {
@@ -523,6 +528,7 @@ int sync_integer_column_types(
         }
         widen_lake_integer_column_to_bigint(pg, schema, table, col.name);
         changed += 1;
+        changed_cols.push_back(col.name);
     }
     return changed;
 }
@@ -535,14 +541,22 @@ DdlSyncResult sync_mariadb_ddl_after_truncate(
     const std::string& schema,
     const std::string& table,
     const std::vector<MariaDbColumn>& cols,
-    const std::vector<std::string>& pk_cols) {
+    const std::vector<std::string>& pk_cols,
+    PGconn* catalog_pg) {
     DdlSyncResult result;
+    std::vector<std::string> type_changed;
     result.columns_added = sync_missing_columns(pg, schema, table, cols);
-    result.columns_widened = sync_binary_column_types(pg, schema, table, cols);
-    result.columns_widened += sync_integer_column_types(pg, schema, table, cols);
+    result.columns_widened = sync_binary_column_types(pg, schema, table, cols, type_changed);
+    result.columns_widened += sync_integer_column_types(pg, schema, table, cols, type_changed);
     // Retried here on purpose: a narrowing that did not fit the rows the table held before the
     // truncate applies cleanly now, and the COPY refills it with data that matches the source.
-    result.columns_widened += migrate_lake_table_schema(pg, schema, table, cols).columns_migrated;
+    const auto truncate_migration = migrate_lake_table_schema(pg, schema, table, cols);
+    result.columns_widened += truncate_migration.columns_migrated;
+    type_changed.insert(
+        type_changed.end(),
+        truncate_migration.migrated_columns.begin(),
+        truncate_migration.migrated_columns.end());
+    lake_analyze_changed_columns(pg, catalog_pg, schema, table, type_changed);
 
     // The COPY that follows refills every column, so a rename needs no disambiguation here:
     // whatever the source stopped exposing is stale and goes.
@@ -579,12 +593,16 @@ DdlSyncResult sync_mariadb_columns_to_lake(
         source_column_names(cols), fetch_lake_data_columns(pg, schema, table), pk_cols);
 
     DdlSyncResult result;
+    std::vector<std::string> type_changed;
     result.columns_added = sync_missing_columns(pg, schema, table, cols);
-    result.columns_widened = sync_binary_column_types(pg, schema, table, cols);
-    result.columns_widened += sync_integer_column_types(pg, schema, table, cols);
+    result.columns_widened = sync_binary_column_types(pg, schema, table, cols, type_changed);
+    result.columns_widened += sync_integer_column_types(pg, schema, table, cols, type_changed);
 
     const auto migration = migrate_lake_table_schema(pg, schema, table, cols);
     result.columns_widened += migration.columns_migrated;
+    type_changed.insert(
+        type_changed.end(), migration.migrated_columns.begin(), migration.migrated_columns.end());
+    lake_analyze_changed_columns(pg, catalog_pg, schema, table, type_changed);
 
     if (plan.needs_full_load()) {
         // The lake table holds data and a rename cannot be told apart from a drop plus an add,

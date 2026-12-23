@@ -60,7 +60,8 @@ int sync_mongo_column_types(
     PGconn* pg,
     const std::string& pg_schema,
     const std::string& pg_table,
-    const std::map<std::string, std::string>& source_cols);
+    const std::map<std::string, std::string>& source_cols,
+    PGconn* catalog_pg = nullptr);
 
 #ifdef HAVE_MONGOC
 #include <mongoc/mongoc.h>
@@ -81,5 +82,6 @@ MongoLakeDdlSyncResult sync_mongo_lake_columns_from_collection(
     mongoc_collection_t* coll,
     const std::string& pg_schema,
     const std::string& pg_table,
-    std::size_t sample_limit = 1000);
+    std::size_t sample_limit = 1000,
+    PGconn* catalog_pg = nullptr);
 #endif

@@ -330,7 +330,7 @@ int sync_mongo_columns_for_conn(
 
             mongoc_collection_t* collection = mongo.collection(db, coll);
             const auto ddl = sync_mongo_lake_columns_from_collection(
-                lake_pg.raw, collection, pg_schema, pg_table, sample_limit);
+                lake_pg.raw, collection, pg_schema, pg_table, sample_limit, log_pg);
             mongoc_collection_destroy(collection);
 
             if (ddl.columns_added > 0 || ddl.columns_widened > 0) {

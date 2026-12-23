@@ -27,6 +27,7 @@ int main() {
     EXPECT(d.cloudevents == false);
     EXPECT(d.tracing == true);
     EXPECT(d.openlineage == false);
+    EXPECT(d.lake_analyze == true);
 
     namespace fs = std::filesystem;
     const fs::path tmp = fs::temp_directory_path() / "datasync_p3_cdc_config.json";
@@ -47,7 +48,8 @@ int main() {
     "reselect_on_apply": true,
     "cloudevents": true,
     "tracing": false,
-    "openlineage": true
+    "openlineage": true,
+    "lake_analyze": false
   }
 })";
     }
@@ -64,6 +66,7 @@ int main() {
     EXPECT(cfg.cdc.cloudevents == true);
     EXPECT(cfg.cdc.tracing == false);
     EXPECT(cfg.cdc.openlineage == true);
+    EXPECT(cfg.cdc.lake_analyze == false);
     EXPECT(cfg.config_path == tmp.string());
 
     std::error_code ec;

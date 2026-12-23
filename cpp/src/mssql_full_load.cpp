@@ -3,6 +3,7 @@
 #include "capture_common.hpp"
 #include "full_load_checkpoint.hpp"
 #include "full_load_common.hpp"
+#include "lake_analyze.hpp"
 #include "lake_apply_index.hpp"
 #include "mariadb_datetime.hpp"
 #include "mariadb_schema.hpp"
@@ -1140,7 +1141,11 @@ TableLoadOutcome load_one_table(
     const std::string pg_table = mssql_pg_table_name(target.source_table);
 
     auto mariadb_shape_cols = mssql_cols_as_mariadb(cols);
-    migrate_lake_table_schema(lake_pg.raw, pg_schema, pg_table, mariadb_shape_cols);
+    {
+        const auto migration = migrate_lake_table_schema(lake_pg.raw, pg_schema, pg_table, mariadb_shape_cols);
+        lake_analyze_changed_columns(
+            lake_pg.raw, app_pg.raw, pg_schema, pg_table, migration.migrated_columns);
+    }
     ensure_mssql_lake_table_base(lake_pg.raw, pg_schema, pg_table, cols, source_pk_cols, partition_months);
     ensure_mirror_apply_pk_index(lake_pg.raw, pg_schema, pg_table, source_pk_cols);
 
@@ -1331,7 +1336,8 @@ TableLoadOutcome load_one_table(
             target.source_schema,
             target.source_table,
             cols,
-            source_pk_cols);
+            source_pk_cols,
+            app_pg.raw);
     }
 
     merge_lake_column_nullability(lake_pg.raw, pg_schema, pg_table, mariadb_shape_cols);
@@ -1439,6 +1445,7 @@ TableLoadOutcome load_one_table(
     }
 
     mark_catalog_success(app_pg.raw, target.catalog_id);
+    lake_analyze_after_full_load(lake_pg.raw, app_pg.raw, pg_schema, pg_table);
     clear_full_load_checkpoints(app_pg.raw, target.catalog_id);
     full_load::clear_lake_copy_positions(lake_pg.raw, target.catalog_id);
 

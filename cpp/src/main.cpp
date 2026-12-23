@@ -6,6 +6,7 @@
 #include "connections.hpp"
 #include "daemon_full_load.hpp"
 #include "kafka_apply.hpp"
+#include "lake_analyze.hpp"
 #include "mariadb_ddl_sync.hpp"
 #include "mssql_ddl_sync.hpp"
 #include "mariadb_full_load.hpp"
@@ -307,6 +308,7 @@ int main(int argc, char** argv) {
         } mongo_shutdown;
 #endif
         AppConfig cfg = config_path.empty() ? load_config_auto(argv[0]) : load_config(config_path);
+        lake_analyze_set_enabled(cfg.cdc.lake_analyze);
 
         if (command == "lake-schema-only") {
             PgConn lake_pg(cfg.datalake.conn_string());

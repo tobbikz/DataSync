@@ -75,6 +75,7 @@ void drop_lake_table_if_not_partitioned(PGconn* pg, const std::string& schema, c
 
 struct LakeTypeMigration {
     int columns_migrated{0};
+    std::vector<std::string> migrated_columns;
     /** First column the lake refused to migrate in place; empty when everything went through. */
     std::string failed_column;
     std::string from_type;

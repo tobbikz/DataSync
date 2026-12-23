@@ -9,6 +9,7 @@
 #include "daemon_full_load.hpp"
 #include "full_load_checkpoint.hpp"
 #include "kafka_apply.hpp"
+#include "lake_analyze.hpp"
 #include "obs_log.hpp"
 #include "pg_conn.hpp"
 #include "retention_maintenance.hpp"
@@ -919,6 +920,7 @@ int run_cdc_daemon(AppConfig& cfg, PGconn* log_pg, bool once) {
 
     if (!once) {
         ensure_apply_worker_loops(cfg, conn_ids_initial);
+        start_lake_analyze_maintenance(cfg);
     }
 
     int cycles = 0;
@@ -953,6 +955,7 @@ int run_cdc_daemon(AppConfig& cfg, PGconn* log_pg, bool once) {
     while (!g_shutdown.load()) {
         // C07: hot-reload CDC tuning from config.json each round.
         if (!cfg.config_path.empty() && control_plane::reload_cdc_tuning(cfg, cfg.config_path)) {
+            lake_analyze_set_enabled(cfg.cdc.lake_analyze);
             control_plane::notify(
                 log_pg,
                 "ops",
@@ -968,6 +971,7 @@ int run_cdc_daemon(AppConfig& cfg, PGconn* log_pg, bool once) {
         }
         // C01: drain reload_config / log / notify signals.
         control_plane::drain_control_signals(log_pg, cfg, cfg.config_path);
+        lake_analyze_set_enabled(cfg.cdc.lake_analyze);
 
         auto conn_ids = reload_daemon_conn_ids(log_pg, cfg);
         if (conn_ids.empty()) {
@@ -1024,6 +1028,7 @@ int run_cdc_daemon(AppConfig& cfg, PGconn* log_pg, bool once) {
     if (startup_full_load_thread.joinable()) {
         startup_full_load_thread.join();
     }
+    stop_lake_analyze_maintenance();
     join_background_threads();
 
     log_write(log_pg, {

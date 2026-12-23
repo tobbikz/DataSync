@@ -61,6 +61,7 @@ set(DATASYNC_SOURCES
     src/retention_maintenance.cpp
     src/apply_dedup_partition_bounds.cpp
     src/apply_dedup_partitions.cpp
+    src/lake_analyze.cpp
     src/schema_migrate.cpp
     src/cdc_gap.cpp
     src/type_coercion.cpp
@@ -328,4 +329,23 @@ if(BUILD_TESTING)
         target_link_libraries(datasync_apply_dedup_pg_tests PRIVATE nlohmann_json::nlohmann_json)
     endif()
     target_compile_options(datasync_apply_dedup_pg_tests PRIVATE -Wall -Wextra)
+
+    add_executable(datasync_lake_analyze_tests
+        tests/lake_analyze_tests.cpp
+        tests/shutdown_stub.cpp
+        src/lake_analyze.cpp
+        src/mariadb_schema.cpp
+        src/mariadb_boolean.cpp
+        src/mariadb_datetime.cpp
+        src/pg_conn.cpp
+        src/obs_log.cpp
+        src/config.cpp
+    )
+    target_include_directories(datasync_lake_analyze_tests PRIVATE ${DATASYNC_TEST_INCLUDES})
+    target_link_libraries(datasync_lake_analyze_tests PRIVATE ${MARIADB_LIBRARIES} ${LIBPQ_LIBRARIES})
+    if(nlohmann_json_FOUND)
+        target_link_libraries(datasync_lake_analyze_tests PRIVATE nlohmann_json::nlohmann_json)
+    endif()
+    target_compile_options(datasync_lake_analyze_tests PRIVATE -Wall -Wextra)
+    add_test(NAME lake_analyze_tests COMMAND datasync_lake_analyze_tests)
 endif()

@@ -87,6 +87,11 @@ struct CdcConfig {
      * T06: drop events whose op is in this list (e.g. ["d"] to skip deletes at capture).
      */
     nlohmann::json message_filter_exclude_ops = nlohmann::json::array();
+    /**
+     * Keep lake statistics fresh: ANALYZE after full load / column type change,
+     * plus hourly ANALYZE of partitioned parents. Kill switch for all of that work.
+     */
+    bool lake_analyze{true};
 };
 
 struct AppConfig {

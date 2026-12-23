@@ -92,6 +92,7 @@ docker build --target test -t datasync-tests:local .
 - **Apply** — Kafka → PostgreSQL lake with dedup, quarantine, optional reselect. Each table batch uses TEMP staging (`cdc_stg_*`) and then `DISCARD TEMP` so a long-lived lake session cannot pin `relfrozenxid`
 - **Full load** — sliced bulk load with checkpoints and onboard-pending; hung children are killed when copy checkpoints stall, and the previous lake snapshot is kept until verify, including mixed-case schema names. A killed child restores any leftover `*_dsflprev` table
 - **DDL sync** — keep lake schemas aligned with sources
+- **Lake statistics** — ANALYZE after a successful full load and after `ALTER COLUMN ... TYPE`; hourly ANALYZE of partitioned parents that autovacuum never samples. Kill switch: `cdc.lake_analyze` (default true)
 - **Daemon** — continuous capture + apply loop (`DataSync daemon`)
 
 ### Control plane

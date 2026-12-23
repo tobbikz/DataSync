@@ -1,6 +1,7 @@
 #include "mssql_ddl_sync.hpp"
 
 #include "capture_common.hpp"
+#include "lake_analyze.hpp"
 #include "lake_columns.hpp"
 #include "mariadb_schema.hpp"
 #include "mssql_conn.hpp"
@@ -428,6 +429,7 @@ LakeTypeMigration sync_mssql_column_types(
                 "ALTER TABLE " + fq + " ALTER COLUMN " + pg_ident(col.name) + " TYPE " + col.pg_type +
                 " USING " + using_expr);
             migration.columns_migrated += 1;
+            migration.migrated_columns.push_back(col.name);
         } catch (const std::exception& ex) {
             if (!migration.failed()) {
                 migration.failed_column = col.name;
@@ -666,7 +668,8 @@ DdlSyncResult sync_mssql_ddl_after_truncate(
     const std::string& source_schema,
     const std::string& source_table,
     const std::vector<MssqlColumn>& cols,
-    const std::vector<std::string>& pk_cols) {
+    const std::vector<std::string>& pk_cols,
+    PGconn* catalog_pg) {
     DdlSyncResult result;
     const std::string pg_schema = mssql_pg_schema_name(source_database, source_schema);
     const std::string pg_table = mssql_pg_table_name(source_table);
@@ -677,7 +680,10 @@ DdlSyncResult sync_mssql_ddl_after_truncate(
         result.columns_added = sync_missing_columns(pg, pg_schema, pg_table, cols);
         // On the truncated table a narrowing cannot fail on data, so failures here are type
         // conversions Postgres refuses outright and the reload will recreate the column.
-        result.columns_widened = sync_mssql_column_types(pg, pg_schema, pg_table, cols).columns_migrated;
+        const auto type_migration = sync_mssql_column_types(pg, pg_schema, pg_table, cols);
+        result.columns_widened = type_migration.columns_migrated;
+        lake_analyze_changed_columns(
+            pg, catalog_pg, pg_schema, pg_table, type_migration.migrated_columns);
 
         // The COPY that follows refills every column, so a rename needs no disambiguation here:
         // whatever the source stopped exposing is stale and goes.
@@ -741,6 +747,8 @@ DdlSyncResult sync_mssql_columns_to_lake(
         result.columns_added = sync_missing_columns(pg, pg_schema, pg_table, cols);
         const auto migration = sync_mssql_column_types(pg, pg_schema, pg_table, cols);
         result.columns_widened = migration.columns_migrated;
+        lake_analyze_changed_columns(
+            pg, catalog_pg, pg_schema, pg_table, migration.migrated_columns);
 
         if (plan.needs_full_load()) {
             // The lake table holds data and a rename cannot be told apart from a drop plus an

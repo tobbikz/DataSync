@@ -79,6 +79,7 @@ RUN cmake -S cpp -B cpp/build -DCMAKE_BUILD_TYPE=Release -DBUILD_TESTING=ON \
          datasync_catalog_cache_array_tests \
          datasync_apply_dedup_partition_tests \
          datasync_apply_dedup_pg_tests \
+         datasync_lake_analyze_tests \
     && ctest --test-dir cpp/build --output-on-failure --timeout 120
 
 # -----------------------------------------------------------------------------

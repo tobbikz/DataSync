@@ -166,4 +166,15 @@ constexpr const char* kApplyWorkMem = "16MB";
 constexpr const char* kApplyTempBuffers = "16MB";
 constexpr int kLogsRetentionDaysDefault = 3;
 
+// Lake ANALYZE maintenance. Autovacuum never analyzes partitioned parents.
+constexpr int kLakeAnalyzeLockTimeoutMs = 5000;
+constexpr int kLakeAnalyzeFullLoadStatementTimeoutMs = 120000;  // 2 min; under the 3 min stall gate
+constexpr int kLakeAnalyzeDdlStatementTimeoutMs = 120000;
+constexpr int kLakeAnalyzeParentStatementTimeoutMs = 300000;  // 5 min per parent
+constexpr int kLakeAnalyzeParentIntervalSeconds = 3600;
+constexpr int kLakeAnalyzeParentRunBudgetSeconds = 600;  // stop starting tables after 10 min
+constexpr int kLakeAnalyzeParentStaleDays = 7;
+constexpr int kLakeAnalyzeParentFailSkipHours = 24;
+constexpr long long kLakeAnalyzeAdvisoryLockKey = 90420058001LL;
+
 }  // namespace pipeline_defaults
