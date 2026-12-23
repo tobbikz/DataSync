@@ -7,6 +7,8 @@
 
 #include <optional>
 #include <string>
+#include <utility>
+#include <vector>
 
 /** C01/C05/C07: signal drain, notifications, CDC config hot-reload. */
 namespace control_plane {
@@ -41,6 +43,17 @@ bool claim_apply_event(
     PGconn* pg,
     long long catalog_id,
     const std::string& event_id,
+    const std::string& batch_id);
+
+/** Batch lookup. Failed query → none seen. Max 5,000 keys per round-trip. */
+std::vector<char> apply_events_already_seen_batch(
+    PGconn* pg,
+    const std::vector<std::pair<long long, std::string>>& keys);
+
+/** Batch claim after lake commit. Errors log a Warning. ON CONFLICT DO NOTHING, no conflict columns. */
+void claim_apply_events_batch(
+    PGconn* pg,
+    const std::vector<std::pair<long long, std::string>>& keys,
     const std::string& batch_id);
 
 /** R08: emit lineage event when openlineage enabled by caller. */

@@ -16,6 +16,8 @@ set(DATASYNC_SOURCES
     src/connections.cpp
     src/connection_test.cpp
     src/catalog_sync.cpp
+    src/catalog_lookup_cache.cpp
+    src/pg_array_literal.cpp
     src/pg_conn.cpp
     src/mariadb_conn.cpp
     src/mariadb_preflight.cpp
@@ -257,6 +259,8 @@ if(BUILD_TESTING)
         src/control_plane.cpp
         src/config.cpp
         src/pg_conn.cpp
+        src/pg_array_literal.cpp
+        src/obs_log.cpp
         src/snapshot_signal.cpp
     )
     target_include_directories(datasync_control_plane_tests PRIVATE ${DATASYNC_TEST_INCLUDES})
@@ -286,4 +290,13 @@ if(BUILD_TESTING)
     endif()
     target_compile_options(datasync_cdc_routing_tests PRIVATE -Wall -Wextra)
     add_test(NAME cdc_routing_tests COMMAND datasync_cdc_routing_tests)
+
+    add_executable(datasync_catalog_cache_array_tests
+        tests/catalog_cache_array_tests.cpp
+        src/catalog_lookup_cache.cpp
+        src/pg_array_literal.cpp
+    )
+    target_include_directories(datasync_catalog_cache_array_tests PRIVATE ${DATASYNC_TEST_INCLUDES})
+    target_compile_options(datasync_catalog_cache_array_tests PRIVATE -Wall -Wextra)
+    add_test(NAME catalog_cache_array_tests COMMAND datasync_catalog_cache_array_tests)
 endif()
