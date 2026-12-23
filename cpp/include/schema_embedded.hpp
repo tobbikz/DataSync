@@ -412,15 +412,30 @@ CREATE INDEX IF NOT EXISTS notifications_unacked_idx
 inline std::string_view k021_apply_dedup() {
     return R"cdc021(
 -- A07: idempotent apply ledger by event_id (best-effort EOS within house PK upsert).
-CREATE TABLE IF NOT EXISTS cdc_catalog.apply_dedup (
-  catalog_id bigint NOT NULL REFERENCES cdc_catalog.catalog (catalog_id) ON DELETE CASCADE,
-  event_id text NOT NULL,
-  applied_at timestamptz NOT NULL DEFAULT now(),
-  batch_id text,
-  PRIMARY KEY (catalog_id, event_id)
-);
-CREATE INDEX IF NOT EXISTS apply_dedup_applied_idx
-  ON cdc_catalog.apply_dedup (applied_at);
+-- New installs: daily RANGE partitions on applied_at. Existing heap tables are left
+-- untouched; convert by hand with tools/sql/apply_dedup_partition_swap.sql.
+DO $cdc021$
+DECLARE
+  kind "char";
+BEGIN
+  SELECT c.relkind INTO kind
+    FROM pg_class c
+    JOIN pg_namespace n ON n.oid = c.relnamespace
+   WHERE n.nspname = 'cdc_catalog' AND c.relname = 'apply_dedup';
+
+  IF kind IS NULL THEN
+    CREATE TABLE cdc_catalog.apply_dedup (
+      catalog_id bigint NOT NULL,
+      event_id text NOT NULL,
+      applied_at timestamptz NOT NULL DEFAULT now(),
+      batch_id text,
+      PRIMARY KEY (catalog_id, event_id, applied_at)
+    ) PARTITION BY RANGE (applied_at);
+    CREATE TABLE cdc_catalog.apply_dedup_default
+      PARTITION OF cdc_catalog.apply_dedup DEFAULT;
+  END IF;
+END
+$cdc021$;
 
 -- A07b: optional audit of applied events (payload summary).
 CREATE TABLE IF NOT EXISTS cdc_catalog.apply_audit (

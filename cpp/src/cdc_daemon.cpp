@@ -12,6 +12,7 @@
 #include "obs_log.hpp"
 #include "pg_conn.hpp"
 #include "retention_maintenance.hpp"
+#include "apply_dedup_partitions.hpp"
 #include "pipeline_defaults.hpp"
 
 #include <atomic>
@@ -913,6 +914,8 @@ int run_cdc_daemon(AppConfig& cfg, PGconn* log_pg, bool once) {
             {"apply_mode", once ? "sync" : "background"},
         },
     });
+
+    maintain_apply_dedup_partitions(log_pg);
 
     if (!once) {
         ensure_apply_worker_loops(cfg, conn_ids_initial);

@@ -59,6 +59,8 @@ set(DATASYNC_SOURCES
     src/mongo_full_load.cpp
     src/obs_log.cpp
     src/retention_maintenance.cpp
+    src/apply_dedup_partition_bounds.cpp
+    src/apply_dedup_partitions.cpp
     src/schema_migrate.cpp
     src/cdc_gap.cpp
     src/type_coercion.cpp
@@ -299,4 +301,31 @@ if(BUILD_TESTING)
     target_include_directories(datasync_catalog_cache_array_tests PRIVATE ${DATASYNC_TEST_INCLUDES})
     target_compile_options(datasync_catalog_cache_array_tests PRIVATE -Wall -Wextra)
     add_test(NAME catalog_cache_array_tests COMMAND datasync_catalog_cache_array_tests)
+
+    add_executable(datasync_apply_dedup_partition_tests
+        tests/apply_dedup_partition_tests.cpp
+        src/apply_dedup_partition_bounds.cpp
+    )
+    target_include_directories(datasync_apply_dedup_partition_tests PRIVATE ${DATASYNC_TEST_INCLUDES})
+    target_compile_options(datasync_apply_dedup_partition_tests PRIVATE -Wall -Wextra)
+    add_test(NAME apply_dedup_partition_tests COMMAND datasync_apply_dedup_partition_tests)
+
+    add_executable(datasync_apply_dedup_pg_tests
+        tests/apply_dedup_pg_tests.cpp
+        tests/shutdown_stub.cpp
+        src/apply_dedup_partition_bounds.cpp
+        src/apply_dedup_partitions.cpp
+        src/control_plane.cpp
+        src/config.cpp
+        src/pg_conn.cpp
+        src/pg_array_literal.cpp
+        src/obs_log.cpp
+        src/snapshot_signal.cpp
+    )
+    target_include_directories(datasync_apply_dedup_pg_tests PRIVATE ${DATASYNC_TEST_INCLUDES})
+    target_link_libraries(datasync_apply_dedup_pg_tests PRIVATE ${LIBPQ_LIBRARIES})
+    if(nlohmann_json_FOUND)
+        target_link_libraries(datasync_apply_dedup_pg_tests PRIVATE nlohmann_json::nlohmann_json)
+    endif()
+    target_compile_options(datasync_apply_dedup_pg_tests PRIVATE -Wall -Wextra)
 endif()

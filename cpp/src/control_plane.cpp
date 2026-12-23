@@ -295,7 +295,18 @@ bool claim_apply_event(
         nullptr,
         nullptr,
         0);
-    const bool claimed = res && PQresultStatus(res) == PGRES_TUPLES_OK && PQntuples(res) > 0;
+    const bool ok = res && PQresultStatus(res) == PGRES_TUPLES_OK;
+    const bool claimed = ok && PQntuples(res) > 0;
+    if (!ok) {
+        const std::string err = res ? PQresultErrorMessage(res) : (pg ? PQerrorMessage(pg) : "null connection");
+        log_write(pg, {
+            .level = LogLevel::Warning,
+            .component = "cdc_kafka_apply",
+            .message = "apply_dedup claim failed",
+            .batch_id = batch_id,
+            .context = {{"error", err}, {"catalog_id", catalog_id}, {"event_id", event_id}},
+        });
+    }
     if (res) {
         PQclear(res);
     }
