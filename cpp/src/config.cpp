@@ -103,6 +103,7 @@ CdcConfig default_cdc_config() {
     cdc.schema_events = true;
     cdc.content_routing = nlohmann::json::array();
     cdc.message_filter_exclude_ops = nlohmann::json::array();
+    cdc.lake_analyze = true;
     return cdc;
 }
 
@@ -170,6 +171,9 @@ void parse_cdc_config(const nlohmann::json& root, CdcConfig& cdc) {
     }
     if (j.contains("message_filter_exclude_ops") && j["message_filter_exclude_ops"].is_array()) {
         cdc.message_filter_exclude_ops = j["message_filter_exclude_ops"];
+    }
+    if (j.contains("lake_analyze") && j["lake_analyze"].is_boolean()) {
+        cdc.lake_analyze = j["lake_analyze"].get<bool>();
     }
 }
 
