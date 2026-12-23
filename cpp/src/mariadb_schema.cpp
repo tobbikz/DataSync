@@ -603,6 +603,7 @@ LakeTypeMigration migrate_lake_table_schema(
             try {
                 pg_exec(pg, alter_sql);
                 migration.columns_migrated += 1;
+                migration.migrated_columns.push_back(col.name);
             } catch (const std::exception& ex) {
                 // Existing rows that do not fit the new type. Dropping the table here would
                 // destroy the mirror over a type change, so the column keeps its old type and

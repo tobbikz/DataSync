@@ -24,7 +24,8 @@ DdlSyncResult sync_mssql_ddl_after_truncate(
     const std::string& source_schema,
     const std::string& source_table,
     const std::vector<MssqlColumn>& cols,
-    const std::vector<std::string>& pk_cols = {});
+    const std::vector<std::string>& pk_cols = {},
+    PGconn* catalog_pg = nullptr);
 
 // catalog_pg/catalog_id let ambiguous drift (possible rename) flag the table for a reload.
 DdlSyncResult sync_mssql_columns_to_lake(
