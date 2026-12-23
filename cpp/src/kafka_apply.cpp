@@ -1963,9 +1963,29 @@ json apply_events_batch(
     int dropped_unrecoverable = 0;
     int dlq_parked_total = 0;
     int dedup_skipped_total = 0;
-    for (auto& e : working) {
-        if (options.apply_dedup && e.catalog_id > 0 && !e.event_id.empty() &&
-            control_plane::apply_event_already_seen(app_pg, e.catalog_id, e.event_id)) {
+    std::vector<std::pair<long long, std::string>> dedup_keys;
+    std::vector<std::size_t> dedup_index;
+    if (options.apply_dedup) {
+        for (std::size_t i = 0; i < working.size(); ++i) {
+            const auto& e = working[i];
+            if (e.catalog_id > 0 && !e.event_id.empty()) {
+                dedup_keys.emplace_back(e.catalog_id, e.event_id);
+                dedup_index.push_back(i);
+            }
+        }
+    }
+    const std::vector<char> dedup_seen =
+        options.apply_dedup ? control_plane::apply_events_already_seen_batch(app_pg, dedup_keys)
+                            : std::vector<char>{};
+    std::vector<char> skip_event(working.size(), 0);
+    for (std::size_t k = 0; k < dedup_index.size(); ++k) {
+        if (k < dedup_seen.size() && dedup_seen[k]) {
+            skip_event[dedup_index[k]] = 1;
+        }
+    }
+    for (std::size_t i = 0; i < working.size(); ++i) {
+        auto& e = working[i];
+        if (skip_event[i]) {
             dedup_skipped_total += 1;
             continue;
         }
@@ -2518,10 +2538,15 @@ json apply_events_batch(
 
         // A07/A07b — record after successful lake commit so failures remain redelivery-safe.
         if (options.apply_dedup || options.apply_audit) {
-            for (const auto& e : audit) {
-                if (options.apply_dedup) {
-                    control_plane::claim_apply_event(app_pg, e.catalog_id, e.event_id, batch_id);
+            if (options.apply_dedup) {
+                std::vector<std::pair<long long, std::string>> claim_keys;
+                claim_keys.reserve(audit.size());
+                for (const auto& e : audit) {
+                    claim_keys.emplace_back(e.catalog_id, e.event_id);
                 }
+                control_plane::claim_apply_events_batch(app_pg, claim_keys, batch_id);
+            }
+            for (const auto& e : audit) {
                 if (options.apply_audit) {
                     control_plane::audit_apply_event(
                         app_pg,

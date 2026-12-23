@@ -89,6 +89,12 @@ constexpr int kCatalogUpdateDeadlockBaseSleepMs = 25;
 /** Kafka offset + lake business-PK delete+insert; no cdc_applied_events ledger. */
 /** Prefer config.json `cdc.apply_dedup` / `cdc.apply_audit` (CdcConfig); these are legacy fallbacks. */
 constexpr bool kApplyDedupEnabled = true;
+constexpr int kApplyDedupBatchMaxKeys = 5000;
+/** Drop apply_dedup daily partitions whose upper bound is older than this. */
+constexpr int kApplyDedupRetentionDays = 3;
+/** Create daily partitions for UTC today through today+N. */
+constexpr int kApplyDedupPartitionDaysAhead = 3;
+constexpr int kApplyDedupPartitionLockTimeoutMs = 5000;
 constexpr bool kApplyAuditEnabled = false;
 constexpr int kApplyQueuedMinMessages = 100000;
 constexpr int kApplyFetchWaitMaxMs = 500;

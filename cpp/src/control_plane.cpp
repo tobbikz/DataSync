@@ -1,8 +1,13 @@
 #include "control_plane.hpp"
 
+#include "obs_log.hpp"
+#include "pg_array_literal.hpp"
 #include "pg_conn.hpp"
+#include "pipeline_defaults.hpp"
 #include "snapshot_signal.hpp"
 
+#include <algorithm>
+#include <cstdlib>
 #include <fstream>
 #include <sstream>
 
@@ -283,7 +288,7 @@ bool claim_apply_event(
         pg,
         "INSERT INTO cdc_catalog.apply_dedup (catalog_id, event_id, batch_id)"
         " VALUES ($1::bigint, $2, $3)"
-        " ON CONFLICT (catalog_id, event_id) DO NOTHING"
+        " ON CONFLICT DO NOTHING"
         " RETURNING event_id",
         3,
         nullptr,
@@ -291,11 +296,132 @@ bool claim_apply_event(
         nullptr,
         nullptr,
         0);
-    const bool claimed = res && PQresultStatus(res) == PGRES_TUPLES_OK && PQntuples(res) > 0;
+    const bool ok = res && PQresultStatus(res) == PGRES_TUPLES_OK;
+    const bool claimed = ok && PQntuples(res) > 0;
+    if (!ok) {
+        const std::string err = res ? PQresultErrorMessage(res) : (pg ? PQerrorMessage(pg) : "null connection");
+        log_write(pg, {
+            .level = LogLevel::Warning,
+            .component = "cdc_kafka_apply",
+            .message = "apply_dedup claim failed",
+            .batch_id = batch_id,
+            .context = {{"error", err}, {"catalog_id", catalog_id}, {"event_id", event_id}},
+        });
+    }
     if (res) {
         PQclear(res);
     }
     return claimed;
+}
+
+std::vector<char> apply_events_already_seen_batch(
+    PGconn* pg,
+    const std::vector<std::pair<long long, std::string>>& keys) {
+    std::vector<char> seen(keys.size(), 0);
+    if (!pg || keys.empty()) {
+        return seen;
+    }
+    const int chunk = pipeline_defaults::kApplyDedupBatchMaxKeys;
+    for (std::size_t offset = 0; offset < keys.size(); offset += static_cast<std::size_t>(chunk)) {
+        const std::size_t end = std::min(keys.size(), offset + static_cast<std::size_t>(chunk));
+        std::vector<long long> ids;
+        std::vector<std::string> event_ids;
+        ids.reserve(end - offset);
+        event_ids.reserve(end - offset);
+        for (std::size_t i = offset; i < end; ++i) {
+            ids.push_back(keys[i].first);
+            event_ids.push_back(keys[i].second);
+        }
+        const std::string id_lit = pg_bigint_array_literal(ids);
+        const std::string ev_lit = pg_text_array_literal(event_ids);
+        const char* vals[] = {id_lit.c_str(), ev_lit.c_str()};
+        PGresult* res = PQexecParams(
+            pg,
+            "SELECT k.ord::int"
+            " FROM unnest($1::bigint[], $2::text[]) WITH ORDINALITY AS k(catalog_id, event_id, ord)"
+            " JOIN LATERAL ("
+            "   SELECT 1 FROM cdc_catalog.apply_dedup d"
+            "   WHERE d.catalog_id = k.catalog_id AND d.event_id = k.event_id"
+            "   LIMIT 1"
+            " ) s ON true",
+            2,
+            nullptr,
+            vals,
+            nullptr,
+            nullptr,
+            0);
+        if (!res || PQresultStatus(res) != PGRES_TUPLES_OK) {
+            if (res) {
+                PQclear(res);
+            }
+            return std::vector<char>(keys.size(), 0);
+        }
+        for (int r = 0; r < PQntuples(res); ++r) {
+            const int ord = std::atoi(PQgetvalue(res, r, 0));
+            const std::size_t idx = offset + static_cast<std::size_t>(ord - 1);
+            if (ord >= 1 && idx < keys.size()) {
+                seen[idx] = 1;
+            }
+        }
+        PQclear(res);
+    }
+    return seen;
+}
+
+void claim_apply_events_batch(
+    PGconn* pg,
+    const std::vector<std::pair<long long, std::string>>& keys,
+    const std::string& batch_id) {
+    if (!pg || keys.empty()) {
+        return;
+    }
+    const int chunk = pipeline_defaults::kApplyDedupBatchMaxKeys;
+    for (std::size_t offset = 0; offset < keys.size(); offset += static_cast<std::size_t>(chunk)) {
+        const std::size_t end = std::min(keys.size(), offset + static_cast<std::size_t>(chunk));
+        std::vector<long long> ids;
+        std::vector<std::string> event_ids;
+        ids.reserve(end - offset);
+        event_ids.reserve(end - offset);
+        for (std::size_t i = offset; i < end; ++i) {
+            if (keys[i].first <= 0 || keys[i].second.empty()) {
+                continue;
+            }
+            ids.push_back(keys[i].first);
+            event_ids.push_back(keys[i].second);
+        }
+        if (ids.empty()) {
+            continue;
+        }
+        const std::string id_lit = pg_bigint_array_literal(ids);
+        const std::string ev_lit = pg_text_array_literal(event_ids);
+        const char* vals[] = {id_lit.c_str(), ev_lit.c_str(), batch_id.c_str()};
+        PGresult* res = PQexecParams(
+            pg,
+            "INSERT INTO cdc_catalog.apply_dedup (catalog_id, event_id, batch_id)"
+            " SELECT catalog_id, event_id, $3"
+            " FROM unnest($1::bigint[], $2::text[]) AS t(catalog_id, event_id)"
+            " ON CONFLICT DO NOTHING",
+            3,
+            nullptr,
+            vals,
+            nullptr,
+            nullptr,
+            0);
+        const bool ok = res && PQresultStatus(res) == PGRES_COMMAND_OK;
+        if (!ok) {
+            const std::string err = res ? PQresultErrorMessage(res) : (pg ? PQerrorMessage(pg) : "null connection");
+            log_write(pg, {
+                .level = LogLevel::Warning,
+                .component = "cdc_kafka_apply",
+                .message = "apply_dedup batch claim failed",
+                .batch_id = batch_id,
+                .context = {{"error", err}, {"keys", static_cast<int>(ids.size())}},
+            });
+        }
+        if (res) {
+            PQclear(res);
+        }
+    }
 }
 
 void audit_apply_event(

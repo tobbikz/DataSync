@@ -1,5 +1,6 @@
 #include "retention_maintenance.hpp"
 
+#include "apply_dedup_partitions.hpp"
 #include "obs_log.hpp"
 #include "pipeline_defaults.hpp"
 
@@ -170,6 +171,8 @@ void maybe_run_scheduled_retention_maintenance(PGconn* log_pg) {
     if (!try_advisory_lock(log_pg, pipeline_defaults::kRetentionMaintenanceAdvisoryLockKey)) {
         return;
     }
+
+    maintain_apply_dedup_partitions(log_pg);
 
     const std::string batch_id = make_batch_id();
     const std::string today = today_costa_rica_date(log_pg);

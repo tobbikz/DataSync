@@ -39,6 +39,8 @@ UI (default): http://127.0.0.1:3000 · Kafka: `127.0.0.1:9092`.
 
 - [ ] Preflight / `test-connection` green before full-load
 - [ ] Quarantine recovery known: `DataSync unquarantine` (see [`SECURITY.md`](SECURITY.md) / operator notes)
+- [ ] Existing catalogs: stop DataSync and run [`tools/sql/apply_dedup_partition_swap.sql`](tools/sql/apply_dedup_partition_swap.sql) so `cdc_catalog.apply_dedup` is daily-partitioned. The daemon never renames or drops the old heap.
+- [ ] `apply_dedup` keeps 3 days. Before any replay or rewind older than that window, delete `cdc_catalog.apply_dedup` rows for that `catalog_id`. Otherwise recent events are skipped as already seen while older events re-apply, leaving stale lake rows. Paths that can rewind past retention: `DataSync unquarantine` (`kafka_replay_requested` seek to stored `apply_position.kafka_offset`), full-load onboard Kafka offset reset (`execute_kafka_onboard_reset` / `reset_apply_consumer_offset`), `capture_during_full_load` window replay, Kafka at-least-once redelivery after a crash, optional MSSQL idle-slot replay (`mssql_replay_on_idle`), and a manual consumer-group offset reset.
 
 ## 4. Durability & ops
 

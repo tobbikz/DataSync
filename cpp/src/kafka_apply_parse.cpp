@@ -1,5 +1,6 @@
 #include "kafka_apply_detail.hpp"
 
+#include "catalog_lookup_cache.hpp"
 #include "mongo_lake.hpp"
 #include "mssql_lake.hpp"
 
@@ -376,36 +377,60 @@ bool resolve_event_lake_key_from_catalog(
     if (event.catalog_id <= 0 || !pg) {
         return false;
     }
-    const std::string cid = std::to_string(event.catalog_id);
-    const char* vals[] = {cid.c_str()};
-    PGresult* res = PQexecParams(
-        pg,
-        "SELECT conn_id, source_database, source_schema, source_table, db_engine::text"
-        " FROM cdc_catalog.catalog WHERE catalog_id = $1::bigint",
-        1,
-        nullptr,
-        vals,
-        nullptr,
-        nullptr,
-        0);
-    if (!res || PQresultStatus(res) != PGRES_TUPLES_OK || PQntuples(res) < 1) {
-        if (res) {
-            PQclear(res);
+    CatalogLookupRow cached;
+    std::string row_conn;
+    std::string src_db;
+    std::string src_schema;
+    std::string src_table;
+    std::string eng;
+    if (catalog_lookup_cache_get(event.catalog_id, cached)) {
+        row_conn = cached.conn_id;
+        src_db = cached.source_database;
+        src_schema = cached.source_schema;
+        src_table = cached.source_table;
+        eng = cached.db_engine;
+    } else {
+        const std::string cid = std::to_string(event.catalog_id);
+        const char* vals[] = {cid.c_str()};
+        PGresult* res = PQexecParams(
+            pg,
+            "SELECT conn_id, source_database, source_schema, source_table, db_engine::text"
+            " FROM cdc_catalog.catalog WHERE catalog_id = $1::bigint",
+            1,
+            nullptr,
+            vals,
+            nullptr,
+            nullptr,
+            0);
+        if (!res || PQresultStatus(res) != PGRES_TUPLES_OK || PQntuples(res) < 1) {
+            if (res) {
+                PQclear(res);
+            }
+            return false;
         }
-        return false;
+        const char* rconn = PQgetvalue(res, 0, 0);
+        const char* sdb = PQgetvalue(res, 0, 1);
+        const char* ssch = PQgetvalue(res, 0, 2);
+        const char* stbl = PQgetvalue(res, 0, 3);
+        const char* engc = PQgetvalue(res, 0, 4);
+        row_conn = rconn ? rconn : "";
+        src_db = sdb ? sdb : "";
+        src_schema = ssch ? ssch : "";
+        src_table = stbl ? stbl : "";
+        eng = engc ? engc : "";
+        PQclear(res);
+        CatalogLookupRow stored;
+        stored.conn_id = row_conn;
+        stored.source_database = src_db;
+        stored.source_schema = src_schema;
+        stored.source_table = src_table;
+        stored.db_engine = eng;
+        catalog_lookup_cache_put(event.catalog_id, stored);
     }
-    const char* rconn = PQgetvalue(res, 0, 0);
-    const char* sdb = PQgetvalue(res, 0, 1);
-    const char* ssch = PQgetvalue(res, 0, 2);
-    const char* stbl = PQgetvalue(res, 0, 3);
-    const char* engc = PQgetvalue(res, 0, 4);
-    const std::string row_conn = rconn ? rconn : "";
-    const std::string src_db = sdb ? sdb : "";
-    const std::string src_schema = ssch ? ssch : "";
-    const std::string src_table = stbl ? stbl : "";
-    const std::string eng = engc ? engc : "";
-    PQclear(res);
-    if (row_conn != conn_id || src_table.empty()) {
+    CatalogLookupRow resolved;
+    resolved.conn_id = row_conn;
+    resolved.source_table = src_table;
+    if (!catalog_lookup_row_matches_conn(resolved, conn_id)) {
         return false;
     }
     if (eng == "mssql") {
