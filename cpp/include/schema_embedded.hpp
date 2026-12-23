@@ -138,7 +138,7 @@ CREATE TABLE IF NOT EXISTS cdc_catalog.catalog (
     UNIQUE (conn_id, db_engine, source_database, source_schema, source_table),
   CONSTRAINT catalog_pk_columns_when_has_pk
     CHECK ((NOT has_pk) OR (pk_columns IS NOT NULL AND length(trim(both from pk_columns)) > 0))
-) WITH (fillfactor = 80);
+) WITH (fillfactor = 70);
 
 -- C02/C03: cooperative snapshot control plane (pause/resume/stop/blocking/incremental).
 CREATE TABLE IF NOT EXISTS cdc_catalog.snapshot_signal (
@@ -614,14 +614,8 @@ CREATE INDEX IF NOT EXISTS gap_events_unresolved_idx
   ON cdc_catalog.gap_events (detected_at DESC)
   WHERE resolved_at IS NULL;
 
-CREATE INDEX IF NOT EXISTS catalog_engine_meta_gin
-  ON cdc_catalog.catalog USING gin (engine_meta jsonb_path_ops);
-CREATE INDEX IF NOT EXISTS catalog_failed_idx
-  ON cdc_catalog.catalog (last_error_at DESC)
-  WHERE status IN ('failed'::cdc_catalog.replication_status, 'error'::cdc_catalog.replication_status);
+-- no index on this table may use status, updated_at, last_cdc_at or last_error_at, in keys, INCLUDE or WHERE.
 CREATE INDEX IF NOT EXISTS ix_catalog_db_engine ON cdc_catalog.catalog (db_engine);
-CREATE INDEX IF NOT EXISTS ix_catalog_schema_table_conn_active
-  ON cdc_catalog.catalog (source_schema, source_table, conn_id, active DESC, cdc_enabled DESC, updated_at DESC);
 CREATE INDEX IF NOT EXISTS catalog_conn_table_idx
   ON cdc_catalog.catalog (conn_id, source_schema, source_table);
 CREATE INDEX IF NOT EXISTS catalog_active_cdc_idx
@@ -630,20 +624,12 @@ CREATE INDEX IF NOT EXISTS catalog_active_cdc_idx
 CREATE INDEX IF NOT EXISTS catalog_needs_full_load_idx
   ON cdc_catalog.catalog (conn_id)
   WHERE active = true AND needs_full_load = true;
-CREATE INDEX IF NOT EXISTS ix_catalog_list_sort
-  ON cdc_catalog.catalog (active DESC, needs_full_load DESC, updated_at DESC)
-  INCLUDE (source_schema, source_table, conn_id, db_engine, cdc_enabled, status);
-CREATE INDEX IF NOT EXISTS ix_catalog_conn_list_sort
-  ON cdc_catalog.catalog (conn_id, active DESC, needs_full_load DESC, updated_at DESC)
-  INCLUDE (source_schema, source_table, db_engine);
 CREATE INDEX IF NOT EXISTS catalog_conn_engine_active_idx
   ON cdc_catalog.catalog (conn_id, db_engine)
   WHERE active = true;
 CREATE INDEX IF NOT EXISTS catalog_capture_during_full_load_idx
   ON cdc_catalog.catalog (conn_id, db_engine)
   WHERE capture_during_full_load = true AND needs_full_load = false AND cdc_enabled = false;
-CREATE INDEX IF NOT EXISTS catalog_status_updated_idx
-  ON cdc_catalog.catalog (status, updated_at DESC);
 
 CREATE INDEX IF NOT EXISTS connections_active_engine_idx
   ON cdc_catalog.connections (db_engine, alias)
