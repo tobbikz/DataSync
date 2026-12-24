@@ -49,11 +49,19 @@ int sync_mariadb_columns_for_conn(
     PGresult* res = PQexecParams(
         log_pg,
         R"(
-        SELECT source_schema, source_table, catalog_id, COALESCE(pk_columns, '')
-        FROM cdc_catalog.catalog
-        WHERE conn_id = $1 AND db_engine = 'mariadb' AND active = true
-          AND cdc_enabled = true
-          AND (last_error IS NOT NULL OR (catalog_id % 20) = ($2::bigint % 20))
+        SELECT c.source_schema, c.source_table, c.catalog_id, COALESCE(c.pk_columns, '')
+        FROM cdc_catalog.catalog c
+        WHERE c.conn_id = $1 AND c.db_engine = 'mariadb' AND c.active = true
+          AND c.cdc_enabled = true
+          AND (
+            c.last_error IS NOT NULL
+            OR (c.catalog_id % 20) = ($2::bigint % 20)
+            OR EXISTS (
+              SELECT 1 FROM cdc_catalog.apply_position ap
+              WHERE ap.catalog_id = c.catalog_id
+                AND ap.status = 'quarantined'::cdc_catalog.cdc_health_status
+            )
+          )
         )",
         2,
         nullptr,
@@ -186,11 +194,19 @@ int sync_mssql_columns_for_conn(
     PGresult* res = PQexecParams(
         log_pg,
         R"(
-        SELECT source_database, source_schema, source_table, catalog_id, COALESCE(pk_columns, '')
-        FROM cdc_catalog.catalog
-        WHERE conn_id = $1 AND db_engine = 'mssql' AND active = true
-          AND cdc_enabled = true
-          AND (last_error IS NOT NULL OR (catalog_id % 20) = ($2::bigint % 20))
+        SELECT c.source_database, c.source_schema, c.source_table, c.catalog_id, COALESCE(c.pk_columns, '')
+        FROM cdc_catalog.catalog c
+        WHERE c.conn_id = $1 AND c.db_engine = 'mssql' AND c.active = true
+          AND c.cdc_enabled = true
+          AND (
+            c.last_error IS NOT NULL
+            OR (c.catalog_id % 20) = ($2::bigint % 20)
+            OR EXISTS (
+              SELECT 1 FROM cdc_catalog.apply_position ap
+              WHERE ap.catalog_id = c.catalog_id
+                AND ap.status = 'quarantined'::cdc_catalog.cdc_health_status
+            )
+          )
         )",
         2,
         nullptr,
@@ -290,11 +306,19 @@ int sync_mongo_columns_for_conn(
     PGresult* res = PQexecParams(
         log_pg,
         R"(
-        SELECT source_database, source_schema, source_table
-        FROM cdc_catalog.catalog
-        WHERE conn_id = $1 AND db_engine = 'mongodb' AND active = true
-          AND cdc_enabled = true
-          AND (last_error IS NOT NULL OR (catalog_id % 20) = ($2::bigint % 20))
+        SELECT c.source_database, c.source_schema, c.source_table
+        FROM cdc_catalog.catalog c
+        WHERE c.conn_id = $1 AND c.db_engine = 'mongodb' AND c.active = true
+          AND c.cdc_enabled = true
+          AND (
+            c.last_error IS NOT NULL
+            OR (c.catalog_id % 20) = ($2::bigint % 20)
+            OR EXISTS (
+              SELECT 1 FROM cdc_catalog.apply_position ap
+              WHERE ap.catalog_id = c.catalog_id
+                AND ap.status = 'quarantined'::cdc_catalog.cdc_health_status
+            )
+          )
         )",
         2,
         nullptr,

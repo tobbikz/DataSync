@@ -21,6 +21,7 @@ std::atomic<bool> g_shutdown{false};
 #include "mariadb_binlog.hpp"
 #include "mariadb_conn.hpp"
 #include "mariadb_schema.hpp"
+#include "schema_drift.hpp"
 #include "type_coercion.hpp"
 #include "mssql_lake.hpp"
 #include "mongo_lake.hpp"
@@ -1406,6 +1407,41 @@ void quarantine_apply_position(PGconn* pg, long long catalog_id, const std::stri
         )",
         2,
         vals);
+}
+
+bool unquarantine_after_schema_cascade(PGconn* catalog_pg, long long catalog_id) {
+    if (!catalog_pg || catalog_id <= 0) {
+        return false;
+    }
+    const std::string id = std::to_string(catalog_id);
+    const char* vals[] = {id.c_str()};
+    PGresult* res = PQexecParams(
+        catalog_pg,
+        R"(
+        SELECT COALESCE(quarantine_reason, '')
+        FROM cdc_catalog.apply_position
+        WHERE catalog_id = $1::bigint
+          AND status = 'quarantined'::cdc_catalog.cdc_health_status
+        )",
+        1,
+        nullptr,
+        vals,
+        nullptr,
+        nullptr,
+        0);
+    std::string reason;
+    const bool quarantined = res && PQresultStatus(res) == PGRES_TUPLES_OK && PQntuples(res) > 0;
+    if (quarantined) {
+        reason = PQgetvalue(res, 0, 0);
+    }
+    if (res) {
+        PQclear(res);
+    }
+    if (!quarantined || !quarantine_reason_is_schema_cascade(reason)) {
+        return false;
+    }
+    unquarantine_apply_position(catalog_pg, catalog_id);
+    return true;
 }
 
 void unquarantine_apply_position(PGconn* pg, long long catalog_id) {

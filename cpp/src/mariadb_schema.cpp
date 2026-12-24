@@ -550,7 +550,7 @@ std::string lake_column_data_type(PGconn* pg, const std::string& schema, const s
     PGresult* res = PQexecParams(
         pg,
         "SELECT data_type FROM information_schema.columns "
-        "WHERE table_schema = $1 AND table_name = $2 AND column_name = $3",
+        "WHERE table_schema = $1 AND table_name = $2 AND lower(column_name) = lower($3)",
         3,
         nullptr,
         vals,
@@ -581,6 +581,26 @@ LakeTypeMigration migrate_lake_table_schema(
         if (existing.empty()) {
             continue;
         }
+        std::string lake_col = col.name;
+        {
+            const char* name_vals[] = {schema.c_str(), table.c_str(), col.name.c_str()};
+            PGresult* name_res = PQexecParams(
+                pg,
+                "SELECT column_name FROM information_schema.columns "
+                "WHERE table_schema = $1 AND table_name = $2 AND lower(column_name) = lower($3) LIMIT 1",
+                3,
+                nullptr,
+                name_vals,
+                nullptr,
+                nullptr,
+                0);
+            if (name_res && PQresultStatus(name_res) == PGRES_TUPLES_OK && PQntuples(name_res) > 0) {
+                lake_col = PQgetvalue(name_res, 0, 0);
+            }
+            if (name_res) {
+                PQclear(name_res);
+            }
+        }
         std::string desired = to_lower(col.pg_type);
         if (desired == "timestamptz") {
             desired = "timestamp with time zone";
@@ -597,9 +617,9 @@ LakeTypeMigration migrate_lake_table_schema(
             const std::string fq = pg_ident(schema) + "." + pg_ident(table);
             const std::string alter_sql =
                 "ALTER TABLE " + fq +
-                " ALTER COLUMN " + pg_ident(col.name) +
+                " ALTER COLUMN " + pg_ident(lake_col) +
                 " TYPE " + desired +
-                " USING " + pg_ident(col.name) + "::" + desired;
+                " USING " + pg_ident(lake_col) + "::" + desired;
             try {
                 pg_exec(pg, alter_sql);
                 migration.columns_migrated += 1;

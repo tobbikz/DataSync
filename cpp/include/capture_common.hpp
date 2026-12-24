@@ -283,6 +283,12 @@ void quarantine_apply_position(PGconn* pg, long long catalog_id, const std::stri
  */
 void unquarantine_apply_position(PGconn* pg, long long catalog_id);
 
+/**
+ * After a successful DDL cascade, release apply quarantine caused by the old lake shape
+ * and request Kafka replay. Leaves data-quality quarantines untouched.
+ */
+bool unquarantine_after_schema_cascade(PGconn* catalog_pg, long long catalog_id);
+
 /** Same as unquarantine_apply_position, resolved by conn + source schema/table. */
 bool unquarantine_apply_position_by_source(
     PGconn* pg,

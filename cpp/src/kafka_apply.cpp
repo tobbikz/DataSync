@@ -18,6 +18,7 @@
 #include "obs_log.hpp"
 #include "pg_conn.hpp"
 #include "pipeline_defaults.hpp"
+#include "schema_drift.hpp"
 
 #include <nlohmann/json.hpp>
 
@@ -1334,7 +1335,15 @@ void insert_from_staging(
                 typed_select << ", ";
             }
             const std::string ident = pg_ident(all_cols[i]);
-            const auto it = types.find(all_cols[i]);
+            auto it = types.find(all_cols[i]);
+            if (it == types.end()) {
+                for (auto cand = types.begin(); cand != types.end(); ++cand) {
+                    if (ident_iequal(cand->first, all_cols[i])) {
+                        it = cand;
+                        break;
+                    }
+                }
+            }
             if (it == types.end() || it->second.empty()) {
                 typed_select << ident;
             } else {
@@ -1584,6 +1593,12 @@ long long apply_table_batch(
     ensure_partitions(pg, meta.schema_name, meta.table_name);
     ensure_lake_int32_columns_wide_enough(pg, meta.schema_name, meta.table_name, meta.col_types, deletes);
     ensure_lake_int32_columns_wide_enough(pg, meta.schema_name, meta.table_name, meta.col_types, upserts);
+    if (meta.lake_pk.empty()) {
+        const auto business_pk = business_pk_cols(meta);
+        if (ensure_lake_primary_key(pg, meta.schema_name, meta.table_name, business_pk)) {
+            meta.lake_pk = fetch_lake_pk(pg, meta.schema_name, meta.table_name);
+        }
+    }
     const auto lake_pk_cols = meta.lake_pk.empty() ? split_pk_columns(meta.pk_columns) : meta.lake_pk;
     const auto business_pk = business_pk_cols(meta);
     auto delete_pk_cols = business_pk;
@@ -1659,7 +1674,7 @@ long long apply_table_batch(
         for (auto it = e.row.begin(); it != e.row.end(); ++it) {
             const std::string& col = it.key();
             if (col.rfind("_dl_", 0) == 0) continue;
-            if (std::find(data_cols.begin(), data_cols.end(), col) != data_cols.end()) continue;
+            if (!find_ident_ci(data_cols, col).empty()) continue;
             std::string pg_type = "TEXT";
             const json& val = it.value();
             if (val.is_boolean())                pg_type = "BOOLEAN";
@@ -1743,8 +1758,28 @@ long long apply_table_batch(
             if (i) {
                 line << ',';
             }
-            const json* val = e.row.contains(data_cols[i]) ? &e.row[data_cols[i]] : nullptr;
-            const std::string pg_type = meta.col_types.count(data_cols[i]) ? meta.col_types.at(data_cols[i]) : "";
+            const json* val = nullptr;
+            if (e.row.contains(data_cols[i])) {
+                val = &e.row[data_cols[i]];
+            } else {
+                for (auto it = e.row.begin(); it != e.row.end(); ++it) {
+                    if (ident_iequal(it.key(), data_cols[i])) {
+                        val = &it.value();
+                        break;
+                    }
+                }
+            }
+            std::string pg_type;
+            if (meta.col_types.count(data_cols[i])) {
+                pg_type = meta.col_types.at(data_cols[i]);
+            } else {
+                for (const auto& [name, type] : meta.col_types) {
+                    if (ident_iequal(name, data_cols[i])) {
+                        pg_type = type;
+                        break;
+                    }
+                }
+            }
             line << (val ? json_cell_csv(*val, pg_type, mssql_text) : "");
         }
         line << ',' << csv_escape_local(row_ts) << ',' << csv_escape_local(row_date) << ','
@@ -2369,13 +2404,83 @@ json apply_events_batch(
             table_error = ex.what();
             lake_txn_open = false;
 
+            if (quarantine_reason_is_schema_cascade(table_error)) {
+                discard_session_temp_tables(lake_pg);
+                const auto business_pk = business_pk_cols(meta);
+                ensure_lake_primary_key(lake_pg, meta.schema_name, meta.table_name, business_pk);
+                const std::string folded_err = fold_ident(table_error);
+                if (folded_err.find("is of type") != std::string::npos &&
+                    folded_err.find("expression is of type text") != std::string::npos) {
+                    const auto q1 = table_error.find("column \"");
+                    if (q1 != std::string::npos) {
+                        const auto start = q1 + 8;
+                        const auto q2 = table_error.find('"', start);
+                        if (q2 != std::string::npos && q2 > start) {
+                            const std::string col = table_error.substr(start, q2 - start);
+                            const std::string lake_col =
+                                find_ident_ci(meta.data_cols, col).empty() ? col : find_ident_ci(meta.data_cols, col);
+                            try {
+                                pg_exec(
+                                    lake_pg,
+                                    "ALTER TABLE " + pg_ident(meta.schema_name) + "." + pg_ident(meta.table_name) +
+                                        " ALTER COLUMN " + pg_ident(lake_col) + " TYPE text USING " +
+                                        pg_ident(lake_col) + "::text");
+                            } catch (const std::exception&) {
+                            }
+                        }
+                    }
+                }
+                meta.lake_pk = fetch_lake_pk(lake_pg, meta.schema_name, meta.table_name);
+                meta.data_cols = fetch_lake_data_cols(lake_pg, meta.schema_name, meta.table_name);
+                meta.col_types = fetch_lake_col_types(lake_pg, meta.schema_name, meta.table_name);
+                lake_pk_cache[lake_key] = meta.lake_pk;
+                lake_data_cols_cache[lake_key] = meta.data_cols;
+                lake_col_types_cache[lake_key] = meta.col_types;
+                try {
+                    PGresult* retry_begin = PQexec(lake_pg, "BEGIN");
+                    if (retry_begin) {
+                        PQclear(retry_begin);
+                    }
+                    pg_exec(lake_pg, "SAVEPOINT sp_lake_apply");
+                    table_applied = apply_table_batch(
+                        lake_pg,
+                        app_pg,
+                        conn_id,
+                        batch_id,
+                        meta,
+                        upserts,
+                        deletes,
+                        staging_id++,
+                        options.source_system);
+                    lake_col_types_cache[lake_key] = meta.col_types;
+                    table_failed = false;
+                    lake_txn_open = true;
+                    log_write(app_pg, {
+                        .level = LogLevel::Info,
+                        .component = "cdc_kafka_apply",
+                        .message = "apply retried after lake schema cascade",
+                        .batch_id = batch_id,
+                        .conn_id = conn_id,
+                        .source_schema = meta.catalog_source_schema,
+                        .source_table = meta.catalog_source_table,
+                        .context = {{"lake_schema", meta.schema_name}, {"lake_table", meta.table_name}, {"error", table_error}},
+                    });
+                } catch (const std::exception& retry_ex) {
+                    { PGresult* r = PQexec(lake_pg, "ROLLBACK"); if (r) PQclear(r); }
+                    table_error = retry_ex.what();
+                    lake_txn_open = false;
+                    table_failed = true;
+                }
+            }
+
+            if (table_failed) {
             // Before treating this as a table-wide failure, find out whether it was really
             // just some rows. Only data errors are worth isolating: a dropped connection
             // fails every subset alike, so bisecting it would burn attempts to reach the
             // same quarantine.
             const auto* pg_err = dynamic_cast<const PgError*>(&ex);
             const std::string sqlstate = pg_err ? pg_err->sqlstate : std::string();
-            if (apply_dlq::error_is_deterministic(sqlstate, ex.what())) {
+            if (apply_dlq::error_is_deterministic(sqlstate, table_error)) {
                 const auto rescue = isolate_and_apply_with_dlq(
                     lake_pg, app_pg, conn_id, batch_id, db_engine, meta, deletes, upserts,
                     staging_id, options.source_system);
@@ -2421,6 +2526,7 @@ json apply_events_batch(
                         },
                     });
                 }
+            }
             }
         }
 
