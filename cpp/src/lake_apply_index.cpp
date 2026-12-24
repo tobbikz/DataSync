@@ -1,6 +1,7 @@
 #include "lake_apply_index.hpp"
 
 #include "capture_common.hpp"
+#include "lake_columns.hpp"
 #include "mariadb_schema.hpp"
 #include "mongo_lake.hpp"
 #include "mssql_lake.hpp"
@@ -105,6 +106,62 @@ void ensure_mirror_apply_pk_index(
         "CREATE INDEX IF NOT EXISTS " + pg_ident(idx_name) + " ON " + fq + " (" + cols.str() + ")");
     std::lock_guard<std::mutex> lock(g_mirror_index_ensured_mu);
     g_mirror_index_ensured.insert(cache_key);
+}
+
+bool lake_table_has_primary_key(PGconn* pg, const std::string& schema, const std::string& table) {
+    const char* vals[] = {schema.c_str(), table.c_str()};
+    PGresult* res = PQexecParams(
+        pg,
+        R"(
+        SELECT 1
+        FROM pg_index i
+        JOIN pg_class c ON c.oid = i.indrelid
+        JOIN pg_namespace n ON n.oid = c.relnamespace
+        WHERE n.nspname = $1 AND c.relname = $2 AND i.indisprimary
+        LIMIT 1
+        )",
+        2,
+        nullptr,
+        vals,
+        nullptr,
+        nullptr,
+        0);
+    const bool ok = res && PQresultStatus(res) == PGRES_TUPLES_OK && PQntuples(res) > 0;
+    if (res) {
+        PQclear(res);
+    }
+    return ok;
+}
+
+bool ensure_lake_primary_key(
+    PGconn* pg,
+    const std::string& lake_schema,
+    const std::string& lake_table,
+    const std::vector<std::string>& pk_cols) {
+    if (!pg || pk_cols.empty()) {
+        return false;
+    }
+    if (!pg_lake_table_exists(pg, lake_schema, lake_table)) {
+        return false;
+    }
+    if (lake_table_has_primary_key(pg, lake_schema, lake_table)) {
+        return true;
+    }
+    const auto lake_pk = lake_columns::expected_lake_pk(pk_cols);
+    std::ostringstream cols;
+    for (std::size_t i = 0; i < lake_pk.size(); ++i) {
+        if (i) {
+            cols << ", ";
+        }
+        cols << pg_ident(lake_pk[i]);
+    }
+    const std::string fq = pg_ident(lake_schema) + "." + pg_ident(lake_table);
+    try {
+        pg_exec(pg, "ALTER TABLE " + fq + " ADD PRIMARY KEY (" + cols.str() + ")");
+    } catch (const std::exception&) {
+        return lake_table_has_primary_key(pg, lake_schema, lake_table);
+    }
+    return lake_table_has_primary_key(pg, lake_schema, lake_table);
 }
 
 MirrorApplyIndexBackfillStats backfill_mirror_apply_pk_indexes(

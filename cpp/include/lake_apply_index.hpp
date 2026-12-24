@@ -15,6 +15,17 @@ void ensure_mirror_apply_pk_index(
     const std::string& lake_table,
     const std::vector<std::string>& pk_cols);
 
+/**
+ * Add PRIMARY KEY (source pk + _dl_load_timestamp) when the lake table has none.
+ * Apply refuses COPY without a PK; older lake tables can miss the constraint.
+ * Returns true when a PK is present afterwards.
+ */
+bool ensure_lake_primary_key(
+    PGconn* pg,
+    const std::string& lake_schema,
+    const std::string& lake_table,
+    const std::vector<std::string>& pk_cols);
+
 struct MirrorApplyIndexBackfillStats {
     int tables_seen{0};
     int indexes_created{0};

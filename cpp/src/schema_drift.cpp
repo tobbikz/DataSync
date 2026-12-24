@@ -3,6 +3,7 @@
 #include "mariadb_schema.hpp"
 #include "pg_conn.hpp"
 
+#include <cctype>
 #include <cstdlib>
 #include <set>
 #include <sstream>
@@ -34,6 +35,40 @@ std::string SchemaDriftPlan::reason() const {
     return {};
 }
 
+std::string fold_ident(const std::string& name) {
+    std::string out = name;
+    for (char& c : out) {
+        c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    }
+    return out;
+}
+
+bool ident_iequal(const std::string& a, const std::string& b) {
+    return fold_ident(a) == fold_ident(b);
+}
+
+std::string find_ident_ci(const std::vector<std::string>& names, const std::string& key) {
+    for (const auto& name : names) {
+        if (ident_iequal(name, key)) {
+            return name;
+        }
+    }
+    return {};
+}
+
+bool quarantine_reason_is_schema_cascade(const std::string& reason) {
+    if (reason.empty()) {
+        return false;
+    }
+    const std::string folded = fold_ident(reason);
+    return folded.find("does not exist") != std::string::npos ||
+           folded.find("is of type") != std::string::npos ||
+           folded.find("no primary key") != std::string::npos ||
+           folded.find("copy start failed") != std::string::npos ||
+           folded.find("schema drift") != std::string::npos ||
+           folded.find("cannot be cast") != std::string::npos;
+}
+
 SchemaDriftPlan plan_schema_drift(
     const std::vector<std::string>& source_cols,
     const std::vector<std::string>& lake_cols,
@@ -48,19 +83,28 @@ SchemaDriftPlan plan_schema_drift(
         return plan;
     }
 
-    const std::set<std::string> source_set(source_cols.begin(), source_cols.end());
-    const std::set<std::string> lake_set(lake_cols.begin(), lake_cols.end());
-    const std::set<std::string> pk_set(pk_cols.begin(), pk_cols.end());
+    std::set<std::string> source_set;
+    std::set<std::string> lake_set;
+    std::set<std::string> pk_set;
+    for (const auto& col : source_cols) {
+        source_set.insert(fold_ident(col));
+    }
+    for (const auto& col : lake_cols) {
+        lake_set.insert(fold_ident(col));
+    }
+    for (const auto& col : pk_cols) {
+        pk_set.insert(fold_ident(col));
+    }
 
     for (const auto& col : source_cols) {
-        if (!lake_set.count(col)) {
+        if (!lake_set.count(fold_ident(col))) {
             plan.added.push_back(col);
         }
     }
     for (const auto& col : lake_cols) {
-        if (!source_set.count(col)) {
+        if (!source_set.count(fold_ident(col))) {
             plan.removed.push_back(col);
-            if (pk_set.count(col)) {
+            if (pk_set.count(fold_ident(col))) {
                 plan.pk_column_removed = true;
             }
         }

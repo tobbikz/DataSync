@@ -1,6 +1,8 @@
 #include "mariadb_ddl_sync.hpp"
 
+#include "capture_common.hpp"
 #include "lake_analyze.hpp"
+#include "lake_apply_index.hpp"
 #include "lake_columns.hpp"
 #include "mariadb_schema.hpp"
 #include "pipeline_defaults.hpp"
@@ -27,7 +29,7 @@ bool pg_column_exists(PGconn* pg, const std::string& schema, const std::string& 
     PGresult* res = PQexecParams(
         pg,
         "SELECT 1 FROM information_schema.columns "
-        "WHERE table_schema = $1 AND table_name = $2 AND column_name = $3 LIMIT 1",
+        "WHERE table_schema = $1 AND table_name = $2 AND lower(column_name) = lower($3) LIMIT 1",
         3,
         nullptr,
         vals,
@@ -259,7 +261,7 @@ std::string pg_column_data_type(PGconn* pg, const std::string& schema, const std
     PGresult* res = PQexecParams(
         pg,
         "SELECT data_type FROM information_schema.columns "
-        "WHERE table_schema = $1 AND table_name = $2 AND column_name = $3 LIMIT 1",
+        "WHERE table_schema = $1 AND table_name = $2 AND lower(column_name) = lower($3) LIMIT 1",
         3,
         nullptr,
         vals,
@@ -573,6 +575,7 @@ DdlSyncResult sync_mariadb_ddl_after_truncate(
         result.foreign_keys_created =
             sync_foreign_keys(pg, schema, table, fetch_mariadb_foreign_keys_once(mysql, schema, table));
     }
+    ensure_lake_primary_key(pg, schema, table, pk_cols);
     return result;
 }
 
@@ -616,6 +619,9 @@ DdlSyncResult sync_mariadb_columns_to_lake(
     }
     if (!result.drift_reason.empty()) {
         result.full_load_requested = request_full_load_reboot(catalog_pg, catalog_id, result.drift_reason);
+    } else {
+        ensure_lake_primary_key(pg, schema, table, pk_cols);
+        unquarantine_after_schema_cascade(catalog_pg, catalog_id);
     }
     return result;
 }

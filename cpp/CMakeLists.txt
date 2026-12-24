@@ -330,6 +330,22 @@ if(BUILD_TESTING)
     endif()
     target_compile_options(datasync_apply_dedup_pg_tests PRIVATE -Wall -Wextra)
 
+    add_executable(datasync_schema_drift_tests
+        tests/schema_drift_tests.cpp
+        src/schema_drift.cpp
+        src/mariadb_schema.cpp
+        src/mariadb_boolean.cpp
+        src/mariadb_datetime.cpp
+        src/pg_conn.cpp
+    )
+    target_include_directories(datasync_schema_drift_tests PRIVATE ${DATASYNC_TEST_INCLUDES})
+    target_link_libraries(datasync_schema_drift_tests PRIVATE ${MARIADB_LIBRARIES} ${LIBPQ_LIBRARIES})
+    if(nlohmann_json_FOUND)
+        target_link_libraries(datasync_schema_drift_tests PRIVATE nlohmann_json::nlohmann_json)
+    endif()
+    target_compile_options(datasync_schema_drift_tests PRIVATE -Wall -Wextra)
+    add_test(NAME schema_drift_tests COMMAND datasync_schema_drift_tests)
+
     add_executable(datasync_lake_analyze_tests
         tests/lake_analyze_tests.cpp
         tests/shutdown_stub.cpp

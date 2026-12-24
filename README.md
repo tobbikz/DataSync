@@ -20,7 +20,7 @@ One C++ daemon, one Kafka bus, one ops UI. Capture from MariaDB, SQL Server, and
 |------|--------------------|
 | Debezium + Connect + Kafka UI is a lot of moving parts | One daemon + Kafka + Next.js ops console |
 | Catalog and lag live in tribal knowledge | `cdc_catalog` tracks connections, positions, quarantine, logs |
-| Schema drift breaks apply silently | DDL sync, coercion audit, quarantine with unquarantine CLI |
+| Schema drift breaks apply silently | DDL sync cascades source changes to the lake, retries apply, then quarantines only if the lake still cannot accept the rows |
 | Hosted CDC sends rows off-network | Everything stays on your hosts |
 
 **Who it is for:** data platform / DBA teams building an on-prem lake from OLTP.  
@@ -91,7 +91,7 @@ docker build --target test -t datasync-tests:local .
 - **Capture** — MariaDB binlog, SQL Server CDC/change tracking path, Mongo change streams → Kafka
 - **Apply** — Kafka → PostgreSQL lake with dedup, quarantine, optional reselect. Each table batch uses TEMP staging (`cdc_stg_*`) and then `DISCARD TEMP` so a long-lived lake session cannot pin `relfrozenxid`
 - **Full load** — sliced bulk load with checkpoints and onboard-pending; hung children are killed when copy checkpoints stall, and the previous lake snapshot is kept until verify, including mixed-case schema names. A killed child restores any leftover `*_dsflprev` table
-- **DDL sync** — keep lake schemas aligned with sources
+- **DDL sync** — keep lake schemas aligned with sources. Pre-apply always revisits apply-quarantined tables, matches columns case-insensitively, restores a missing lake PK, and releases schema-cascade quarantines after the lake catches up. Apply retries once after that heal instead of leaving the table quarantined.
 - **Lake statistics** — ANALYZE after a successful full load and after `ALTER COLUMN ... TYPE`; hourly ANALYZE of partitioned parents that autovacuum never samples. Kill switch: `cdc.lake_analyze` (default true)
 - **Daemon** — continuous capture + apply loop (`DataSync daemon`)
 

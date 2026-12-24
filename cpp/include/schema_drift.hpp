@@ -32,6 +32,18 @@ struct SchemaDriftPlan {
     std::string reason() const;
 };
 
+/** PostgreSQL stores unquoted names folded; quoted mixed-case names must still match CDC keys. */
+std::string fold_ident(const std::string& name);
+bool ident_iequal(const std::string& a, const std::string& b);
+/** Lake spelling of `key`, or empty when no column matches ignoring case. */
+std::string find_ident_ci(const std::vector<std::string>& names, const std::string& key);
+
+/**
+ * True when apply quarantined the table for a lake schema mismatch that DDL cascade
+ * can repair (missing column/PK, type, staging COPY). Data-quality quarantines stay put.
+ */
+bool quarantine_reason_is_schema_cascade(const std::string& reason);
+
 /** pk_cols comes from catalog.pk_columns: a dropped column is absent from source_cols by then. */
 SchemaDriftPlan plan_schema_drift(
     const std::vector<std::string>& source_cols,
@@ -70,3 +82,4 @@ bool request_full_load_reboot(
     PGconn* catalog_pg,
     long long catalog_id,
     const std::string& reason);
+
